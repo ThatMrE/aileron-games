@@ -197,3 +197,54 @@ one-click; the store is a separate distribution decision.
 No server, no storage, no analytics. No "your fortune" framing — the page says outright
 that it is a generative art toy, not divination and not medical advice. Reversals are a
 toggle, not a doctrine.
+
+## Painted art pipeline
+
+The deck ships procedural, but each card's art window can be replaced by a
+generated illustration without touching anything else about the card.
+
+```
+tarot.html (deck data) + docs/tarot-art-prompts.md (78 prompts)
+        │  scripts/lib/deck.mjs joins them into 78 records
+        ▼
+scripts/gen-art.mjs ──► Gemini image API
+        ▼
+assets/tarot/<id>.webp  +  art-manifest.json
+        ▼
+tarot.html: manifest has this card → <image> in the art window
+            otherwise                → procedural SVG motif
+```
+
+Card ids are `M0`–`M21` for the majors and `P/C/N/O` + rank index for the
+suits, read straight out of `tarot.html` so they can never drift from the app.
+
+```
+node scripts/gen-art.mjs models          # list image-capable models
+node scripts/gen-art.mjs one M1 --ref assets/tarot/_style-key.png
+node scripts/gen-art.mjs all --ref assets/tarot/_style-key.png
+node scripts/gen-art.mjs sync            # fold the art into the service worker
+node scripts/gen-art.mjs status
+```
+
+**Consistency.** 78 independently generated images do not make a deck. Generate
+one card you like, keep it as the style key, and pass it via `--ref` to every
+other card — it rides along as a reference image so palette, line weight and
+texture carry across. The manifest records which style key was used.
+
+**Why it is a build step.** The page never calls an image API: a static site
+cannot hold an API key, and 78 generations should happen once rather than per
+visitor. The key is read from `GEMINI_API_KEY` at generation time only.
+
+**Design decisions worth keeping.** Only the art *window* is replaced — frame,
+numeral, name plate, barcode and the per-seed strain identity and print
+mutations stay procedural, so every seed still produces a distinct print run
+over the same illustrations. The glow filter is skipped for painted cards
+(it is for linework). Exports inline the bitmap as a data URI first, because
+an SVG loaded from a blob will not resolve a relative `href`. `sync` adds the
+art to the service worker precache so installed copies stay fully offline.
+A missing manifest, a missing file or a failed fetch all fall back to the
+procedural motif, so the deck is never broken by absent art.
+
+**Cost control.** The manifest is checkpointed after every card, so an
+interrupted run resumes: `all` skips cards that already have art unless
+`--force`. Regenerating one bad card never touches the other 77.
