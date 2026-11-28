@@ -371,7 +371,7 @@ const FACNAME = { church:"Church of the Twin", theogen:"Theogens", order:"Auric 
 /* ---------- the cast: portrait specs + design notes ---------- */
 // spec keys: skin 0-3, hair style, hc hair colour, top clothes colour, acc[] accessories, eyes, mouth, special
 const CAST = [
- { id:"hellrot", n:"Hell Rot", full:"Dr. Eli Rothschild, PhD", f:"house", age:30, role:"Player character. Gonzo columnist, PhD dropout, five years clean.", look:"Tall, bald, a scar crown, a burned lab coat. One blood-red eye with a pinpoint of light, one ice-white eye: the most striking pixels on screen. Gold creeps into the portrait as Sainthood rises; it pulses as Helix rises.", q:"Rule 1: punch up. Rule 2: never fake the data.", spec:{ skin:1, hair:"bald", acc:["scar","labcoat"], eyes:"hetero", mouth:"flat" } },
+ { id:"hellrot", n:"Hell Rot", full:"Dr. Eli Rothschild, PhD", f:"house", age:30, role:"Player character. Gonzo columnist, PhD dropout, five years clean.", look:"Lean and weathered. His hair is split down the middle: wild white on the side of the blood eye, combed dark brown on the side of the pale eye. A burned lab coat over a grey wool sweater. Until 2044 he was a brown-haired, brown-eyed student nobody looked at twice. Now one eye is blood-red with a pinpoint of light and one is ice-white: the most striking pixels on screen. Gold creeps into the portrait as Sainthood rises; it pulses as Helix rises.", q:"Rule 1: punch up. Rule 2: never fake the data.", spec:{ skin:1, hair:"split", hc:"#2b1a12", hc2:"#f1eef5", acc:["labcoat"], eyes:"hetero", mouth:"flat" } },
  { id:"moreau", n:"Moreau", full:"Moreau, an axolotl", f:"house", age:"?", role:"Companion: chaos. Regrows anything. Grows one size per Issue.", look:"A pink axolotl with frilly gills, drawn in four sizes. The last one fills the frame.", q:"( . )", spec:{ special:"axolotl" } },
  { id:"duchess", n:"The Duchess Nyx", full:"Theodora Nyquist", f:"house", age:50, role:"Publisher of Mondo 3000, quest-giver. Cosmist; her parents are frozen on the Rock.", look:"Silver bob, black velvet, pearls, a chrome lighter. Holds court in the Salon.", q:"Darling, I run a magazine. Of course I didn't ask.", spec:{ skin:0, hair:"bob", hc:"#d9d6e3", top:"#2a1530", acc:["pearls"], mouth:"smirk" } },
  { id:"junie", n:"Junie Vasquez", full:"Junie Vasquez", f:"house", age:32, role:"Companion: protector. Circulation and security. Drives the van. Romance option.", look:"Strong verticals, derby pads, a grin. A small crucifix. The most expressive range in the cast.", q:"Get in. No, the other seat. That one's for the axolotl.", spec:{ skin:2, hair:"pony", hc:"#2a1a14", top:"#c3343f", acc:["bandana","crucifix"], mouth:"grin" } },
@@ -411,6 +411,8 @@ const CAST = [
  { id:"conductor", n:"The Conductor", full:"The Conductor", f:"city", age:"?", role:"Runs a cable car that is also a black market. Takes Ink.", look:"Brass-buttoned coat, a conductor's cap, a bell rope, a ledger.", q:"Ding ding. Exact change, or a secret.", spec:{ skin:2, hair:"short", hc:"#2a2a2a", top:"#1f2f5a", acc:["cap","mustache"], mouth:"smile" } }
 ];
 const C = Object.fromEntries(CAST.map(c => [c.id, c]));
+// Eli before the flatline: an ordinary student. Used only by the intro, so it is not in the CAST list.
+C.eli2044 = { id:"eli2044", n:"Eli Rothschild", f:"house", spec:{ skin:1, hair:"short", hc:"#2b1a12", acc:["labcoat"], mouth:"flat" } };
 
 /* ---------- the City (map) ---------- */
 const LON0 = -122.535, LON1 = -122.355, LAT0 = 37.835, LAT1 = 37.703, MW = 1000, MH = 930;
@@ -640,6 +642,12 @@ function drawPortrait(cv, id, frame = 0) {
   else if (hs === "curly") { for (let x = 6; x < 18; x++) for (let y = 2; y < 8; y++) if ((x * 7 + y * 3) % 4 !== 0 && Math.abs(x - 12) < 7 - (y < 4 ? 2 : 0)) px(g, x, y, hc); rect(g, 6, 8, 2, 6, hc); rect(g, 16, 8, 2, 6, hc); }
   else if (hs === "afro") { for (let x = 4; x < 20; x++) for (let y = 0; y < 10; y++) { const dx = (x - 12) / 8, dy = (y - 6) / 6; if (dx * dx + dy * dy < 1 && !(y > 5 && Math.abs(x - 12) < hw)) px(g, x, y, hc); } }
   else if (hs === "locs") { hairTop(4); for (let x = 7; x < 18; x += 2) rect(g, x, 3, 1, 3, hc); rect(g, 10, 0, 4, 3, hc); rect(g, 12 - hw - 1, 6, 1, 8, hc); rect(g, 12 + hw, 6, 1, 8, hc); }
+  else if (hs === "split") {   // Hell Rot: wild white on his right (the blood eye), combed dark on his left (the pale eye)
+    const w = sp.hc2 || "#f1eef5"; hairTop(5);
+    for (let y = 2; y < 8; y++) { const t = (y - 10) / 7, half = Math.round(Math.sqrt(Math.max(0, 1 - t * t)) * (hw + 1)) + (y % 2 ? 1 : 0); rect(g, 12 - half, y, half, 1, w); }
+    px(g, 12 - hw - 2, 5, w); px(g, 12 - hw - 1, 8, w); px(g, 12 - hw - 1, 9, w); px(g, 8, 8, w); px(g, 10, 8, w); px(g, 9, 1, w);
+    rect(g, 12 + hw - 1, 7, 1, 3, hc);
+  }
   else if (hs === "choppy") { hairTop(5); for (let x = 7; x < 17; x += 2) px(g, x, 8, hc); }
   if (sp.streak) rect(g, 10, 3, 1, 5, "#d8d8de");
   // brows, eyes
@@ -1241,6 +1249,7 @@ function nesSprite(id, dir, step) {
       if (acc.includes("grin")) R(6, 7, 4, 1, "#efe7f0");
       if (acc.includes("scar")) P(10, 3, "#a33a3a");
     }
+    if (h === "split") for (let y = 0; y < 9; y++) for (let x = 0; x < 16; x++) if (M[y * 16 + x] === hc && (dir === "left" || (dir === "up" && x >= 8) || (dir === "down" && x < 8))) M[y * 16 + x] = sp.hc2 || "#f1eef5";
     if (acc.includes("bandana")) R(4, 1, 8, 1, "#c3343f");
     if (acc.includes("santahat")) { R(4, 0, 8, 2, "#c3343f"); R(4, 2, 8, 1, "#efe7f0"); }
     if (acc.includes("glow")) for (const [x, y] of [[1,4],[14,4],[1,10],[14,10],[8,0]]) P(x, y, "#fff3aa");
@@ -1664,7 +1673,7 @@ function drawIntro(cv, i) {
     rect(g, 140, 30, 80, 52, "#0a0810"); rect(g, 144, 34, 72, 40, "#06140c"); g.strokeStyle = "#a6e23f"; g.lineWidth = 1; g.beginPath();
     for (let x = 0; x < 72; x++) { const flat = (x + Math.floor(t * 30)) % 72 > 30; g.lineTo(144 + x, 56 + (flat ? 0 : Math.round(Math.sin(x * 1.3) * (x % 9 === 0 ? 10 : 2)))); } g.stroke();
     ptext(g, "ROTHSCHILD INDEX 0.00", 146, 38, f % 4 < 2 ? "#d32f3f" : "#5a1a1a", 1, null); ptext(g, "04:00", 146, 66, "#a6e23f", 1, null);
-    rect(g, 92, 112, 34, 8, "#e8e4dc"); rect(g, 86, 111, 9, 9, "#f6cfae"); P2(g, 88, 114, "#d32f3f"); P2(g, 91, 114, "#e8f4ff"); rect(g, 126, 113, 10, 4, "#1c1824");
+    rect(g, 92, 112, 34, 8, "#e8e4dc"); rect(g, 86, 111, 9, 9, "#f6cfae"); rect(g, 84, 110, 4, 10, "#2b1a12"); rect(g, 86, 110, 8, 2, "#2b1a12"); P2(g, 89, 114, "#1a1014"); P2(g, 92, 114, "#1a1014"); rect(g, 126, 113, 10, 4, "#1c1824");
     rect(g, 140, 116, 6, 3, "#9fc6e055"); rect(g, 142, 114, 3, 3, "#f7a6c2");
   } else if (i === 1) {   // the notebook
     rect(g, 0, 0, 256, 144, "#1a1410"); rect(g, 40, 12, 176, 124, "#efe7d0"); rect(g, 126, 12, 4, 124, "#c8bfa8");
@@ -1693,11 +1702,11 @@ function drawIntro(cv, i) {
 function scrIntro() {
   const i = S.introI || 0, last = i >= INTRO.length - 1;
   return `<canvas class="scene-art" data-intro="${i}" width="256" height="144" aria-label="${esc(INTRO[i])}"></canvas>
-    <div class="textbox">${portrait("hellrot")}<div class="say"><div class="speaker">HELL ROT · ${i + 1} OF ${INTRO.length}</div><p class="tw">${esc(INTRO[i])}</p></div></div>
+    <div class="textbox">${portrait(i === 0 ? "eli2044" : "hellrot")}<div class="say"><div class="speaker">${i === 0 ? "ELI ROTHSCHILD" : "HELL ROT"} · ${i + 1} OF ${INTRO.length}</div><p class="tw">${esc(INTRO[i])}</p></div></div>
     <div class="choices"><button class="btn primary nextglow" data-act="intronext"><span class="t">${last ? "▶ WHO ARE YOU NOW?" : "▶ NEXT"}</span></button><button class="btn" data-act="introskip"><span class="t">Skip the intro</span></button></div>`;
 }
 
-const INTRO = ["Berkeley, 2044. Three in the morning in the anaesthesia suite: a bench of xenon tanks, and a monitor that measures how conscious you are. You built the measure. You are testing it on yourself. The number drops to zero and stays there for four minutes. So does your heart.", "Fax finds you on the floor and brings you back. When you can hold a pen, you write one line in the lab notebook: WENT TO HELL. IT ROTS. By breakfast the whole lab calls you Hell Rot. One of your eyes has gone a red so dark it is almost black. The other has gone almost white.", "A month later you walk out of the lab with an axolotl in a jar, and you keep walking until the road runs out, at a shack nobody wants on the side of Mount Tamalpais. You quit the gas the hard way. Your hands go numb. Words go missing. You call it the Rot.", "Five years clean. Three papers you wrote high at four in the morning, and barely remember, have become somebody's scripture. Tonight is Christmas, and the lowest tide of the year. Down at Steep Ravine the hot springs will be uncovered, and warm."];
+const INTRO = ["Berkeley, 2044. Three in the morning in the anaesthesia suite: a bench of xenon tanks, and a monitor that measures how conscious you are. You are a student with brown hair and brown eyes, and nobody looks at you twice. You built the measure. You are testing it on yourself. The number drops to zero and stays there for four minutes. So does your heart.", "Fax finds you on the floor and brings you back. When you can hold a pen, you write one line in the lab notebook: WENT TO HELL. IT ROTS. By breakfast the whole lab calls you Hell Rot, and the face in the mirror is not yours. Half of your hair has gone white to the roots, on a line down the middle of your head. The eye under the white half has gone a red so dark it is almost black. The eye under the brown half has gone almost white.", "A month later you walk out of the lab with an axolotl in a jar, and you keep walking until the road runs out, at a shack nobody wants on the side of Mount Tamalpais. You quit the gas the hard way. Your hands go numb. Words go missing. You call it the Rot.", "Five years clean. Three papers you wrote high at four in the morning, and barely remember, have become somebody's scripture. Tonight is Christmas, and the lowest tide of the year. Down at Steep Ravine the hot springs will be uncovered, and warm."];
 const FIELD_ENTER = {"cabin": "The shack is cold. The window rattles. Outside, the fog is coming up the mountain faster than fog should.", "trail": "Cold air, eucalyptus, and the sea somewhere below. The trail drops away under your boots.", "cliff": "The stairs are wet. Below you the tide has pulled so far back that rocks you have never seen stand in the starlight. The moon set an hour ago.", "springs": "Steam rises from the pools. Forty people stand on the rocks, glowing faintly blue. In the far pool a woman grips the stone and breathes through her teeth."};
 window.__spots = () => S && S.scene ? spotsFor(BY[S.scene.node]) : [];   // test hook
 window.__pl = () => Object.assign({ fade: FADE && FADE.phase, keys: JSON.stringify(KEYS) }, PL);                                                   // test hook

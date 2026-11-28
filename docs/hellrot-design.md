@@ -27,8 +27,8 @@
 > spirit *Mondo 3000* salutes. v0.1 of this document used the
 > *Transmetropolitan* cast directly. v0.2 replaces all of it with original
 > characters so the game can ship without a license. No signature trait of
-> Spider Jerusalem carries over (no red/green glasses, no bowel disruptor, no
-> two-headed cat, no "filthy assistants").
+> Spider Jerusalem carries over (no bald tattooed head, no red/green glasses,
+> no bowel disruptor, no two-headed cat, no "filthy assistants").
 
 ---
 
@@ -172,13 +172,22 @@
   paper cyberculture magazine — part science magazine, part psychedelic art
   zine, part gossip rag for the post-human set. His column is called **THE
   ROT**. He got the job the night his shack burned down (Prologue, §3.9).
-- **Look:** tall, gaunt, shaved head with a scar crown from an old
-  neural-lace implant he fitted for the lab's experiments and pulled out
-  himself. A stained lab coat over a loud shirt. And the eyes: since the
-  night he died, he has **heterochromia** — one eye went **blood**-dark (a red so deep it
-  is almost black, with a pinpoint of light in it) and one went **pale** (ice-white
-  grey, nearly colourless). Those two eyes are his signature and his powers
-  (§2.1a, §5.14a).
+- **Look:** two looks, with one night between them.
+  - **Before (Berkeley, 2044):** Eli Rothschild is a student nobody looks at
+    twice. Tall, but he slouches. Short neat dark-brown hair, two brown eyes, a
+    clean lab coat.
+  - **After:** the night he died split his face in two, like Jekyll and
+    Hyde. Within a day his hair went **white** on one half of his head, on a
+    clean line down the middle. The white half is on his right. It grows
+    wild and will not lie flat. The other half stayed dark brown, and he
+    still combs it flat like the student he was. He has
+    **heterochromia** — the eye under the white hair went **blood**-dark (a red so deep it
+    is almost black, with a pinpoint of light in it) and the eye under the
+    dark hair went **pale** (ice-white grey, nearly colourless). Five years on the mountain made him lean and
+    weathered. He wears a burned lab coat over a plain grey wool sweater,
+    work trousers and hiking boots. The split hair and the two eyes are his
+    signature, and the eyes are his powers (§2.1a, §5.14a).
+  - He is not bald, has no tattoos and no head scar, and wears no glasses.
 - **Kit:**
   - **The Gelastic** — a pistol that fires a tuned pulse into the
     hypothalamus and triggers 90 seconds of helpless laughter (named after
@@ -4261,7 +4270,8 @@ every pixel on the screen breathes.
 
 - **Portraits:** 48 × 48, 3–4 expressions each. Hell Rot gets 10, including
   *high*, *writing*, *Clarity-low*, *Sainthood-gold*, *Helix-pulse*.
-- **Hell Rot:** silhouette first — tall, bald, scar crown, lab coat. The two
+- **Hell Rot:** silhouette first — lean, hair split white and dark down the middle, lab coat. The
+  2044 intro shows him brown-haired and brown-eyed, before the change. The two
   eyes — one a blood-red pool with a pinpoint of light, one ice-white — are the
   most striking pixels on screen. As an eye corrupts (§5.14a), the blood one
   bleeds gold and the pale one frosts over.
