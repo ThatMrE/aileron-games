@@ -29,3 +29,7 @@ mobile/www/index.html
 *.jks
 mobile/android/keystore.properties
 mobile/native/build/
+
+# local API keys — never commit
+*.env
+gemini.env

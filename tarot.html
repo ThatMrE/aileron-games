@@ -1160,6 +1160,45 @@ function suitArt(card,r,P){
 }
 
 /* ============================================================
+   PAINTED ART LAYER
+   assets/tarot/art-manifest.json is written by scripts/gen-art.mjs. When a
+   card has generated art, it replaces the procedural motif inside the art
+   window; everything else about the card — frame, name plate, barcode, the
+   per-seed strain identity and mutations — is still drawn in code. No art,
+   or no manifest at all, and the deck falls back to the SVG motifs, so the
+   page works exactly as before with nothing fetched.
+   ============================================================ */
+const ART = { cards:{}, base:'assets/tarot/', data:{} };
+
+async function loadArt(){
+  try{
+    const res = await fetch(ART.base + 'art-manifest.json', { cache:'no-cache' });
+    if(!res.ok) return;
+    const man = await res.json();
+    ART.cards = man.cards || {};
+    if(Object.keys(ART.cards).length){
+      renderGallery();
+      if(state.draw.length) renderTable(true);
+    }
+  }catch(e){ /* procedural art is the fallback; nothing to report */ }
+}
+
+/* Export paths load the SVG from a blob, where a relative href will not
+   resolve — so inline the bitmap as a data URI before serialising. */
+async function inlineArt(id){
+  if(ART.data[id] || !ART.cards[id]) return;
+  try{
+    const res = await fetch(ART.base + ART.cards[id].file);
+    if(!res.ok) return;
+    const blob = await res.blob();
+    ART.data[id] = await new Promise((ok,no)=>{
+      const fr = new FileReader(); fr.onload = ()=>ok(fr.result); fr.onerror = no;
+      fr.readAsDataURL(blob);
+    });
+  }catch(e){ /* fall back to the relative href */ }
+}
+
+/* ============================================================
    CARD RENDERER
    ============================================================ */
 const CW = 320, CH = 520;
@@ -1188,7 +1227,11 @@ function renderCard(card, strain){
   const r = RNG(strain.seed + '|' + card.id);
   const mutated = !!strain.muts[card.id];
 
-  const art = card.arcana === 'major' ? MOTIFS[card.motif](r,P) : suitArt(card,r,P);
+  const painted = ART.cards[card.id];
+  const art = painted
+    ? '<image href="' + (ART.data[card.id] || ART.base + painted.file) + '" x="0" y="0" ' +
+      'width="' + AW + '" height="' + AH + '" preserveAspectRatio="xMidYMid slice"/>'
+    : (card.arcana === 'major' ? MOTIFS[card.motif](r,P) : suitArt(card,r,P));
 
   const nameLines = fitName(card.name);
   const nameSize = nameLines.length > 1 ? (Math.max.apply(null, nameLines.map(l=>l.length)) > 13 ? 17 : 19) : 22;
@@ -1241,7 +1284,7 @@ function renderCard(card, strain){
    '<rect x="24" y="66" width="272" height="320" rx="6" fill="url(#aw'+uid+')" stroke="'+P.ink+'" stroke-width="1" opacity="1"/>'+
    '<g clip-path="url(#cl'+uid+')">'+
      '<rect x="24" y="66" width="272" height="320" fill="url(#gr'+uid+')"/>'+
-     '<g transform="translate(24,66)" filter="url(#gl'+uid+')">'+ art +'</g>'+
+     '<g transform="translate(24,66)"' + (painted ? '' : ' filter="url(#gl'+uid+')"') + '>'+ art +'</g>'+
      glitch +
    '</g>'+
    '<rect x="24" y="66" width="272" height="320" rx="6" fill="none" stroke="'+P.a1+'" stroke-width="1" opacity=".55"/>'+
@@ -1639,11 +1682,13 @@ function downloadBlob(blob, filename){
 function cardFilename(c, ext){
   return 'wetware-arcana-' + plain(c.name).toLowerCase().replace(/[^a-z0-9]+/g,'-') + '-' + state.seed.replace(/[^a-z0-9]+/gi,'') + '.' + ext;
 }
-function exportSVG(){
+async function exportSVG(){
+  await inlineArt(state.modalCard.id);
   const svg = renderCard(state.modalCard, state.strain);
   downloadBlob(new Blob([svg], {type:'image/svg+xml'}), cardFilename(state.modalCard,'svg'));
 }
-function exportPNG(){
+async function exportPNG(){
+  await inlineArt(state.modalCard.id);
   const svg = renderCard(state.modalCard, state.strain);
   const img = new Image();
   const blob = new Blob([svg], {type:'image/svg+xml;charset=utf-8'});
@@ -1790,6 +1835,7 @@ function renderCodex(){
   });
 
   renderCodex();
+  loadArt();
   const fromHash = decodeURIComponent(location.hash.slice(1) || '');
   setSeed(fromHash || randomSeed());
   renderTable();
