@@ -245,6 +245,36 @@ art to the service worker precache so installed copies stay fully offline.
 A missing manifest, a missing file or a failed fetch all fall back to the
 procedural motif, so the deck is never broken by absent art.
 
+### Making the art by hand instead
+
+Image generation on the Gemini API needs billing enabled on the project behind
+the key; without it every image model refuses with `limit: 0`. The same art can
+be made by hand in the Gemini app or AI Studio and imported, so the deck is
+never blocked on an account setting.
+
+```
+node scripts/make-pack.mjs          # writes docs/tarot-gemini-pack.md
+#  ... paste the style contract, generate cards, save each as <id>.png ...
+node scripts/import-art.mjs ~/cards
+node scripts/gen-art.mjs sync
+```
+
+`make-pack.mjs` builds the pack from the same 78 records `gen-art.mjs` uses, so
+the hand path and the API path cannot drift apart; it strips the Midjourney
+parameter flags, which Gemini does not take.
+
+`import-art.mjs` matches each file to a card by an id in the file name
+(`M13.png`, `card-P7-final.jpg`), and failing that by the card's name
+(`apoptosis.png`). It validates ids against the real deck, so `M1` never
+swallows `M13`. Anything it cannot place is reported rather than guessed at,
+and two files claiming one card is called out rather than silently resolved.
+Re-running skips cards that already have art unless `--force`, and `--dry`
+shows the matching before anything is written.
+
+Art can be imported a few cards at a time: every card without art keeps its
+procedural motif, so a part-painted deck is a normal state rather than a
+broken one.
+
 **Cost control.** The manifest is checkpointed after every card, so an
 interrupted run resumes: `all` skips cards that already have art unless
 `--force`. Regenerating one bad card never touches the other 77.
