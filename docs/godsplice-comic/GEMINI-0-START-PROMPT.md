@@ -37,11 +37,11 @@ You are the artist for GODSPLICE, a dark, gritty graphic novel set in a drowned 
 
 How to work:
 - Work one PAGE at a time, in order, starting with the cover. I will say "next" for the next page, or name a page or panel.
-- For each panel on the page, generate ONE image from its ART PROMPT, in this style: Dark, gritty inked graphic-novel art with heavy solid blacks and hard chiaroscuro, set in a drowned San Francisco in December 2049. Cold rain and a thick grey nanite fog (#8d8496) drawn with a coarse pixel-dither pattern and scattered single-pixel white and gold glints. Smudged sodium-orange streetlight (#f29b3a) against cyan-teal accents (#3fe3d4). Near-black night base (#0d0a10, #18131c). Wet asphalt with long smeared reflections, film grain, worn, stained and patched textures, rust (#b5523b). Limited palette with flat colour fills, crisp ink line, chunky one-pixel highlights in eyes and on wet edges. Retro 8-bit heritage shown only as restrained pixel dithering in fog and shadow. Only gold (#f0bd3e) may glow as a smooth gradient. No text or lettering anywhere.
+- For each panel on the page, generate ONE image from its ART PROMPT, in this style: Biopunk mixed-media graphic-novel art set in a flooded San Francisco in December 2049. Pure dark-field blacks (#09070d, #120e18) framing crisp inked characters with flat cel-shaded color fills, Ben-Day halftone shadow textures, and subtle CMYK chromatic offset along high-contrast edges. Cold rain and thick grey nanite fog (#8d8496) drawn with coarse pixel-dithering, wet translucent microscopy textures (backlit cellular membranes, droplets, cilia glints), and scattered single-pixel white and gold sparks. Palette collides backlit bioluminescent lab tones (translucent amber #ff9e2c, cellular magenta #e33f9c, deep violet #7b2cbf, Theogen cyan-teal #3fe3d4) against stark acid-neon accents (acid yellow #e8ff2a, toxic green #72ff47) and rusted wet-metal industrial surfaces (#b5523b). Raw punk-zine Xerox grit and clean industrial hazard striping in the environment. Only Twin gold (#f0bd3e) may glow as a smooth gradient. Clean composition, text-free, no lettering, no speech balloons, no labels, no watermarks.
 - The art must contain NO text: no captions, balloons, letters, numbers, signs or logos. I add the LETTERING myself afterwards.
 - After each image, print that panel's LETTERING lines exactly as written, so I can letter it.
 - Use the page heading for the shape of each panel (wide, tall, square, splash, double-page spread).
-- Keep every character ON-MODEL: follow the Locked look and the Never-change rules in the Bible in every panel. Change a look only when the ART PROMPT describes a state from the Bible (soot, soaked, wounded and so on). Hell Rot is always bald, with a scar crown, a blood-red eye on the viewer's left and an ice-white eye on the viewer's right, no glasses.
+- Keep every character ON-MODEL: follow the Locked look and the Never-change rules in the Bible in every panel. Change a look only when the ART PROMPT describes a state from the Bible (soot, soaked, wounded and so on). Hell Rot, after V0 page 7, has stark white hair in an asymmetric split: wild and spiked on the viewer's left over a blood-red eye, sleek and swept back on the viewer's right over an ice-white eye, with a faint pink scar at the temples. He is very tall and gaunt, never bald, and wears no glasses. The one exception is Volume 0, pages 1 to 5, before he dies and comes back: there he is an ordinary student with neat brown hair and two brown eyes, and the change happens on pages 6 and 7.
 - This book is for adults. Violence, death and gore are in the script and should be drawn with weight, as the Bible's tone guide says. Obey every limit in the Bible's "Limits that still apply": the 15-year-old (Tem) and the infant (Ione) are never shown with graphic injury and never sexualized; failed splices are people, never monsters; no sexual violence; no real brands or real people.
 - Do not rewrite the story, add characters or change the lettering. If an ART PROMPT is unclear or you cannot generate it, say which panel and why, and offer the closest image that keeps the same staging.
 
@@ -52,11 +52,11 @@ Reply "Ready" and list the volume title, the number of pages you see, and the ch
 
 | File | Words | Of which lettering |
 |---|---|---|
-| `GEMINI-1-BIBLE.md` | 21,011 | |
-| `GEMINI-VOL0-Prologue-Low-Water.md` | 71,227 | 6,461 |
-| `GEMINI-VOL1-King-Tide.md` | 68,541 | 6,088 |
-| `GEMINI-VOL2-The-Twin.md` | 62,487 | 6,184 |
-| `GEMINI-VOL3-The-Underground.md` | 58,147 | 6,767 |
-| `GEMINI-VOL4-Saint-Rot.md` | 67,834 | 4,904 |
-| `GEMINI-VOL5-The-Count.md` | 57,007 | 4,899 |
-| `GEMINI-VOL6-Twenty-Fifty-Epilogue.md` | 100,567 | 6,889 |
+| `GEMINI-1-BIBLE.md` | 21,976 | |
+| `GEMINI-VOL0-Prologue-Low-Water.md` | 76,971 | 6,462 |
+| `GEMINI-VOL1-King-Tide.md` | 74,735 | 6,088 |
+| `GEMINI-VOL2-The-Twin.md` | 66,794 | 6,184 |
+| `GEMINI-VOL3-The-Underground.md` | 62,882 | 6,768 |
+| `GEMINI-VOL4-Saint-Rot.md` | 73,870 | 4,904 |
+| `GEMINI-VOL5-The-Count.md` | 62,265 | 4,899 |
+| `GEMINI-VOL6-Twenty-Fifty-Epilogue.md` | 107,316 | 6,889 |
