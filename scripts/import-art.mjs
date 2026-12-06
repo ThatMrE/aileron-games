@@ -41,7 +41,10 @@ const bySlug = new Map(records.map(r => [slug(r.name), r]));
 
 /** card id in the file name, validated against the real deck */
 function matchById(name) {
-  const re = /(^|[^a-z0-9])([mpcno])(\d{1,2})(?![0-9])/gi;
+  // the valid prefixes come from the deck, not from a hardcoded list, so a
+  // suit rename can never silently stop matching
+  const letters = [...new Set(records.map(r => r.id[0].toLowerCase()))].join('');
+  const re = new RegExp('(^|[^a-z0-9])([' + letters + '])(\\d{1,2})(?![0-9])', 'gi');
   let m;
   while ((m = re.exec(name)) !== null) {
     const id = m[2].toUpperCase() + Number(m[3]);

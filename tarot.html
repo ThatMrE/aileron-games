@@ -612,14 +612,14 @@ const MAJORS = [
 
 /* ---------- SUITS ---------- */
 const SUITS = [
- {id:'plasmids', name:'Plasmids',  trad:'Wands',     element:'Fire',  glyph:'ring',
-  blurb:'Will, drive, replication. What copies itself and spreads.'},
- {id:'cultures', name:'Cultures',  trad:'Cups',      element:'Water', glyph:'flask',
-  blurb:'Feeling, relationship, medium. What you grow things in.'},
- {id:'nucleases',name:'Nucleases', trad:'Swords',    element:'Air',   glyph:'blade',
-  blurb:'Mind, conflict, precision. What cuts, and where.'},
- {id:'organs',   name:'Organs',    trad:'Pentacles', element:'Earth', glyph:'organ',
-  blurb:'Body, labour, property. What can be owned, sold and worn out.'}
+ {id:'plasmids', code:'P', name:'Plasmids', trad:'Wands',     element:'Fire',  glyph:'ring',
+  blurb:'Will, drive, replication. The ring that copies itself and spreads.'},
+ {id:'flasks',   code:'F', name:'Flasks',   trad:'Cups',      element:'Water', glyph:'flask',
+  blurb:'Feeling, relationship, medium. The vessel, and what you are held in.'},
+ {id:'pipettes', code:'T', name:'Pipettes', trad:'Swords',    element:'Air',   glyph:'pipette',
+  blurb:'Mind, conflict, precision. Selection: what is taken, and what is left.'},
+ {id:'colonies', code:'C', name:'Colonies', trad:'Coins',     element:'Earth', glyph:'colony',
+  blurb:'Body, labour, property. What accumulates, is counted, and is harvested.'}
 ];
 const RANKS = ['Ace','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Spore','Vector','Matrix','Architect'];
 const TRAD_RANKS = ['Ace','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Page','Knight','Queen','King'];
@@ -642,7 +642,7 @@ plasmids:[
  ['The strain everyone requests. Generative, warm, endlessly copied.','Giving every construct away until nothing in the freezer is yours.'],
  ['Command of the whole expression system. You decide what gets made.','Tyranny of the promoter: forcing expression until the host dies of you.']
 ],
-cultures:[
+flasks:[
  ['A fresh flask of sterile medium. An offered feeling, uncontaminated.','The medium spoiled before inoculation. The offer arrives already sour.'],
  ['Co&#8209;culture. Two organisms agreeing to share one medium.','One partner overgrows. The relationship quietly becomes a monoculture.'],
  ['A thriving consortium, cross&#8209;feeding: friends, celebration, mutual supply.','Contamination at the party. Somebody brought mould and nobody says so.'],
@@ -658,7 +658,7 @@ cultures:[
  ['The incubator itself: holding others at temperature while they grow.','Absorbing everyone else’s culture until your own is overgrown.'],
  ['Designing the medium so that other people can flourish in it.','Controlling the medium in order to control who is allowed to thrive.']
 ],
-nucleases:[
+pipettes:[
  ['A perfect guide RNA. Clarity sharp enough to cut exactly where you aim.','Off&#8209;target from the very first cut. A brilliant idea in the wrong locus.'],
  ['Two guides, one genome, no decision. A blindfolded stalemate.','Forced to cut with the blindfold still on. The standoff resolves badly.'],
  ['A triple&#8209;strand break straight through something you loved.','Repair beginning. The scar will hold, and it will always be visible.'],
@@ -669,16 +669,16 @@ nucleases:[
  ['Bound inside your own restriction sites. The trap is self&#8209;engineered.','Finding the one uncut site and slipping out through it.'],
  ['Three in the morning, replaying every off&#8209;target you might have made.','The fear is named out loud and immediately loses processivity.'],
  ['Fully digested. The ending already happened; you can stop cutting now.','One fragment survives. Recovery, slow and unbeautiful, begins.'],
- ['A sharp new mind asking genuinely dangerous questions.','Cleverness with no containment. Gossip operating as a nuclease.'],
+ ['A sharp new mind asking genuinely dangerous questions.','Cleverness with no containment. Gossip operating as a selection pressure.'],
  ['The blade delivered at speed: decisive, effective, impossible to recall.','Cutting first and sequencing never.'],
  ['Precision bought with loss. Honesty that does not try to comfort you.','Cruelty rebranded as candour, and defended as a personality.'],
  ['Judgement with the entire editing suite at hand, and the restraint to use little of it.','Editing everyone’s genome except the one you actually live in.']
 ],
-organs:[
+colonies:[
  ['A viable graft, offered. Health, money, a genuinely material beginning.','Rejection at the first crossmatch. The offer was never compatible.'],
  ['Two grafts juggled on a single perfusion pump.','Both fail. You cannot perfuse everything from one pump forever.'],
  ['Surgeon, engineer and technician in one theatre. Craft, properly staffed.','Nobody scrubbed in. The work is done badly by whoever was nearest.'],
- ['Organs held in a locked freezer. Security, and a very tight grip.','Circulation restored. The assets are allowed to move again.'],
+ ['Strains held in a locked freezer. Security, and a very tight grip.','Circulation restored. The assets are allowed to move again.'],
  ['Outside the clinic in the cold, uninsured, watching the lights.','A door opens. Help was one corridor away the whole night.'],
  ['A donor with terms. Real generosity, and the power folded inside it.','Charity engineered to keep the recipient permanently dependent.'],
  ['Six months on the pump and still no answer about whether it takes.','Pulling the graft early. Impatience with a tissue that keeps its own clock.'],
@@ -702,7 +702,7 @@ function buildDeck(){
   SUITS.forEach(s=>{
     RANKS.forEach((rank,ri)=>{
       const m = MINORS[s.id][ri];
-      deck.push({ id:s.id[0].toUpperCase()+ri, arcana:'minor', idx:ri, rn:'',
+      deck.push({ id:s.code+ri, arcana:'minor', idx:ri, rn:'',
         name: rank + ' of ' + s.name,
         trad: TRAD_RANKS[ri] + ' of ' + s.trad,
         motif:'suit', keys:[s.element, s.name, rank],
@@ -1188,23 +1188,58 @@ const GLYPHS = {
     o += line(x-9*s, y-18*s, x+9*s, y-18*s, P.a2, 2.1*s);
     return o;
   },
-  blade(x,y,s,P){
-    let o = path('M'+N(x)+','+N(y-22*s)+' L'+N(x+8*s)+','+N(y+4*s)+' L'+N(x)+','+N(y+14*s)+
-      ' L'+N(x-8*s)+','+N(y+4*s)+' Z','fill="'+P.bg2+'" stroke="'+P.ink+'" stroke-width="'+(1.8*s)+'"');
-    o += line(x, y-18*s, x, y+10*s, P.a1, 1.1*s, ' opacity=".8"');
-    o += path('M'+N(x-13*s)+','+N(y+14*s)+' L'+N(x+13*s)+','+N(y+14*s)+'','stroke="'+P.a2+'" stroke-width="'+(2*s)+'" fill="none"');
-    o += circ(x, y+21*s, 5*s, 'fill="none" stroke="'+P.a2+'" stroke-width="'+(1.6*s)+'"');
+  pipette(x,y,s,P){
+    /* A pipettor, not a tube. What makes the instrument legible is proportion:
+       a slim barrel, a plunger standing above it, a hard-edged shoulder where
+       the disposable tip is seated, and a tip LONGER than the barrel drawn out
+       to a fine point. Drawn wide and stubby it reads as a centrifuge tube, so
+       the barrel is held to 6.8 units against a 19-unit tip. */
+    /* The shoulder steps INWARD. A disposable tip seats onto the shaft, so it
+       starts narrower than the barrel; flaring it outward gives a dart. */
+    const bw = 3.9*s, sh = 3.0*s;            // barrel half-width, tip seat
+    const yTop = y-17*s, yShould = y-2*s, yTip = y+19*s;
+
+    // plunger button, then the stem it rides on
+    let o = path('M'+N(x-2.6*s)+','+N(y-24*s)+' L'+N(x+2.6*s)+','+N(y-24*s)+
+      ' L'+N(x+2.6*s)+','+N(y-20.5*s)+' L'+N(x-2.6*s)+','+N(y-20.5*s)+' Z',
+      'fill="'+P.a2+'" stroke="'+P.ink+'" stroke-width="'+(1.4*s)+'" stroke-linejoin="round"');
+    o += path('M'+N(x-1.2*s)+','+N(y-20.5*s)+' L'+N(x+1.2*s)+','+N(y-20.5*s)+
+      ' L'+N(x+1.2*s)+','+N(yTop)+' L'+N(x-1.2*s)+','+N(yTop)+' Z',
+      'fill="'+P.bg2+'" stroke="'+P.ink+'" stroke-width="'+(1.3*s)+'" stroke-linejoin="round"');
+
+    // barrel, hard shoulder, long tapered tip — one silhouette
+    o += path('M'+N(x-bw)+','+N(yTop)+' L'+N(x+bw)+','+N(yTop)+
+      ' L'+N(x+bw)+','+N(yShould)+' L'+N(x+sh)+','+N(yShould)+
+      ' L'+N(x+0.8*s)+','+N(yTip)+' L'+N(x-0.8*s)+','+N(yTip)+
+      ' L'+N(x-sh)+','+N(yShould)+' L'+N(x-bw)+','+N(yShould)+' Z',
+      'fill="'+P.bg2+'" stroke="'+P.ink+'" stroke-width="'+(1.8*s)+'" stroke-linejoin="miter"');
+
+    // graduations down one side of the barrel only
+    for(let i=0;i<4;i++){
+      const gy = y-13*s+i*3*s;
+      o += line(x-bw, gy, x-1.5*s, gy, P.ink, 1*s, ' opacity=".6"');
+    }
+
+    // the sample sits in the tip, where it actually is — never in the barrel
+    o += path('M'+N(x-2.1*s)+','+N(y+6*s)+' L'+N(x+2.1*s)+','+N(y+6*s)+
+      ' L'+N(x+0.8*s)+','+N(yTip)+' L'+N(x-0.8*s)+','+N(yTip)+' Z',
+      'fill="'+P.a1+'" opacity=".45"');
+
+    // one bead hanging at the point
+    o += circ(x, y+21.5*s, 2.4*s, 'fill="'+P.a2+'" opacity=".8"');
     return o;
   },
-  organ(x,y,s,P,r){
-    const rr = RNG('organ'+x+y);
-    let o = path(blob(x,y,17*s,10,.18,r||rr),'fill="'+P.bg2+'" stroke="'+P.ink+'" stroke-width="'+(1.8*s)+'"');
-    o += path('M'+N(x-9*s)+','+N(y+9*s)+' Q'+N(x)+','+N(y-2*s)+' '+N(x+3*s)+','+N(y-11*s),'fill="none" stroke="'+P.a2+'" stroke-width="'+(1.5*s)+'"');
-    o += path('M'+N(x-1*s)+','+N(y+2*s)+' L'+N(x+9*s)+','+N(y+6*s),'fill="none" stroke="'+P.a2+'" stroke-width="'+(1.2*s)+'"');
-    o += path('M'+N(x-1*s)+','+N(y-2*s)+' L'+N(x-10*s)+','+N(y-6*s),'fill="none" stroke="'+P.a2+'" stroke-width="'+(1.2*s)+'"');
-    o += path('M'+N(x+2*s)+','+N(y-6*s)+' L'+N(x+10*s)+','+N(y-9*s),'fill="none" stroke="'+P.a2+'" stroke-width="'+(1*s)+'"');
-    o += path('M'+N(x-5*s)+','+N(y+5*s)+' L'+N(x-12*s)+','+N(y+3*s),'fill="none" stroke="'+P.a2+'" stroke-width="'+(1*s)+'"');
-    o += path('M'+N(x-11*s)+','+N(y+2*s)+' Q'+N(x-4*s)+','+N(y+13*s)+' '+N(x+6*s)+','+N(y+11*s),'fill="none" stroke="'+P.a1+'" stroke-width="'+(1*s)+'" opacity=".7"');
+  colony(x,y,s,P,r){
+    // a lobed colony with concentric growth rings and its satellites
+    const rr = r || RNG('colony'+x+y);
+    let o = path(blob(x,y,17*s,11,.14,rr),'fill="'+P.bg2+'" stroke="'+P.ink+'" stroke-width="'+(1.9*s)+'"');
+    o += path(blob(x,y,11.5*s,11,.10,RNG('colony2'+x+y)),'fill="none" stroke="'+P.a1+'" stroke-width="'+(1.2*s)+'" opacity=".8"');
+    o += path(blob(x,y,6*s,9,.10,RNG('colony3'+x+y)),'fill="'+P.a1+'" opacity=".35"');
+    o += circ(x,y,2.4*s,'fill="'+P.a2+'"');
+    for(let i=0;i<4;i++){
+      const a = i*1.57 + 0.5, d = polar(x,y,23*s,a);
+      o += circ(d[0],d[1],2.2*s,'fill="none" stroke="'+P.a2+'" stroke-width="'+(1.1*s)+'" opacity=".7"');
+    }
     return o;
   }
 };
