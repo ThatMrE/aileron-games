@@ -1,0 +1,16 @@
+{
+  "model": "imported",
+  "styleRef": null,
+  "cards": {
+    "M1": {
+      "file": "M1.webp",
+      "name": "The Splicer",
+      "promptHash": "sha256:595b4e76df2c6255",
+      "w": 816,
+      "h": 960,
+      "source": "imported",
+      "at": "2026-12-06T23:11:06.065Z"
+    }
+  },
+  "updated": "2026-12-06T23:11:06.069Z"
+}
