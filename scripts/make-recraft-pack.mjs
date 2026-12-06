@@ -21,7 +21,7 @@
  */
 import { buildRecords } from './lib/deck.mjs';
 import { STYLE, GROUND, HALO, ASCENT, MAJOR_ACCENT, MAJOR_SPEC, SCENE } from './lib/recraft-scenes.mjs';
-import { SCENE_MINORS, SUIT_ARRANGEMENT, COURT_TIER, FIGURELESS } from './lib/recraft-scenes-minors.mjs';
+import { SCENE_MINORS, SUIT_ARRANGEMENT, SUIT_PROP, SUIT_MOTIF, COURT_TIER, FIGURELESS } from './lib/recraft-scenes-minors.mjs';
 import { mkdirSync, writeFileSync, rmSync, existsSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -66,7 +66,8 @@ const accentFor = r => r.arcana === 'major' ? MAJOR_ACCENT[r.id] : SUIT_ACCENT[s
 /* Ground class: metal means a person, paper means a count of objects. */
 function groundFor(r) {
   if (r.arcana === 'major') return GROUND.gold;
-  return idxOf(r) >= 10 ? GROUND.silver : GROUND.paper;
+  if (idxOf(r) >= 10) return GROUND.silver;
+  return GROUND.paper.replace('a colony lattice of linked cells', SUIT_MOTIF[suitKey(r)]);
 }
 const isCourt = r => r.arcana === 'minor' && idxOf(r) >= 10;
 
@@ -116,6 +117,7 @@ function partsFor(r) {
     parts.push(FIGURELESS.has(r.id) ? STAGING_EMPTY : STAGING);
   }
 
+  if (r.arcana === 'minor') parts.push(SUIT_PROP[suitKey(r)]);
   parts.push(`Accent pigment: ${accentFor(r)} — flat and saturated, the only non-gold colour of its kind on the card.`);
   parts.push(tidy(SCENES[r.id]));
   return parts;

@@ -53,7 +53,22 @@ export const STYLE = [
   'The silhouette must read at thumbnail size before any detail resolves, and the card is emphatically one way',
   'up, so that turning it over reads as a reversal.',
   'Stylised anatomy and clinical restraint — reverent and iconic, never gore, never photographic.',
-  'All figures are clothed.'
+  'All figures are clothed.',
+  // ---- wetware: the rule that makes this deck itself ----
+  'ORNAMENT IS BIOLOGY. An icon decorates every surface, and in this world the decoration is living',
+  'material. Gold diapering is a hexagonal membrane lattice. A robe hem is a bacterial colony border with',
+  'its scalloped edge. A throne is grown rather than carved, in bone, chitin and cartilage. A column is a',
+  'stack of vertebrae or a bundle of fibres. Wherever an icon would put a vine scroll, put branching',
+  'vasculature or fungal hyphae instead.',
+  'MATERIALS. Nothing here is stone, timber or masonry. Surfaces are membrane, chitin, cartilage, bone,',
+  'set agar, hydrogel, culture medium and glass. Architecture is grown, not built: domes are culture vessels,',
+  'towers are bioreactor columns, walls are membranes with visible pores.',
+  'WETNESS, DRAWN FLAT. Liquid is everywhere and never rendered with gloss or highlight. It is drawn as a',
+  'hard-edged meniscus line, a row of beaded droplets with a dark contour, a flat spill with a scalloped',
+  'edge, or a turbid field of small colony dots. A wet surface is a shape, not a shine.',
+  'THE BODY IS OPEN. Figures show their biology as a matter of course and without distress: fine branching',
+  'vasculature drawn over the skin as line, a cannula in the forearm, a transparent port in the chest, a',
+  'colony growing at the shoulder. Gloves, sterile masks and aprons are ordinary dress here, not costume.'
 ].join(' ');
 
 /* ---- ground classes. Metal means a person, paper means a count. ---- */
