@@ -36,3 +36,6 @@ gemini.env
 
 # Claude Code per-developer local settings (hooks, machine-specific)
 .claude/settings.local.json
+
+# build artifacts (derived, regenerate with scripts/make-grok-zip.mjs)
+dist/

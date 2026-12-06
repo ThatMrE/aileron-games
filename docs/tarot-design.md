@@ -275,6 +275,31 @@ Art can be imported a few cards at a time: every card without art keeps its
 procedural motif, so a part-painted deck is a normal state rather than a
 broken one.
 
+### Making the art with Grok
+
+```
+node scripts/make-pack.mjs --target grok     # writes docs/tarot-grok-pack.md
+#  ... send one prompt per message, save each image as <id>.png ...
+node scripts/import-art.mjs ~/cards
+node scripts/gen-art.mjs sync
+```
+
+The Grok pack differs from the Gemini one in a way that matters. Gemini holds
+context across a chat and takes a reference image, so that pack names the
+style once and leans on a style-key card. Grok runs one message at a time and
+does not reliably carry a style between them, so every Grok prompt carries the
+full style spec on its own.
+
+That makes each prompt longer. In exchange, any card can be regenerated alone,
+in any order, months later, and still match the deck. A bad card costs one
+message, not a whole re-run.
+
+The style spec stays palette-agnostic, because each card names its own inks.
+A hardcoded colour in the spec would fight the per-suit palettes.
+
+Both packs come out of the same 78 records as `gen-art.mjs`, and both save to
+`<id>.png`, so `import-art.mjs` takes either without a change.
+
 **Cost control.** The manifest is checkpointed after every card, so an
 interrupted run resumes: `all` skips cards that already have art unless
 `--force`. Regenerating one bad card never touches the other 77.

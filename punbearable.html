@@ -960,7 +960,7 @@
   <!-- DECK -->
   <section id="deck" class="section">
     <p class="section-eyebrow">The Deck</p>
-    <h2 class="section-title">40 Topics. Infinite <span>Wordplay.</span></h2>
+    <h2 class="section-title">99 Topics. Infinite <span>Wordplay.</span></h2>
     <p class="section-body">
       Every card is a fresh minefield &mdash; from <em>Fruit</em> (easy) to
       <em>Transportation</em> (good luck). Draw one, beat the clock, or wear the shame.
@@ -968,7 +968,7 @@
 
     <div class="deck-toolbar">
       <input type="text" id="deckSearch" class="deck-search" placeholder="Search topics…" aria-label="Search topics">
-      <span class="deck-count"><b id="shownCount">40</b> of 40 topics</span>
+      <span class="deck-count"><b id="shownCount">99</b> of 99 topics</span>
     </div>
 
     <div class="deck-grid" id="deckGrid"></div>
@@ -1129,7 +1129,7 @@
       el.rel = 'noopener';
     });
 
-    // ── Deck data: 40 topic cards, each with a few sample puns ──
+    // ── Deck data: 99 topic cards, each with a few sample puns ──
     var TOPICS = [
       { name: 'Art', file: 'art', puns: ['I have a Monet-tary interest in this painting.', 'That sculpture is a bit off the easel.', 'I Van Gogh-ing to finish this masterpiece.'] },
       { name: 'Furniture', file: 'furniture', puns: ['You’re the chair-man of the board.', 'Let’s settee this once and for all.', 'I love you a lot, ottoman.'] },
@@ -1169,6 +1169,65 @@
       { name: 'Jobs', file: 'jobs', puns: ['I’m working on it.', 'That’s not in my job-scription.', 'Let’s get down to business.'] },
       { name: 'Love', file: 'love', puns: ['You stole my heart.', 'I’m completely smitten.', 'We’re a perfect match.'] },
       { name: 'Math', file: 'math', puns: ['You can count on me.', 'Let’s not divide us.', 'I’m a sum-thing special.'] },
+      { name: 'Nature', file: 'nature', puns: ['Leaf me alone.', 'Nature calls.', 'That’s tree-mendous.'] },
+      { name: 'Ocean', file: 'ocean', puns: ['Shore thing.', 'Oh my cod.', 'Sea you later.'] },
+      { name: 'Plants', file: 'plants', puns: ['Thyme flies.', 'You rose to the occasion.', 'That’s plant-astic.'] },
+      { name: 'Farm Life', file: 'farm-life', puns: ['Hay there.', 'Ewe’re welcome.', 'Time to moo-ve on.'] },
+      { name: 'Bugs', file: 'bugs', puns: ['Just bee yourself.', 'Don’t bug me.', 'The ant-icipation is killing me.'] },
+      { name: 'Birds', file: 'birds', puns: ['Tweet dreams.', 'Owl be there for you.', 'That’s egg-cellent.'] },
+      { name: 'Dinosaurs', file: 'dinosaurs', puns: ['You’re the tricera-tops.', 'That’s dino-mite.', 'What a Jurassic perk.'] },
+      { name: 'The Human Body', file: 'human-body', puns: ['I’m all ears.', 'Hands down, the best.', 'Knee-dless to say.'] },
+      { name: 'Health & Medicine', file: 'health-medicine', puns: ['I’ve lost my patients.', 'Doctor’s orders.', 'Brace yourself.'] },
+      { name: 'Fitness', file: 'fitness', puns: ['I’m pumped.', 'Feeling buff.', 'Let’s work it out.'] },
+      { name: 'Sleep & Dreams', file: 'sleep-dreams', puns: ['Pillow talk.', 'Dream on.', 'I’ve got nap-titude.'] },
+      { name: 'Emotions', file: 'emotions', puns: ['Just a mood swing.', 'I’m beside myself.', 'I’m on cloud nine.'] },
+      { name: 'Family', file: 'family', puns: ['Mom’s the word.', 'The aunt-icipation!', 'Don’t be so uncle-ar.'] },
+      { name: 'Friendship', file: 'friendship', puns: ['That’s a real friend-ship.', 'We’re two peas in a pod.', 'Pal-pable chemistry.'] },
+      { name: 'Childhood', file: 'childhood', puns: ['I kid you not.', 'Crib notes.', 'Born ready.'] },
+      { name: 'Parties & Celebrations', file: 'parties', puns: ['Party animal.', 'Cake it easy.', 'We tied the knot.'] },
+      { name: 'Home', file: 'home', puns: ['How door-able.', 'That hits close to home.', 'Let’s raise the roof.'] },
+      { name: 'Chores', file: 'chores', puns: ['I’ll sweep you off your feet.', 'Mop-portunity knocks.', 'That’s a load off.'] },
+      { name: 'Shopping', file: 'shopping', puns: ['Don’t put the cart before the horse.', 'I’m sold.', 'Shop around the clock.'] },
+      { name: 'Restaurants', file: 'restaurants', puns: ['Waiter minute.', 'Order up.', 'I’ll take that tip.'] },
+      { name: 'Desserts', file: 'desserts', puns: ['Donut worry.', 'My sundae best.', 'A true pie-oneer.'] },
+      { name: 'Drinks', file: 'drinks', puns: ['I like you a latte.', 'Tea-rific.', 'Let’s juice it up.'] },
+      { name: 'Snacks', file: 'snacks', puns: ['A chip off the old block.', 'That’s nacho problem.', 'Don’t go crackers.'] },
+      { name: 'School', file: 'school', puns: ['What a class act.', 'Pencil me in.', 'It stood the test of time.'] },
+      { name: 'Work & Office', file: 'work-office', puns: ['Copy that.', 'I’m desk-perate.', 'A real stapler of the community.'] },
+      { name: 'Money', file: 'money', puns: ['Buck up.', 'You’ve got cents of humor.', 'I had a change of heart.'] },
+      { name: 'Law & Order', file: 'law-order', puns: ['Case closed.', 'Order in the court.', 'That’s sue-perb.'] },
+      { name: 'Mysteries', file: 'mysteries', puns: ['I’m clue-less.', 'Holmes sweet home.', 'That’s under investigation.'] },
+      { name: 'Spies', file: 'spies', puns: ['I’m deep undercover.', 'I spy a pun.', 'A real agent of change.'] },
+      { name: 'Royalty', file: 'royalty', puns: ['That threw me for a loop.', 'I’ll take a reign check.', 'Crown jewel of the night.'] },
+      { name: 'Pirates', file: 'pirates', puns: ['Seas the day.', 'Arrr you serious?', 'Ship happens.'] },
+      { name: 'Wild West', file: 'wild-west', puns: ['Hold your horses.', 'That’s how the West was fun.', 'I’m saddled with shame.'] },
+      { name: 'Ancient Times', file: 'ancient-times', puns: ['Pharaoh enough.', 'Mummy’s the word.', 'That’s a pyramid scheme.'] },
+      { name: 'Mythology', file: 'mythology', puns: ['That’s my Achilles heel.', 'Zeus-t kidding.', 'I’m Thor-oughly impressed.'] },
+      { name: 'Fantasy & Magic', file: 'fantasy-magic', puns: ['I’m spellbound.', 'That’s wand-erful.', 'Hocus focus.'] },
+      { name: 'Monsters', file: 'monsters', puns: ['Yeti or not, here I come.', 'Don’t be a troll.', 'That’s a Loch Ness-essary evil.'] },
+      { name: 'Horror', file: 'horror', puns: ['We’re ghoul friends.', 'That’s boo-tiful.', 'Spook-tacular.'] },
+      { name: 'Aliens', file: 'aliens', puns: ['That’s alien-ating.', 'UF-Oh no.', 'Take me to your leader-board.'] },
+      { name: 'Robots & AI', file: 'robots-ai', puns: ['A bolt from the blue.', 'Byte-sized.', 'Let’s get down to nuts and bolts.'] },
+      { name: 'Technology', file: 'technology', puns: ['Welcome to reboot camp.', 'Watt’s up?', 'That rings a bell.'] },
+      { name: 'Video Games', file: 'video-games', puns: ['Time to level up.', 'Game over-thinking.', 'Press start to continue.'] },
+      { name: 'Movies', file: 'movies', puns: ['Let’s have a reel talk.', 'That’s pop-corny.', 'The plot thickens.'] },
+      { name: 'Theater', file: 'theater', puns: ['Stage fright.', 'Break a leg.', 'Act natural.'] },
+      { name: 'Dance', file: 'dance', puns: ['That’s tutu much.', 'Salsa-tisfying.', 'Waltz up?'] },
+      { name: 'News & Media', file: 'news-media', puns: ['Hot off the press.', 'That’s headline material.', 'No news is good news.'] },
+      { name: 'Social Media', file: 'social-media', puns: ['That’s post-ively true.', 'Let’s follow up.', 'I’ll share that thought.'] },
+      { name: 'Language & Words', file: 'language-words', puns: ['We’re in verb-al agreement.', 'Comma down, it’s fine.', 'Let’s not get syntax-ed.'] },
+      { name: 'Philosophy', file: 'philosophy', puns: ['I think, therefore I jam.', 'That’s deep.', 'I Kant stop thinking.'] },
+      { name: 'Psychology', file: 'psychology', puns: ['That was a Freudian sip.', 'Let’s not over-analyze.', 'You’re so ego-centric.'] },
+      { name: 'Time', file: 'time', puns: ['Time flies when you’re having pun.', 'I’m having second thoughts.', 'It’s about time.'] },
+      { name: 'Seasons', file: 'seasons', puns: ['I’d fall for you.', 'Spring into action.', 'Let me summer-ize.'] },
+      { name: 'Night', file: 'night', puns: ['Good knight.', 'I’m over the moon.', 'A total night owl.'] },
+      { name: 'Fire', file: 'fire', puns: ['I’m fired up.', 'That’s lit.', 'Don’t get burned.'] },
+      { name: 'Sound', file: 'sound', puns: ['That’s ear-resistible.', 'Sounds good to me.', 'Let’s crank up the volume.'] },
+      { name: 'Engineering', file: 'engineering', puns: ['Stay level-headed.', 'Nailed it.', 'Yes, drill sergeant.'] },
+      { name: 'Tools', file: 'tools', puns: ['I saw that coming.', 'You’ve wrench-ed my heart.', 'Let’s hammer it out.'] },
+      { name: 'Toys', file: 'toys', puns: ['That’s how I roll.', 'Don’t yo-yo me around.', 'Stop toying with me.'] },
+      { name: 'Circus', file: 'circus', puns: ['That’s in-tent-se.', 'Let’s not clown around.', 'I’m juggling a lot.'] },
+      { name: 'Luck & Chance', file: 'luck-chance', puns: ['Poker face.', 'An ace up my sleeve.', 'Deal with it.'] },
       { name: 'Meta', file: 'meta', meta: true, puns: ['This pun is about puns.', 'We’re breaking the fourth wall here.', 'That joke was a little too on-the-nose.'] },
       { name: 'Pick the Theme', file: 'pick-the-theme', wild: true, puns: ['Dealer’s choice — name your poison.', 'The table decides your fate.', 'Wild card: pick any topic and pun away.'] }
     ];

@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "repeating-stripes-gradient",
+        "value": "*",
+        "files": [
+          "tarot.html"
+        ],
+        "createdAt": "2026-12-06T20:35:30.844Z",
+        "reason": "laid chainlines on body::after: the evenly spaced mould wires of laid rag paper, the pinned world's actual substrate, not surface decoration"
+      }
+    ]
+  }
+}

@@ -159,7 +159,12 @@ function cmdSync() {
     "  '/tarot.html'", "  '/tarot.webmanifest'",
     "  '/icons/tarot-192.png'", "  '/icons/tarot-512.png'",
     "  '/icons/tarot-192-maskable.png'", "  '/icons/tarot-512-maskable.png'",
-    "  '/icons/tarot-apple-touch.png'", "  '/icons/tarot-favicon-32.png'"
+    "  '/icons/tarot-apple-touch.png'", "  '/icons/tarot-favicon-32.png'",
+    // The deck's lettering is self-hosted, so it is part of the app shell.
+    // Left out, an offline reading falls back to Georgia and the plates stop
+    // being plates.
+    "  '/assets/fonts/bodoni-moda-latin.woff2'", "  '/assets/fonts/bodoni-moda-latin-ext.woff2'",
+    "  '/assets/fonts/eb-garamond-latin.woff2'", "  '/assets/fonts/eb-garamond-latin-ext.woff2'"
   ];
   if (files.length) list.push("  '/assets/tarot/art-manifest.json'", ...files);
 
