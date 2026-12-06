@@ -1,0 +1,318 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-06T21:10:00.000Z",
+  "title": "Design System: Wetware Arcana",
+  "extensions": {
+    "colorMeta": {
+      "bistre-ink": {
+        "role": "neutral",
+        "displayName": "Bistre Engraving Ink",
+        "canonical": "#33241a",
+        "note": "The only line colour and all body text. Declared as --text; every rule, hatch and plate mark resolves to this ink or a transparency of it.",
+        "tonalRamp": ["#140d08", "#231810", "#33241a", "#4d382a", "#6b5742", "#95836d", "#c0b3a1", "#ece5da"]
+      },
+      "bistre-light": {
+        "role": "neutral",
+        "displayName": "Printed Lighter",
+        "canonical": "#6b5742",
+        "note": "The same ink printed lighter. Secondary copy, captions, group labels, footer small print. Declared as --muted.",
+        "tonalRamp": ["#1d170f", "#2e2518", "#453524", "#5a4733", "#6b5742", "#8e7a62", "#bdab93", "#eae2d6"]
+      },
+      "struck-gold": {
+        "role": "primary",
+        "displayName": "Struck Gold",
+        "canonical": "#8c5a1f",
+        "note": "Primary accent, dark enough to read as text on paper. Declared as --cyan: the name is inherited from the replaced terminal world and does not describe the value.",
+        "tonalRamp": ["#2a1a08", "#422a0e", "#5c3a14", "#74481a", "#8c5a1f", "#b3802f", "#d9b277", "#f3e5cb"]
+      },
+      "gold-ornament": {
+        "role": "primary",
+        "displayName": "Burnished Gold",
+        "canonical": "#b08235",
+        "note": "Ornament, rules, and the selection wash only. Never body text: it does not clear contrast at text sizes. Declared as --gold.",
+        "tonalRamp": ["#3a2a0d", "#543c14", "#70521d", "#8f6a28", "#b08235", "#cda55f", "#e4ca9c", "#f7eeda"]
+      },
+      "vermilion": {
+        "role": "secondary",
+        "displayName": "Key Vermilion",
+        "canonical": "#a8321e",
+        "note": "The colour of naming. Key letters A/B/C on the figure and their lines below, the reversal marker, upright/reversed headings. Declared as --pink.",
+        "tonalRamp": ["#330d06", "#4c140a", "#6b1d0f", "#8a2616", "#a8321e", "#c6573f", "#e0948a", "#f7e2dd"]
+      },
+      "oxblood": {
+        "role": "secondary",
+        "displayName": "Oxblood",
+        "canonical": "#7a2222",
+        "note": "Emphasis and consequence: caret, global focus ring, link underline, install control, off-register notice.",
+        "tonalRamp": ["#270a0a", "#3a1010", "#521717", "#681d1d", "#7a2222", "#a04040", "#c9827f", "#f2dedc"]
+      },
+      "verdigris": {
+        "role": "tertiary",
+        "displayName": "Verdigris Wash",
+        "canonical": "#4a6b5c",
+        "note": "The only cool pigment. Translucent wash in motif art and the second wash in several print runs. Declared as --purple.",
+        "tonalRamp": ["#13211b", "#1f332a", "#2d4a3d", "#3b5a4b", "#4a6b5c", "#6f9183", "#a3bcb0", "#dfe9e3"]
+      },
+      "laid-sheet": {
+        "role": "neutral",
+        "displayName": "Laid Rag Sheet",
+        "canonical": "#e6dcc8",
+        "note": "The page ground, carrying the paper tooth and the 26px laid chainlines. Declared as --dark.",
+        "tonalRamp": ["#2e2719", "#463c27", "#605336", "#8a7a56", "#b4a483", "#d0c2a6", "#e6dcc8", "#f6f1e6"]
+      },
+      "plate-ground": {
+        "role": "neutral",
+        "displayName": "Plate Ground",
+        "canonical": "#ede4d3",
+        "note": "The lit part of the sheet: nav bar, dialog, card body. Declared as both --dark2 and --plate, and as bg2 in every print run.",
+        "tonalRamp": ["#322b1d", "#4a402b", "#66583b", "#90805c", "#b9a988", "#d6c9ad", "#ede4d3", "#f9f5ec"]
+      },
+      "sheet-shadow": {
+        "role": "neutral",
+        "displayName": "Sheet in Shadow",
+        "canonical": "#dccfb6",
+        "note": "The sheet under a laid card: the scrollbar track and the card's outer edge stroke. Declared as --dark3.",
+        "tonalRamp": ["#2a2316", "#403522", "#594a30", "#7e6c47", "#a99470", "#c7b596", "#dccfb6", "#f2ebdd"]
+      },
+      "field-paper": {
+        "role": "neutral",
+        "displayName": "Field Paper",
+        "canonical": "#f4eee2",
+        "note": "Input and select grounds; also the type colour reversed out of the oxblood install control.",
+        "tonalRamp": ["#36301f", "#4e472d", "#6b6040", "#948663", "#bcae8c", "#d9cfb4", "#ece5d6", "#f4eee2"]
+      },
+      "ink-solid": {
+        "role": "primary",
+        "displayName": "Deep Ink Gold",
+        "canonical": "#6b4415",
+        "note": "The solid fill under committed controls: primary button and selected tab. Deep enough to carry reversed type.",
+        "tonalRamp": ["#1f1306", "#33200a", "#4a2f0f", "#53330f", "#6b4415", "#8f6025", "#c29b61", "#efe2c9"]
+      },
+      "ink-solid-deep": {
+        "role": "primary",
+        "displayName": "Deep Ink Gold, Pressed",
+        "canonical": "#53330f",
+        "note": "Hover state of the primary button and committed controls. The same gold bitten deeper.",
+        "tonalRamp": ["#1a0f05", "#2b1b08", "#3f270b", "#53330f", "#6b4415", "#8c5a1f", "#bf9557", "#eee0c3"]
+      },
+      "paper-relief": {
+        "role": "neutral",
+        "displayName": "Paper Relief",
+        "canonical": "#f6f1e6",
+        "note": "The near-white used for type reversed out of solid ink on buttons and selected tabs.",
+        "tonalRamp": ["#38331f", "#504a2e", "#6e6542", "#978c65", "#bfb490", "#dcd3b7", "#eee9db", "#f6f1e6"]
+      },
+      "rule-ink": {
+        "role": "neutral",
+        "displayName": "Rule Ink",
+        "canonical": "rgba(51,36,26,0.30)",
+        "note": "The engraving ink at 30% for every hairline rule and border in the surface. Declared as --border. A transparency of the ink, never a separate grey.",
+        "tonalRamp": ["rgba(51,36,26,0.08)", "rgba(51,36,26,0.12)", "rgba(51,36,26,0.16)", "rgba(51,36,26,0.25)", "rgba(51,36,26,0.30)", "rgba(51,36,26,0.40)", "rgba(51,36,26,0.55)", "rgba(51,36,26,0.80)"]
+      },
+      "wash-ink": {
+        "role": "neutral",
+        "displayName": "Wash Ink",
+        "canonical": "rgba(51,36,26,0.035)",
+        "note": "The engraving ink at 3.5% as a panel ground. Declared as --card-bg. Panels are a wash of the ink, never a grey.",
+        "tonalRamp": ["rgba(51,36,26,0.015)", "rgba(51,36,26,0.035)", "rgba(51,36,26,0.06)", "rgba(51,36,26,0.08)", "rgba(51,36,26,0.12)", "rgba(51,36,26,0.16)", "rgba(51,36,26,0.25)", "rgba(51,36,26,0.38)"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "The page's one title, set tight to the point of touching as a title page is set." },
+      "headline": { "displayName": "Headline", "purpose": "The card name in the Codex dialog." },
+      "title": { "displayName": "Title", "purpose": "Section headings and the report heading." },
+      "body": { "displayName": "Body", "purpose": "All running copy. Lede held to 62ch, section notes to 70ch; rises to 1rem/1.7 on phones so nothing flavour-bearing falls below 16px." },
+      "body-italic": { "displayName": "Body Italic", "purpose": "Traditional card names, figure captions, and the disclaimer." },
+      "label": { "displayName": "Label", "purpose": "Field labels, tabs, chips, buttons, group labels. Letter-spacing does the work a second weight would do elsewhere." },
+      "measure": { "displayName": "Measure", "purpose": "Lot numbers, passage codes, strain lines, gallery labels and report positions. Measurements, lined up with tabular numerals like an atlas." },
+      "plate-title": { "displayName": "Plate Title", "purpose": "The card name in letterpress caps below the plate, inside the SVG. 22 SVG units, dropping to 18 when the name wraps to two lines." },
+      "plate-key": { "displayName": "Plate Key", "purpose": "The lettered key below the plate, with the vermilion italic letter as a tspan. 11 SVG units." }
+    },
+    "printRuns": {
+      "note": "Eight seeded print runs of the same atlas, from the MEDIA array. A strain is an ink and a paper, the way a plate pulled in 1830 differs from the same plate pulled in 1854. Every run survives CMYK and every line colour clears 4.5:1 on its own sheet. Slots: bg = the sheet's shadowed edge, bg2 = the lit plate ground, ink = the engraved line, paper = the art window's own ground, a1 = struck gold / primary accent, a2 = the first wash, glow = the second wash. The slot named glow carries a wash pigment and nothing in it glows.",
+      "runs": [
+        { "id": "wildtype", "name": "Wild Type", "bg": "#DCCFB6", "bg2": "#EDE4D3", "ink": "#33241A", "a1": "#8C5A1F", "a2": "#7A2222", "glow": "#4A6B5C", "paper": "#EFE7D7" },
+        { "id": "hemorrhage", "name": "Hemorrhage", "bg": "#DFCCB2", "bg2": "#EADBC4", "ink": "#6E2318", "a1": "#9C3A22", "a2": "#7A2222", "glow": "#8C5A1F", "paper": "#ECDFCA" },
+        { "id": "chloroplast", "name": "Chloroplast", "bg": "#DCD8BA", "bg2": "#EDE8D0", "ink": "#2C4034", "a1": "#6E7A33", "a2": "#4A6B5C", "glow": "#8C5A1F", "paper": "#F0ECD8" },
+        { "id": "cryogen", "name": "Cryogen", "bg": "#D4D7D0", "bg2": "#E6E8E2", "ink": "#26323F", "a1": "#3C5366", "a2": "#2E4A5E", "glow": "#7E7C68", "paper": "#EBEDE8" },
+        { "id": "sepsis", "name": "Sepsis", "bg": "#D6C29C", "bg2": "#E3D4B4", "ink": "#4A3418", "a1": "#8C5A1F", "a2": "#6E4718", "glow": "#7A2222", "paper": "#E8DCC0" },
+        { "id": "anaerobe", "name": "Anaerobe", "bg": "#D2CBC4", "bg2": "#E2DCD6", "ink": "#342636", "a1": "#5B3A5C", "a2": "#4A2E3E", "glow": "#6B5742", "paper": "#E7E2DD" },
+        { "id": "halophile", "name": "Halophile", "bg": "#E2DACE", "bg2": "#EFE9DF", "ink": "#4A2026", "a1": "#8C3A3A", "a2": "#7A2222", "glow": "#4A6B5C", "paper": "#F2EDE5" },
+        { "id": "agar", "name": "Nutrient Agar", "bg": "#DCD2AC", "bg2": "#EAE2C0", "ink": "#3A3418", "a1": "#7A6A22", "a2": "#5E5420", "glow": "#7A2222", "paper": "#EEE7CA" }
+      ]
+    },
+    "print": {
+      "constraint": "A physical printed deck is the goal. Nothing structural may depend on emitted light, colour must survive CMYK, and a card must hold at roughly 70x120mm. This outranks every visual preference in the system.",
+      "cardViewBox": "0 0 320 520",
+      "artWindow": { "x": 24, "y": 56, "width": 272, "height": 320 },
+      "unitAtCardWidth": "0.219mm at 70mm card width across 320 units",
+      "typeFloorUnits": 10,
+      "typeFloorReason": "10 SVG units is 2.19mm, the 6pt minimum a printed card needs.",
+      "engravedLineWeight": { "name": "INK", "value": 1.55, "purpose": "One constant multiplying every stroke width in every motif helper (S, S1, S2, line), so the whole deck keeps one hand. These motifs were drawn for thin neon on black, where a hairline reads because it emits; printed as ink on paper a hairline disappears." }
+    },
+    "shadows": [
+      { "name": "laid-card", "value": "0 14px 34px rgba(74,55,38,.30)", "purpose": "A card face in a spread: a sheet of paper lying on another sheet." },
+      { "name": "hero-plate", "value": "0 10px 26px rgba(74,55,38,.26), 0 2px 5px rgba(74,55,38,.16)", "purpose": "The lead plate in the first viewport, with a contact shadow under the diffuse one." },
+      { "name": "gallery-rest", "value": "0 10px 24px rgba(74,55,38,.26)", "purpose": "A Codex thumbnail at rest." },
+      { "name": "gallery-lift", "value": "0 18px 34px rgba(74,55,38,.38)", "purpose": "The same thumbnail on hover, paired with translateY(-5px)." },
+      { "name": "dialog-art", "value": "0 18px 40px rgba(74,55,38,.34)", "purpose": "The enlarged plate in the Codex dialog." },
+      { "name": "plate-mark", "value": "inset: two rectangles at 12 and 14.5 units, stroke-width 1.1 at 0.30 opacity and 0.5 at 0.15", "purpose": "Engraved depth inside a card: where the copper bit the paper. The system's only non-cast depth, and the one it prefers." }
+    ],
+    "motion": [
+      { "name": "deal-grow", "value": "culture-grow .74s cubic-bezier(.16,.9,.3,1.06) var(--d,0s) both", "purpose": "The card grows out of the bloom. --d staggers each slot across the spread, so the whole table runs on one clock." },
+      { "name": "deal-inoculate", "value": "inoculate .52s cubic-bezier(.6,0,.9,.5) var(--d,0s) both", "purpose": "A droplet falls into the empty slot: the card telegraphs its change before it commits." },
+      { "name": "deal-bloom", "value": "colony-bloom .8s cubic-bezier(.1,.7,.3,1) calc(var(--d,0s) + .4s) both", "purpose": "A colony blooms where the droplet lands." },
+      { "name": "flip", "value": "transform .7s cubic-bezier(.2,.8,.25,1)", "purpose": "The card turns through its own real depth, rotateY(180deg) under preserve-3d. Never a cross-fade in opacity." },
+      { "name": "gel-scan", "value": "gel-run .95s cubic-bezier(.42,0,.5,1) forwards", "purpose": "A gel-electrophoresis scan line runs down the revealed face." },
+      { "name": "lift", "value": "transform .2s, box-shadow .2s", "purpose": "Gallery thumbnail hover lift." },
+      { "name": "control", "value": ".18s", "purpose": "Button and control state change." },
+      { "name": "reduced-motion", "value": "flip transition removed; droplet, bloom and scan display:none; deal degrades to fade-in .3s", "purpose": "The whole motion grammar under prefers-reduced-motion: reduce." }
+    ],
+    "breakpoints": [
+      { "name": "mobile", "value": "600px", "purpose": "Mobile type sizes, 44px tap targets, safe-area insets." },
+      { "name": "nav-dense", "value": "620px", "purpose": "Optional nav links drop out." },
+      { "name": "console", "value": "640px", "purpose": "Console goes to two columns with the button row spanning." },
+      { "name": "dialog", "value": "720px", "purpose": "Codex dialog goes to a 270px art column plus copy." },
+      { "name": "hero", "value": "860px", "purpose": "Hero collapses from plate-plus-copy to a single centred column." },
+      { "name": "laid-spread", "value": "900px", "purpose": "Spreads marked .laid take their real geometry; below this they fall back to the flowing grid." }
+    ],
+    "substrate": {
+      "tooth": "body::before — two turbulence plates (fractalNoise, baseFrequency 0.82, numOctaves 3, stitchTiles) desaturated and multiplied at 50% opacity, fixed, so the grain survives zoom.",
+      "chainlines": "body::after — repeating-linear-gradient(90deg, rgba(51,36,26,.055) 0 1px, transparent 1px 26px) at 35% opacity: the evenly spaced mould wires of laid rag paper. A recorded detector exception scoped to tarot.html.",
+      "hatchTone": "A 5x5 userSpaceOnUse pattern rotated 38 degrees, 0.4-unit ink lines at 0.13 opacity, filled over the whole art window. Tone by hatching, never by flat fill."
+    }
+  },
+  "components": [
+    {
+      "name": "Primary Draw Control",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The draw action, sitting directly under the console as a letterpress rule-and-caps control.",
+      "html": "<button class=\"ds-btn-primary\">Draw the spread</button>",
+      "css": ".ds-btn-primary{display:inline-block;padding:.62rem 1.15rem;font-family:'EB Garamond',Georgia,serif;font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;background:#6b4415;color:#f6f1e6;border:1px solid #6b4415;border-radius:3px;transition:.18s}.ds-btn-primary:hover{background:#53330f;border-color:#53330f}.ds-btn-primary:focus-visible{outline:2px solid #7a2222;outline-offset:3px}.ds-btn-primary:disabled{opacity:.4;cursor:not-allowed}"
+    },
+    {
+      "name": "Ghost Control",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "The default control: transparent on the sheet, struck-gold caps, an ink hairline. Hover fills with an 8% ink wash.",
+      "html": "<button class=\"ds-btn-ghost\">Reseed the run</button>",
+      "css": ".ds-btn-ghost{display:inline-block;padding:.62rem 1.15rem;font-family:'EB Garamond',Georgia,serif;font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;background:transparent;color:#8c5a1f;border:1px solid rgba(51,36,26,.4);border-radius:3px;transition:.18s}.ds-btn-ghost:hover{background:rgba(51,36,26,.08);border-color:#8c5a1f}.ds-btn-ghost:focus-visible{outline:2px solid #7a2222;outline-offset:3px}"
+    },
+    {
+      "name": "Spread Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Spread selection and Codex filters. Reads as a plate index, not a dropdown; the small child carries the traditional name.",
+      "html": "<button class=\"ds-chip\" aria-pressed=\"false\">Lineage (3)<small>Past / present / future</small></button>\n<button class=\"ds-chip\" aria-pressed=\"true\">Pathway (5)<small>Five-card cross</small></button>",
+      "css": ".ds-chip{font-family:'EB Garamond',Georgia,serif;font-size:.69rem;letter-spacing:.1em;text-transform:uppercase;padding:.45rem .85rem;border:1px solid rgba(51,36,26,.30);color:#6b5742;cursor:pointer;background:transparent;border-radius:99px}.ds-chip small{display:block;font-size:.8rem;opacity:.55;text-transform:none;letter-spacing:0;margin-top:.1rem}.ds-chip:hover{border-color:rgba(51,36,26,.45);color:#33241a}.ds-chip[aria-pressed=\"true\"]{background:rgba(51,36,26,.12);border-color:#8c5a1f;color:#8c5a1f}.ds-chip:focus-visible{outline:2px solid #7a2222;outline-offset:3px}"
+    },
+    {
+      "name": "Plate Index Tab",
+      "kind": "nav",
+      "refersTo": "tab",
+      "description": "The in-page navigation. The selected tab fills solid deep ink gold with paper-relief type at weight 700.",
+      "html": "<div class=\"ds-tabs\" role=\"tablist\"><button class=\"ds-tab\" role=\"tab\" aria-selected=\"true\">Reading</button><button class=\"ds-tab\" role=\"tab\" aria-selected=\"false\">The deck</button><button class=\"ds-tab\" role=\"tab\" aria-selected=\"false\">Codex</button></div>",
+      "css": ".ds-tabs{display:flex;gap:.35rem;justify-content:center;flex-wrap:wrap}.ds-tab{font-family:'EB Garamond',Georgia,serif;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;padding:.55rem 1.1rem;border:1px solid rgba(51,36,26,.30);color:#6b5742;cursor:pointer;background:transparent;border-radius:3px}.ds-tab:hover{color:#33241a;border-color:rgba(51,36,26,.45)}.ds-tab[aria-selected=\"true\"]{color:#f6f1e6;background:#6b4415;border-color:#6b4415;font-weight:700}.ds-tab:focus-visible{outline:2px solid #7a2222;outline-offset:3px}"
+    },
+    {
+      "name": "Seed Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "The seed and spread fields. Struck-gold uppercase label above; focus turns the border gold and removes the native ring.",
+      "html": "<div class=\"ds-field\"><label for=\"ds-seed\">Seed string</label><input id=\"ds-seed\" value=\"93429084105bc02d\"></div>",
+      "css": ".ds-field{display:flex;flex-direction:column;gap:.4rem;min-width:0}.ds-field label{font-family:'EB Garamond',Georgia,serif;font-size:.69rem;letter-spacing:.16em;text-transform:uppercase;color:#8c5a1f}.ds-field input{width:100%;background:#f4eee2;border:1px solid rgba(51,36,26,.28);color:#33241a;font-family:'EB Garamond',Georgia,serif;font-size:.85rem;padding:.6rem .7rem;border-radius:3px;font-variant-numeric:tabular-nums}.ds-field input:focus{outline:none;border-color:#8c5a1f}.ds-field input::selection{background:rgba(176,130,53,.34);color:#33241a}"
+    },
+    {
+      "name": "Console",
+      "kind": "card",
+      "refersTo": "console",
+      "description": "The seeding bench. A vertical paper gradient inside a single ink hairline — the sheet catching light across a panel.",
+      "html": "<div class=\"ds-console\"><div class=\"ds-console-field\"><label for=\"ds-c1\">Seed string</label><input id=\"ds-c1\" value=\"wildtype-0041\"></div><div class=\"ds-console-field\"><label for=\"ds-c2\">Spread</label><input id=\"ds-c2\" value=\"Central dogma (3)\"></div><div class=\"ds-console-row\"><button class=\"ds-console-primary\">Draw the spread</button><button class=\"ds-console-ghost\">Reseed</button></div></div>",
+      "css": ".ds-console{border:1px solid rgba(51,36,26,.30);background:linear-gradient(180deg,#f0e8d9,#e9dfcc);padding:1.1rem 1.15rem;display:grid;gap:.9rem;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end;border-radius:6px}.ds-console-field{display:flex;flex-direction:column;gap:.4rem;min-width:0}.ds-console-field label{font-family:'EB Garamond',Georgia,serif;font-size:.69rem;letter-spacing:.16em;text-transform:uppercase;color:#8c5a1f}.ds-console-field input{width:100%;background:#f4eee2;border:1px solid rgba(51,36,26,.28);color:#33241a;font-family:'EB Garamond',Georgia,serif;font-size:.85rem;padding:.6rem .7rem;border-radius:3px}.ds-console-field input:focus{outline:none;border-color:#8c5a1f}.ds-console-row{grid-column:1/-1;display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.15rem}.ds-console-primary,.ds-console-ghost{padding:.62rem 1.15rem;font-family:'EB Garamond',Georgia,serif;font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;border-radius:3px;transition:.18s}.ds-console-primary{background:#6b4415;color:#f6f1e6;border:1px solid #6b4415}.ds-console-primary:hover{background:#53330f;border-color:#53330f}.ds-console-ghost{background:transparent;color:#8c5a1f;border:1px solid rgba(51,36,26,.4)}.ds-console-ghost:hover{background:rgba(51,36,26,.08);border-color:#8c5a1f}"
+    },
+    {
+      "name": "Card Plate",
+      "kind": "custom",
+      "refersTo": "card-plate",
+      "description": "The signature component: one card as one atlas plate. Plate mark, head with plate number and series, figure window on its own paper with the struck gold halo and the lettered vermilion key, then the letterpress caption block down to the 10-unit print floor.",
+      "html": "<div class=\"ds-plate\"><svg viewBox=\"0 0 320 520\" role=\"img\" aria-label=\"Apoptosis\"><defs><clipPath id=\"dspcl\"><rect x=\"24\" y=\"56\" width=\"272\" height=\"320\"/></clipPath><pattern id=\"dspht\" width=\"5\" height=\"5\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(38)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"5\" stroke=\"#33241A\" stroke-width=\"0.4\" opacity=\"0.13\"/></pattern><radialGradient id=\"dsphl\" cx=\"0.5\" cy=\"0.5\" r=\"0.5\"><stop offset=\"0.62\" stop-color=\"#8C5A1F\" stop-opacity=\"0\"/><stop offset=\"0.74\" stop-color=\"#8C5A1F\" stop-opacity=\"0.30\"/><stop offset=\"1\" stop-color=\"#8C5A1F\" stop-opacity=\"0\"/></radialGradient></defs><rect width=\"320\" height=\"520\" rx=\"3\" fill=\"#EDE4D3\"/><rect x=\"0.6\" y=\"0.6\" width=\"318.8\" height=\"518.8\" rx=\"3\" fill=\"none\" stroke=\"#DCCFB6\" stroke-width=\"1.2\"/><rect x=\"12\" y=\"12\" width=\"296\" height=\"496\" fill=\"none\" stroke=\"#33241A\" stroke-width=\"1.1\" opacity=\".30\"/><rect x=\"14.5\" y=\"14.5\" width=\"291\" height=\"491\" fill=\"none\" stroke=\"#33241A\" stroke-width=\"0.5\" opacity=\".15\"/><text x=\"26\" y=\"42\" font-family=\"Bodoni Moda, Georgia, serif\" font-size=\"17\" font-weight=\"700\" fill=\"#33241A\" letter-spacing=\"1.5\">XIII</text><text x=\"294\" y=\"42\" text-anchor=\"end\" font-family=\"EB Garamond, Georgia, serif\" font-size=\"11\" fill=\"#33241A\" opacity=\".72\" letter-spacing=\"2.6\">ARCANUM</text><line x1=\"26\" y1=\"50\" x2=\"294\" y2=\"50\" stroke=\"#33241A\" stroke-width=\"0.7\" opacity=\".45\"/><rect x=\"24\" y=\"56\" width=\"272\" height=\"320\" fill=\"#EFE7D7\"/><g clip-path=\"url(#dspcl)\"><circle cx=\"160\" cy=\"164.8\" r=\"78\" fill=\"url(#dsphl)\"/><circle cx=\"160\" cy=\"164.8\" r=\"57\" fill=\"none\" stroke=\"#8C5A1F\" stroke-width=\"1.1\" opacity=\".5\"/><circle cx=\"160\" cy=\"164.8\" r=\"61.5\" fill=\"none\" stroke=\"#8C5A1F\" stroke-width=\"0.5\" opacity=\".32\"/><path d=\"M160 96 C132 132 128 196 160 246 C192 196 188 132 160 96\" fill=\"none\" stroke=\"#33241A\" stroke-width=\"2.17\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M118 206 C140 232 180 232 202 206\" fill=\"none\" stroke=\"#4A6B5C\" stroke-width=\"1.86\" stroke-linecap=\"round\"/><path d=\"M160 246 L160 330\" fill=\"none\" stroke=\"#33241A\" stroke-width=\"2.17\" stroke-linecap=\"round\"/><rect x=\"24\" y=\"56\" width=\"272\" height=\"320\" fill=\"url(#dspht)\"/><circle cx=\"89\" cy=\"146\" r=\"9\" fill=\"#EFE7D7\" fill-opacity=\".86\" stroke=\"#7A2222\" stroke-width=\"0.7\"/><text x=\"89\" y=\"150\" text-anchor=\"middle\" font-family=\"Bodoni Moda, Georgia, serif\" font-size=\"12\" font-style=\"italic\" fill=\"#7A2222\">A</text><circle cx=\"233\" cy=\"200\" r=\"9\" fill=\"#EFE7D7\" fill-opacity=\".86\" stroke=\"#7A2222\" stroke-width=\"0.7\"/><text x=\"233\" y=\"204\" text-anchor=\"middle\" font-family=\"Bodoni Moda, Georgia, serif\" font-size=\"12\" font-style=\"italic\" fill=\"#7A2222\">B</text><circle cx=\"138\" cy=\"309\" r=\"9\" fill=\"#EFE7D7\" fill-opacity=\".86\" stroke=\"#7A2222\" stroke-width=\"0.7\"/><text x=\"138\" y=\"313\" text-anchor=\"middle\" font-family=\"Bodoni Moda, Georgia, serif\" font-size=\"12\" font-style=\"italic\" fill=\"#7A2222\">C</text></g><rect x=\"24\" y=\"56\" width=\"272\" height=\"320\" fill=\"none\" stroke=\"#33241A\" stroke-width=\"0.9\" opacity=\".55\"/><line x1=\"26\" y1=\"384\" x2=\"294\" y2=\"384\" stroke=\"#33241A\" stroke-width=\"0.7\" opacity=\".45\"/><text x=\"160\" y=\"410\" text-anchor=\"middle\" font-family=\"Bodoni Moda, Georgia, serif\" font-size=\"22\" font-weight=\"700\" fill=\"#33241A\" letter-spacing=\"1.1\">APOPTOSIS</text><text x=\"160\" y=\"430\" text-anchor=\"middle\" font-family=\"EB Garamond, Georgia, serif\" font-size=\"12\" font-style=\"italic\" fill=\"#33241A\" opacity=\".78\">Death</text><text x=\"26\" y=\"450\" font-family=\"EB Garamond, Georgia, serif\" font-size=\"11\" fill=\"#33241A\"><tspan font-style=\"italic\" fill=\"#7A2222\">A</tspan><tspan dx=\"6\">programmed ending</tspan></text><text x=\"26\" y=\"465\" font-family=\"EB Garamond, Georgia, serif\" font-size=\"11\" fill=\"#33241A\"><tspan font-style=\"italic\" fill=\"#7A2222\">B</tspan><tspan dx=\"6\">clean death</tspan></text><text x=\"26\" y=\"480\" font-family=\"EB Garamond, Georgia, serif\" font-size=\"11\" fill=\"#33241A\"><tspan font-style=\"italic\" fill=\"#7A2222\">C</tspan><tspan dx=\"6\">renewal</tspan></text><line x1=\"26\" y1=\"494\" x2=\"294\" y2=\"494\" stroke=\"#33241A\" stroke-width=\"0.5\" opacity=\".3\"/><text x=\"26\" y=\"507\" font-family=\"EB Garamond, Georgia, serif\" font-size=\"10\" fill=\"#33241A\" opacity=\".62\" letter-spacing=\"0.8\">LOT 0041</text><text x=\"294\" y=\"507\" text-anchor=\"end\" font-family=\"EB Garamond, Georgia, serif\" font-size=\"10\" fill=\"#33241A\" opacity=\".62\" letter-spacing=\"0.8\">Wild Type</text></svg></div>",
+      "css": ".ds-plate{width:100%;max-width:190px;aspect-ratio:320/520;border-radius:3px;overflow:hidden;box-shadow:0 14px 34px rgba(74,55,38,.30);transition:transform .2s,box-shadow .2s}.ds-plate svg{display:block;width:100%;height:100%}.ds-plate:hover{transform:translateY(-5px);box-shadow:0 18px 34px rgba(74,55,38,.38)}.ds-plate:focus-visible{outline:2px solid #8c5a1f;outline-offset:6px}"
+    },
+    {
+      "name": "Card Verso",
+      "kind": "custom",
+      "refersTo": "card-plate",
+      "description": "The back of an atlas sheet: laid lines, binder's rules, the series set in Bodoni caps, and an empty struck nimbus waiting for whoever is drawn into it.",
+      "html": "<div class=\"ds-verso\"><svg viewBox=\"0 0 320 520\" role=\"img\" aria-label=\"Card back\"><rect width=\"320\" height=\"520\" rx=\"3\" fill=\"#EDE4D3\"/><rect x=\"0.6\" y=\"0.6\" width=\"318.8\" height=\"518.8\" rx=\"3\" fill=\"none\" stroke=\"#DCCFB6\" stroke-width=\"1.2\"/><g><line x1=\"34\" y1=\"88\" x2=\"286\" y2=\"88\" stroke=\"#33241A\" stroke-width=\"0.4\" opacity=\".07\"/><line x1=\"34\" y1=\"124\" x2=\"286\" y2=\"124\" stroke=\"#33241A\" stroke-width=\"0.4\" opacity=\".09\"/><line x1=\"34\" y1=\"232\" x2=\"286\" y2=\"232\" stroke=\"#33241A\" stroke-width=\"0.4\" opacity=\".06\"/><line x1=\"34\" y1=\"286\" x2=\"286\" y2=\"286\" stroke=\"#33241A\" stroke-width=\"0.4\" opacity=\".08\"/><line x1=\"34\" y1=\"412\" x2=\"286\" y2=\"412\" stroke=\"#33241A\" stroke-width=\"0.4\" opacity=\".07\"/></g><rect x=\"12\" y=\"12\" width=\"296\" height=\"496\" fill=\"none\" stroke=\"#33241A\" stroke-width=\"1.1\" opacity=\".30\"/><rect x=\"20\" y=\"20\" width=\"280\" height=\"480\" fill=\"none\" stroke=\"#33241A\" stroke-width=\"0.5\" opacity=\".18\"/><circle cx=\"160\" cy=\"260\" r=\"40\" fill=\"none\" stroke=\"#8C5A1F\" stroke-width=\"1.3\" opacity=\".75\"/><circle cx=\"160\" cy=\"260\" r=\"34\" fill=\"none\" stroke=\"#33241A\" stroke-width=\"0.6\" opacity=\".4\"/><g stroke=\"#8C5A1F\" opacity=\".55\"><line x1=\"204\" y1=\"260\" x2=\"222\" y2=\"260\" stroke-width=\"1\"/><line x1=\"160\" y1=\"304\" x2=\"160\" y2=\"322\" stroke-width=\"1\"/><line x1=\"116\" y1=\"260\" x2=\"98\" y2=\"260\" stroke-width=\"1\"/><line x1=\"160\" y1=\"216\" x2=\"160\" y2=\"198\" stroke-width=\"1\"/><line x1=\"191\" y1=\"291\" x2=\"198\" y2=\"298\" stroke-width=\"0.6\"/><line x1=\"129\" y1=\"291\" x2=\"122\" y2=\"298\" stroke-width=\"0.6\"/><line x1=\"129\" y1=\"229\" x2=\"122\" y2=\"222\" stroke-width=\"0.6\"/><line x1=\"191\" y1=\"229\" x2=\"198\" y2=\"222\" stroke-width=\"0.6\"/></g><line x1=\"34\" y1=\"190\" x2=\"286\" y2=\"190\" stroke=\"#33241A\" stroke-width=\"0.6\" opacity=\".4\"/><line x1=\"34\" y1=\"332\" x2=\"286\" y2=\"332\" stroke=\"#33241A\" stroke-width=\"0.6\" opacity=\".4\"/><text x=\"160\" y=\"166\" text-anchor=\"middle\" font-family=\"Bodoni Moda, Georgia, serif\" font-size=\"17\" font-weight=\"700\" fill=\"#33241A\" letter-spacing=\"5\">WETWARE</text><text x=\"160\" y=\"366\" text-anchor=\"middle\" font-family=\"Bodoni Moda, Georgia, serif\" font-size=\"17\" font-weight=\"700\" fill=\"#33241A\" letter-spacing=\"5\">ARCANA</text><text x=\"160\" y=\"452\" text-anchor=\"middle\" font-family=\"EB Garamond, Georgia, serif\" font-size=\"11\" font-style=\"italic\" fill=\"#33241A\" opacity=\".7\">P7 &#183; Wild Type</text></svg></div>",
+      "css": ".ds-verso{width:100%;max-width:190px;aspect-ratio:320/520;border-radius:3px;overflow:hidden;box-shadow:0 14px 34px rgba(74,55,38,.30)}.ds-verso svg{display:block;width:100%;height:100%}"
+    },
+    {
+      "name": "Reading Report",
+      "kind": "card",
+      "refersTo": null,
+      "description": "The written reading below the spread. Entries are marked with a 2px left rule rather than sub-cards, and positions are set in tabular measure type.",
+      "html": "<div class=\"ds-report\"><h3>The reading</h3><ol><li><div class=\"ds-rpos\">Genotype</div><div class=\"ds-rname\">Apoptosis <i>reversed</i></div><p>Refusing the clean ending only guarantees the messy one, and it takes the neighbours.</p></li><li><div class=\"ds-rpos\">Phenotype</div><div class=\"ds-rname\">The Proofreader</div><p>The polymerase pauses, excises, replaces. Fix the mismatch now, while it is still one base.</p></li></ol><div class=\"ds-synth\">This run is reading a correction you have already started and have not finished.</div></div>",
+      "css": ".ds-report{border:1px solid rgba(51,36,26,.30);background:rgba(51,36,26,.035);padding:1.4rem;border-radius:6px;font-family:'EB Garamond',Georgia,serif;color:#33241a}.ds-report h3{font-family:'Bodoni Moda',Georgia,serif;font-size:.95rem;letter-spacing:.08em;color:#8c5a1f;margin:0 0 .9rem}.ds-report ol{list-style:none;display:flex;flex-direction:column;gap:.9rem;margin:0;padding:0}.ds-report li{border-left:2px solid rgba(51,36,26,.25);padding-left:.9rem}.ds-rpos{font-size:.69rem;letter-spacing:.14em;text-transform:uppercase;color:#8c5a1f;font-variant-numeric:tabular-nums}.ds-rname{font-family:'Bodoni Moda',Georgia,serif;font-size:.9rem;margin:.15rem 0 .3rem}.ds-rname i{font-style:normal;color:#a8321e;font-family:'EB Garamond',Georgia,serif;font-size:.69rem;letter-spacing:.1em}.ds-report p{color:#6b5742;font-size:.9rem;line-height:1.65;margin:0}.ds-synth{margin-top:1.2rem;padding-top:1rem;border-top:1px solid rgba(51,36,26,.12);font-size:.92rem;line-height:1.75}"
+    },
+    {
+      "name": "Strain Line",
+      "kind": "custom",
+      "refersTo": null,
+      "description": "The run's measurements, set like an atlas: uppercase, tracked, tabular numerals, struck gold for the values.",
+      "html": "<div class=\"ds-strainline\"><span>Print run <b>Wild Type</b></span><span>Lot <b>0041</b></span><span>Passage <b>P7</b></span><span>Seed <b>93429084105bc02d</b></span></div>",
+      "css": ".ds-strainline{font-family:'EB Garamond',Georgia,serif;font-size:.69rem;letter-spacing:.13em;color:#6b5742;display:flex;gap:1.1rem;flex-wrap:wrap;justify-content:center;text-transform:uppercase;font-variant-numeric:tabular-nums}.ds-strainline b{color:#8c5a1f;font-weight:700}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Anatomical Atlas Plate",
+    "overview": "Every card is one plate from a scientific atlas. The atlas tradition already does what this deck needs: it draws the opened body as revelation, stands it in a landscape like a saint, and letters a key beside it so each revealed structure is named. The halo is the atlas's own engraved burst marking the thing being revealed, not an ornament laid over a figure. The whole surface — not just the cards — is a sheet of warm laid rag paper that the press has bitten into.\n\nThe system is governed by one constraint that outranks every visual preference: a physical printed deck is the goal. Nothing structural may depend on emitted light, every colour must survive CMYK, and a card must hold at roughly 70x120mm. That is why there is no glow anywhere in the palette, why line weight is a single tuned constant rather than a hairline, and why no type on a card is set below 10 SVG units. At 320 units across a 70mm card, one unit is 0.219mm, so 10 units is the 6pt floor a printed card needs.\n\nThis world explicitly replaced a near-black lab terminal with a neon cyan accent, and it refuses the cream-parchment occult revival on the other side of it. The substrate is warm but not nostalgic; the ink is bistre, not black; the accents are a struck gold, a vermilion, an oxblood and a verdigris — all printable pigments, all sitting inside the lines.",
+    "keyCharacteristics": [
+      "Paper as a real substrate, not a background colour: visible tooth and laid chainlines",
+      "Bistre engraving ink as the only line colour; strokes carry form",
+      "One engraved line weight (INK = 1.55) multiplying every stroke in every motif",
+      "Struck gold halo — a radial band, zero-opacity at both ends, never a glow",
+      "Lettered vermilion key (A / B / C) struck onto the figure and read back below it",
+      "Plate marks and letterpress rules instead of borders and boxes",
+      "Eight seeded print runs, each an ink/paper pair, all CMYK-safe",
+      "A mutation is a press fault (second strike off register), never a screen glitch"
+    ],
+    "rules": [
+      { "name": "The Ink-and-Paper Rule", "body": "Every colour in this system is either an ink or a paper. If a value cannot be mixed by a press and printed CMYK, it does not belong in the system — no glow, no luminosity, no screen blend, no neon. Audit test: name the pigment. If you cannot, it is not a token.", "section": "colors" },
+      { "name": "The Struck-Not-Lit Rule", "body": "The gold halo is a radial gradient that is zero-opacity at both its centre and its edge and only 0.30 opaque in a thin band at 0.74 of its radius. It reads as a burst bitten into the plate. A halo that is brightest at its centre is a light source, which this world does not have.", "section": "colors" },
+      { "name": "The Naming Hazard", "body": "The custom-property names were deliberately kept from the terminal world that this one replaced, so the whole 350-line sheet kept resolving during the swap. --cyan is now struck gold, --pink is vermilion, --purple is verdigris, --dark / --dark2 / --dark3 are three papers, and --text is bistre ink. Read the value, never the name. New work should add honestly-named properties rather than extend this set, and must never infer a colour from one of these names.", "section": "colors" },
+      { "name": "The Seeded Print Run Rule", "body": "The seed changes the print run, never the meaning. Each of the eight media (wildtype, hemorrhage, chloroplast, cryogen, sepsis, anaerobe, halophile, agar) supplies seven slots — bg (the sheet's shadowed edge), bg2 (the lit plate ground), ink (the engraved line), paper (the art window's own ground), a1 (struck gold / primary accent), a2 (the first wash), glow (the second wash). The slot named glow carries a wash pigment; the name is a second naming hazard and nothing in it glows. Every line colour in every run clears 4.5:1 on its own sheet.", "section": "colors" },
+      { "name": "The 6pt Floor Rule", "body": "Nothing below 10 SVG units is ever set as type on a card. At 70mm card width across a 320-unit viewBox, one unit is 0.219mm, so 10 units is 2.19mm — the 6pt minimum a printed card needs. The only values at the floor are the lot number and the print-run name.", "section": "typography" },
+      { "name": "The Two-Faces Rule", "body": "Bodoni Moda titles, EB Garamond everything else. There is no third family, no system display face, and no monospace. If something needs to look like data, it gets tabular numerals and letter-spacing, not a different family.", "section": "typography" },
+      { "name": "The Warm Shadow Rule", "body": "Every shadow in this system is rgba(74,55,38,…). A neutral or black shadow reads as a screen UI; a warm brown one reads as paper on paper. There is no rgba(0,0,0,…) shadow anywhere.", "section": "elevation" },
+      { "name": "The No-Emitted-Light Rule", "body": "No box-shadow is used as a glow, no filter: drop-shadow tints an element, no element is brighter than its substrate. If an effect would vanish in CMYK, it cannot carry structure or meaning. This rule outranks every visual preference in the system.", "section": "elevation" },
+      { "name": "The Single-Hand Rule", "body": "Line weight is set once. Change INK and the whole deck changes together; set a stroke width directly and that motif leaves the atlas.", "section": "shapes" },
+      { "name": "The Rule-Not-Box Rule", "body": "Prefer a hairline rule to a container. If a group needs separating, draw a line; reach for a bordered panel only when it holds a form.", "section": "shapes" }
+    ],
+    "dos": [
+      "Do read the custom property's value, never its name. --cyan is struck gold, --pink is vermilion, --purple is verdigris, --dark* are papers.",
+      "Do name the pigment before adding a colour. If it cannot be mixed by a press and printed CMYK, it is not a token here.",
+      "Do change line weight through the single INK = 1.55 constant, so the whole deck keeps one hand.",
+      "Do keep every mark of type on a card at 10 SVG units or larger — the 6pt print floor at 70mm card width.",
+      "Do carry tone with clipped hatch patterns and form with strokes. A flat fill under a thin outline is the failure state.",
+      "Do use a hairline rule or a plate mark where another system would use a box or a border radius.",
+      "Do keep shadows warm (rgba(74,55,38,…)) and only where a physical card would cast one.",
+      "Do build the halo as a band that is zero-opacity at its centre and its edge, so it reads as struck into the plate.",
+      "Do give every card box aspect-ratio: 320/520, the card's real proportion.",
+      "Do theme the browser's own surfaces — selection, caret, accent, scrollbar, focus ring, underline offset, tabular numerals — in ink.",
+      "Do let a seed change palette, mutation and defect only. The archetypes and their meanings are fixed."
+    ],
+    "donts": [
+      "Don't introduce anything that depends on emitted light: no glow, no luminosity, no screen or lighten blending, no neon. This outranks every other visual preference.",
+      "Don't use a neutral or black shadow. There is no rgba(0,0,0,…) shadow in this system.",
+      "Don't add a third type family, a monospace face, or a system display face. Bodoni Moda titles, EB Garamond everything else.",
+      "Don't load type over the network. Both faces are self-hosted in assets/fonts/ so a reading never waits and the installed app carries its own lettering.",
+      "Don't set a stroke width directly in a motif; multiply through INK.",
+      "Don't let card identity rest on colour alone — the same card appears across eight seeded print runs and will be printed. The plate number, the title, and the lettered key carry identity.",
+      "Don't add a new --prefixed colour under one of the inherited terminal names. Add an honestly-named property instead.",
+      "Don't render a defect as a digital artifact. A mutation is a second strike off register, with ghosting and a printed notice.",
+      "Don't add a kicker, eyebrow, or small uppercase label above a heading as a system pattern. Two survive in the Codex dialog as a carried defect, not as house style.",
+      "Don't reintroduce a glowing border, a neon accent, or a monospace barcode footer. The cyan-on-near-black terminal world was replaced wholesale."
+    ]
+  }
+}
