@@ -1,0 +1,130 @@
+#!/usr/bin/env node
+/* Import hand-made card art (from the Gemini app, AI Studio, or anywhere else)
+ * into the deck, so the manual path ends up with exactly what the API path
+ * produces: cropped webp in assets/tarot/ plus an updated art-manifest.json.
+ *
+ *   node scripts/import-art.mjs <folder> [--dry] [--force]
+ *
+ * Files are matched to cards by a card id in the file name (M13.png,
+ * card-P7-final.jpg), and failing that by the card's name (apoptosis.png).
+ * Anything it cannot place is reported rather than guessed at.
+ */
+import { buildRecords } from './lib/deck.mjs';
+import { createHash } from 'node:crypto';
+import { execFileSync } from 'node:child_process';
+import { readdirSync, mkdirSync, writeFileSync, readFileSync, existsSync, statSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { dirname, join, basename, extname } from 'node:path';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const OUT = join(ROOT, 'assets', 'tarot');
+const MANIFEST = join(OUT, 'art-manifest.json');
+const ART_W = 816, ART_H = 960;                 // the card's 17:20 art window
+const IMAGE_EXT = new Set(['.png', '.jpg', '.jpeg', '.webp', '.avif']);
+
+const src = process.argv[2];
+const dry = process.argv.includes('--dry');
+const force = process.argv.includes('--force');
+if (!src || src.startsWith('--')) {
+  console.error('usage: node scripts/import-art.mjs <folder> [--dry] [--force]');
+  process.exit(1);
+}
+if (!existsSync(src) || !statSync(src).isDirectory()) {
+  console.error(`not a folder: ${src}`);
+  process.exit(1);
+}
+
+const { records } = buildRecords();
+const byId = new Map(records.map(r => [r.id, r]));
+const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '');
+const bySlug = new Map(records.map(r => [slug(r.name), r]));
+
+/** card id in the file name, validated against the real deck */
+function matchById(name) {
+  const re = /(^|[^a-z0-9])([mpcno])(\d{1,2})(?![0-9])/gi;
+  let m;
+  while ((m = re.exec(name)) !== null) {
+    const id = m[2].toUpperCase() + Number(m[3]);
+    if (byId.has(id)) return byId.get(id);
+  }
+  return null;
+}
+/** otherwise the card's name, e.g. apoptosis.png or ace-of-plasmids.webp */
+function matchByName(name) {
+  const s = slug(name);
+  if (bySlug.has(s)) return bySlug.get(s);
+  let hit = null;
+  for (const [cs, rec] of bySlug) {
+    if (cs.length >= 8 && s.includes(cs)) { if (hit) return null; hit = rec; }
+  }
+  return hit;
+}
+
+const files = readdirSync(src).filter(f => IMAGE_EXT.has(extname(f).toLowerCase()));
+if (!files.length) { console.error(`no images in ${src}`); process.exit(1); }
+
+const plan = [], unmatched = [], collisions = new Map();
+for (const f of files) {
+  const stem = basename(f, extname(f));
+  const rec = matchById(stem) || matchByName(stem);
+  if (!rec) { unmatched.push(f); continue; }
+  if (collisions.has(rec.id)) { collisions.get(rec.id).push(f); continue; }
+  collisions.set(rec.id, [f]);
+  plan.push({ file: f, rec });
+}
+
+const man = existsSync(MANIFEST)
+  ? JSON.parse(readFileSync(MANIFEST, 'utf8'))
+  : { model: null, styleRef: null, cards: {} };
+
+const skipped = [];
+const todo = plan.filter(p => {
+  if (!force && man.cards[p.rec.id]) { skipped.push(p.rec.id); return false; }
+  return true;
+});
+
+console.log(`${files.length} image(s) in ${src}`);
+for (const p of todo) console.log(`  ${p.file}  ->  ${p.rec.id}  ${p.rec.name}`);
+if (skipped.length) console.log(`  skipped (already have art, use --force): ${skipped.join(' ')}`);
+for (const [id, fs_] of collisions) if (fs_.length > 1)
+  console.log(`  ! ${id} matched by ${fs_.length} files — using ${fs_[0]}, ignoring ${fs_.slice(1).join(', ')}`);
+if (unmatched.length) {
+  console.log(`\n  could not place ${unmatched.length} file(s): ${unmatched.join(', ')}`);
+  console.log('  rename them to a card id (M13.png) or the card name (apoptosis.png).');
+}
+if (dry) { console.log('\n--dry: nothing written'); process.exit(0); }
+if (!todo.length) { console.log('\nnothing to import'); process.exit(0); }
+
+mkdirSync(OUT, { recursive: true });
+let ok = 0;
+for (const p of todo) {
+  const dest = join(OUT, `${p.rec.id}.webp`);
+  try {
+    execFileSync('convert', [
+      join(src, p.file),
+      '-resize', `${ART_W}x${ART_H}^`,
+      '-gravity', 'center',
+      '-extent', `${ART_W}x${ART_H}`,
+      '-quality', '88',
+      dest
+    ]);
+    man.cards[p.rec.id] = {
+      file: `${p.rec.id}.webp`,
+      name: p.rec.name,
+      promptHash: 'sha256:' + createHash('sha256').update(p.rec.prompt || '').digest('hex').slice(0, 16),
+      w: ART_W, h: ART_H,
+      source: 'imported',
+      at: new Date().toISOString()
+    };
+    ok++;
+  } catch (e) {
+    console.log(`  ✗ ${p.file}: ${e.message.split('\n')[0]}`);
+  }
+}
+man.updated = new Date().toISOString();
+if (!man.model) man.model = 'imported';
+writeFileSync(MANIFEST, JSON.stringify(man, null, 2) + '\n');
+
+const total = Object.keys(man.cards).length;
+console.log(`\nimported ${ok}; deck now has art for ${total}/78 cards`);
+console.log('next: node scripts/gen-art.mjs sync');
