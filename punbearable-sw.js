@@ -5,7 +5,7 @@
    Cache cleanup below only touches this app's own "pb-" caches, so it never
    evicts a sibling app's cache. */
 
-const VERSION = 'pb-v2';
+const VERSION = 'pb-v3';
 const SHELL_CACHE = 'pb-shell-' + VERSION;
 const RUNTIME_CACHE = 'pb-runtime-' + VERSION;
 
@@ -17,15 +17,15 @@ const CARD_FILES = [
   'pick-the-theme', 'politics', 'science', 'sex', 'space', 'sports',
   'transportation', 'tv', 'vacation', 'vegetables', 'water', 'weather',
   'nature', 'ocean', 'plants', 'farm-life', 'bugs', 'birds',
-  'dinosaurs', 'human-body', 'health-medicine', 'fitness', 'sleep-dreams', 'emotions',
+  'gardening', 'human-body', 'health-medicine', 'fitness', 'sleep-dreams', 'emotions',
   'family', 'friendship', 'childhood', 'parties', 'home', 'chores',
   'shopping', 'restaurants', 'desserts', 'drinks', 'snacks', 'school',
   'work-office', 'money', 'law-order', 'mysteries', 'spies', 'royalty',
-  'pirates', 'wild-west', 'ancient-times', 'mythology', 'fantasy-magic', 'monsters',
+  'medieval-times', 'cars-driving', 'ancient-times', 'mythology', 'fantasy-magic', 'monsters',
   'horror', 'aliens', 'robots-ai', 'technology', 'video-games', 'movies',
-  'theater', 'dance', 'news-media', 'social-media', 'language-words', 'philosophy',
+  'theater', 'dance', 'news-media', 'hair-beauty', 'language-words', 'philosophy',
   'psychology', 'time', 'seasons', 'night', 'fire', 'sound',
-  'engineering', 'tools', 'toys', 'circus', 'luck-chance'
+  'engineering', 'tools', 'toys', 'baking', 'fishing'
 ];
 
 const SHELL_ASSETS = [
