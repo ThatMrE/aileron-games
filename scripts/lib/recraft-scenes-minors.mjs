@@ -129,7 +129,7 @@ T11: `A figure charges in profile across the frame, mounted, pipette raised high
 T12: `A figure sits frontal on a high throne above a flat cloud line, carved with butterflies and a sylph, one pipette held upright in the right hand, the left hand extended open, palm up, holding a single butterfly — the living attribute. The expression is direct.`,
 T13: `A figure sits frontal and absolutely square on a throne carved with butterflies and a crescent, filling the width of the frame, one pipette held upright and slightly tilted, both feet planted. The most symmetrical figure in the deck. Flat cloud behind.`,
 
-/* ---------------- Colonies · Pentacles · Earth ---------------- */
+/* ---------------- Colonies · Coins · Earth ---------------- */
 
 C0:  `No figure. The Hand of God springs from the border itself at the left, open palm upward, bearing a single colony — a lobed disc of growth with concentric rings and a dense centre, five satellite colonies set around it — that fills a quarter of the frame. A walled garden with an arch of lilies and a path leading out below. Low horizon.`,
 C1:  `Two colonies tiled in a symmetrical grid, bound by a flat lemniscate ribbon looping across the body of a single figure who COUNTS them, one in each hand at different heights. A flat medium sea with two culture barges behind, riding high and low. Low horizon.`,
