@@ -33,3 +33,6 @@ mobile/native/build/
 # local API keys — never commit
 *.env
 gemini.env
+
+# Claude Code per-developer local settings (hooks, machine-specific)
+.claude/settings.local.json
