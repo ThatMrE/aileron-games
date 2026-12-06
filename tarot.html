@@ -1371,8 +1371,8 @@ function renderCard(card, strain){
         '<rect x="'+AX+'" y="'+AY+'" width="'+AW+'" height="'+AH+'" fill="none" stroke="'+P.a2+'" stroke-width="1"/>'+
         '<line x1="26" y1="'+(AY-8)+'" x2="'+(CW-26)+'" y2="'+(AY-8)+'" stroke="'+P.a2+'" stroke-width="0.8"/>'+
       '</g>'+
-      '<text x="'+(CW-26)+'" y="'+(AY-14)+'" text-anchor="end" font-family="EB Garamond, Georgia, serif" '+
-        'font-size="10" font-style="italic" fill="'+P.a2+'" letter-spacing="0.6">off register</text>';
+      '<text x="'+(CW/2)+'" y="'+yFoot+'" text-anchor="middle" font-family="EB Garamond, Georgia, serif" '+
+        'font-size="10" font-style="italic" fill="'+P.a2+'">off register</text>';
   }
 
   return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+CW+' '+CH+'" role="img" aria-label="'+esc(plain(card.name))+'">'+
