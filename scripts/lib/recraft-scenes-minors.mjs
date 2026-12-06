@@ -1,85 +1,151 @@
-/* The 56 minor arcana, same contract as the majors.
+/* The 56 minor arcana.
  *
- * Two rules hold across the suit, so the deck reads as one hand:
- *   - on a numbered card the suit prop carries the halo: each one gets a small
- *     struck gold ring, and the count is what the card is about;
- *   - on a court card the figure carries a full rayed nimbus and the props
- *     fall subordinate to the silhouette.
- * The reviewer's finding against the procedural build was that 56 of 78 cards
- * were N identical shapes with nothing leading. Every scene below therefore
- * names one dominant form first and puts the count behind it.
+ * The research found a documented reason the Rider-Waite-Smith minors are
+ * thinner than its majors, and it is a brief asymmetry rather than a talent
+ * one: Waite gave Pamela Colman Smith a prescribed symbolic inventory for the
+ * majors and, apparently, only lists of divinatory meanings for the minors.
+ * Dense majors and spare minors is the predictable output of that brief. The
+ * first version of this file repeated the mistake exactly - written scenes for
+ * the 22, a formula for the 56.
+ *
+ * So every numbered minor below names the same six things and nothing else:
+ *   1. the paper ground and its repeating motif (set by the generator)
+ *   2. the counted suit prop in its parity arrangement
+ *   3. the parity itself - even closes the interlace, odd lays one more
+ *      prop upright through the centre
+ *   4. one action verb from a closed list
+ *   5. one or two props naming the social world
+ *   6. staging: shallow playing area, low hard horizon, plain sky above
+ *
+ * The parity device is from the Tarot de Marseille and it is what makes a
+ * seven countable at a glance without reading the title.
+ *
+ * Courts are a separate grammar and must not be written as minors with a
+ * crown. They take the four-tier posture scheme, the silver ground, and a
+ * halo grade that agrees with the tier.
  */
+
+/* How each suit's prop arranges itself when counted. */
+/* What each suit prop actually IS. Without this the model falls straight back
+ * to the Rider-Waite ancestor: a nuclease becomes a sword, a plasmid becomes a
+ * baton, a culture becomes a cup and an organ becomes a coin. Named every time
+ * the prop is drawn. */
+export const SUIT_PROP = {
+  plasmids:  'A PLASMID ROD is a straight shaft of pale bone ending in a closed circular loop of double-stranded ' +
+             'DNA, the loop drawn large enough that its rungs of base pairs are countable, with two or three ' +
+             'smaller daughter loops budding along the shaft. The closed ring is the suit sign and must always ' +
+             'read as a ring. It is never a plain baton, club or staff.',
+  cultures:  'A CULTURE FLASK is a conical glass vessel of culture medium with a hard-edged meniscus line across ' +
+             'it, a scatter of round colony dots growing on the surface of the medium, and a cotton or foil plug ' +
+             'at the neck. It is never a plain cup, chalice or goblet.',
+  nucleases: 'A NUCLEASE BLADE is a restriction enzyme drawn as a weapon: the grip is a folded protein rendered ' +
+             'as a coiled ribbon, and the cutting edge is a strip of double-stranded DNA whose base pairs read ' +
+             'as fine teeth, interrupted at a staggered cut leaving two sticky ends. It is never a plain sword ' +
+             'or knife.',
+  organs:    'An ORGAN CASE is a flat glass disc holding a single perfused organ, its branching vasculature drawn ' +
+             'as fine line, fed by two cannulae entering at the rim, with a five-pointed arrangement of ports ' +
+             'incised around the edge. It is never a plain coin, disc or pentacle.'
+};
+
+/* The ground motif, different per suit, and biological in each case. */
+export const SUIT_MOTIF = {
+  plasmids:  'small closed DNA rings in a regular repeat, like a damask of circles',
+  cultures:  'a lawn of round bacterial colonies in a regular repeat, each with a scalloped edge',
+  nucleases: 'a repeat of short double-helix segments laid in a herringbone',
+  organs:    'a repeat of branching vascular trees, each closing into a hexagonal cell of the lattice'
+};
+
+export const SUIT_ARRANGEMENT = {
+  plasmids:  'Plasmid rods are straight objects that cross into a woven lattice.',
+  cultures:  'Culture flasks are discrete objects tiled in a symmetrical grid, the ground motif filling the gaps between them.',
+  nucleases: 'Nuclease blades are curved objects whose arcs interlace into a mandorla shape.',
+  organs:    'Organ cases are discrete objects tiled in a symmetrical grid, the ground motif filling the gaps between them.'
+};
+
+/* The four court tiers: posture, ground and nimbus grade all agree. */
+export const COURT_TIER = {
+  Spore:     { halo:'square',   posture:'Standing alone in an open landscape, holding the suit prop up in both hands and looking at it. Young, light, entirely absorbed.' },
+  Vector:    { halo:'square',   posture:'Mounted and in profile, moving across the frame. The only court tier in motion.' },
+  Matrix:    { halo:'outlined', posture:'Seated frontal on a throne carved with the suit beast, holding the suit prop in one hand and one living attribute in the other.' },
+  Architect: { halo:'outlined', posture:'Seated frontal and filling the width of the frame on a throne carved with the suit beast. The most upright figure in the suit.' }
+};
+
+/* Six cards carry no figure at all, matching the count RWS arrived at.
+   On the Aces the Hand of God springs from the border itself rather than
+   from a cloud, because in a non-narrative context that is where it comes
+   from, and because a permeable frame is exactly the Ace's meaning. */
+export const FIGURELESS = new Set(['P0', 'C0', 'N0', 'O0', 'P7', 'N2']);
 
 export const SCENE_MINORS = {
 
 /* ---------------- Plasmids · Wands · Fire ---------------- */
 
-P0:  `A single enormous hand issues from a bank of cloud at the left, filling half the frame, grasping one plasmid rod upright. The rod is a straight shaft with a closed circular loop of DNA at its head, and the loop is the card's halo: one struck ring with rays. Small new loops bud along the shaft. Below, a far hillside with a keep. The accent colour sits only inside the single loop.`,
-P1:  `A figure stands frontal on a high platform, seen from behind the shoulders, holding a globe-shaped culture vessel in the right hand and gripping one plasmid rod clamped to the parapet with the left. A second rod stands fixed at the platform's edge. Beyond, a fermentation park recedes as flat horizontal bands. Two small struck rings, one per rod. The accent colour floods the globe only.`,
-P2:  `A figure stands at the right in profile, arms folded, looking out over a wide flat estuary of culture tanks. Three plasmid rods stand planted in the foreground, evenly spaced, taller than the figure, each crowned with a struck ring. The figure's own nimbus is a plain band. The accent colour runs in the channels between the tanks, a branching line across the lower third.`,
-P3:  `Four plasmid rods stand upright as the corner posts of a garland arch that fills the upper half of the frame, their four rings struck and linked by a swag of small flat flowers. Beneath the arch, two small figures raise bouquets. Behind, the flat wall of a facility. The composition is the arch first, the figures second. The accent colour appears only in the flowers of the swag.`,
-P4:  `Five figures in loose scrimmage across the centre of the frame, each holding one plasmid rod, the rods crossing at every angle so the card reads as one tangle of lines before anything else. No figure dominates. Each rod carries its own struck ring and the rings sit at five different heights. Flat empty ground behind. The accent colour marks only the point where three rods cross.`,
-P5:  `A mounted figure rides frontal through the centre, crowned with a laurel of flat gold leaves, holding one plasmid rod upright. Five further figures walk alongside and below, each carrying a rod, all five rods angled the same way to form a rising rhythm. The rider's nimbus is a full rayed ring; the walkers have plain bands. The accent colour appears only in the laurel.`,
-P6:  `One figure stands high on a bank at the top of the frame, holding a single plasmid rod braced two-handed and looking down. Six further rods rise from below, points toward the figure, forming a fence of diagonals across the lower two-thirds. The defender's ring is struck; the six attacking rings are plain outlines. The accent colour appears only in the defender's loop.`,
-P7:  `Seven plasmid rods hang in the air across the whole frame at steep angles, as if thrown, their rings at seven heights. There is no figure. Behind them, the flat horizon of a fermentation field. The card is pure trajectory, the only minor with no person in it. The accent colour marks the one rod whose ring has broken open.`,
-P8:  `A single broad shield shape fills the centre, its face incised with a nine-fold plasmid diagram. In front of it stands one bandaged figure holding a rod braced across the body. Eight further rods stand in a close palisade behind, their rings overlapping into a continuous band. The figure's nimbus is a narrow ring. The accent colour appears only in the bandage.`,
-P9:  `One bowed figure takes up the centre, carrying a bundle of ten plasmid rods gathered against the chest, the rods splaying above the head so the bundle reads as a single heavy mass before the person does. The rings crowd together at the top, overlapping. A low facility sits far off on the flat horizon. The accent colour appears only in the three rods at the bundle's heart.`,
-P10: `A small spore-figure stands frontal and alone in a flat open field, young and light, holding one plasmid rod upright with both hands and looking up at its loop. The rod is twice the figure's height. The figure's nimbus is a full rayed ring. Behind, three low mounds. The accent colour floods the loop at the top of the rod, the brightest point in the card.`,
-P11: `A vector-figure stands frontal in a narrow carriage, armoured in flat gold plates with a salamander motif repeated across the breastplate, one plasmid rod planted at the side like a standard. The body leans forward slightly. A full rayed nimbus. Behind, a flat band of desert. The accent colour appears only in the salamander motifs.`,
-P12: `A matrix-figure sits square and frontal on a heavy throne whose back is incised with sunflowers, holding one plasmid rod upright in the right hand and a single flat sunflower in the left. A small cat sits frontal at the foot of the throne. A full rayed nimbus. The accent colour appears only in the sunflowers, throne and hand alike.`,
-P13: `An architect-figure sits frontal on a high throne, crowned, holding one plasmid rod upright, robed in flat gold worked with salamanders biting their own tails. The pose is the most upright in the suit. A full rayed nimbus with the longest rays of the four courts. The accent colour appears only in the salamanders' eyes, a scatter of small marks across the robe.`,
+P0:  `No figure. The Hand of God springs from the border itself at the left, open and ungloved, grasping one plasmid rod upright so the rod fills the vertical centre. Small new loops bud along the shaft. A far hillside with a sealed culture keep sits on the low horizon.`,
+P1:  `Two plasmid rods cross into a lattice, one clamped to a parapet and one in hand. A figure stands behind the parapet and SURVEYS, looking out over a fermentation park that recedes as flat horizontal bands. A globe-shaped culture vessel rests on the parapet. Low hard horizon in the lower third, plain sky above.`,
+P2:  `Three plasmid rods: two cross into a lattice and the third stands fully rendered upright through the centre, breaking the symmetry. A figure in profile at the right GUARDS the ground before a wide estuary of culture tanks. A perfusion channel wall runs along the bottom. Shallow playing area, plain sky.`,
+P3:  `Four plasmid rods cross into a closed symmetrical lattice forming an arch across the upper half, hung with a swag of small flat flowers. Two small figures beneath OFFER bouquets upward. A membrane wall and a grown gate behind. Low horizon, plain sky.`,
+P4:  `Five plasmid rods: four cross into a lattice and the fifth stands fully rendered upright through the centre. Five figures BLOCK one another in a loose scrimmage across the middle, each with a hand on a rod, none dominant. A specimen stall at the edge, flasks racked on it. Shallow playing area, flat ground.`,
+P5:  `Six plasmid rods cross into a closed lattice. One mounted figure CARRIES a laurel of flat leaves through the centre at larger scale, five walking figures beneath. A membrane gate behind, its pores visible on the low horizon, plain sky above.`,
+P6:  `Seven plasmid rods: six cross into a lattice below and the seventh stands fully rendered upright through the centre, held by a single figure above who BLOCKS from high ground. A rough stone bank beneath. Low hard horizon, plain sky.`,
+P7:  `No figure. Eight plasmid rods cross into a closed symmetrical lattice, all eight hanging in the air at a steep angle as if thrown, their loops at eight heights. The flat horizon of a fermentation field below. Plain sky. The one numbered Plasmid with nobody in it.`,
+P8:  `Nine plasmid rods: eight cross into a lattice forming a close palisade and the ninth stands fully rendered upright through the centre, held by a bandaged figure who GUARDS from in front of it. A membrane wall behind, its pores visible. Low horizon, plain sky.`,
+P9:  `Ten plasmid rods cross into a closed lattice, gathered into one heavy bundle. A single bowed figure CARRIES the whole bundle against the chest, the rods splaying above the head so the mass reads before the person does. A row of bioreactor columns on the far horizon. Plain sky.`,
+P10: `A young figure stands alone in a flat open field of low colony mounds, holding a single plasmid rod upright in both hands and looking up at its closed loop. The rod is twice their height. A salamander motif is worked small on the tunic. Behind, three low incubators on the horizon.`,
+P11: `A figure rides in profile across the frame, armoured in flat overlapping plates worked with salamanders, one plasmid rod planted at the side like a standard, the body leaning hard forward. The horse is drawn as one solid mass. Behind, a flat band of dried medium and a single incubator.`,
+P12: `A figure sits frontal on a throne whose back is carved with a salamander biting its own tail, holding a plasmid rod upright in the right hand and a single flat sunflower — the living attribute — in the left. A small cat sits frontal at the foot of the throne. Behind, a walled culture garden of flat shapes.`,
+P13: `A figure sits frontal and square on a high throne, filling the width of the frame, crowned, holding one plasmid rod upright. The throne is carved with salamanders at both arms and the robe is worked with them in repeat. Behind, a flat range of incubator towers under a plain sky.`,
 
 /* ---------------- Cultures · Cups · Water ---------------- */
 
-C0:  `An enormous hand issues from cloud at the left holding one culture flask, which dominates the frame. From the flask's mouth, five streams pour down in flat ribbons into a still pool below, where lilies float. A dove descends into the flask's mouth bearing a disc. The flask's shoulder carries the struck ring. The accent colour fills the flask and the five streams.`,
-C1:  `Two figures face one another in profile at the centre, each holding one culture flask forward so the two flasks almost touch at the card's midpoint. Above and between them rises a caduceus crowned with a lion's head and wings. Each flask carries a struck ring; the two rings are at identical heights. The accent colour fills both flasks equally.`,
-C2:  `Three figures stand in a close ring, seen from slightly above, raising three culture flasks so the three rings meet at the top centre and form a single rosette. Fruit and vine fill the lower edge. The figures are subordinate to the rosette of rings. The accent colour fills the three flasks, which read as one bright cluster.`,
-C3:  `A single seated figure fills the centre, arms folded, knees drawn up, looking down and away. Three culture flasks stand in a flat row at the figure's feet. A fourth is offered from a hand issuing from cloud at the right, directly at eye level, unregarded. The offered flask's ring is struck brightest. The accent colour appears only in that fourth flask.`,
-C4:  `A cloaked figure stands in profile at the centre, head bowed, facing away. Three culture flasks lie overturned at the feet with their contents spilled across the ground in a flat pool. Two further flasks stand upright behind the figure, unseen. The overturned rings are broken; the standing rings are whole. The accent colour appears only in the spilled contents.`,
-C5:  `A small child-figure stands frontal in the centre of a flat walled garden, offering one culture flask containing a single white flower. Five further flasks stand on a low wall in an even row behind, each with a flower and a struck ring. A larger figure departs at the edge of the frame. The accent colour appears only in the flowers.`,
-C6:  `A single figure in silhouette fills the right of the frame, facing a bank of cloud. Seven culture flasks float in the cloud, arranged in two tiers, each holding a different vision: a face, a veiled shape, a serpent, a tower, jewels, a laurel, a dragon. Seven struck rings. The accent colour appears only inside the veiled flask, so the eye goes there first.`,
-C7:  `A figure walks away from the viewer into the upper distance, small, robed, leaning on a staff. In the foreground, eight culture flasks are stacked in a careful pyramid with a single gap at the top, their rings forming a tight cluster. A waning moon fills the upper left. The accent colour appears only in the gap where the ninth flask should stand.`,
-C8:  `A single broad seated figure fills the centre, frontal, arms folded, satisfied. Behind, nine culture flasks stand in a long arc on a draped table, the arc of nine struck rings forming the card's dominant line. The figure's nimbus is a plain band. The accent colour fills all nine flasks evenly, so the arc reads as one unbroken bright curve.`,
-C9:  `A rainbow of ten culture flasks arcs across the entire upper half of the frame, the rings evenly spaced along it, forming the card's leading shape. Beneath it, two adult figures stand with arms raised and two small figures dance. A low house sits on the flat horizon. The accent colour fills the arc of ten flasks only.`,
-C10: `A spore-figure stands frontal and still, holding one culture flask at chest height from which a small fish rises to look back at the figure. The clothing is worked with flat flowers. A full rayed nimbus. Behind, a flat band of calm sea. The accent colour appears only in the fish and the flask's contents.`,
-C11: `A vector-figure stands frontal and composed, holding one culture flask forward in both hands, winged at the heels and helm, the whole silhouette narrow and vertical. A full rayed nimbus. Behind, a flat stream crossing the lower third. The accent colour appears only in the flask and in the wings at the heels.`,
-C12: `A matrix-figure sits frontal on a throne at the shore, gazing into an ornate covered culture flask held in both hands at the lap. The throne is worked with shells and water motifs. A full rayed nimbus. The flask is the most elaborate object in the suit. The accent colour appears only in the flask's contents, visible through its cover.`,
-C13: `An architect-figure sits frontal on a throne that floats on a flat sea, holding one culture flask in the right hand and a short sceptre in the left. The throne's base is drawn as a single block with the water banded around it. A full rayed nimbus. The accent colour appears only in the flask and in a single fish breaking the surface at the lower right.`,
+C0:  `No figure. The Hand of God springs from the border itself at the left, open, bearing one culture flask that dominates the frame. From its mouth five streams pour down as flat ribbons into a still pool below where lilies float. A dove descends into the mouth bearing a disc. Low horizon, plain sky.`,
+C1:  `Two culture flasks tiled in a symmetrical grid, the ground motif filling the gap between them. Two figures face one another in profile and OFFER, each holding one flask forward so the two almost touch at the card's midpoint. A caduceus rises between them. Shallow playing area, plain sky.`,
+C2:  `Three culture flasks: two tiled symmetrically and the third fully rendered upright through the centre. Three figures in a close ring OFFER them upward so the three meet at the top. Fruit and vine along the lower edge, a low agar wall behind, set and scored like a poured plate. Low horizon.`,
+C3:  `Four culture flasks tiled in a symmetrical grid. A single seated figure MOURNS, arms folded, knees drawn up, looking down and away from three standing at the feet while a fourth is held out at eye level, unregarded. A tree and a membrane wall behind, its pores visible. Low horizon, plain sky.`,
+C4:  `Five culture flasks: four tiled symmetrically and the fifth fully rendered upright through the centre, standing behind an unseeing cloaked figure who MOURNS in profile, head bowed. Three lie overturned with their contents spilled flat across the ground. A bridge of cartilage and a perfusion channel behind. Low horizon.`,
+C5:  `Six culture flasks tiled in a symmetrical grid, each holding a single white flower. A small child figure OFFERS one forward in a walled culture garden. A low agar wall and a culture-dome doorway behind. Shallow playing area, plain sky.`,
+C6:  `Seven culture flasks: six tiled symmetrically and the seventh fully rendered upright through the centre. A single figure in silhouette at the right COUNTS them, facing a bank of cloud in which they float, each holding a different vision — a face, a veiled shape, a serpent, a tower, jewels, a laurel, a dragon. Low horizon.`,
+C7:  `Eight culture flasks tiled in a symmetrical grid with one gap left in the top row. A single robed figure CARRIES a single plasmid rod away from them into the distance, back turned. A waning moon above, a shore of set agar and a perfusion channel behind. Low horizon.`,
+C8:  `Nine culture flasks: eight tiled symmetrically in a long arc on a draped table and the ninth fully rendered upright through the centre. A single broad seated figure GUARDS them, frontal, arms folded, satisfied. A banqueting bench and a hung curtain behind. Shallow playing area.`,
+C9:  `Ten culture flasks tiled in a symmetrical arc across the upper half. Two adult figures beneath OFFER with arms raised while two small figures dance. A low culture dome and a membrane gate on the horizon, plain sky above.`,
+C10: `A young figure stands alone on a shore of set agar, holding a single culture flask up in both hands at eye level, a small fish rising inside it to look back. The tunic is worked with flat flowers. Behind, a band of calm sea and nothing else.`,
+C11: `A figure rides in profile across the frame, winged at the heels and at the helm, holding one culture flask forward in both hands, the whole silhouette narrow and vertical. The horse moves at a walk. Behind, a flat stream crosses the lower third.`,
+C12: `A figure sits frontal on a throne carved with fish and shells at the water's edge, gazing down into an ornate covered culture flask cradled in both hands at the lap, a single white lily — the living attribute — resting against the arm of the throne. The flask is the most elaborate object in the suit.`,
+C13: `A figure sits frontal and square on a throne that floats on a flat sea, filling the width of the frame, holding one culture flask in the right hand and a short sceptre in the left. The throne's base is a single block with the water banded around it. A fish breaks the surface at the lower right.`,
 
 /* ---------------- Nucleases · Swords · Air ---------------- */
 
-N0:  `An enormous hand issues from cloud at the top holding one nuclease blade upright, point to the sky, filling the vertical centre of the frame. A crown rings the blade's point, hung with a palm and an olive branch. The crown is the struck halo. Below, a flat range of jagged peaks. The accent colour appears only along the blade's cutting edge.`,
-N1:  `A blindfolded figure sits frontal and centred on a low block, arms crossed hard across the chest, holding one nuclease blade in each hand so the two blades cross above the head in a steep X — the card's dominant shape. Behind, a flat sea with scattered rocks and a crescent moon. Two small struck rings at the blade points. The accent colour appears only on the blindfold.`,
-N2:  `A single large stylised heart fills the centre of the frame, pierced cleanly through by three nuclease blades arranged in a fan. There is no figure. The blades are the only movement; the heart is drawn flat with a heavy contour. Behind, flat bands of rain. Three struck rings at the three hilts. The accent colour appears only where the blades enter.`,
-N3:  `A single recumbent figure lies full length on a flat tomb along the bottom of the frame, hands folded, entirely still. Three nuclease blades hang on the wall above in a row, points down. A fourth lies along the figure's length. The figure's nimbus is a plain band at rest. A stained-glass panel sits in the upper corner. The accent colour appears only in that panel.`,
-N4:  `A figure stands frontal in the foreground holding two nuclease blades and looking back over the shoulder with a hard expression. Two further figures depart into the distance, small and bowed; a fifth blade lies on the ground between. The standing figure's silhouette dominates. Behind, a ragged flat sky. The accent colour appears only on the ground where the dropped blade lies.`,
-N5:  `A ferryman stands in profile at the stern poling a shallow flat boat across the full width of the frame. In the hull sit a hooded figure and a child, facing forward. Six nuclease blades stand upright in the hull before them, forming a close vertical rank — the card's leading rhythm. The water ahead is flat, behind it is broken. The accent colour appears only in the water behind the boat.`,
-N6:  `A single figure strides away to the right, carrying five nuclease blades bundled awkwardly against the body, points trailing. Two further blades stand planted in the ground behind, left where they were. A flat encampment occupies the far horizon. The figure's silhouette leads; the blades are a bristling mass. The accent colour appears only on the two abandoned hilts.`,
-N7:  `A single bound and blindfolded figure stands frontal in the centre, filling the height, wrapped in flat gold cord. Eight nuclease blades stand planted in the ground around the figure in a loose cage, none actually touching. Behind, flat marshland and a distant keep. The figure's nimbus is a narrow ring. The accent colour appears only in the cord.`,
-N8:  `A figure sits upright in a bed at the lower centre, face covered by both hands. Nine nuclease blades hang on the dark wall above, stacked in a horizontal ladder that fills the upper two-thirds and dominates the card. The bedcover is worked with roses and planetary signs. No nimbus is visible. The accent colour appears only in the bedcover's roses.`,
-N9:  `A single prone figure lies face down along the bottom of the frame, a flat gold cloak over the back, with ten nuclease blades set in a row down the length of the spine, evenly spaced. Above, a black sky gives way to a clear flat band at the horizon. The row of ten is the card's leading line. The accent colour appears only in that clearing band of sky.`,
-N10: `A spore-figure stands frontal on high ground, alert, holding one nuclease blade upright in both hands, hair and clothing blown to one side. Birds cross the flat sky behind in a scatter. A full rayed nimbus. The pose is poised rather than committed. The accent colour appears only along the blade's edge.`,
-N11: `A vector-figure charges frontal, mounted, blade raised high, cloak streaming, the whole silhouette leaning hard forward — the most kinetic figure in the deck. Trees bend behind. A full rayed nimbus with rays swept back. The accent colour appears only in the blade and the horse's eye.`,
-N12: `A matrix-figure sits frontal on a high throne above the cloud line, one nuclease blade held upright in the right hand, the left hand extended open. The expression is direct. The throne is worked with butterflies and a sylph. A full rayed nimbus. The accent colour appears only in the butterflies.`,
-N13: `An architect-figure sits frontal and absolutely square on a throne, one nuclease blade held upright and slightly tilted, both feet planted. The throne is worked with butterflies and a crescent. The most symmetrical court figure in the deck. A full rayed nimbus. The accent colour appears only in the blade's edge and the crescent.`,
+N0:  `No figure. The Hand of God springs from the border itself at the top, grasping one nuclease blade upright, point to the sky, filling the vertical centre. A crown rings the point, hung with a palm and an olive branch. A flat range of jagged peaks below. Plain sky.`,
+N1:  `Two nuclease blades whose arcs interlace into a mandorla shape above the head. A blindfolded figure seated on a low block BLOCKS, arms crossed hard across the chest, one blade in each hand. A flat medium sea with scattered colony islands behind and a crescent moon. Low horizon.`,
+N2:  `No figure. Three nuclease blades: two interlacing into a mandorla and the third fully rendered upright through the centre, all three piercing a single large stylised heart that fills the frame. Flat bands of rain behind. The one numbered Nuclease with nobody in it.`,
+N3:  `Four nuclease blades whose arcs interlace into a mandorla above. A single recumbent figure MOURNS, lying full length on a flat tomb along the bottom edge, hands folded. A panel of stained membrane and a wall of stacked vertebrae behind. Shallow playing area.`,
+N4:  `Five nuclease blades: four interlacing into a mandorla and the fifth fully rendered upright through the centre. A figure in the foreground STEALS them, holding two and looking back over the shoulder while two further figures depart bowed. A ragged shoreline behind. Low horizon.`,
+N5:  `Six nuclease blades whose arcs interlace into a mandorla, stood upright in the hull of a shallow flat boat. A ferryman CARRIES a hooded figure and a child across the full width of the frame, poling from the stern. Flat water ahead, broken water behind. Low horizon.`,
+N6:  `Seven nuclease blades: six interlacing into a mandorla and the seventh fully rendered upright through the centre. A single figure STEALS five of them, bundled awkwardly against the body, points trailing, striding away. A row of flat culture domes on the far horizon.`,
+N7:  `Eight nuclease blades whose arcs interlace into a closed mandorla around a single bound and blindfolded figure, centred and filling the height, who BLOCKS nothing — the blades do not touch. Flat marshland and a distant sealed culture keep behind. Low horizon.`,
+N8:  `Nine nuclease blades: eight interlacing into a mandorla and the ninth fully rendered upright through the centre, the whole stacked as a horizontal ladder filling the upper two-thirds. A figure sits up in a perfusion cot below and MOURNS, face covered by both hands. A bedcover worked with colony rosettes. Shallow playing area.`,
+N9:  `Ten nuclease blades whose arcs interlace into a closed mandorla, set in a row down the length of a single prone figure who lies face down along the bottom edge beneath a flat cloak. A black sky gives way to one clear hard-edged band at the horizon.`,
+N10: `A young figure stands alone on high flat ground, alert, holding a single nuclease blade upright in both hands, hair and clothing blown to one side. Birds cross the plain sky behind in a scatter. The pose is poised rather than committed.`,
+N11: `A figure charges in profile across the frame, mounted, blade raised high, cloak streaming, the silhouette leaning hard forward — the most kinetic figure in the deck. Flat hyphal trees bend behind in the same direction.`,
+N12: `A figure sits frontal on a high throne above a flat cloud line, carved with butterflies and a sylph, one nuclease blade held upright in the right hand, the left hand extended open, palm up, holding a single butterfly — the living attribute. The expression is direct.`,
+N13: `A figure sits frontal and absolutely square on a throne carved with butterflies and a crescent, filling the width of the frame, one nuclease blade held upright and slightly tilted, both feet planted. The most symmetrical figure in the deck. Flat cloud behind.`,
 
 /* ---------------- Organs · Pentacles · Earth ---------------- */
 
-O0:  `An enormous hand issues from cloud at the left, open palm upward, bearing a single organ case: a flat gold disc containing a perfused organ, incised with a five-pointed figure. The disc fills a quarter of the frame and is the card's dominant shape. Below, a flat walled garden with an arch of lilies and a path leading out. The accent colour appears only inside the organ itself.`,
-O1:  `A single figure stands frontal and centred in a juggler's stance, a flat gold lemniscate ribbon looping across the body and binding two organ cases, one in each hand, at different heights. Behind, a flat sea with two ships riding high and low on the swell. The ribbon is the leading line. The accent colour appears only in the two organs.`,
-O2:  `Three large organ cases are set into a flat stone arch that fills the upper two-thirds of the frame, forming a triangle of discs — the card's dominant shape. Below, a small figure in a workshop apron stands with two others who hold a plan. The discs are incised and heavy. The accent colour appears only in the three organs within the discs.`,
-O3:  `A single figure sits frontal and rigid on a low block in the centre, crowned, clutching one organ case hard against the chest with both hands and standing on two more, with a fourth balanced above the crown. The four discs form a vertical column through the figure. A flat city occupies the horizon. The accent colour appears only in the clutched disc.`,
-O4:  `Two figures move in profile across the bottom of the frame through flat snow, one on a crutch, both bowed. Above them, filling the upper half, a lit window of five organ cases set in a flat wall. The window dominates; the figures are small beneath it. The accent colour appears only in the lit window's five organs.`,
-O5:  `A standing merchant figure fills the centre, frontal, holding a balance in the left hand and dispensing organ cases from the right into the hands of two kneeling figures below. Six discs in all, arranged in a descending diagonal. The standing figure's silhouette leads. The accent colour appears only in the balance's two pans.`,
-O6:  `A single figure stands in profile at the right, leaning both hands on a tool, looking down at a bank of growth. Seven organ cases hang among the leaves in a loose cluster that fills the left two-thirds of the frame. The cluster leads; the figure contemplates it. The accent colour appears only in the organs within the cases.`,
-O7:  `A seated craftsman figure fills the centre, frontal, bent over a bench, cutting a fresh organ case. Seven finished cases are stacked in a vertical column at the left edge, and one more rests at the feet. The column of discs is the card's rhythm. A flat town sits far off. The accent colour appears only in the one disc being worked.`,
-O8:  `A single figure stands frontal in a vineyard of flat gold vines, one hand resting on a hooded falcon at the wrist, the other on a vine. Nine organ cases hang among the leaves around the figure, evenly distributed. The figure and the falcon together form the leading silhouette. The accent colour appears only in the falcon's hood.`,
-O9:  `A flat archway fills the frame. Beneath it, an old figure sits at the right with two hounds, while a couple stands at the left and a child looks on. Ten organ cases are arranged across the whole composition in the pattern of a tree of life, a lattice of discs laid over the family. The lattice leads. The accent colour appears only in the two hounds' collars.`,
-O10: `A spore-figure stands frontal and still in a flat green field, holding one organ case up in both hands at eye level, entirely absorbed in it. Nothing else occupies the frame but the field's horizon band and a single tree. A full rayed nimbus. The accent colour appears only in the organ held up.`,
-O11: `A vector-figure sits frontal and motionless on a heavy standing horse, holding one organ case out flat on the palm. The horse is drawn as one solid gold mass, the stillest figure in the deck. Behind, flat ploughed bands. A full rayed nimbus. The accent colour appears only in the organ on the palm.`,
-O12: `A matrix-figure sits frontal on a throne in a flat bower of roses, looking down at one organ case cradled in both hands at the lap. A small rabbit sits at the lower right. The throne is worked with fruit and goats. A full rayed nimbus. The accent colour appears only in the roses of the bower.`,
-O13: `An architect-figure sits frontal on a throne at the end of a cultivated field, armoured beneath a robe worked with vines, one organ case resting on the right knee and a short sceptre in the left hand. Bulls' heads are carved into the throne. A full rayed nimbus. The accent colour appears only in the vines across the robe.`
+O0:  `No figure. The Hand of God springs from the border itself at the left, open palm upward, bearing a single organ case — a flat disc containing a perfused organ, incised with a five-pointed figure — that fills a quarter of the frame. A walled garden with an arch of lilies and a path leading out below. Low horizon.`,
+O1:  `Two organ cases tiled in a symmetrical grid, bound by a flat lemniscate ribbon looping across the body of a single figure who COUNTS them, one in each hand at different heights. A flat medium sea with two culture barges behind, riding high and low. Low horizon.`,
+O2:  `Three organ cases: two tiled symmetrically and the third fully rendered upright through the centre, set into a flat stone arch filling the upper two-thirds. Below, a figure in a workshop apron BUILDS with two others who hold a plan. A wet bench and a grown doorway behind.`,
+O3:  `Four organ cases tiled in a symmetrical grid, forming a vertical column through a single crowned figure who GUARDS, clutching one hard against the chest, standing on two, a fourth balanced above the crown. A flat stand of bioreactor columns on the horizon. Shallow playing area.`,
+O4:  `Five organ cases: four tiled symmetrically and the fifth fully rendered upright through the centre, set in a lit window filling the upper half. Two figures beneath CARRY themselves through flat snow, one on a crutch, both bowed, passing the window without looking. Low horizon.`,
+O5:  `Six organ cases tiled in a symmetrical grid in a descending diagonal. A standing merchant figure OFFERS them from one hand into the hands of two kneeling figures, a balance in the other hand. A specimen stall behind, flasks racked on it. Shallow playing area.`,
+O6:  `Seven organ cases: six tiled symmetrically among flat leaves and the seventh fully rendered upright through the centre. A single figure in profile at the right COUNTS them, leaning both hands on a tool, looking down at the bank of growth. A low agar wall behind, set and scored like a poured plate. Low horizon.`,
+O7:  `Eight organ cases tiled in a symmetrical grid, stacked as a vertical column at the left. A seated craftsman figure BUILDS, bent over a bench cutting a fresh case. A flat stand of bioreactor columns on the far horizon, a bioreactor column behind. Shallow playing area.`,
+O8:  `Nine organ cases: eight tiled symmetrically among flat vines and the ninth fully rendered upright through the centre. A single figure GUARDS a vineyard, one hand resting on a hooded falcon at the wrist, the other on a vine. A hyphal wall behind, matted and fibrous. Low horizon.`,
+O9:  `Ten organ cases tiled in a symmetrical lattice laid across the whole composition. Beneath a flat archway an old figure sits at the right with two hounds and COUNTS, a couple stands at the left, a child looks on. A membrane gate behind, its pores visible. Shallow playing area.`,
+O10: `A young figure stands alone in a flat green field, holding a single organ case up in both hands at eye level, entirely absorbed in it. Nothing else occupies the frame but the horizon band and one branching hyphal tree.`,
+O11: `A figure sits in profile on a heavy standing horse that does not move, holding one organ case out flat on the open palm. The horse is one solid mass — the stillest figure in the deck. Behind, flat culture-bed furrows run to the horizon.`,
+O12: `A figure sits frontal on a throne carved with goats and fruit in a flat bower of colony rosettes, looking down at one organ case cradled in both hands at the lap, a small rabbit — the living attribute — sitting at the lower right. A low agar wall behind, set and scored like a poured plate.`,
+O13: `A figure sits frontal and square on a throne carved with bulls' heads at the end of a cultivated field, filling the width of the frame, armoured beneath a robe worked with vines, one organ case resting on the right knee and a short sceptre in the left hand.`
 
 };
 
-export default { SCENE_MINORS };
+export default { SCENE_MINORS, SUIT_ARRANGEMENT, COURT_TIER, FIGURELESS };
