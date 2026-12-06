@@ -165,7 +165,7 @@ head, and the figure stands in the opening.`,
 M1: `A masked technician stands frontal and still behind a flat bench that runs the full width of the frame,
 seen straight on. The right hand is raised holding a single filament of double helix upright like a taper; the
 left points down at an open culture plate. Laid out symmetrically on the bench, as a saint's attributes: a
-plasmid rod, a culture flask, a nuclease blade, a perfused organ in a glass case. Above the head a lemniscate of
+plasmid rod, a flask, a pipette, a colony on set agar. Above the head a lemniscate of
 double helix is incised into the gold. The bench is a raised plinth, lifting the figure clear of the base of the
 card. Two letter-spaced strain characters flank the head at head height, struck into the gold.`,
 
@@ -222,7 +222,7 @@ small plain nimbus. Around the rim runs a band of plain ticks. The contents of t
 different heights, so the wheel reads as mid-spin. The field behind is stacked into horizontal colour registers,
 each band a stage of the turn.`,
 
-M11: `A seated figure, frontal and upright, centred, an upright nuclease blade in the right hand and a balance in
+M11: `A seated figure, frontal and upright, centred, an upright pipette in the right hand and a balance in
 the left. The balance's two pans hang exactly level and each holds a single strand of sequence, identical, so the
 eye checks one against the other. Crowned and robed, one foot just visible beneath the hem. Behind, two plain
 columns and a drawn veil. The throne sits on a flat stepped platform.`,
