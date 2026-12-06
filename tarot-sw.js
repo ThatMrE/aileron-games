@@ -10,7 +10,7 @@
    installed app fully offline, deck generator and all.
 
    Bump CACHE_VERSION whenever the precached assets change. */
-const CACHE_VERSION = 'tarot-v3';
+const CACHE_VERSION = 'tarot-v4';
 const PRECACHE = [
   '/tarot.html',
   '/tarot.webmanifest',
@@ -21,7 +21,8 @@ const PRECACHE = [
   '/icons/tarot-apple-touch.png',
   '/icons/tarot-favicon-32.png',
   '/assets/tarot/art-manifest.json',
-  '/assets/tarot/M1.webp'
+  '/assets/tarot/M1.webp',
+  '/assets/tarot/M16.webp'
 ];
 
 self.addEventListener('install', (event) => {
