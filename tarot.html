@@ -1189,17 +1189,44 @@ const GLYPHS = {
     return o;
   },
   pipette(x,y,s,P){
-    // barrel, graduations, tapered tip, and the one drop about to be placed
-    let o = path('M'+N(x-5*s)+','+N(y-22*s)+' L'+N(x+5*s)+','+N(y-22*s)+' L'+N(x+5*s)+','+N(y+2*s)+
-      ' L'+N(x+1.6*s)+','+N(y+15*s)+' L'+N(x-1.6*s)+','+N(y+15*s)+' L'+N(x-5*s)+','+N(y+2*s)+' Z',
-      'fill="'+P.bg2+'" stroke="'+P.ink+'" stroke-width="'+(1.8*s)+'" stroke-linejoin="round"');
+    /* A pipettor, not a tube. What makes the instrument legible is proportion:
+       a slim barrel, a plunger standing above it, a hard-edged shoulder where
+       the disposable tip is seated, and a tip LONGER than the barrel drawn out
+       to a fine point. Drawn wide and stubby it reads as a centrifuge tube, so
+       the barrel is held to 6.8 units against a 19-unit tip. */
+    /* The shoulder steps INWARD. A disposable tip seats onto the shaft, so it
+       starts narrower than the barrel; flaring it outward gives a dart. */
+    const bw = 3.9*s, sh = 3.0*s;            // barrel half-width, tip seat
+    const yTop = y-17*s, yShould = y-2*s, yTip = y+19*s;
+
+    // plunger button, then the stem it rides on
+    let o = path('M'+N(x-2.6*s)+','+N(y-24*s)+' L'+N(x+2.6*s)+','+N(y-24*s)+
+      ' L'+N(x+2.6*s)+','+N(y-20.5*s)+' L'+N(x-2.6*s)+','+N(y-20.5*s)+' Z',
+      'fill="'+P.a2+'" stroke="'+P.ink+'" stroke-width="'+(1.4*s)+'" stroke-linejoin="round"');
+    o += path('M'+N(x-1.2*s)+','+N(y-20.5*s)+' L'+N(x+1.2*s)+','+N(y-20.5*s)+
+      ' L'+N(x+1.2*s)+','+N(yTop)+' L'+N(x-1.2*s)+','+N(yTop)+' Z',
+      'fill="'+P.bg2+'" stroke="'+P.ink+'" stroke-width="'+(1.3*s)+'" stroke-linejoin="round"');
+
+    // barrel, hard shoulder, long tapered tip — one silhouette
+    o += path('M'+N(x-bw)+','+N(yTop)+' L'+N(x+bw)+','+N(yTop)+
+      ' L'+N(x+bw)+','+N(yShould)+' L'+N(x+sh)+','+N(yShould)+
+      ' L'+N(x+0.8*s)+','+N(yTip)+' L'+N(x-0.8*s)+','+N(yTip)+
+      ' L'+N(x-sh)+','+N(yShould)+' L'+N(x-bw)+','+N(yShould)+' Z',
+      'fill="'+P.bg2+'" stroke="'+P.ink+'" stroke-width="'+(1.8*s)+'" stroke-linejoin="miter"');
+
+    // graduations down one side of the barrel only
     for(let i=0;i<4;i++){
-      o += line(x-5*s, y-17*s+i*5*s, x-1.5*s, y-17*s+i*5*s, P.ink, 1*s, ' opacity=".65"');
+      const gy = y-13*s+i*3*s;
+      o += line(x-bw, gy, x-1.5*s, gy, P.ink, 1*s, ' opacity=".6"');
     }
-    o += path('M'+N(x-5*s)+','+N(y-4*s)+' L'+N(x+5*s)+','+N(y-4*s)+' L'+N(x+1.6*s)+','+N(y+15*s)+
-      ' L'+N(x-1.6*s)+','+N(y+15*s)+' Z','fill="'+P.a1+'" opacity=".4"');
-    o += line(x-7*s, y-22*s, x+7*s, y-22*s, P.a2, 2.1*s);
-    o += circ(x, y+21*s, 3.4*s, 'fill="'+P.a2+'" opacity=".75"');
+
+    // the sample sits in the tip, where it actually is — never in the barrel
+    o += path('M'+N(x-2.1*s)+','+N(y+6*s)+' L'+N(x+2.1*s)+','+N(y+6*s)+
+      ' L'+N(x+0.8*s)+','+N(yTip)+' L'+N(x-0.8*s)+','+N(yTip)+' Z',
+      'fill="'+P.a1+'" opacity=".45"');
+
+    // one bead hanging at the point
+    o += circ(x, y+21.5*s, 2.4*s, 'fill="'+P.a2+'" opacity=".8"');
     return o;
   },
   colony(x,y,s,P,r){
