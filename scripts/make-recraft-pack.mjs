@@ -203,8 +203,8 @@ numbered minors. Precious metal means a person.
 |---|---|---|
 | none | labour, no claim | all 40 numbered minors |
 | unclosed ring | not yet earned | 0 The Unsequenced |
-| square | alive, honoured, explicitly not sainted | I, IX, XII · Spore and Vector courts |
-| outlined only | rank without sanctity | IV, V, VII, XI · Matrix and Architect courts |
+| square | alive, honoured, explicitly not sainted | I, IX, XII · Aliquot and Kit courts |
+| outlined only | rank without sanctity | IV, V, VII, XI · Quorum and Kinesis courts |
 | plain round | an achieved state | II, III, VIII, XIV, XIX |
 | rayed | honoured but not arrived | VI, X, XVII |
 | mandorla | a transcendent event, not a person | XIII, XX, XXI |

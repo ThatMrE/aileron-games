@@ -621,7 +621,7 @@ const SUITS = [
  {id:'colonies', code:'C', name:'Colonies', trad:'Coins',     element:'Earth', glyph:'colony',
   blurb:'Body, labour, property. What accumulates, is counted, and is harvested.'}
 ];
-const RANKS = ['Ace','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Spore','Vector','Matrix','Architect'];
+const RANKS = ['Ace','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Aliquot','Kit','Quorum','Kinesis'];
 const TRAD_RANKS = ['Ace','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Page','Knight','Queen','King'];
 
 /* ---------- MINOR ARCANA meanings: [upright, reversed] per rank ---------- */
@@ -1307,7 +1307,7 @@ const PIPS = {
  9:[[.3,.14],[.7,.14],[.3,.36],[.7,.36],[.5,.5],[.3,.64],[.7,.64],[.3,.86],[.7,.86]],
  10:[[.3,.12],[.7,.12],[.5,.26],[.3,.4],[.7,.4],[.3,.6],[.7,.6],[.5,.74],[.3,.88],[.7,.88]]
 };
-const COURT_LABEL = ['SPORE','VECTOR','MATRIX','ARCHITECT'];
+const COURT_LABEL = ['ALIQUOT','KIT','QUORUM','KINESIS'];
 
 function suitArt(card,r,P){
   const g = GLYPHS[card.suit.glyph];
@@ -1351,7 +1351,7 @@ function suitArt(card,r,P){
     if(c===3){ s += '<rect x="'+(ACX-24)+'" y="'+N(hy-42)+'" width="48" height="16" fill="none" stroke="'+P.a2+'" stroke-width="2"/>';
                for(let k=0;k<3;k++) s += line(ACX-16+k*16, hy-42, ACX-16+k*16, hy-56, P.a2, 2); }
     s += '<g opacity=".95">'+ g(ACX, 214, 1.45, P, r) +'</g>';
-    s += '<text x="'+ACX+'" y="'+300+'" text-anchor="middle" font-family="EB Garamond, Georgia, serif" font-size="9" fill="'+P.a1+'" opacity=".75" letter-spacing="2">'+COURT_LABEL[c]+'</text>';
+    s += '<text x="'+ACX+'" y="'+N(AH*0.9375)+'" text-anchor="middle" font-family="EB Garamond, Georgia, serif" font-size="9" fill="'+P.a1+'" opacity=".75" letter-spacing="2">'+COURT_LABEL[c]+'</text>';
   }
   return s;
 }
@@ -1952,7 +1952,7 @@ function renderCodex(){
       '<p class="sec-note" style="font-size:.85rem">' + s.blurb + '</p></div>').join('') +
     '</div>' +
     '<h3 style="font-family:Bodoni Moda,Georgia,serif;font-size:1rem;margin:2rem 0 .6rem">The ranks</h3>' +
-    '<p class="sec-note">Ace through Ten as usual. The court is <b>Spore</b> (page &mdash; the novice, the first news), <b>Vector</b> (knight &mdash; delivery and momentum), <b>Matrix</b> (queen &mdash; the medium that holds and grows others) and <b>Architect</b> (king &mdash; the one who designs the system everyone lives inside).</p>' +
+    '<p class="sec-note">Ace through Ten as usual. The court is <b>Aliquot</b> (page &mdash; a measured portion drawn off the whole, not yet committed to anything), <b>Kit</b> (knight &mdash; packed, carried out and applied in the field), <b>Quorum</b> (queen &mdash; the population that has reached the threshold where it acts as one body) and <b>Kinesis</b> (king &mdash; the still centre that sets everything else moving).</p>' +
     '<h3 style="font-family:Bodoni Moda,Georgia,serif;font-size:1rem;margin:2rem 0 .6rem">What the seed controls</h3>' +
     '<ul class="sec-note" style="list-style:disc;padding-left:1.2rem;display:flex;flex-direction:column;gap:.4rem">' +
       '<li><b>Culture medium</b> &mdash; the eight palettes the deck can be printed in (or pick one by hand).</li>' +
