@@ -175,7 +175,7 @@ printable pigments, all sitting *inside* the lines.
 - Struck gold halo — a radial *band*, zero-opacity at both ends, never a glow
 - Lettered vermilion key (A / B / C) struck onto the figure and read back below it
 - Plate marks and letterpress rules instead of borders and boxes
-- Eight seeded print runs, each an ink/paper pair, all CMYK-safe
+- One print palette: #EFE7D7 laid paper, #33241A bistre ink, CMYK-safe
 - A mutation is a press fault (second strike off register), never a screen glitch
 
 ## Colors
@@ -256,6 +256,12 @@ at 0.219mm per unit. It was 320 × 520 for a long time — 1:1.625, and 6.3mm to
 short — so every proportion judgement made on screen was made in a shape the
 printed deck could not be. One term, *print run*, names the ink/paper pair
 everywhere: in the control, in the strain line, in the code and here.
+
+**The One Palette Rule.** The deck prints in one ink on one paper: #33241A
+bistre on #EFE7D7 laid rag. There were eight seeded palettes, which worked
+while the deck drew itself and the seed reached every mark on a card. Painted
+art is a raster and takes no palette, so seven of the eight framed artwork
+that disagreed with them. A printed deck has one palette in any case.
 
 **The Seeded Print Run Rule.** The seed changes the *print run*, never the
 meaning. Each of the eight media (`wildtype`, `hemorrhage`, `chloroplast`,

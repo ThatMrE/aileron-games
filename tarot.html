@@ -418,9 +418,9 @@
     <p class="lede">
       Seventy-eight cards of the old arcana, re-cultured in a wet lab. The Magician is a
       <strong>Splicer</strong>; Death is <strong>Apoptosis</strong>;
-      the four suits are Plasmids, Cultures, Nucleases and Organs. Every seed grows a different
-      <em>strain</em> of the deck &mdash; new ink, new paper, new procedurally drawn plates, new
-      faults in the print run. Nothing here is loaded from a server. The whole deck is engraved
+      the four suits are Plasmids, Flasks, Pipettes and Colonies. Every seed grows a different
+      <em>strain</em> of the deck &mdash; its own lot, its own passage number, its own faults in
+      the print run. Nothing here is loaded from a server. The whole deck is engraved
       in your browser.
     </p>
 
@@ -428,10 +428,6 @@
       <div class="field">
         <label for="seed">Strain seed</label>
         <input id="seed" type="text" spellcheck="false" autocomplete="off" placeholder="type anything&hellip;">
-      </div>
-      <div class="field">
-        <label for="palette">Print run</label>
-        <select id="palette"></select>
       </div>
       <div class="btnrow">
         <button class="btn btn-cyan" id="reseed">Pull a new sheet</button>
@@ -507,7 +503,7 @@
 <script>
 /* ============================================================
    WETWARE ARCANA — a biopunk tarot deck generator
-   Everything (art, palettes, mutations) derives from one seed.
+   Everything (art, mutations, the strain's own paperwork) derives from one seed.
    ============================================================ */
 "use strict";
 
@@ -542,25 +538,14 @@ const N = (n,d=2)=>{ const p=Math.pow(10,d); return Math.round(n*p)/p; };
 const ROMAN = [[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']];
 function roman(n){ let o=''; for(const [v,g] of ROMAN){ while(n>=v){ o+=g; n-=v; } } return o; }
 
-/* ---------- culture media (palettes) ---------- */
-/* Eight print runs of the same atlas. A strain is no longer a light source --
-   it is an ink and a paper, the way a plate pulled in 1830 differs from the
-   same plate pulled in 1854. Every one survives CMYK, and every line colour
-   clears 4.5:1 on its own sheet, because this deck is going to print.
-     bg    the sheet's shadowed edge      a1    struck gold / primary accent
-     bg2   the lit plate ground           a2    the first wash
-     ink   the engraved line              glow  the second wash
-     paper the art window's own ground                                      */
-const MEDIA = [
-  { id:'wildtype',   name:'Wild Type',     bg:'#DCCFB6', bg2:'#EDE4D3', ink:'#33241A', a1:'#8C5A1F', a2:'#7A2222', glow:'#4A6B5C', paper:'#EFE7D7' },
-  { id:'hemorrhage', name:'Hemorrhage',    bg:'#DFCCB2', bg2:'#EADBC4', ink:'#6E2318', a1:'#9C3A22', a2:'#7A2222', glow:'#8C5A1F', paper:'#ECDFCA' },
-  { id:'chloroplast',name:'Chloroplast',   bg:'#DCD8BA', bg2:'#EDE8D0', ink:'#2C4034', a1:'#6E7A33', a2:'#4A6B5C', glow:'#8C5A1F', paper:'#F0ECD8' },
-  { id:'cryogen',    name:'Cryogen',       bg:'#D4D7D0', bg2:'#E6E8E2', ink:'#26323F', a1:'#3C5366', a2:'#2E4A5E', glow:'#7E7C68', paper:'#EBEDE8' },
-  { id:'sepsis',     name:'Sepsis',        bg:'#D6C29C', bg2:'#E3D4B4', ink:'#4A3418', a1:'#8C5A1F', a2:'#6E4718', glow:'#7A2222', paper:'#E8DCC0' },
-  { id:'anaerobe',   name:'Anaerobe',      bg:'#D2CBC4', bg2:'#E2DCD6', ink:'#342636', a1:'#5B3A5C', a2:'#4A2E3E', glow:'#6B5742', paper:'#E7E2DD' },
-  { id:'halophile',  name:'Halophile',     bg:'#E2DACE', bg2:'#EFE9DF', ink:'#4A2026', a1:'#8C3A3A', a2:'#7A2222', glow:'#4A6B5C', paper:'#F2EDE5' },
-  { id:'agar',       name:'Nutrient Agar', bg:'#DCD2AC', bg2:'#EAE2C0', ink:'#3A3418', a1:'#7A6A22', a2:'#5E5420', glow:'#7A2222', paper:'#EEE7CA' }
-];
+/* ---------- the deck's palette ---------- */
+/* One ink and one paper. There were eight seeded palettes, which made sense
+   while the deck drew itself: the seed reached every mark on the card. Once
+   the art is painted it is a fixed raster that takes no palette, so seven of
+   the eight wrapped a frame round artwork that disagreed with it - a cold
+   border on warm gold. A printed deck has one palette anyway. This is it. */
+const PALETTE = { bg:'#DCCFB6', bg2:'#EDE4D3', ink:'#33241A',
+                  a1:'#8C5A1F', a2:'#7A2222', glow:'#4A6B5C', paper:'#EFE7D7' };
 
 /* ---------- MAJOR ARCANA ---------- */
 const MAJORS = [
@@ -800,7 +785,6 @@ const SPEC  = ['bacter','coccus','myces','phage','spira','plasma','vibrio','glob
 
 function strainFor(seed){
   const r = RNG('strain|'+seed);
-  const medium = MEDIA[r.int(0,MEDIA.length-1)];
   const name = r.pick(GENUS) + r.pick(SPEC) + ' ' +
     String.fromCharCode(65+r.int(0,25)) + String.fromCharCode(65+r.int(0,25)) + '-' + r.int(2,97);
   const lot = 'LOT ' + r.int(1000,9999) + '-' + r.pick(['Δ','Ω','Σ','Φ','Ψ','Ξ']);
@@ -812,7 +796,7 @@ function strainFor(seed){
     const c = DECK[r.int(0,DECK.length-1)];
     muts[c.id] = r.pick(MUT_PHRASES);
   }
-  return { seed, medium, name, lot, passage, muts };
+  return { seed, name, lot, passage, muts };
 }
 
 /* ============================================================
@@ -1457,7 +1441,7 @@ function fitName(name){
 
 function renderCard(card, strain, opts){
   const bleed = !!(opts && opts.bleed);
-  const P = strain.medium;
+  const P = PALETTE;
   const uid = 'w' + (UID++);
   const r = RNG(strain.seed + '|' + card.id);
   const mutated = !!strain.muts[card.id];
@@ -1569,7 +1553,7 @@ function renderCard(card, strain, opts){
 
 function renderBack(strain, opts){
   const bleed = !!(opts && opts.bleed);
-  const P = strain.medium;
+  const P = PALETTE;
   const uid = 'b' + (UID++);
   const r = RNG(strain.seed + '|back');
 
@@ -1730,13 +1714,10 @@ function setSeed(seed, opts){
   opts = opts || {};
   state.seed = seed;
   state.strain = strainFor(seed);
-  if(opts.medium) state.strain.medium = opts.medium;
   $('seed').value = seed;
-  $('palette').value = opts.medium ? opts.medium.id : 'auto';
   const s = state.strain;
   $('strainline').innerHTML =
     'Strain <b>' + esc(s.name) + '</b>' +
-    '<span>Run <b>' + esc(s.medium.name) + '</b></span>' +
     '<span>' + esc(s.lot) + ' &#183; passage ' + esc(s.passage) + '</span>' +
     '<span><b>' + Object.keys(s.muts).length + '</b> mutated card' + (Object.keys(s.muts).length===1?'':'s') + ' in this run</span>';
   if(location.hash.slice(1) !== encodeURIComponent(seed)) history.replaceState(null,'','#'+encodeURIComponent(seed));
@@ -1890,7 +1871,7 @@ function renderReport(){
 function readingText(){
   if(!state.draw.length) return '';
   const L = ['WETWARE ARCANA — ' + plain(state.spread.name),
-             'Strain ' + plain(state.strain.name) + ' · ' + state.strain.medium.name + ' · ' + state.strain.lot,
+             'Strain ' + plain(state.strain.name) + ' · ' + state.strain.lot,
              'Seed: ' + state.seed, ''];
   state.draw.forEach(d=>{
     L.push(plain(d.pos.t).toUpperCase() + ' (' + plain(d.pos.d) + ')');
@@ -1999,7 +1980,7 @@ function renderCodex(){
     '<p class="sec-note">Ace through Ten as usual. The court is <b>Aliquot</b> (page &mdash; a measured portion drawn off the whole, not yet committed to anything), <b>Kinesis</b> (knight &mdash; movement set off by a stimulus, the only rank that travels), <b>Quorum</b> (queen &mdash; the population that has reached the threshold where it acts as one body) and <b>Ferment</b> (king &mdash; the long sustained reaction that turns one substance into another, and will not be hurried).</p>' +
     '<h3 style="font-family:Bodoni Moda,Georgia,serif;font-size:1rem;margin:2rem 0 .6rem">What the seed controls</h3>' +
     '<ul class="sec-note" style="list-style:disc;padding-left:1.2rem;display:flex;flex-direction:column;gap:.4rem">' +
-      '<li><b>Print run</b> &mdash; the eight ink and paper pairs the deck can be printed in (or pick one by hand).</li>' +
+      '<li><b>Print run</b> &mdash; the lot, the passage number and the handful of cards this run printed off register.</li>' +
       '<li><b>Art</b> &mdash; every motif is drawn from scratch as SVG, and the seed sets counts, angles, jitter and noise. No two seeds draw the same helix.</li>' +
       '<li><b>Strain identity</b> &mdash; the organism name, lot number and passage stamped on every card.</li>' +
       '<li><b>Print mutations</b> &mdash; three to eight cards per run come out defective, and the defect is printed on them. A mutated card reads differently, and only in your deck.</li>' +
@@ -2025,11 +2006,6 @@ function renderCodex(){
    BOOT
    ============================================================ */
 (function init(){
-  // palette select
-  const sel = $('palette');
-  sel.innerHTML = '<option value="auto">Auto (from seed)</option>' +
-    MEDIA.map(m=>'<option value="' + m.id + '">' + m.name + '</option>').join('');
-
   // spread chips
   $('spreads').innerHTML = SPREAD_GROUPS.map(g=>
     '<div class="spread-group"><span class="grouplab">' + g + '</span>' +
@@ -2072,21 +2048,17 @@ function renderCodex(){
 
   // console
   $('seed').addEventListener('change', ()=>{
-    const v = $('seed').value.trim() || randomSeed();
-    setSeed(v, { medium: sel.value==='auto' ? null : MEDIA.find(m=>m.id===sel.value) });
-  });
-  sel.addEventListener('change', ()=>{
-    setSeed(state.seed, { medium: sel.value==='auto' ? null : MEDIA.find(m=>m.id===sel.value) });
+    setSeed($('seed').value.trim() || randomSeed());
   });
   $('reseed').addEventListener('click', ()=>{
-    setSeed(randomSeed(), { medium: sel.value==='auto' ? null : MEDIA.find(m=>m.id===sel.value) });
+    setSeed(randomSeed());
     if(state.draw.length) deal();
   });
   /* The plate under the title pulls a fresh sheet, the same act as reseeding,
      named in the world's own voice and sitting where the contract puts it. */
   const pull = $('pullPlate');
   if(pull) pull.addEventListener('click', ()=>{
-    setSeed(randomSeed(), { medium: sel.value==='auto' ? null : MEDIA.find(m=>m.id===sel.value) });
+    setSeed(randomSeed());
     if(state.draw.length) deal();
   });
   $('copylink').addEventListener('click', async ()=>{

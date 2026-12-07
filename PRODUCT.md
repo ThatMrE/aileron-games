@@ -26,8 +26,9 @@ Wetware Arcana is a biopunk tarot deck. It keeps the whole Rider–Waite skeleto
 lab. The Magician splices. Death is Apoptosis. The suits are Plasmids, Cultures,
 Nucleases and Organs.
 
-The archetypes are fixed and are not randomised. A seed string changes the
-*print run*: palette, mutations, and defects.
+The archetypes are fixed and are not randomised. The deck has one palette.
+A seed string changes the *print run*: its lot, its passage number, and which
+handful of cards came off the press off register.
 
 ## Positioning
 
