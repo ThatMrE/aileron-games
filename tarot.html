@@ -1557,46 +1557,47 @@ function renderBack(strain, opts){
   const uid = 'b' + (UID++);
   const r = RNG(strain.seed + '|back');
 
-  /* The verso of an atlas sheet: the plate mark shows through, the binder's
-     rule runs across, and the series is set in the middle.
+  /* The verso of an atlas sheet: laid paper, a binder's rule, and the struck
+     nimbus waiting for whoever gets drawn into it. No lettering. A word on a
+     back has to be set twice, once inverted, because the card must survive a
+     half turn - and an upside-down line is a worse thing to look at eighty
+     times a sitting than no line at all.
 
      It has to be 180 degrees rotationally symmetric. This deck deals about a
-     third of its cards reversed, and the old back - WETWARE above the nimbus,
-     ARCANA below, laid lines starting 70 from the top and stopping 60 from the
-     bottom - told you which way up a face-down card was. A reader could take
-     the reversals off the backs before a single card turned over.
+     third of its cards reversed, so a back that is any way up at all hands a
+     reader the reversals before a card is turned. Symmetry is not eyeballed:
+     every off-centre mark is built once as HALF and drawn twice, the second
+     time rotated half a turn, so the halves are the same marks by
+     construction. Only what is already its own rotation sits outside that -
+     the plate rect, and the nimbus, whose rays alternate every fourth of
+     forty-eight, so half a turn lands ray i on ray i+24 exactly.
 
-     Symmetry is not something to eyeball here, so it is not eyeballed: every
-     off-centre mark is built once as HALF, and the card draws HALF and then
-     HALF rotated 180 degrees about the centre. The two are the same marks by
-     construction, so the back cannot disagree with itself. Only things that
-     are already their own rotation stay outside it - the plate rects and the
-     nimbus, whose 48 rays alternate every fourth, and 24 is a multiple of 4,
-     so turning it half a turn lands it exactly on itself.
-
-     The name is set twice because of this: once up the way, once inverted.
-     That is how a playing card carries a word at all. */
+     The laid lines run the full height and off both side edges. They used to
+     stop 70 units from the top and 60 from the bottom, which left two pale
+     fields that would have shown every scuff, and made the sheet look unfinished.
+     Running them off the edge also means a card cut 1.6mm off true still looks
+     right: there is no line parallel to the edge for the eye to measure against,
+     except the one plate rule, which is deliberately well inboard. */
   const MID = CH / 2;
+  const X0 = bleed ? -BLEED : 0, X1 = bleed ? CW + BLEED : CW;
   let half = '';
-  for(let y = 70; y < MID - 4; y += 9){
-    half += '<line x1="34" y1="'+N(y)+'" x2="'+(CW-34)+'" y2="'+N(y)+'" stroke="'+P.ink+'" stroke-width="0.7" opacity="'+N(r.range(.12,.20))+'"/>';
+  for(let y = bleed ? -BLEED : 2; y < MID - 4; y += 9){
+    half += '<line x1="'+N(X0)+'" y1="'+N(y)+'" x2="'+N(X1)+'" y2="'+N(y)+'" stroke="'+P.ink+'" stroke-width="0.7" opacity="'+N(r.range(.12,.20))+'"/>';
   }
-  half += '<line x1="34" y1="'+N(CH*0.365)+'" x2="'+(CW-34)+'" y2="'+N(CH*0.365)+'" stroke="'+P.ink+'" stroke-width="0.6" opacity=".4"/>'+
-          '<text x="'+(CW/2)+'" y="'+N(CH*0.30)+'" text-anchor="middle" font-family="Bodoni Moda, Georgia, serif" '+
-            'font-size="15" font-weight="700" fill="'+P.ink+'" letter-spacing="3.4">WETWARE ARCANA</text>';
+  /* the binder's rule, one of a mirrored pair, framing the nimbus */
+  half += '<line x1="34" y1="'+N(CH*0.355)+'" x2="'+(CW-34)+'" y2="'+N(CH*0.355)+'" stroke="'+P.ink+'" stroke-width="0.6" opacity=".45"/>';
 
+  const clipW = bleed ? CW + BLEED*2 : CW, clipH = bleed ? CH + BLEED*2 : CH;
   return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+(bleed ? bleedBox() : '0 0 '+CW+' '+CH)+'" role="img" aria-label="Card back">'+
-   (bleed ? '<rect x="'+N(-BLEED)+'" y="'+N(-BLEED)+'" width="'+N(CW+BLEED*2)+'" height="'+N(CH+BLEED*2)+'" fill="'+P.bg2+'"/>' : '')+
-   '<defs><clipPath id="bc'+uid+'"><rect width="'+CW+'" height="'+CH+'" rx="3"/></clipPath></defs>'+
-   '<rect width="'+CW+'" height="'+CH+'" rx="3" fill="'+P.bg2+'"/>'+
-   '<rect x="0.6" y="0.6" width="'+(CW-1.2)+'" height="'+(CH-1.2)+'" rx="3" fill="none" stroke="'+P.bg+'" stroke-width="1.2"/>'+
+   '<defs><clipPath id="bc'+uid+'"><rect x="'+N(bleed?-BLEED:0)+'" y="'+N(bleed?-BLEED:0)+'" width="'+N(clipW)+'" height="'+N(clipH)+'" rx="'+(bleed?0:3)+'"/></clipPath></defs>'+
+   '<rect x="'+N(bleed?-BLEED:0)+'" y="'+N(bleed?-BLEED:0)+'" width="'+N(clipW)+'" height="'+N(clipH)+'" rx="'+(bleed?0:3)+'" fill="'+P.bg2+'"/>'+
    '<g clip-path="url(#bc'+uid+')">'+
      half +
      '<g transform="rotate(180 '+(CW/2)+' '+N(MID)+')">'+ half +'</g>'+
    '</g>'+
-   '<rect x="12" y="12" width="'+(CW-24)+'" height="'+(CH-24)+'" fill="none" stroke="'+P.ink+'" stroke-width="1.1" opacity=".30"/>'+
-   '<rect x="20" y="20" width="'+(CW-40)+'" height="'+(CH-40)+'" fill="none" stroke="'+P.ink+'" stroke-width="0.7" opacity=".28"/>'+
-   /* the struck nimbus, empty, waiting for whoever is drawn into it */
+   /* One rule, not two, and well inboard: a border parallel to the edge is the
+      one mark a miscut makes obvious, so there is as little of it as possible. */
+   '<rect x="20" y="20" width="'+(CW-40)+'" height="'+(CH-40)+'" fill="none" stroke="'+P.ink+'" stroke-width="0.7" opacity=".30"/>'+
    halo(CW/2, N(MID), GOLD) +
    '</svg>';
 }

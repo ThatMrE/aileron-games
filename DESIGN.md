@@ -262,10 +262,17 @@ symmetric, because the deck deals about a third of its cards reversed and a
 back that is any other way up tells a reader which cards are reversed before
 one is turned. It is not eyeballed: every off-centre mark is built once and
 drawn twice, the second time rotated half a turn about the centre, so the two
-halves are the same marks by construction. The name is therefore set twice,
-once inverted. Only marks that are already their own rotation sit outside
-that - the plate rects, and the nimbus, whose rays alternate every fourth of
-forty-eight, so half a turn lands them on themselves.
+halves are the same marks by construction. Only marks that are already their
+own rotation sit outside that - the plate rule, and the nimbus, whose rays
+alternate every fourth of forty-eight, so half a turn lands them on themselves.
+
+It carries **no lettering**. A word on a back must be set twice, once
+inverted, and an upside-down line is a worse thing to look at across a spread
+than no line at all. The laid lines run the full height and off both side
+edges, so there is nothing parallel to the card edge for the eye to measure a
+miscut against except the single plate rule, which is kept well inboard at 20
+units. Two rules were worse than one here: a border parallel to the trim is
+the one mark that makes a 1.6mm cutting error obvious on every card.
 
 **The One Palette Rule.** The deck prints in one ink on one paper: #33241A
 bistre on #EFE7D7 laid rag. There were eight seeded palettes, which worked
