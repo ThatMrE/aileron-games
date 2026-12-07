@@ -23,10 +23,19 @@
 
 /** The contract every one of the 78 inherits, verbatim. */
 export const STYLE = [
-  // frame
-  'Flat vector illustration for a tarot card interior. Portrait, aspect ratio 7:12 (1:1.714) —',
-  'the proportion of a real tarot card, noticeably longer than a playing card.',
-  'Full bleed. No border, no title plate, no caption, no lettering and no numerals anywhere in the image.',
+  // Frame. 17:20 is the plate's art window (816x960 in scripts/import-art.mjs),
+  // NOT the card. A finished card is 7:12; the title block below the window
+  // takes the difference. Asking for 7:12 here was a real bug: import-art.mjs
+  // resizes to fill and crops from the centre, so a 7:12 image lost 33.8% of
+  // its height - a sixth off the top and a sixth off the bottom. That silently
+  // ate M1's lemniscate and M16's lightning bolt. If ART_W/ART_H ever change,
+  // change this with them.
+  'Flat vector illustration for a tarot card interior. Portrait, aspect ratio 17:20 (1:1.176) —',
+  'slightly taller than square. This is the shape of the window the art sits in, not of the',
+  'finished card, which is longer and carries its title below the window.',
+  'Full bleed, and the composition fills that shape: the whole scene sits inside the frame with',
+  'nothing essential touching the extreme top or bottom edge.',
+  'No border, no title plate, no caption, no lettering and no numerals anywhere in the image.',
   // space
   'Byzantine icon logic drawn as modern vector: flat hierarchical space, no perspective, no vanishing point.',
   'Scale is spiritual rather than optical — an important figure is drawn larger, and any carrier is drawn',
