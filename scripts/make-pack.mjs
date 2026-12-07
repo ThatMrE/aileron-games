@@ -31,7 +31,7 @@ if (!['gemini', 'grok'].includes(TARGET)) {
   process.exit(1);
 }
 const OUT = join(ROOT, 'docs', `tarot-${TARGET}-pack.md`);
-const STYLE_KEY = 'M1';            // The Splicer — figure plus all four suit props
+const STYLE_KEY = 'M1';            // Splicer — figure plus all four suit props
 
 /* Baked into every Grok prompt. Deliberately palette-agnostic: each card
    names its own inks, so this cannot fight the per-suit palettes. */

@@ -29,7 +29,7 @@ export function loadDeck() {
 export function loadPrompts() {
   const md = readFileSync(join(ROOT, 'docs', 'tarot-art-prompts.md'), 'utf8');
   const out = new Map();
-  // **0 · The Unsequenced** *(The Fool)*   /   **Ace of Plasmids**
+  // **0 · Unsequenced** *(The Fool)*   /   **Ace of Plasmids**
   const re = /^\*\*(.+?)\*\*[^\n]*\n```\n(Biopunk[\s\S]*?)\n```/gm;
   let m;
   while ((m = re.exec(md)) !== null) {

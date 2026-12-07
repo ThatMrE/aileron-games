@@ -90,7 +90,7 @@ Architect.
 - `docs/tarot-design.md` — the full card list and the reasoning behind each
   substitution.
 - `docs/tarot-art-prompts.md` — 78 written art briefs, one per card.
-- `assets/tarot/` — 2 painted cards (M1 The Splicer, M16 Lysis), generated from
+- `assets/tarot/` — 2 painted cards (M1 Splicer, M16 Lysis), generated from
   those briefs. The art direction behind them is not settled.
 - A 97-pin reference board supplied by the user, "Halos — Deification of
   Humans."

@@ -202,7 +202,7 @@ numbered minors. Precious metal means a person.
 | Grade | Means | Where |
 |---|---|---|
 | none | labour, no claim | all 40 numbered minors |
-| unclosed ring | not yet earned | 0 The Unsequenced |
+| unclosed ring | not yet earned | 0 Unsequenced |
 | square | alive, honoured, explicitly not sainted | I, IX, XII · Aliquot and Kinesis courts |
 | outlined only | rank without sanctity | IV, V, VII, XI · Quorum and Ferment courts |
 | plain round | an achieved state | II, III, VIII, XIV, XIX |
