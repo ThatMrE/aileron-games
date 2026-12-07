@@ -542,16 +542,16 @@ const MEDIA = [
 
 /* ---------- MAJOR ARCANA ---------- */
 const MAJORS = [
-{rn:'0',    name:'The Unsequenced',  trad:'The Fool',            motif:'blank',   keys:['raw potential','naivety','open reading frame'],
+{rn:'0',    name:'The Unsequenced',  trad:'The Fool',            motif:'blank',   keys:['potential','naivety','open frame'],
  up:'A genome nobody has read yet. Everything is possible because nothing has been characterised. Step onto the plate.',
  rev:'An untested organism released anyway. Not innocence &mdash; negligence wearing innocence as a lab coat.'},
-{rn:'I',    name:'The Splicer',      trad:'The Magician',        motif:'splice',  keys:['will made material','craft','the edit'],
+{rn:'I',    name:'The Splicer',      trad:'The Magician',        motif:'splice',  keys:['will','craft','the edit'],
  up:'You have the enzymes, the guide, the target and the nerve. Intention becomes sequence at your hands.',
  rev:'Off&#8209;target effects. The cut landed, just not where you aimed, and the cell is already copying it.'},
-{rn:'II',   name:'The Ribosome',     trad:'The High Priestess',  motif:'ribo',    keys:['translation','held knowledge','listening'],
+{rn:'II',   name:'The Ribosome',     trad:'The High Priestess',  motif:'ribo',    keys:['translation','knowledge','listening'],
  up:'The message already exists; your only job is to read it faithfully, codon by codon, without improvising.',
  rev:'A misread frame. Something was translated that should have stayed a transcript.'},
-{rn:'III',  name:'The Bioreactor',   trad:'The Empress',         motif:'vessel',  keys:['abundance','fertile medium','growth'],
+{rn:'III',  name:'The Bioreactor',   trad:'The Empress',         motif:'vessel',  keys:['abundance','medium','growth'],
  up:'Warm, stirred, fed, and doubling. This is the season where anything you inoculate takes hold.',
  rev:'Contamination in a rich medium. Whatever got in is growing faster than what you meant to grow.'},
 {rn:'IV',   name:'The Patent Holder',trad:'The Emperor',         motif:'vault',   keys:['ownership','structure','enforcement'],
@@ -560,52 +560,52 @@ const MAJORS = [
 {rn:'V',    name:'The Ethics Board', trad:'The Hierophant',      motif:'panel',   keys:['protocol','sanction','doctrine'],
  up:'The received way of doing things exists for a reason. Get the approval; the protocol will protect you.',
  rev:'A rubber stamp, or a basement lab. Either the review is theatre or you have stopped attending it.'},
-{rn:'VI',   name:'The Chimera',      trad:'The Lovers',          motif:'chimera', keys:['union','merger','choice of self'],
+{rn:'VI',   name:'The Chimera',      trad:'The Lovers',          motif:'chimera', keys:['union','merger','choosing'],
  up:'Two lineages agreeing to become one organism. A real choice about what you are willing to be made of.',
  rev:'Graft&#8209;versus&#8209;host. The union holds on paper while the tissues quietly attack each other.'},
 {rn:'VII',  name:'The Vector',       trad:'The Chariot',         motif:'capsid',  keys:['delivery','momentum','payload'],
  up:'A payload built to arrive. Focus and armour, moving fast toward a target it can actually enter.',
  rev:'A runaway release. Great delivery, no containment, and no way to recall what you sent.'},
-{rn:'VIII', name:'The Immune System',trad:'Strength',            motif:'macro',   keys:['measured force','tolerance','self'],
+{rn:'VIII', name:'The Immune System',trad:'Strength',            motif:'macro',   keys:['restraint','tolerance','self'],
  up:'Enormous violence held under exquisite control, and the harder discipline of recognising your own.',
  rev:'Autoimmunity. The strength is intact and pointed inward; a cytokine storm reads as conviction.'},
-{rn:'IX',   name:'The Cleanroom',    trad:'The Hermit',          motif:'sterile', keys:['isolation','clarity','sterile focus'],
+{rn:'IX',   name:'The Cleanroom',    trad:'The Hermit',          motif:'sterile', keys:['isolation','clarity','focus'],
  up:'Positive pressure, one lamp, no other bodies. Withdraw far enough to hear your own signal.',
  rev:'Sealed too long. Sterility became a personality, and nothing can reach you to grow.'},
 {rn:'X',    name:'The Centrifuge',   trad:'Wheel of Fortune',    motif:'rotor',   keys:['cycles','sorting','luck'],
  up:'The rotor spins and everything separates by what it is made of. Your turn is coming around.',
  rev:'An unbalanced load. The wheel is still turning; it is just tearing itself out of the housing.'},
-{rn:'XI',   name:'The Proofreader',  trad:'Justice',             motif:'proof',   keys:['error correction','consequence','truth'],
+{rn:'XI',   name:'The Proofreader',  trad:'Justice',             motif:'proof',   keys:['correction','consequence','truth'],
  up:'The polymerase pauses, excises, replaces. Fix the mismatch now, while it is still one base.',
  rev:'An error left in the template. It will be faithfully copied into everything that follows.'},
-{rn:'XII',  name:'Cryostasis',       trad:'The Hanged Man',      motif:'cryo',    keys:['suspension','new angle','paused time'],
+{rn:'XII',  name:'Cryostasis',       trad:'The Hanged Man',      motif:'cryo',    keys:['suspension','inversion','patience'],
  up:'Willingly on hold. Metabolism near zero, perspective inverted, nothing lost while you wait.',
  rev:'Freezer burn. This stopped being patience some time ago and became a very cold excuse.'},
-{rn:'XIII', name:'Apoptosis',        trad:'Death',               motif:'apop',    keys:['programmed ending','clean death','renewal'],
+{rn:'XIII', name:'Apoptosis',        trad:'Death',               motif:'apop',    keys:['ending','release','renewal'],
  up:'A death the organism chose, executed neatly, packaged for recycling. Let this part end properly.',
  rev:'Necrosis. Refusing the clean ending only guarantees the messy one, and it takes the neighbours.'},
 {rn:'XIV',  name:'Homeostasis',      trad:'Temperance',          motif:'titrate', keys:['balance','dose','feedback'],
  up:'The dose makes the poison. Small corrections, applied often, in both directions.',
  rev:'Dysregulation. Feedback inverted into a loop that overshoots every time it tries to help.'},
-{rn:'XV',   name:'The Dependency',   trad:'The Devil',           motif:'tether',  keys:['engineered need','appetite','the leash'],
+{rn:'XV',   name:'The Dependency',   trad:'The Devil',           motif:'tether',  keys:['need','appetite','the leash'],
  up:'An auxotroph on a feed line: you were built to need this, and the need is doing your thinking.',
  rev:'The line is cut. Withdrawal, kill switch disarmed, the first hungry hours of being free.'},
-{rn:'XVI',  name:'Lysis',            trad:'The Tower',           motif:'shatter', keys:['rupture','containment failure','revelation'],
+{rn:'XVI',  name:'Lysis',            trad:'The Tower',           motif:'shatter', keys:['rupture','breach','revelation'],
  up:'The membrane fails all at once and the contents become public. What survives was never the shell.',
  rev:'A slow leak. Same collapse, drawn out long enough that everyone can pretend not to smell it.'},
 {rn:'XVII', name:'The Extremophile', trad:'The Star',            motif:'extremo', keys:['hope','survival','guidance'],
  up:'Life at the vent, in the brine, under the ice. Proof that the conditions do not get to decide.',
  rev:'Enduring a medium that should have been left. Survival mistaken for a life.'},
-{rn:'XVIII',name:'The Prion',        trad:'The Moon',            motif:'spiral',  keys:['distortion','contagious belief','misfold'],
+{rn:'XVIII',name:'The Prion',        trad:'The Moon',            motif:'spiral',  keys:['distortion','contagion','misfold'],
  up:'A wrong shape that teaches the right shapes to be wrong. Trust nothing that spreads only by contact.',
  rev:'The misfold is finally imaged and named. The dream loses its grip once it has a diagram.'},
-{rn:'XIX',  name:'The Chloroplast',  trad:'The Sun',             motif:'burst',   keys:['clarity','energy','open joy'],
+{rn:'XIX',  name:'The Chloroplast',  trad:'The Sun',             motif:'burst',   keys:['clarity','energy','joy'],
  up:'Light converted directly into life. Nothing hidden, nothing rate&#8209;limiting; use the daylight.',
  rev:'Photobleaching. Too much light for too long, and the pigment that made you productive is gone.'},
 {rn:'XX',   name:'The Sequencer',    trad:'Judgement',           motif:'readout', keys:['reckoning','the record','legibility'],
  up:'The run finishes and the record is legible at last. Read the whole trace before you answer.',
  rev:'A verdict called off bad data. Confident base calls, terrible quality scores.'},
-{rn:'XXI',  name:'The Biosphere',    trad:'The World',           motif:'loop',    keys:['completion','closed loop','wholeness'],
+{rn:'XXI',  name:'The Biosphere',    trad:'The World',           motif:'loop',    keys:['completion','closure','wholeness'],
  up:'Every output is somebody’s input. The cycle closes and the system can finally run unattended.',
  rev:'An open loop. Impressive throughput, and a waste stream with nowhere in the world to go.'}
 ];
@@ -693,6 +693,58 @@ colonies:[
 };
 
 /* ---------- deck assembly ---------- */
+/* Keywords for the 56 minors. These used to be the card's own element, suit
+   and rank - "Fire, Plasmids, Ace" - which the plate already prints at its
+   head and in its title, so the line said nothing. Each set below is read off
+   that card's own upright meaning, in the same order the meanings are stored,
+   so the three words and the sentence underneath agree. */
+const MINOR_KEYS = {
+plasmids:[
+ ['origin','spark','potential'],      ['partnership','planning','accord'],
+ ['uptake','proof','expansion'],      ['stability','holding','maintenance'],
+ ['selection','rivalry','survival'],  ['recognition','acclaim','a clean streak'],
+ ['defence','vigilance','niche'],     ['spread','speed','transfer'],
+ ['endurance','burden','guard'],      ['overload','cost','too much'],
+ ['curiosity','novelty','luck'],      ['drive','delivery','arrival'],
+ ['generosity','warmth','influence'], ['command','authority','vision']
+],
+flasks:[
+ ['offering','openness','purity'],    ['union','mutuality','accord'],
+ ['friendship','celebration','plenty'],['stagnation','apathy','confluence'],
+ ['grief','loss','what remains'],     ['memory','kindness','return'],
+ ['fantasy','choice','illusion'],     ['departure','release','leaving'],
+ ['satisfaction','contentment','wish'],['belonging','harmony','home'],
+ ['stirring','tenderness','invitation'],['devotion','romance','exposure'],
+ ['nurture','holding','warmth'],      ['stewardship','care','design']
+],
+pipettes:[
+ ['clarity','precision','truth'],     ['stalemate','indecision','impasse'],
+ ['heartbreak','severance','grief'],  ['rest','recovery','repair'],
+ ['hollow victory','damage','pride'], ['transit','reprieve','passage'],
+ ['stealth','strategy','theft'],      ['constraint','self-trap','paralysis'],
+ ['anxiety','dread','sleeplessness'], ['ending','exhaustion','release'],
+ ['curiosity','sharpness','nerve'],   ['decision','speed','finality'],
+ ['honesty','clarity','sorrow'],      ['judgement','restraint','authority']
+],
+colonies:[
+ ['health','opportunity','substance'],['juggling','balance','strain'],
+ ['craft','collaboration','skill'],   ['security','holding','hoarding'],
+ ['hardship','exclusion','want'],     ['generosity','patronage','obligation'],
+ ['patience','waiting','doubt'],      ['diligence','mastery','repetition'],
+ ['self-reliance','comfort','autonomy'],['inheritance','legacy','lineage'],
+ ['apprenticeship','study','diligence'],['reliability','persistence','service'],
+ ['abundance','care','comfort'],      ['ownership','mastery','provision']
+]
+};
+
+/* Loud rather than silent: a missing set would otherwise print an empty key
+   line on a card and nobody would notice until the deck was at the printer. */
+function minorKeys(suitId, ri){
+  const set = (MINOR_KEYS[suitId] || [])[ri];
+  if(!set || set.length !== 3) throw new Error('MINOR_KEYS missing or malformed for ' + suitId + '[' + ri + ']');
+  return set;
+}
+
 function buildDeck(){
   const deck = [];
   MAJORS.forEach((m,i)=>{
@@ -705,7 +757,7 @@ function buildDeck(){
       deck.push({ id:s.code+ri, arcana:'minor', idx:ri, rn:'',
         name: rank + ' of ' + s.name,
         trad: TRAD_RANKS[ri] + ' of ' + s.trad,
-        motif:'suit', keys:[s.element, s.name, rank],
+        motif:'suit', keys:minorKeys(s.id, ri),
         up:m[0], rev:m[1], suit:s, rank:rank, court: ri>=10 ? ri-10 : -1 });
     });
   });
@@ -1390,7 +1442,6 @@ function renderCard(card, strain){
   const yTitle = two ? 400 : 410;
   const yTrad  = two ? 440 : 430;
   const yKey0  = two ? 457 : 450;
-  const keyStep = 15;
   const yRule  = two ? 494 : 494;
   const yFoot  = 507;
 
@@ -1407,11 +1458,22 @@ function renderCard(card, strain){
      the letters earned their keep only while the art was a diagram. With
      painted plates underneath they are vandalism, so both are gone. */
   const keys = (card.keys || []).slice(0,3);
-  const keyLines = keys.map(function(k,i){
-    const t = k.length > 34 ? k.slice(0,33) + '…' : k;
-    return '<text x="26" y="'+(yKey0 + i*keyStep)+'" font-family="EB Garamond, Georgia, serif" font-size="11" fill="'+P.ink+'">'+
-      esc(t)+'</text>';
-  }).join('');
+  /* One centred line, the words parted by a small inverted lazy S (U+223E).
+
+     KNOWN GAP: U+223E lives in Mathematical Operators, and the deck's
+     self-hosted Bodoni and Garamond subsets carry latin and latin-ext only,
+     so this one character drops to whatever serif the machine owns - a
+     different face mid-line, and nothing at all on a machine with none. The
+     lot code's Greek (U+0394 and friends) has exactly the same gap. Both are
+     cured by one thing, a subset that covers them, not by two workarounds.
+     Measured, not assumed: an 'A' renders 27.69 units in Garamond against
+     28.89 in generic serif, while U+223E renders 33.52 in both. */
+  const keyLines = keys.length
+    ? '<text x="'+(CW/2)+'" y="'+yKey0+'" text-anchor="middle" '+
+        'font-family="EB Garamond, Georgia, serif" font-size="11" fill="'+P.ink+'">'+
+        keys.map(esc).join('<tspan font-size="7.5" fill="'+P.a2+'" dy="-0.6"> \u223E </tspan><tspan dy="0.6"></tspan>') +
+      '</text>'
+    : '';
 
   /* A mutation is a press fault, not a screen glitch: the sheet took a second
      strike slightly off register, so the plate ghosts. */
