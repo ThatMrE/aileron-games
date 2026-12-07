@@ -266,13 +266,14 @@ halves are the same marks by construction. Only marks that are already their
 own rotation sit outside that - the plate rule, and the nimbus, whose rays
 alternate every fourth of forty-eight, so half a turn lands them on themselves.
 
-It carries **no lettering**. A word on a back must be set twice, once
-inverted, and an upside-down line is a worse thing to look at across a spread
-than no line at all. The laid lines run the full height and off both side
-edges, so there is nothing parallel to the card edge for the eye to measure a
-miscut against except the single plate rule, which is kept well inboard at 20
-units. Two rules were worse than one here: a border parallel to the trim is
-the one mark that makes a 1.6mm cutting error obvious on every card.
+It carries **no lettering and no border**. A word on a back must be set twice,
+once inverted, and an upside-down line is a worse thing to look at across a
+spread than no line at all. A rule parallel to the trim is worse still: it is
+the one mark that makes a 1.6mm cutting error obvious, and across a fanned
+deck the eye catches every card where the blade landed differently. The laid
+lines run the full height and off both side edges instead, so nothing on the
+back can be measured against the cut. The face keeps its plate mark; the back
+is the one surface where that character is not worth the risk.
 
 **The One Palette Rule.** The deck prints in one ink on one paper: #33241A
 bistre on #EFE7D7 laid rag. There were eight seeded palettes, which worked

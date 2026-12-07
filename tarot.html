@@ -1595,9 +1595,11 @@ function renderBack(strain, opts){
      half +
      '<g transform="rotate(180 '+(CW/2)+' '+N(MID)+')">'+ half +'</g>'+
    '</g>'+
-   /* One rule, not two, and well inboard: a border parallel to the edge is the
-      one mark a miscut makes obvious, so there is as little of it as possible. */
-   '<rect x="20" y="20" width="'+(CW-40)+'" height="'+(CH-40)+'" fill="none" stroke="'+P.ink+'" stroke-width="0.7" opacity=".30"/>'+
+   /* No border at all. A line parallel to the trim is the one mark that makes a
+      miscut obvious: at 20 units in, 1.6mm of cutting error is a third of that
+      margin, and across a fanned deck the eye catches every card where it
+      landed differently. The laid lines run off both side edges instead, so
+      there is nothing left on the back for a bad cut to be measured against. */
    halo(CW/2, N(MID), GOLD) +
    '</svg>';
 }
