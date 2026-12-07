@@ -175,9 +175,9 @@ The deck only works if all 78 share one style, so set it once and keep it:
 1. In Recraft, create a custom style from \`STYLE.txt\`, or generate one card
    and save its style.
 2. Generate every other card with that style applied. Do not vary it per card.
-3. Output as **vector**, at **17:20** (1:1.176) — the shape of the plate's art
-   window, not of the finished card. The card is 7:12; its title block takes
-   the rest. \`scripts/import-art.mjs\` resizes to fill the 816×960 window and
+3. Output as **vector**, at **4:5** (1:1.25) — the shape of the plate's art
+   window, not of the finished card. The card is 7:12; its caption takes the
+   rest. \`scripts/import-art.mjs\` resizes to fill the 816×1020 window and
    crops from the centre, so art supplied at 7:12 loses a third of its height
    and the top of the composition goes with it. The deck prints at about
    70×120mm, and vector means no resolution ceiling and clean CMYK.

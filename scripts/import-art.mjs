@@ -19,7 +19,7 @@ import { dirname, join, basename, extname } from 'node:path';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(ROOT, 'assets', 'tarot');
 const MANIFEST = join(OUT, 'art-manifest.json');
-const ART_W = 816, ART_H = 960;                 // the card's 17:20 art window
+const ART_W = 816, ART_H = 1020;                // the card's 4:5 art window
 const IMAGE_EXT = new Set(['.png', '.jpg', '.jpeg', '.webp', '.avif']);
 
 const src = process.argv[2];
