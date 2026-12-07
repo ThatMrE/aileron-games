@@ -1,8 +1,14 @@
 # Wetware Arcana — design notes
 
-A biopunk tarot deck **generator**. One file (`tarot.html`), no build step, no network
-calls, no assets on disk. Every card — art, palette, defects and all — is generated in
-the browser from a single seed string.
+A biopunk tarot deck. One file (`tarot.html`), no build step and no network calls.
+
+> **Partly historical.** This describes the deck as a pure generator, which it no
+> longer is. Cards that have been painted are raster plates on disk under
+> `assets/tarot/`, loaded over the drawn art; the eight seeded palettes are gone
+> and the deck prints in one; and the plate is 320 × 549, not 320 × 520. For the
+> deck as it stands, read `docs/guidebook.md` and `DESIGN.md`, both of which are
+> generated or checked against `tarot.html`. The seeded-art sections below still
+> describe what draws a card that has no painted plate.
 
 ## The premise
 
@@ -54,9 +60,9 @@ distortions that spread by contact rather than by argument.
 | Suit | Was | Element | Domain |
 |------|-----|---------|--------|
 | Plasmids | Wands | Fire | will, drive, whatever copies itself and spreads |
-| Cultures | Cups | Water | feeling, relationship, the medium you grow things in |
-| Nucleases | Swords | Air | mind, conflict, precision, what cuts and where |
-| Organs | Pentacles | Earth | body, labour, property, what can be owned and worn out |
+| Flasks | Cups | Water | feeling, relationship, the medium you grow things in |
+| Pipettes | Swords | Air | mind, conflict, precision, what cuts and where |
+| Colonies | Coins | Earth | body, labour, property, what can be owned and worn out |
 
 Court ranks are **Spore** (page — the novice, first news), **Vector** (knight — delivery
 and momentum), **Matrix** (queen — the medium that holds and grows others) and
@@ -85,7 +91,7 @@ time you load that seed, and changing the seed re-rolls the whole run at once.
 
 ## Art engine
 
-Each card is a 320 × 520 SVG built by string concatenation:
+Each card is a 320 × 549 SVG built by string concatenation:
 
 - **Frame** — double border, corner brackets, rank/suit header, name plate, the
   traditional name in small caps, a seeded barcode and the lot line.

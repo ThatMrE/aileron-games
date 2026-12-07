@@ -23,8 +23,8 @@ other games at aileron.games, but they are not who it is designed for.
 
 Wetware Arcana is a biopunk tarot deck. It keeps the whole Rider–Waite skeleton
 — 22 major arcana, four suits of fourteen — and re-cultures every card in a wet
-lab. The Magician splices. Death is Apoptosis. The suits are Plasmids, Cultures,
-Nucleases and Organs.
+lab. The Magician splices. Death is Apoptosis. The suits are Plasmids, Flasks,
+Pipettes and Colonies.
 
 The archetypes are fixed and are not randomised. The deck has one palette.
 A seed string changes the *print run*: its lot, its passage number, and which

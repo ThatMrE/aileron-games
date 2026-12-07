@@ -1842,7 +1842,13 @@ function revealAll(){
 }
 
 function synthesize(){
-  const counts = {major:0, plasmids:0, cultures:0, nucleases:0, organs:0};
+  /* Keyed off SUITS, not written out. The literal here used to be
+     {major, plasmids, cultures, nucleases, organs} - three suits this deck has
+     not had for two renames. counts[d.card.suit.id]++ on a key that was never
+     initialised gives NaN, so Flasks, Pipettes and Colonies were never counted
+     at all, and the "runs heavy in" line below could only ever say Plasmids. */
+  const counts = {major:0};
+  SUITS.forEach(s => counts[s.id] = 0);
   let rev = 0;
   state.draw.forEach(d=>{
     if(d.card.arcana === 'major') counts.major++; else counts[d.card.suit.id]++;
@@ -1862,11 +1868,10 @@ function synthesize(){
   }
   if(counts.major/n >= .5) out.push('The majors dominate this panel: whatever is happening is structural, not a matter of technique.');
   else if(counts.major === 0) out.push('Not a single major arcanum. This is bench work &mdash; ordinary, fixable, and yours to do.');
-  const suitNames = {plasmids:'Plasmids (drive and spread)', cultures:'Cultures (feeling and relationship)',
-    nucleases:'Nucleases (mind and conflict)', organs:'Organs (body and material cost)'};
-  let top = null;
-  ['plasmids','cultures','nucleases','organs'].forEach(k=>{ if(!top || counts[k] > counts[top]) top = k; });
-  if(counts[top] >= Math.max(2, Math.ceil(n*0.34))) out.push('The reading runs heavy in <b>' + suitNames[top] + '</b>.');
+  const top = SUITS.reduce((a, b) => counts[b.id] > counts[a.id] ? b : a);
+  if(counts[top.id] >= Math.max(2, Math.ceil(n*0.34)))
+    out.push('The reading runs heavy in <b>' + top.name + '</b> &mdash; ' +
+      top.blurb.split('.')[0].toLowerCase() + '.');
   if(state.spread.verdict){ /* the verdict line already accounts for orientation */ }
   else if(rev === 0 && n > 1) out.push('Nothing reversed &mdash; every card is expressing in its intended direction.');
   else if(rev/n >= .5) out.push('More than half the panel is reversed. The organisms are right; the conditions are wrong.');
