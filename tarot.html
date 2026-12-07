@@ -1397,28 +1397,20 @@ function renderCard(card, strain){
   const topLeft = card.arcana === 'major' ? card.rn : roman(card.idx + 1);
   const topRight = card.arcana === 'major' ? 'ARCANUM' : plain(card.suit.name).toUpperCase();
 
-  /* The lettered key. An atlas plate names what it reveals: the card's own
-     keywords become the plate's key, the letters struck onto the figure in
-     vermilion and read back underneath. This is the card's meaning, on the
-     card, which is what a reader actually wants. */
-  const LET = ['A','B','C'];
+  /* The key. The card's own keywords are its meaning, printed under the
+     plate where a reader can take them in at a glance.
+
+     These were once lettered A/B/C, with matching discs struck onto the
+     artwork to tie each word to a place in the picture. That is how an
+     anatomical atlas works, but a tarot card is not an atlas: the discs sat
+     on top of the image and covered the very thing they pointed at, and
+     the letters earned their keep only while the art was a diagram. With
+     painted plates underneath they are vandalism, so both are gone. */
   const keys = (card.keys || []).slice(0,3);
-  const anchors = [[0.24,0.28],[0.77,0.45],[0.42,0.79]];
-  let keyMarks = '';
-  keys.forEach(function(k,i){
-    const a = anchors[i];
-    const cx = AX + (a[0] + r.range(-0.045,0.045)) * AW;
-    const cy = AY + (a[1] + r.range(-0.04,0.04)) * AH;
-    keyMarks +=
-      '<circle cx="'+N(cx)+'" cy="'+N(cy)+'" r="9" fill="'+P.paper+'" fill-opacity=".86" stroke="'+P.a2+'" stroke-width="0.7"/>'+
-      '<text x="'+N(cx)+'" y="'+N(cy+4)+'" text-anchor="middle" font-family="Bodoni Moda, Georgia, serif" '+
-        'font-size="12" font-style="italic" fill="'+P.a2+'">'+LET[i]+'</text>';
-  });
   const keyLines = keys.map(function(k,i){
     const t = k.length > 34 ? k.slice(0,33) + '…' : k;
     return '<text x="26" y="'+(yKey0 + i*keyStep)+'" font-family="EB Garamond, Georgia, serif" font-size="11" fill="'+P.ink+'">'+
-      '<tspan font-style="italic" fill="'+P.a2+'">'+LET[i]+'</tspan>'+
-      '<tspan dx="6">'+esc(t)+'</tspan></text>';
+      esc(t)+'</text>';
   }).join('');
 
   /* A mutation is a press fault, not a screen glitch: the sheet took a second
@@ -1458,7 +1450,6 @@ function renderCard(card, strain){
      halo(AX + AW/2, AY + AH*0.34, GOLD) +
      '<g transform="translate('+AX+','+AY+')">'+ art +'</g>'+
      '<rect x="'+AX+'" y="'+AY+'" width="'+AW+'" height="'+AH+'" fill="url(#ht'+uid+')"/>'+
-     keyMarks +
    '</g>'+
    '<rect x="'+AX+'" y="'+AY+'" width="'+AW+'" height="'+AH+'" fill="none" stroke="'+P.ink+'" stroke-width="0.9" opacity=".55"/>'+
    defect +
