@@ -1429,6 +1429,13 @@ async function inlineArt(id){
 const CW = 320, CH = 549;
 const CARD_MM_W = 70, CARD_MM_H = 120;   // the physical card these units describe
 const EXPORT_DPI = 600;                  // what a card printer asks for
+/* 3mm past the trim on every edge, which is what a card printer asks for and
+   what stops a guillotine 1.6mm off true from leaving a pale sliver along an
+   edge. The trim box keeps its origin at 0,0 so every coordinate on the card
+   is unchanged; bleed is bought by letting the viewBox start negative. Screen
+   never sees it - a reader wants the card, not the sheet it was cut from. */
+const BLEED = 3 / 0.219;                 // 13.7 units
+const bleedBox = () => N(-BLEED) + ' ' + N(-BLEED) + ' ' + N(CW + BLEED*2) + ' ' + N(CH + BLEED*2);
 let UID = 0;
 
 function esc(s){ return String(s).replace(/&(?!#?\w+;)/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
@@ -1448,7 +1455,8 @@ function fitName(name){
   return best.lines;
 }
 
-function renderCard(card, strain){
+function renderCard(card, strain, opts){
+  const bleed = !!(opts && opts.bleed);
   const P = strain.medium;
   const uid = 'w' + (UID++);
   const r = RNG(strain.seed + '|' + card.id);
@@ -1520,7 +1528,11 @@ function renderCard(card, strain){
         'font-size="10" font-style="italic" fill="'+P.a2+'" opacity=".9">off register</text>';
   }
 
-  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+CW+' '+CH+'" role="img" aria-label="'+esc(plain(card.name))+'">'+
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+(bleed ? bleedBox() : '0 0 '+CW+' '+CH)+'" role="img" aria-label="'+esc(plain(card.name))+'">'+
+   /* The bleed is the sheet's own ground carried past the trim, so whatever
+      the blade leaves behind is still the card. No rounded corner here: the
+      corner is cut, not drawn. */
+   (bleed ? '<rect x="'+N(-BLEED)+'" y="'+N(-BLEED)+'" width="'+N(CW+BLEED*2)+'" height="'+N(CH+BLEED*2)+'" fill="'+P.bg2+'"/>' : '')+
    '<defs>'+
     '<clipPath id="cl'+uid+'"><rect x="'+AX+'" y="'+AY+'" width="'+AW+'" height="'+AH+'"/></clipPath>'+
     /* engraved tone: hatching, not a fill */
@@ -1555,7 +1567,8 @@ function renderCard(card, strain){
    '</svg>';
 }
 
-function renderBack(strain){
+function renderBack(strain, opts){
+  const bleed = !!(opts && opts.bleed);
   const P = strain.medium;
   const uid = 'b' + (UID++);
   const r = RNG(strain.seed + '|back');
@@ -1567,7 +1580,8 @@ function renderBack(strain){
   for(let y = 70; y < CH - 60; y += 9){
     laid += '<line x1="34" y1="'+y+'" x2="'+(CW-34)+'" y2="'+y+'" stroke="'+P.ink+'" stroke-width="0.7" opacity="'+N(r.range(.12,.20))+'"/>';
   }
-  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+CW+' '+CH+'" role="img" aria-label="Card back">'+
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+(bleed ? bleedBox() : '0 0 '+CW+' '+CH)+'" role="img" aria-label="Card back">'+
+   (bleed ? '<rect x="'+N(-BLEED)+'" y="'+N(-BLEED)+'" width="'+N(CW+BLEED*2)+'" height="'+N(CH+BLEED*2)+'" fill="'+P.bg2+'"/>' : '')+
    '<defs><clipPath id="bc'+uid+'"><rect width="'+CW+'" height="'+CH+'" rx="3"/></clipPath></defs>'+
    '<rect width="'+CW+'" height="'+CH+'" rx="3" fill="'+P.bg2+'"/>'+
    '<rect x="0.6" y="0.6" width="'+(CW-1.2)+'" height="'+(CH-1.2)+'" rx="3" fill="none" stroke="'+P.bg+'" stroke-width="1.2"/>'+
@@ -1580,11 +1594,7 @@ function renderBack(strain){
    '<line x1="34" y1="'+N(CH*0.638)+'" x2="'+(CW-34)+'" y2="'+N(CH*0.638)+'" stroke="'+P.ink+'" stroke-width="0.6" opacity=".4"/>'+
    '<text x="'+(CW/2)+'" y="'+N(CH*0.319)+'" text-anchor="middle" font-family="Bodoni Moda, Georgia, serif" font-size="17" font-weight="700" fill="'+P.ink+'" letter-spacing="5">WETWARE</text>'+
    '<text x="'+(CW/2)+'" y="'+N(CH*0.704)+'" text-anchor="middle" font-family="Bodoni Moda, Georgia, serif" font-size="17" font-weight="700" fill="'+P.ink+'" letter-spacing="5">ARCANA</text>'+
-   /* The verso is where the press bookkeeping lives now that the face carries
-      none. The run comes first because it is the thing that decides how every
-      card in the deck looks, and until now it was named nowhere on either side. */
-   '<text x="'+(CW/2)+'" y="'+N(CH*0.869)+'" text-anchor="middle" font-family="EB Garamond, Georgia, serif" font-size="11" font-style="italic" fill="'+P.ink+'" opacity=".7">'+
-      esc(plain(strain.medium.name))+' &#183; '+esc(strain.passage)+' &#183; '+esc(plain(strain.name))+'</text>'+
+
    '</svg>';
 }
 
@@ -1949,12 +1959,12 @@ function cardFilename(c, ext){
 }
 async function exportSVG(){
   await inlineArt(state.modalCard.id);
-  const svg = renderCard(state.modalCard, state.strain);
+  const svg = renderCard(state.modalCard, state.strain, {bleed:true});
   downloadBlob(new Blob([svg], {type:'image/svg+xml'}), cardFilename(state.modalCard,'svg'));
 }
 async function exportPNG(){
   await inlineArt(state.modalCard.id);
-  const svg = renderCard(state.modalCard, state.strain);
+  const svg = renderCard(state.modalCard, state.strain, {bleed:true});
   const img = new Image();
   const blob = new Blob([svg], {type:'image/svg+xml;charset=utf-8'});
   const url = URL.createObjectURL(blob);
@@ -1963,10 +1973,11 @@ async function exportPNG(){
        printer wants and barely over the 300 floor. Scale is derived from the
        card's real width in millimetres instead of guessed. */
     const scale = (CARD_MM_W / 25.4 * EXPORT_DPI) / CW, cv = document.createElement('canvas');
-    cv.width = Math.round(CW*scale); cv.height = Math.round(CH*scale);
+    const bw = CW + BLEED*2, bh = CH + BLEED*2;
+    cv.width = Math.round(bw*scale); cv.height = Math.round(bh*scale);
     const ctx = cv.getContext('2d');
     ctx.scale(scale,scale);
-    ctx.drawImage(img,0,0,CW,CH);
+    ctx.drawImage(img,0,0,bw,bh);
     URL.revokeObjectURL(url);
     cv.toBlob(b => downloadBlob(b, cardFilename(state.modalCard,'png')));
   };
