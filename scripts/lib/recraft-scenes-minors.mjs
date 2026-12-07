@@ -65,9 +65,9 @@ export const SUIT_ARRANGEMENT = {
 /* The four court tiers: posture, ground and nimbus grade all agree. */
 export const COURT_TIER = {
   Aliquot: { halo:'square',   posture:'Standing alone in an open landscape, holding the suit prop up in both hands and looking at it. Young, light, entirely absorbed. A measured portion drawn off something larger, not yet committed to any use.' },
-  Kit:     { halo:'square',   posture:'Moving across the frame in profile, carrying the suit prop and a case of instruments open at the hip. The only court tier in motion: packed, carried out and applied in the field.' },
+  Kinesis: { halo:'square',   posture:'Moving across the frame in profile, carrying the suit prop forward. The only court tier in motion, and the motion is a response to something off the card: this rank does not choose its direction so much as it is set going.' },
   Quorum:  { halo:'outlined', posture:'Seated frontal on a throne grown from the suit material, holding the suit prop. The figure is not alone: identical smaller figures stand in ranks behind and beside the throne, all facing forward, so the card reads as a population that has reached the threshold where it acts as one body.' },
-  Kinesis: { halo:'outlined', posture:'Seated frontal, still, filling the width of the frame on a throne grown from the suit material, the most upright figure in the suit. Everything around the figure is in motion - the suit prop multiplied and streaming past on both sides - while the figure itself does not move. The still centre that sets the rest going.' }
+  Ferment: { halo:'outlined', posture:'Seated frontal and filling the width of the frame on a throne grown from the suit material, the most upright figure in the suit. The vessel beneath and around the throne is visibly working - rising, clouding, throwing off bubbles in flat drawn rows - a long reaction already well under way and in no hurry. Mastery as something slow that cannot be rushed.' }
 };
 
 /* Six cards carry no figure at all, matching the count RWS arrived at.

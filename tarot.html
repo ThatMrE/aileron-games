@@ -621,7 +621,7 @@ const SUITS = [
  {id:'colonies', code:'C', name:'Colonies', trad:'Coins',     element:'Earth', glyph:'colony',
   blurb:'Body, labour, property. What accumulates, is counted, and is harvested.'}
 ];
-const RANKS = ['Ace','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Aliquot','Kit','Quorum','Kinesis'];
+const RANKS = ['Ace','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Aliquot','Kinesis','Quorum','Ferment'];
 const TRAD_RANKS = ['Ace','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Page','Knight','Queen','King'];
 
 /* ---------- MINOR ARCANA meanings: [upright, reversed] per rank ---------- */
@@ -1307,7 +1307,7 @@ const PIPS = {
  9:[[.3,.14],[.7,.14],[.3,.36],[.7,.36],[.5,.5],[.3,.64],[.7,.64],[.3,.86],[.7,.86]],
  10:[[.3,.12],[.7,.12],[.5,.26],[.3,.4],[.7,.4],[.3,.6],[.7,.6],[.5,.74],[.3,.88],[.7,.88]]
 };
-const COURT_LABEL = ['ALIQUOT','KIT','QUORUM','KINESIS'];
+const COURT_LABEL = ['ALIQUOT','KINESIS','QUORUM','FERMENT'];
 
 function suitArt(card,r,P){
   const g = GLYPHS[card.suit.glyph];
@@ -1952,7 +1952,7 @@ function renderCodex(){
       '<p class="sec-note" style="font-size:.85rem">' + s.blurb + '</p></div>').join('') +
     '</div>' +
     '<h3 style="font-family:Bodoni Moda,Georgia,serif;font-size:1rem;margin:2rem 0 .6rem">The ranks</h3>' +
-    '<p class="sec-note">Ace through Ten as usual. The court is <b>Aliquot</b> (page &mdash; a measured portion drawn off the whole, not yet committed to anything), <b>Kit</b> (knight &mdash; packed, carried out and applied in the field), <b>Quorum</b> (queen &mdash; the population that has reached the threshold where it acts as one body) and <b>Kinesis</b> (king &mdash; the still centre that sets everything else moving).</p>' +
+    '<p class="sec-note">Ace through Ten as usual. The court is <b>Aliquot</b> (page &mdash; a measured portion drawn off the whole, not yet committed to anything), <b>Kinesis</b> (knight &mdash; movement set off by a stimulus, the only rank that travels), <b>Quorum</b> (queen &mdash; the population that has reached the threshold where it acts as one body) and <b>Ferment</b> (king &mdash; the long sustained reaction that turns one substance into another, and will not be hurried).</p>' +
     '<h3 style="font-family:Bodoni Moda,Georgia,serif;font-size:1rem;margin:2rem 0 .6rem">What the seed controls</h3>' +
     '<ul class="sec-note" style="list-style:disc;padding-left:1.2rem;display:flex;flex-direction:column;gap:.4rem">' +
       '<li><b>Culture medium</b> &mdash; the eight palettes the deck can be printed in (or pick one by hand).</li>' +
