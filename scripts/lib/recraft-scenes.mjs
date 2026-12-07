@@ -34,9 +34,12 @@ export const STYLE = [
   'Flat vector illustration for a tarot card interior. Portrait, aspect ratio 4:5 (1:1.25) —',
   'taller than square but not by much. This is the shape of the window the art sits in, not',
   'of the finished card, which is longer and carries its name below the window.',
-  'Full bleed, and the composition fills that shape: the whole scene sits inside the frame with',
-  'nothing essential touching the extreme top or bottom edge.',
-  'No border, no title plate, no caption, no lettering and no numerals anywhere in the image.',
+  'The composition fills the whole image. Keep nothing essential so close to the top or bottom edge',
+  'that trimming would lose it, but the picture itself still runs right out to all four edges.',
+  'The illustration bleeds off all four edges. There is NO border, NO frame, NO panel, NO outline',
+  'around the picture, NO inner rule, NO corner ornaments and NO rounded corners: the scene is cut off',
+  'by the edge of the image rather than contained inside anything. Do not draw a tarot card; draw only',
+  'the picture that would go on one. No title plate, no caption, no lettering and no numerals anywhere.',
   // space
   'Byzantine icon logic drawn as modern vector: flat hierarchical space, no perspective, no vanishing point.',
   'Scale is spiritual rather than optical — an important figure is drawn larger, and any carrier is drawn',
@@ -125,16 +128,16 @@ export const ASCENT = {
 /** Accent pigment per major, from the gold-ground painting palette. */
 export const MAJOR_ACCENT = {
   M0:'azurite blue, slightly green-leaning and granular',  M1:'cinnabar vermilion',
-  M2:'azurite blue, slightly green-leaning and granular',  M3:'malachite green',
+  M2:'azurite blue, slightly green-leaning and granular',  M3:'malachite green, the colour of patinated copper at about #3E7A5E: a green with a definite blue cast that is still unmistakably GREEN, never cyan, turquoise or teal on one side and never yellow-green, lime, chartreuse or olive on the other',
   M4:'bole red',                                           M5:'cinnabar vermilion',
-  M6:'malachite green',                                    M7:'azurite blue',
+  M6:'malachite green, the colour of patinated copper at about #3E7A5E: a green with a definite blue cast that is still unmistakably GREEN, never cyan, turquoise or teal on one side and never yellow-green, lime, chartreuse or olive on the other',                                    M7:'azurite blue',
   M8:'cinnabar vermilion',                                 M9:'azurite blue',
   M10:'orpiment yellow',                                   M11:'bole red',
   M12:'azurite blue',                                      M13:'orpiment yellow',
-  M14:'malachite green',                                   M15:'cinnabar vermilion',
+  M14:'malachite green, the colour of patinated copper at about #3E7A5E: a green with a definite blue cast that is still unmistakably GREEN, never cyan, turquoise or teal on one side and never yellow-green, lime, chartreuse or olive on the other',                                   M15:'cinnabar vermilion',
   M16:'cinnabar vermilion',                                M17:'azurite blue',
   M18:'green earth, sickly and desaturated',               M19:'orpiment yellow',
-  M20:'orpiment yellow',                                   M21:'malachite green'
+  M20:'orpiment yellow',                                   M21:'malachite green, the colour of patinated copper at about #3E7A5E: a green with a definite blue cast that is still unmistakably GREEN, never cyan, turquoise or teal on one side and never yellow-green, lime, chartreuse or olive on the other'
 };
 
 /** Nimbus grade and ascent device per major. */
@@ -327,7 +330,7 @@ export const PIGMENT = {
   'cinnabar vermilion':                              { band: [345,  40] },
   'bole red':                                        { band: [340,  35] },
   'orpiment yellow':                                 { band: [ 30,  70] },
-  'malachite green':                                 { band: [110, 170] },
+  'malachite green, the colour of patinated copper at about #3E7A5E: a green with a definite blue cast that is still unmistakably GREEN, never cyan, turquoise or teal on one side and never yellow-green, lime, chartreuse or olive on the other':                                 { band: [110, 170] },
   'azurite blue':                                    { band: [185, 240] },
   'azurite blue, slightly green-leaning and granular':{ band: [175, 235] },
   'green earth, sickly and desaturated':             { band: [ 50, 115] },

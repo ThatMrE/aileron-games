@@ -71,7 +71,7 @@ export const COURT_TIER = {
 };
 
 /* Six cards carry no figure at all, matching the count RWS arrived at.
-   On the Aces the Hand of God springs from the border itself rather than
+   On the Aces the Hand of God enters from the edge of the picture rather than
    from a cloud, because in a non-narrative context that is where it comes
    from, and because a permeable frame is exactly the Ace's meaning. */
 export const FIGURELESS = new Set(['P0', 'F0', 'T0', 'C0', 'P7', 'T2']);
@@ -80,7 +80,7 @@ export const SCENE_MINORS = {
 
 /* ---------------- Plasmids · Wands · Fire ---------------- */
 
-P0:  `No figure. The Hand of God springs from the border itself at the left, open and ungloved, grasping one plasmid rod upright so the rod fills the vertical centre. Small new loops bud along the shaft. A far hillside with a sealed culture keep sits on the low horizon.`,
+P0:  `No figure. The Hand of God enters from the left edge of the picture, open and ungloved, grasping one plasmid rod upright so the rod fills the vertical centre. Small new loops bud along the shaft. A far hillside with a sealed culture keep sits on the low horizon.`,
 P1:  `Two plasmid rods cross into a lattice, one clamped to a parapet and one in hand. A figure stands behind the parapet and SURVEYS, looking out over a fermentation park that recedes as flat horizontal bands. A globe-shaped culture vessel rests on the parapet. Low hard horizon in the lower third, plain sky above.`,
 P2:  `Three plasmid rods: two cross into a lattice and the third stands fully rendered upright through the centre, breaking the symmetry. A figure in profile at the right GUARDS the ground before a wide estuary of culture tanks. A perfusion channel wall runs along the bottom. Shallow playing area, plain sky.`,
 P3:  `Four plasmid rods cross into a closed symmetrical lattice forming an arch across the upper half, hung with a swag of small flat flowers. Two small figures beneath OFFER bouquets upward. A membrane wall and a grown gate behind. Low horizon, plain sky.`,
@@ -97,7 +97,7 @@ P13: `A figure sits frontal and square on a high throne, filling the width of th
 
 /* ---------------- Flasks · Cups · Water ---------------- */
 
-F0:  `No figure. The Hand of God springs from the border itself at the left, open, bearing one flask that dominates the frame. From its mouth five streams pour down as flat ribbons into a still pool below where lilies float. A dove descends into the mouth bearing a disc. Low horizon, plain sky.`,
+F0:  `No figure. The Hand of God enters from the left edge of the picture, open, bearing one flask that dominates the frame. From its mouth five streams pour down as flat ribbons into a still pool below where lilies float. A dove descends into the mouth bearing a disc. Low horizon, plain sky.`,
 F1:  `Two flasks tiled in a symmetrical grid, the ground motif filling the gap between them. Two figures face one another in profile and OFFER, each holding one flask forward so the two almost touch at the card's midpoint. A caduceus rises between them. Shallow playing area, plain sky.`,
 F2:  `Three flasks: two tiled symmetrically and the third fully rendered upright through the centre. Three figures in a close ring OFFER them upward so the three meet at the top. Fruit and vine along the lower edge, a low agar wall behind, set and scored like a poured plate. Low horizon.`,
 F3:  `Four flasks tiled in a symmetrical grid. A single seated figure MOURNS, arms folded, knees drawn up, looking down and away from three standing at the feet while a fourth is held out at eye level, unregarded. A tree and a membrane wall behind, its pores visible. Low horizon, plain sky.`,
@@ -114,7 +114,7 @@ F13: `A figure sits frontal and square on a throne that floats on a flat sea, fi
 
 /* ---------------- Pipettes · Swords · Air ---------------- */
 
-T0:  `No figure. The Hand of God springs from the border itself at the top, grasping one pipette upright, point to the sky, filling the vertical centre. A crown rings the point, hung with a palm and an olive branch. A flat range of jagged peaks below. Plain sky.`,
+T0:  `No figure. The Hand of God enters from the top edge of the picture, grasping one pipette upright, point to the sky, filling the vertical centre. A crown rings the point, hung with a palm and an olive branch. A flat range of jagged peaks below. Plain sky.`,
 T1:  `Two pipettes whose shafts cross into a mandorla shape above the head. A blindfolded figure seated on a low block BLOCKS, arms crossed hard across the chest, one pipette in each hand. A flat medium sea with scattered colony islands behind and a crescent moon. Low horizon.`,
 T2:  `No figure. Three pipettes: two crossing into a mandorla and the third fully rendered upright through the centre, all three piercing a single large stylised heart that fills the frame. Flat bands of rain behind. The one numbered Pipette with nobody in it.`,
 T3:  `Four pipettes whose shafts cross into a mandorla above. A single recumbent figure MOURNS, lying full length on a flat tomb along the bottom edge, hands folded. A panel of stained membrane and a wall of stacked vertebrae behind. Shallow playing area.`,
@@ -131,7 +131,7 @@ T13: `A figure sits frontal and absolutely square on a throne carved with butter
 
 /* ---------------- Colonies · Coins · Earth ---------------- */
 
-C0:  `No figure. The Hand of God springs from the border itself at the left, open palm upward, bearing a single colony — a lobed disc of growth with concentric rings and a dense centre, five satellite colonies set around it — that fills a quarter of the frame. A walled garden with an arch of lilies and a path leading out below. Low horizon.`,
+C0:  `No figure. The Hand of God enters from the left edge of the picture, open palm upward, bearing a single colony — a lobed disc of growth with concentric rings and a dense centre, five satellite colonies set around it — that fills a quarter of the frame. A walled garden with an arch of lilies and a path leading out below. Low horizon.`,
 C1:  `Two colonies tiled in a symmetrical grid, bound by a flat lemniscate ribbon looping across the body of a single figure who COUNTS them, one in each hand at different heights. A flat medium sea with two culture barges behind, riding high and low. Low horizon.`,
 C2:  `Three colonies: two tiled symmetrically and the third fully rendered upright through the centre, set into a flat stone arch filling the upper two-thirds. Below, a figure in a workshop apron BUILDS with two others who hold a plan. A wet bench and a grown doorway behind.`,
 C3:  `Four colonies tiled in a symmetrical grid, forming a vertical column through a single crowned figure who GUARDS, clutching one hard against the chest, standing on two, a fourth balanced above the crown. A flat stand of bioreactor columns on the horizon. Shallow playing area.`,
