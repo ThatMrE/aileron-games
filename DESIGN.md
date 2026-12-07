@@ -299,6 +299,21 @@ emitted light. The deck had more than one hand because it had more than one
 script. If a new pack is wanted, it formats the contract; it does not restate
 it.
 
+**The Seam Is Not A Violation Rule.** A palette violation is a *region* of the
+wrong colour, not a pixel of it. Where a flat ochre ground meets a flat green
+accent the rasteriser must put something between them, and halfway from 40deg
+to 140deg is 90deg: chartreuse, which both pigments forbid. Measured per pixel,
+every malachite card in the deck failed and the art was not the reason. So
+`check-art-style.mjs` counts only pixels sitting inside a region of their own
+hue, six of eight neighbours included. That splits the cases apart: the
+original M16, whose teal water is a real field, scores 4.4%, while the cards
+whose only fault was the seam drop to between 0.0% and 0.5%. Per pixel all five
+read 5-8% and look identical. A 5x5 median was tried first and is worthless
+here, because the median of ochre and green neighbours MANUFACTURES chartreuse
+- M6's tail rose from 3.9% to 5.2% under the filter meant to remove it. Both
+controls live in `test/fixtures` and `--self-test` measures them, so the
+tolerance cannot be loosened without the known-bad plate passing.
+
 **The Closed Palette Rule.** A card may use its ground and exactly one accent
 pigment, and the prompt names every forbidden hue family out loud — a generator
 honours "no teal, no cyan" far more reliably than it honours "only". The clause

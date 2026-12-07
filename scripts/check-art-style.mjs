@@ -35,19 +35,55 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const ART = join(ROOT, 'assets', 'tarot');
 const MANIFEST = join(ART, 'art-manifest.json');
 
-/** Share of chroma-bearing pixels per 15deg hue bin. */
-function hueBins(file) {
+/* ---- what counts as a violation ----
+ *
+ * Measured per pixel, every malachite card in the deck failed, and the art was
+ * not the reason. Where a flat ochre ground meets a flat green accent the
+ * rasteriser has to put something in between, and halfway from 40deg to 140deg
+ * is 90deg: chartreuse, which both pigments forbid. The seam is one or two
+ * pixels wide, invisible at any size, and unavoidable in any image with two
+ * adjacent flat colours.
+ *
+ * Two checks separate a seam from a field. 63-87% of the offending pixels on
+ * those cards had almost no neighbours of their own hue, which a painted area
+ * always has. And measuring only pixels sitting INSIDE a region of their own
+ * kind splits the cases apart cleanly: the original M16, whose teal water is a
+ * real field, scores 4.4%, while M6, M14, M3 and C0 drop to between 0.0% and
+ * 0.5%. Per pixel all five read 5-8% and look alike.
+ *
+ * A 5x5 median was the first thing tried and it is worthless here: taking the
+ * median of ochre and green neighbours MANUFACTURES chartreuse, so M6's tail
+ * rose from 3.9% to 5.2% under the filter that was supposed to remove it. The
+ * test was generating its own evidence.
+ *
+ * test/fixtures holds both controls, and --self-test measures them, so this
+ * threshold cannot be loosened later without the known-bad plate passing.
+ */
+const HUE_W = 320, HUE_H = 400;
+
+/** Hue per pixel, or -1 where there is no hue worth judging. */
+function hueMap(file) {
   const raw = execFileSync('convert',
-    [file, '-resize', '256x320!', '-depth', '8', 'RGB:-'], { maxBuffer: 1 << 28 });
+    [file, '-resize', `${HUE_W}x${HUE_H}!`, '-depth', '8', 'RGB:-'], { maxBuffer: 1 << 28 });
+  const h = new Float32Array(HUE_W * HUE_H).fill(-1);
+  for (let p = 0; p < HUE_W * HUE_H; p++) {
+    const r = raw[p*3] / 255, g = raw[p*3+1] / 255, b = raw[p*3+2] / 255;
+    const mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn;
+    if (!mx || d / mx < 0.18 || mx < 0.12) continue;   // neutral: no hue to judge
+    h[p] = (mx === r ? ((g - b) / d + 6) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4) * 60;
+  }
+  return h;
+}
+
+const NEIGHBOURS = [[-1,0],[1,0],[0,-1],[0,1],[-1,-1],[1,1],[-1,1],[1,-1]];
+
+/** Share of chroma-bearing pixels per 15deg hue bin. */
+function binsFrom(h) {
   const bins = new Array(24).fill(0);
   let n = 0;
-  for (let i = 0; i < raw.length; i += 3) {
-    const r = raw[i] / 255, g = raw[i + 1] / 255, b = raw[i + 2] / 255;
-    const mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn;
-    const sat = mx ? d / mx : 0;
-    if (sat < 0.18 || mx < 0.12) continue;          // neutral: no hue to judge
-    let h = mx === r ? ((g - b) / d + 6) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
-    bins[Math.floor((h * 60) / 15) % 24]++; n++;
+  for (let p = 0; p < h.length; p++) {
+    if (h[p] < 0) continue;
+    bins[Math.floor(h[p] / 15) % 24]++; n++;
   }
   return n ? bins.map(x => x / n) : bins;
 }
@@ -104,12 +140,36 @@ const binOutside = (i, bands) =>
 
 export function checkCard(rec, file) {
   const bands = bandsFor(rec);
-  const bins = hueBins(file);
-  const off = bins.map((v, i) => ({ i, v, out: binOutside(i, bands) })).filter(x => x.out && x.v > 0);
-  return { bins, bands, offShare: off.reduce((s, x) => s + x.v, 0), off };
+  const h = hueMap(file);
+  const bins = binsFrom(h);
+
+  /* A pixel is off-palette when no allowed band covers its hue. It counts as a
+     violation only when it sits inside a region of its own kind - six of its
+     eight neighbours off-palette too - which is what tells a painted area from
+     the seam between two allowed colours. */
+  const isOff = p => h[p] >= 0 && !bands.some(b => inBand(h[p], b));
+  let chroma = 0, loose = 0, coherent = 0;
+  const offBins = new Array(24).fill(0);
+  for (let y = 1; y < HUE_H - 1; y++) for (let x = 1; x < HUE_W - 1; x++) {
+    const p = y * HUE_W + x;
+    if (h[p] < 0) continue;
+    chroma++;
+    if (!isOff(p)) continue;
+    loose++;
+    let same = 0;
+    for (const [dx, dy] of NEIGHBOURS) if (isOff(p + dy * HUE_W + dx)) same++;
+    if (same >= 6) { coherent++; offBins[Math.floor(h[p] / 15) % 24]++; }
+  }
+  const off = offBins.map((c, i) => ({ i, v: chroma ? c / chroma : 0 }))
+    .filter(x => x.v > 0);
+  return { bins, bands, off,
+           offShare: chroma ? coherent / chroma : 0,
+           looseShare: chroma ? loose / chroma : 0 };
 }
 
-const TOLERANCE = 0.02;   // 2% of chroma may stray; past that it reads as another deck
+/* 2% of the chroma may stray in coherent regions. The original M16, whose teal
+   water is the deck's one real palette failure, measures 4.4% against this. */
+const TOLERANCE = 0.02;
 
 const args = process.argv.slice(2);
 const verbose = args.includes('--verbose');
@@ -117,6 +177,41 @@ const verbose = args.includes('--verbose');
 const fileIdx = args.indexOf('--file');
 const want = args.filter((a, i) =>
   !a.startsWith('--') && !(fileIdx !== -1 && i === fileIdx + 1));
+
+/* --self-test measures the two fixtures in test/fixtures. The known-bad plate
+   must fail and the known-good must pass, so the tolerance cannot be loosened
+   later without this saying so. */
+if (args.includes('--self-test')) {
+  const GOLD = [340, 65], VERM = [345, 40];
+  const fake = (id, bands) => ({ id, bands });
+  let bad = 0;
+  for (const [file, label, expect] of [
+    ['test/fixtures/off-palette-m16.webp', 'known-bad  (M16 teal water)', 'fail'],
+    ['test/fixtures/in-palette-m1.webp',   'known-good (M1 style key)  ', 'pass']
+  ]) {
+    const h = hueMap(join(ROOT, file));
+    const isOff = p => h[p] >= 0 && ![GOLD, VERM].some(b => inBand(h[p], b));
+    let chroma = 0, coherent = 0;
+    for (let y = 1; y < HUE_H - 1; y++) for (let x = 1; x < HUE_W - 1; x++) {
+      const p = y * HUE_W + x;
+      if (h[p] < 0) continue;
+      chroma++;
+      if (!isOff(p)) continue;
+      let same = 0;
+      for (const [dx, dy] of NEIGHBOURS) if (isOff(p + dy * HUE_W + dx)) same++;
+      if (same >= 6) coherent++;
+    }
+    const share = coherent / chroma;
+    const got = share > TOLERANCE ? 'fail' : 'pass';
+    const ok = got === expect;
+    if (!ok) bad++;
+    console.log(`${ok ? 'ok  ' : 'BAD '} ${label}  ${(share * 100).toFixed(1).padStart(5)}% ` +
+      `coherent  expected to ${expect}, did ${got}`);
+  }
+  console.log(bad ? '\nthe measure no longer separates the controls' :
+    `\nboth controls behave, with tolerance at ${TOLERANCE * 100}%`);
+  process.exit(bad ? 1 : 0);
+}
 
 const { records } = buildRecords();
 const man = existsSync(MANIFEST) ? JSON.parse(readFileSync(MANIFEST, 'utf8')) : { cards: {} };
@@ -141,7 +236,7 @@ if (!todo.length) {
 let failed = 0;
 for (const r of todo) {
   const file = fileOf(r);
-  const { offShare, off, bands } = checkCard(r, file);
+  const { offShare, looseShare, off, bands } = checkCard(r, file);
   const border = borderScore(file);
   const flat = flatness(file);
   const framed = border.score > BORDER_MAX;
@@ -149,7 +244,8 @@ for (const r of todo) {
   if (bad) failed++;
   const band = bands.map(([a, b]) => `${a}-${b}`).join(' u ');
   console.log(`${bad ? 'FAIL' : 'ok  '} ${r.id.padEnd(4)} ${r.name.padEnd(22)} ` +
-    `off-palette ${(offShare * 100).toFixed(1).padStart(5)}%   ` +
+    `off-palette ${(offShare * 100).toFixed(1).padStart(5)}% ` +
+    `(${(looseShare * 100).toFixed(1)}% incl. seams)  ` +
     `frame ${border.score.toFixed(2)}  ornament ${(flat / STYLE_KEY_FLATNESS).toFixed(2)}x  ` +
     `accent ${accentFor(r).slice(0, 22).padEnd(24)} ${groundKey(r)} ${band}`);
   if (framed)
@@ -160,7 +256,8 @@ for (const r of todo) {
                 `flat area. Reads as line art rather than a worked icon surface. Advisory.`);
   if (bad || verbose) {
     for (const x of off.filter(x => x.v >= 0.004).sort((a, b) => b.v - a.v))
-      console.log(`        ${String(x.i * 15).padStart(3)}deg ${NAME[x.i].padEnd(11)} ${(x.v * 100).toFixed(1)}%`);
+      console.log(`        ${String(x.i * 15).padStart(3)}-${String(x.i * 15 + 15).padEnd(3)}deg ` +
+        `${NAME[x.i].padEnd(11)} ${(x.v * 100).toFixed(1)}%`);
     if (bad) console.log(`        this card forbids: ${forbiddenFor(r).join(', ')}`);
   }
 }
