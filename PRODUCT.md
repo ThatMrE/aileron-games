@@ -70,9 +70,9 @@ in `docs/tarot-design.md`):
   already depends on `tarot-sw.js` and `assets/tarot/`.
 
 **Terminology** (deck-specific, must be preserved): arcana, strain, print run,
-passage, lot, medium, mutation. Suits are Plasmids (Wands), Flasks (Cups),
-Pipettes (Swords), Colonies (Coins). Court ranks are Spore, Vector, Matrix,
-Architect.
+passage, lot, mutation. Suits are Plasmids (Wands), Flasks (Cups),
+Pipettes (Swords), Colonies (Coins). Court ranks are Aliquot, Kinesis,
+Quorum, Ferment.
 
 ## Brand Commitments
 

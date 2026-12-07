@@ -251,6 +251,12 @@ resolving during the swap. `--cyan` is now struck gold, `--pink` is vermilion,
 honestly-named properties rather than extend this set, and must never infer a
 colour from one of these names.
 
+**The Card Is 7:12 Rule.** The sheet is 320 × 549, which is a 70 × 120mm card
+at 0.219mm per unit. It was 320 × 520 for a long time — 1:1.625, and 6.3mm too
+short — so every proportion judgement made on screen was made in a shape the
+printed deck could not be. One term, *print run*, names the ink/paper pair
+everywhere: in the control, in the strain line, in the code and here.
+
 **The Seeded Print Run Rule.** The seed changes the *print run*, never the
 meaning. Each of the eight media (`wildtype`, `hemorrhage`, `chloroplast`,
 `cryogen`, `sepsis`, `anaerobe`, `halophile`, `agar`) supplies seven slots —
@@ -344,7 +350,7 @@ default. Above 900px a spread marked `.laid` switches to its real geometry —
 breakpoint it falls back to the flowing grid, because a horseshoe at phone width
 is only a mess. The Codex gallery is `repeat(auto-fill, minmax(132px, 1fr))`.
 
-Every card box holds `aspect-ratio: 320/520`, the card's real proportion,
+Every card box holds `aspect-ratio: 320/549`, the card's real proportion,
 everywhere it appears.
 
 Spacing runs on a small rem rhythm — 0.4 / 0.55 / 0.9 / 1.1 / 1.4 / 1.6 /
@@ -485,7 +491,7 @@ form.
 
 ### The Card Plate (signature)
 
-A 320 × 520 SVG — the card's real proportion — assembled in a fixed order, every
+A 320 × 549 SVG — 7:12, the proportion of a 70 × 120mm card — assembled in a fixed order, every
 element a printable mark:
 
 1. **The sheet.** `bg2` fill with a 3px radius, edged with a 1.2-unit `bg` stroke.
@@ -567,7 +573,7 @@ bloom and scan are set to `display: none`, and the deal degrades to a 0.3s fade.
   would cast one.
 - **Do** build the halo as a band that is zero-opacity at its centre and its
   edge, so it reads as struck into the plate.
-- **Do** give every card box `aspect-ratio: 320/520`, the card's real proportion.
+- **Do** give every card box `aspect-ratio: 320/549`, the card's real proportion.
 - **Do** theme the browser's own surfaces — selection, caret, accent, scrollbar,
   focus ring, underline offset, tabular numerals — in ink.
 - **Do** let a seed change palette, mutation and defect only. The archetypes and

@@ -100,7 +100,7 @@
   .hero-grid{display:flex;flex-direction:column;align-items:center;
     gap:clamp(1.4rem,3vw,2.2rem);max-width:66ch;margin:0 auto}
   .hero-plate{margin:0;display:flex;flex-direction:column;align-items:center;gap:.8rem;order:-1}
-  .hero-plate #heroPlate{width:min(72vh,330px);aspect-ratio:320/520}
+  .hero-plate #heroPlate{width:min(72vh,330px);aspect-ratio:320/549}
   .hero-plate svg{width:100%;height:100%;display:block;
     box-shadow:0 10px 26px rgba(74,55,38,.26),0 2px 5px rgba(74,55,38,.16)}
   .hero-plate figcaption{font-size:.82rem;font-style:italic;color:var(--muted);text-align:center}
@@ -184,7 +184,7 @@
   .slot .cap{font-family:'EB Garamond',Georgia,serif;font-size:.6rem;color:var(--muted);text-align:center;line-height:1.5}
   .slot .cap em{color:var(--pink);font-style:normal}
 
-  .cardbox{width:100%;max-width:190px;aspect-ratio:320/520;perspective:1200px;cursor:pointer;background:none;border:0;padding:0;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+  .cardbox{width:100%;max-width:190px;aspect-ratio:320/549;perspective:1200px;cursor:pointer;background:none;border:0;padding:0;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
   .flipper{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.2,.8,.25,1)}
   .cardbox.revealed .flipper{transform:rotateY(180deg)}
   .face{position:absolute;inset:0;backface-visibility:hidden;border-radius:3px;overflow:hidden;box-shadow:0 14px 34px rgba(74,55,38,.30)}
@@ -255,7 +255,7 @@
   .filters{display:flex;gap:.4rem;flex-wrap:wrap;margin:1rem 0 1.4rem}
   .gallery{display:grid;gap:1.1rem;grid-template-columns:repeat(auto-fill,minmax(132px,1fr))}
   .gcard{background:none;border:0;padding:0;cursor:pointer;display:flex;flex-direction:column;gap:.4rem;align-items:center}
-  .gcard .shell{width:100%;aspect-ratio:320/520;border-radius:3px;overflow:hidden;box-shadow:0 10px 24px rgba(74,55,38,.26);transition:transform .2s,box-shadow .2s}
+  .gcard .shell{width:100%;aspect-ratio:320/549;border-radius:3px;overflow:hidden;box-shadow:0 10px 24px rgba(74,55,38,.26);transition:transform .2s,box-shadow .2s}
   .gcard:hover .shell{transform:translateY(-5px);box-shadow:0 18px 34px rgba(74,55,38,.38)}
   .gcard svg{display:block;width:100%;height:100%}
   .gcard .lbl .offreg{color:var(--oxblood);font-style:italic;letter-spacing:0}
@@ -366,7 +366,7 @@
   }
 
   @media print{
-    nav,.console,.tabs,.filters,.btnrow,footer,header.hero .lede,.disclaim{display:none!important}
+    nav,.console,.strainline,.tabs,.filters,.btnrow,footer,header.hero .lede,.disclaim{display:none!important}
     body{background:#fff}
     .gallery{grid-template-columns:repeat(4,1fr)}
     .panel[hidden]{display:none}
@@ -430,7 +430,7 @@
         <input id="seed" type="text" spellcheck="false" autocomplete="off" placeholder="type anything&hellip;">
       </div>
       <div class="field">
-        <label for="palette">Culture medium</label>
+        <label for="palette">Print run</label>
         <select id="palette"></select>
       </div>
       <div class="btnrow">
@@ -1420,7 +1420,15 @@ async function inlineArt(id){
 /* ============================================================
    CARD RENDERER
    ============================================================ */
-const CW = 320, CH = 520;
+/* 7:12 is the proportion of a real tarot card: 70 x 120mm. The card was
+   320 x 520 for a long time, which is 1:1.625 and 6.3mm too short - every
+   proportion judgement made on screen was being made in a shape the printed
+   deck could not be. At 320 across, 7:12 wants 548.57, so 549 it is: 70.0 x
+   120.1mm, which is 0.05mm out and nowhere near the 1.6mm a guillotine
+   moves anyway. */
+const CW = 320, CH = 549;
+const CARD_MM_W = 70, CARD_MM_H = 120;   // the physical card these units describe
+const EXPORT_DPI = 600;                  // what a card printer asks for
 let UID = 0;
 
 function esc(s){ return String(s).replace(/&(?!#?\w+;)/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
@@ -1461,12 +1469,12 @@ function renderCard(card, strain){
   const two = nameLines.length > 1;
   const nameSize = two ? 18 : 22;
 
-  /* With the lot line and the strain name gone, the plate takes the space
-     they were using. The window is 276x345 - exactly 4:5 - and runs from 56
-     down to 401, leaving the rule at 409 and the two remaining lines of type
-     centred between it and the bottom of the plate mark at 505.5. */
-  const yTitle = two ? 440 : 450;
-  const yKey0  = two ? 489 : 477;
+  /* The window is 276x345 - exactly 4:5 - and runs from 56 down to 401,
+     leaving the rule at 409. The sheet is 549 tall now rather than 520, so
+     the two lines of type are re-centred between that rule and the foot of
+     the plate mark at 534.5 instead of sitting where a shorter card put them. */
+  const yTitle = two ? 455 : 465;
+  const yKey0  = two ? 504 : 492;
 
   const topLeft = card.arcana === 'major' ? card.rn : roman(card.idx + 1);
   const topRight = card.arcana === 'major' ? 'ARCANUM' : plain(card.suit.name).toUpperCase();
@@ -1567,13 +1575,16 @@ function renderBack(strain){
    '<rect x="12" y="12" width="'+(CW-24)+'" height="'+(CH-24)+'" fill="none" stroke="'+P.ink+'" stroke-width="1.1" opacity=".30"/>'+
    '<rect x="20" y="20" width="'+(CW-40)+'" height="'+(CH-40)+'" fill="none" stroke="'+P.ink+'" stroke-width="0.7" opacity=".28"/>'+
    /* the struck nimbus, empty, waiting for whoever is drawn into it */
-   halo(CW/2, 260, GOLD) +
-   '<line x1="34" y1="190" x2="'+(CW-34)+'" y2="190" stroke="'+P.ink+'" stroke-width="0.6" opacity=".4"/>'+
-   '<line x1="34" y1="332" x2="'+(CW-34)+'" y2="332" stroke="'+P.ink+'" stroke-width="0.6" opacity=".4"/>'+
-   '<text x="'+(CW/2)+'" y="166" text-anchor="middle" font-family="Bodoni Moda, Georgia, serif" font-size="17" font-weight="700" fill="'+P.ink+'" letter-spacing="5">WETWARE</text>'+
-   '<text x="'+(CW/2)+'" y="366" text-anchor="middle" font-family="Bodoni Moda, Georgia, serif" font-size="17" font-weight="700" fill="'+P.ink+'" letter-spacing="5">ARCANA</text>'+
-   '<text x="'+(CW/2)+'" y="452" text-anchor="middle" font-family="EB Garamond, Georgia, serif" font-size="11" font-style="italic" fill="'+P.ink+'" opacity=".7">'+
-      esc(strain.passage)+' &#183; '+esc(plain(strain.name))+'</text>'+
+   halo(CW/2, N(CH*0.5), GOLD) +
+   '<line x1="34" y1="'+N(CH*0.365)+'" x2="'+(CW-34)+'" y2="'+N(CH*0.365)+'" stroke="'+P.ink+'" stroke-width="0.6" opacity=".4"/>'+
+   '<line x1="34" y1="'+N(CH*0.638)+'" x2="'+(CW-34)+'" y2="'+N(CH*0.638)+'" stroke="'+P.ink+'" stroke-width="0.6" opacity=".4"/>'+
+   '<text x="'+(CW/2)+'" y="'+N(CH*0.319)+'" text-anchor="middle" font-family="Bodoni Moda, Georgia, serif" font-size="17" font-weight="700" fill="'+P.ink+'" letter-spacing="5">WETWARE</text>'+
+   '<text x="'+(CW/2)+'" y="'+N(CH*0.704)+'" text-anchor="middle" font-family="Bodoni Moda, Georgia, serif" font-size="17" font-weight="700" fill="'+P.ink+'" letter-spacing="5">ARCANA</text>'+
+   /* The verso is where the press bookkeeping lives now that the face carries
+      none. The run comes first because it is the thing that decides how every
+      card in the deck looks, and until now it was named nowhere on either side. */
+   '<text x="'+(CW/2)+'" y="'+N(CH*0.869)+'" text-anchor="middle" font-family="EB Garamond, Georgia, serif" font-size="11" font-style="italic" fill="'+P.ink+'" opacity=".7">'+
+      esc(plain(strain.medium.name))+' &#183; '+esc(strain.passage)+' &#183; '+esc(plain(strain.name))+'</text>'+
    '</svg>';
 }
 
@@ -1715,7 +1726,7 @@ function setSeed(seed, opts){
   const s = state.strain;
   $('strainline').innerHTML =
     'Strain <b>' + esc(s.name) + '</b>' +
-    '<span>Medium <b>' + esc(s.medium.name) + '</b></span>' +
+    '<span>Run <b>' + esc(s.medium.name) + '</b></span>' +
     '<span>' + esc(s.lot) + ' &#183; passage ' + esc(s.passage) + '</span>' +
     '<span><b>' + Object.keys(s.muts).length + '</b> mutated card' + (Object.keys(s.muts).length===1?'':'s') + ' in this run</span>';
   if(location.hash.slice(1) !== encodeURIComponent(seed)) history.replaceState(null,'','#'+encodeURIComponent(seed));
@@ -1948,8 +1959,11 @@ async function exportPNG(){
   const blob = new Blob([svg], {type:'image/svg+xml;charset=utf-8'});
   const url = URL.createObjectURL(blob);
   img.onload = function(){
-    const scale = 3, cv = document.createElement('canvas');
-    cv.width = CW*scale; cv.height = CH*scale;
+    /* 3x gave 960px across, which is 348dpi at 70mm - under the 600 a card
+       printer wants and barely over the 300 floor. Scale is derived from the
+       card's real width in millimetres instead of guessed. */
+    const scale = (CARD_MM_W / 25.4 * EXPORT_DPI) / CW, cv = document.createElement('canvas');
+    cv.width = Math.round(CW*scale); cv.height = Math.round(CH*scale);
     const ctx = cv.getContext('2d');
     ctx.scale(scale,scale);
     ctx.drawImage(img,0,0,CW,CH);
@@ -1974,7 +1988,7 @@ function renderCodex(){
     '<p class="sec-note">Ace through Ten as usual. The court is <b>Aliquot</b> (page &mdash; a measured portion drawn off the whole, not yet committed to anything), <b>Kinesis</b> (knight &mdash; movement set off by a stimulus, the only rank that travels), <b>Quorum</b> (queen &mdash; the population that has reached the threshold where it acts as one body) and <b>Ferment</b> (king &mdash; the long sustained reaction that turns one substance into another, and will not be hurried).</p>' +
     '<h3 style="font-family:Bodoni Moda,Georgia,serif;font-size:1rem;margin:2rem 0 .6rem">What the seed controls</h3>' +
     '<ul class="sec-note" style="list-style:disc;padding-left:1.2rem;display:flex;flex-direction:column;gap:.4rem">' +
-      '<li><b>Culture medium</b> &mdash; the eight palettes the deck can be printed in (or pick one by hand).</li>' +
+      '<li><b>Print run</b> &mdash; the eight ink and paper pairs the deck can be printed in (or pick one by hand).</li>' +
       '<li><b>Art</b> &mdash; every motif is drawn from scratch as SVG, and the seed sets counts, angles, jitter and noise. No two seeds draw the same helix.</li>' +
       '<li><b>Strain identity</b> &mdash; the organism name, lot number and passage stamped on every card.</li>' +
       '<li><b>Print mutations</b> &mdash; three to eight cards per run come out defective, and the defect is printed on them. A mutated card reads differently, and only in your deck.</li>' +
