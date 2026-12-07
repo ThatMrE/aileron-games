@@ -164,7 +164,10 @@ function cmdSync() {
     // Left out, an offline reading falls back to Georgia and the plates stop
     // being plates.
     "  '/assets/fonts/bodoni-moda-latin.woff2'", "  '/assets/fonts/bodoni-moda-latin-ext.woff2'",
-    "  '/assets/fonts/eb-garamond-latin.woff2'", "  '/assets/fonts/eb-garamond-latin-ext.woff2'"
+    "  '/assets/fonts/eb-garamond-latin.woff2'", "  '/assets/fonts/eb-garamond-latin-ext.woff2'",
+    // Greek for the lot codes; lazy-s is one glyph, the U+223E that parts
+    // every card's keywords. Left out, an offline reading loses them.
+    "  '/assets/fonts/eb-garamond-greek.woff2'", "  '/assets/fonts/lazy-s.woff2'"
   ];
   if (files.length) list.push("  '/assets/tarot/art-manifest.json'", ...files);
 
