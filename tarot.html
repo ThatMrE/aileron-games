@@ -1439,9 +1439,13 @@ function renderCard(card, strain){
   const two = nameLines.length > 1;
   const nameSize = two ? 18 : 22;
 
-  const yTitle = two ? 400 : 410;
-  const yTrad  = two ? 440 : 430;
-  const yKey0  = two ? 457 : 450;
+  /* The caption block runs from the rule under the plate (384) to the rule
+     above the footer (494). It used to carry three things: the card's name,
+     the traditional name under it, and the keywords. The traditional name is
+     gone, so the remaining two are re-centred in that space rather than left
+     sitting high with a hole where the third line was. */
+  const yTitle = two ? 422 : 434;
+  const yKey0  = two ? 470 : 462;
   const yRule  = two ? 494 : 494;
   const yFoot  = 507;
 
@@ -1520,8 +1524,6 @@ function renderCard(card, strain){
    nameLines.map(function(l,i){ return '<text x="'+(CW/2)+'" y="'+(yTitle + i*22)+'" text-anchor="middle" '+
       'font-family="Bodoni Moda, Georgia, serif" font-size="'+nameSize+'" font-weight="700" fill="'+P.ink+'" letter-spacing="1.1">'+
       esc(l.toUpperCase())+'</text>'; }).join('')+
-   '<text x="'+(CW/2)+'" y="'+yTrad+'" text-anchor="middle" font-family="EB Garamond, Georgia, serif" font-size="12" '+
-      'font-style="italic" fill="'+P.ink+'" opacity=".78">'+esc(plain(card.trad))+'</text>'+
    keyLines +
    '<line x1="26" y1="'+yRule+'" x2="'+(CW-26)+'" y2="'+yRule+'" stroke="'+P.ink+'" stroke-width="0.7" opacity=".4"/>'+
    '<text x="26" y="'+yFoot+'" font-family="EB Garamond, Georgia, serif" font-size="10" fill="'+P.ink+'" opacity=".62" letter-spacing="0.8">'+esc(strain.lot)+'</text>'+
