@@ -18,8 +18,25 @@
  * The key is read from GEMINI_API_KEY, or injected by the session proxy.
  * Nothing here runs in the browser: this is a build-time step that writes
  * assets/tarot/<id>.webp + art-manifest.json, which tarot.html picks up.
+ *
+ * To make the deck read as one hand:
+ *
+ *   node scripts/gen-art.mjs all --ref assets/tarot/M1.webp
+ *   node scripts/check-art-style.mjs
+ *
+ * --ref is the deck's style key: an existing plate the deck already agrees
+ * with, sent alongside every prompt. M1 is the current key because it measures
+ * 0.0% off-palette. The second command is not optional — it measures every
+ * plate against the palette its own card specifies and exits non-zero on
+ * drift, which is how M16 was caught after two people looked at it and could
+ * only say it felt different.
+ *
+ * Prompts come from scripts/lib/prompt.mjs, which builds them from the one
+ * contract. This script used to generate from docs/tarot-art-prompts.md
+ * instead, which is why the deck had two hands.
  */
 import { buildRecords } from './lib/deck.mjs';
+import { promptFor, assertScenesCover } from './lib/prompt.mjs';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, writeFileSync, readFileSync, existsSync, rmSync } from 'node:fs';
@@ -97,6 +114,7 @@ async function cmdModels() {
 
 function cmdStatus() {
   const { records } = buildRecords();
+  assertScenesCover(records);
   const man = loadManifest();
   const done = records.filter(r => man.cards[r.id]);
   console.log(`art generated: ${done.length}/78    model: ${man.model || '—'}    styleRef: ${man.styleRef || '—'}`);
@@ -108,14 +126,19 @@ function cmdStatus() {
 async function generate(record, { model, refB64 }) {
   const parts = [{
     text:
-      record.prompt +
+      promptFor(record) +
       '\n\nComposition: this is the interior artwork of a tarot card, not the whole card. ' +
       'Fill the frame edge to edge, portrait orientation. Do not draw a card border, ' +
       'title plate, caption or any lettering.'
   }];
   if (refB64) {
     parts.push({ inline_data: { mime_type: 'image/png', data: refB64 } });
-    parts.push({ text: 'Match the palette, line weight, texture and rendering style of the reference image exactly. Same deck, different card.' });
+    parts.push({ text:
+      'The second image is the style key for this deck. Match its palette, line weight, ' +
+      'contour weight, surface texture, flatness and rendering exactly, so the two plates ' +
+      'read as painted by one hand on the same day. Take NOTHING else from it: the ' +
+      'composition, the figures, the objects and the scene come only from the text above. ' +
+      'Same deck, same hand, a different card.' });
   }
   const body = {
     contents: [{ role: 'user', parts }],
@@ -188,13 +211,22 @@ async function cmdGenerate(ids) {
   const dry = has('dry');
   if (!dry && !apiKey() && !process.env.HTTPS_PROXY) process.exit(1);
 
+  /* The style key is whichever finished plate the deck already agrees with:
+     --ref assets/tarot/M1.webp. It is converted to PNG here rather than kept
+     as a second copy on disk, so the key cannot drift from the plate it is. */
   let refB64 = null;
   if (refFile && refFile !== true) {
-    refB64 = readFileSync(join(ROOT, refFile)).toString('base64');
-    console.log(`style reference: ${refFile} (${(refB64.length / 1366).toFixed(0)} KB)`);
+    const src = join(ROOT, refFile);
+    if (!existsSync(src)) throw new Error(`style reference not found: ${refFile}`);
+    const png = /\.png$/i.test(src)
+      ? readFileSync(src)
+      : execFileSync('convert', [src, 'PNG:-'], { maxBuffer: 1 << 28 });
+    refB64 = png.toString('base64');
+    console.log(`style key: ${refFile} (${(refB64.length / 1366).toFixed(0)} KB)`);
   }
 
   const { records } = buildRecords();
+  assertScenesCover(records);
   const man = loadManifest();
   const only = opt('only');
   let todo = records.filter(r => ids ? ids.includes(r.id) : true);
@@ -207,13 +239,13 @@ async function cmdGenerate(ids) {
   let ok = 0, failed = [];
   for (const [i, r] of todo.entries()) {
     const tag = `[${i + 1}/${todo.length}] ${r.id.padEnd(4)} ${r.name}`;
-    if (dry) { console.log(`${tag}\n      ${r.prompt.slice(0, 110)}...`); continue; }
+    if (dry) { console.log(`${tag}\n      ${promptFor(r).slice(0, 110)}...`); continue; }
     try {
       const buf = await generate(r, { model, refB64 });
       const file = `${r.id}.webp`;
       fit(buf, join(OUT, file));
       man.cards[r.id] = {
-        file, name: r.name, promptHash: promptHash(r.prompt),
+        file, name: r.name, promptHash: promptHash(promptFor(r)),
         w: ART_W, h: ART_H, at: new Date().toISOString()
       };
       man.model = model;

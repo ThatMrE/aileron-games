@@ -1,3 +1,21 @@
+# RETIRED — do not generate from this file
+
+These are the original hand-written Midjourney prompts from November. Nothing
+reads them any more, and nothing should: they describe an art direction the
+deck no longer has. They still ask for `--ar 2:3` and `--ar 17:20`, the aspect
+bug that cost M1 its lemniscate and M16 its lightning bolt, and they predate
+the icon-logic contract, the closed palette and the renamed suits and courts.
+
+For a while `scripts/lib/deck.mjs` loaded this file onto every record and
+`scripts/gen-art.mjs` generated from it, while the real art direction in
+`scripts/lib/recraft-scenes.mjs` reached a card only when someone copied it by
+hand. That is the whole reason this deck had more than one hand.
+
+The live contract is `scripts/lib/recraft-scenes.mjs`; prompts are built by
+`scripts/lib/prompt.mjs`. Kept only as a record of where the deck started.
+
+---
+
 # Wetware Arcana — image-model prompts for all 78 cards
 
 Copy-paste prompts for Midjourney (v6/v7) or any comparable model, one per card.

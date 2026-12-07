@@ -137,7 +137,7 @@ components:
     textColor: "{colors.bistre-ink}"
     rounded: "{rounded.hair}"
     width: "320"
-    height: "520"
+    height: "549"
 ---
 
 # Design System: Wetware Arcana
@@ -281,14 +281,35 @@ while the deck drew itself and the seed reached every mark on a card. Painted
 art is a raster and takes no palette, so seven of the eight framed artwork
 that disagreed with them. A printed deck has one palette in any case.
 
-**The Seeded Print Run Rule.** The seed changes the *print run*, never the
-meaning. Each of the eight media (`wildtype`, `hemorrhage`, `chloroplast`,
-`cryogen`, `sepsis`, `anaerobe`, `halophile`, `agar`) supplies seven slots —
-`bg` (the sheet's shadowed edge), `bg2` (the lit plate ground), `ink` (the
-engraved line), `paper` (the art window's own ground), `a1` (struck gold /
-primary accent), `a2` (the first wash), `glow` (the second wash). The slot named
-`glow` carries a *wash pigment*; the name is a second naming hazard and nothing
-in it glows. Every line colour in every run clears 4.5:1 on its own sheet.
+**The Seeded Print Run Rule is withdrawn.** It described eight seeded media
+(`wildtype`, `hemorrhage`, `chloroplast`, and five more), each supplying seven
+colour slots. The `MEDIA` array is gone and so is the rule; the deck prints in
+one palette. Kept here as a note only because the rule outlived the code by
+long enough to be quoted at me.
+
+**The One Hand Rule.** A card's prompt is built in exactly one place:
+`scripts/lib/prompt.mjs`, from the contract in `scripts/lib/recraft-scenes.mjs`.
+Nothing else may define art direction. This repository once held five at once —
+the contract; hand-written Midjourney prompts in `docs/tarot-art-prompts.md`
+that `deck.mjs` loaded onto every record and `gen-art.mjs` generated from; a
+screenprint STYLE in `make-pack.mjs`; another in `make-grok-zip.mjs`; and a
+prose "style contract" inside the Gemini pack's template asking for *two inks
+and a paper tone, like a risograph print*, on a deck whose contract forbids
+emitted light. The deck had more than one hand because it had more than one
+script. If a new pack is wanted, it formats the contract; it does not restate
+it.
+
+**The Closed Palette Rule.** A card may use its ground and exactly one accent
+pigment, and the prompt names every forbidden hue family out loud — a generator
+honours "no teal, no cyan" far more reliably than it honours "only". The clause
+this replaced ended *the only non-gold colour of its kind on the card*, and "of
+its kind" is a loophole: M16 came back with teal water and a blue robe on a card
+whose accent is cinnabar vermilion. Measured against M1, the two plates agreed
+on grain (0.0247 vs 0.0242), ink coverage (0.504 vs 0.517) and contour density
+to within a sixth. The only real difference was that one of them stayed inside
+its palette. `scripts/check-art-style.mjs` measures it: share of chroma-bearing
+pixels outside the card's own bands, tolerance 2%. Area is deliberately ignored,
+because 3.7% of teal is a rounding error by mass and a different deck by eye.
 
 ## Typography
 

@@ -20,8 +20,9 @@
  * --zip, dist/wetware-arcana-recraft.zip.
  */
 import { buildRecords } from './lib/deck.mjs';
-import { STYLE, GROUND, HALO, ASCENT, MAJOR_ACCENT, MAJOR_SPEC, SCENE } from './lib/recraft-scenes.mjs';
-import { SCENE_MINORS, SUIT_ARRANGEMENT, SUIT_PROP, SUIT_MOTIF, COURT_TIER, FIGURELESS } from './lib/recraft-scenes-minors.mjs';
+import { STYLE } from './lib/recraft-scenes.mjs';
+import { isCourt, accentFor, groundKey } from './lib/palette.mjs';
+import { promptFor, tailFor, nimbusName, tidy, assertScenesCover } from './lib/prompt.mjs';
 import { mkdirSync, writeFileSync, rmSync, existsSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -32,96 +33,23 @@ const OUT_DIR = join(ROOT, 'dist', 'wetware-arcana-recraft');
 const DOC = join(ROOT, 'docs', 'tarot-recraft-pack.md');
 const zip = process.argv.includes('--zip');
 
-const SCENES = { ...SCENE, ...SCENE_MINORS };
 const { records } = buildRecords();
 
 /* ---- the halves must agree, or we stop ---- */
-const ids = new Set(records.map(r => r.id));
-const missing = records.filter(r => !SCENES[r.id]).map(r => r.id);
-const orphan = Object.keys(SCENES).filter(k => !ids.has(k));
-const noSpec = records.filter(r => r.arcana === 'major' && !MAJOR_SPEC[r.id]).map(r => r.id);
-if (missing.length || orphan.length || noSpec.length) {
-  if (missing.length) console.error(`no scene written for: ${missing.join(', ')}`);
-  if (orphan.length) console.error(`scene for a card not in the deck: ${orphan.join(', ')}`);
-  if (noSpec.length) console.error(`no nimbus/ascent spec for: ${noSpec.join(', ')}`);
-  process.exit(1);
-}
+try { assertScenesCover(records); }
+catch (e) { console.error(e.message); process.exit(1); }
 
-const tidy = s => s.replace(/\s+/g, ' ').trim();
 const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const pad = n => String(n).padStart(2, '0');
-const suitKey = r => (r.arcana === 'major' ? 'major' : slug(r.suit));
-/* buildRecords() carries no index, so take it from the id: P0..P13. */
-const idxOf = r => Number(r.id.slice(1));
 
-/* The accent pigment, from the gold-ground painting palette. One per card. */
-const SUIT_ACCENT = {
-  plasmids: 'cinnabar vermilion',
-  flasks:   'azurite blue, slightly green-leaning and granular',
-  pipettes: 'steel grey-white over green earth',
-  colonies: 'malachite green'
-};
-const accentFor = r => r.arcana === 'major' ? MAJOR_ACCENT[r.id] : SUIT_ACCENT[suitKey(r)];
 
-/* Ground class: metal means a person, paper means a count of objects. */
-function groundFor(r) {
-  if (r.arcana === 'major') return GROUND.gold;
-  if (idxOf(r) >= 10) return GROUND.silver;
-  return GROUND.paper.replace('a colony lattice of linked cells', SUIT_MOTIF[suitKey(r)]);
-}
-const isCourt = r => r.arcana === 'minor' && idxOf(r) >= 10;
 
-/* Nimbus grade. Numbered minors carry none: labour makes no claim. */
-function haloFor(r) {
-  if (r.arcana === 'major') return HALO[MAJOR_SPEC[r.id].halo];
-  if (isCourt(r)) return HALO[COURT_TIER[r.rank].halo];
-  return HALO.none;
-}
 
-/* The parity clause that keeps a count readable at a glance. */
-function parityFor(r) {
-  if (r.arcana !== 'minor' || isCourt(r)) return '';
-  const n = idxOf(r) + 1;                    // Ace is 1
-  const arrangement = SUIT_ARRANGEMENT[suitKey(r)];
-  if (n === 1) return arrangement;
-  return n % 2 === 0
-    ? `${arrangement} There are ${n} of them and the count is even, so they close into a complete symmetrical arrangement.`
-    : `${arrangement} There are ${n} of them and the count is odd, so ${n - 1} close into a symmetrical arrangement and one more stands fully rendered upright through the centre, breaking the symmetry so the count stays readable at a glance.`;
-}
 
-/* Staging. Numbered minors are stage pictures; courts and majors are not. */
-const STAGING_EMPTY = 'Staging: a shallow playing area, a low hard horizon in the lower third with plain sky above it, and the middle distance suppressed. The counted props stand clear against the sky.';
-const STAGING = 'Staging: a shallow playing area like a stage set, a low hard horizon in the lower third with ' +
-  'plain sky above it, the middle distance suppressed, and the counted props held clear of the costume ' +
-  'silhouette at chest-to-head height so they read against the sky. Costume, not clothes.';
 
-/* The part of a prompt that is not the shared contract. Use this alone once
-   the contract is saved as a Recraft custom style. */
-function tailFor(r) {
-  return tidy(partsFor(r).slice(1).join(' '));
-}
 
-function promptFor(r) {
-  return tidy(partsFor(r).join(' '));
-}
 
-function partsFor(r) {
-  const parts = [STYLE, groundFor(r), haloFor(r)];
 
-  if (r.arcana === 'major') {
-    parts.push(ASCENT[MAJOR_SPEC[r.id].ascent]);
-  } else if (isCourt(r)) {
-    parts.push(`Court card, ${r.rank} rank. ${COURT_TIER[r.rank].posture}`);
-  } else {
-    parts.push(parityFor(r));
-    parts.push(FIGURELESS.has(r.id) ? STAGING_EMPTY : STAGING);
-  }
-
-  if (r.arcana === 'minor') parts.push(SUIT_PROP[suitKey(r)]);
-  parts.push(`Accent pigment: ${accentFor(r)} — flat and saturated, the only non-gold colour of its kind on the card.`);
-  parts.push(tidy(SCENES[r.id]));
-  return parts;
-}
 
 function fileFor(r) {
   const n = r.arcana === 'major' ? Number(r.id.slice(1)) : Number(r.id.slice(1)) + 1;
@@ -135,8 +63,6 @@ mkdirSync(join(OUT_DIR, 'prompts'), { recursive: true });
 mkdirSync(join(OUT_DIR, 'prompts-style-saved'), { recursive: true });
 
 const rows = [['id', 'name', 'traditional', 'arcana', 'suit', 'rank', 'ground', 'nimbus', 'accent', 'file']];
-const nimbusName = r => r.arcana === 'major' ? MAJOR_SPEC[r.id].halo
-  : isCourt(r) ? COURT_TIER[r.rank].halo : 'none';
 
 for (const r of records) {
   const f = fileFor(r);

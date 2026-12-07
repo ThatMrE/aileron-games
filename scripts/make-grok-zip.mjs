@@ -12,10 +12,12 @@
  * beside its prompt file name and scripts/import-art.mjs matches it back to
  * the card by the id, with no renaming step.
  *
- * The archive is a build artifact: derived from tarot.html and
- * docs/tarot-art-prompts.md, never edited by hand, and not committed.
+ * The archive is a build artifact: derived from tarot.html and the art
+ * contract in scripts/lib/, never edited by hand, and not committed.
  */
 import { buildRecords } from './lib/deck.mjs';
+import { STYLE } from './lib/recraft-scenes.mjs';
+import { tailFor } from './lib/prompt.mjs';
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, writeFileSync, rmSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -29,23 +31,9 @@ const NAME = 'wetware-arcana-grok';
 const STAGE = join(OUTDIR, NAME);
 const ZIP = join(OUTDIR, `${NAME}.zip`);
 
-const STYLE = [
-  'Biopunk tarot card interior artwork, portrait, full bleed.',
-  'No card border, no title plate, no caption, no lettering of any kind.',
-  'Three values only: a dark field, one mid-tone mass, one bright accent —',
-  'shapes read before detail.',
-  'Fill the shapes and carry a heavy contour; do not render it as outline sketching.',
-  'Two inks over a paper tone, like a risograph print, in the colours named below.',
-  'Visible print texture: paper tooth, slight ink spread, a little registration drift.',
-  'Where the card has a figure, the body and its gesture carry the meaning.',
-  'Stylised anatomy and clinical restraint — illustrated, never gore, never photographic.'
-].join(' ');
 
-const scene = r => r.prompt
-  .replace(/\s*--ar[\s\S]*$/, '')
-  .replace(/^Biopunk tarot card\.\s*/i, '')
-  .replace(/,?\s*ornate thin-line border\.?\s*$/i, '.')
-  .trim();
+/* The scene comes from the one contract: see scripts/lib/prompt.mjs. */
+const scene = tailFor;
 
 const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const pad = r => r.id.replace(/^([MPCNO])(\d+)$/, (_, a, b) => a + String(b).padStart(2, '0'));

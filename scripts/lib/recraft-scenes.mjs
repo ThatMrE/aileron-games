@@ -304,4 +304,49 @@ figure's centre. The gold ground is open behind the wreath and the figure stands
 
 };
 
-export default { STYLE, GROUND, HALO, ASCENT, MAJOR_ACCENT, MAJOR_SPEC, SCENE };
+
+/* ---- the closed palette ----
+ *
+ * Every accent string used anywhere in the deck appears here exactly once,
+ * with the hue band that pigment actually occupies. Two things read this map:
+ * the prompt builder, which names the band so the generator knows what it may
+ * not reach for, and scripts/check-art-style.mjs, which measures a finished
+ * plate against it.
+ *
+ * It exists because M16 drifted and nobody could say why. The old accent
+ * clause ended "the only non-gold colour of its kind on the card", and "of
+ * its kind" is a loophole wide enough to drive a teal through: M16 came back
+ * with 5.7% of its chroma in the cyan-greens at 135-195deg, on a card whose
+ * accent is cinnabar vermilion. Measured against M1 the two plates agree on
+ * grain, ink coverage and contour density to within a few percent. The only
+ * real difference was that one of them stayed inside its palette.
+ *
+ * Bands are in degrees of hue and may wrap past 360.
+ */
+export const PIGMENT = {
+  'cinnabar vermilion':                              { band: [345,  40] },
+  'bole red':                                        { band: [340,  35] },
+  'orpiment yellow':                                 { band: [ 30,  70] },
+  'malachite green':                                 { band: [110, 170] },
+  'azurite blue':                                    { band: [185, 240] },
+  'azurite blue, slightly green-leaning and granular':{ band: [175, 235] },
+  'green earth, sickly and desaturated':             { band: [ 50, 115] },
+  'steel grey-white over green earth':               { band: [ 50, 115] }
+};
+
+/* The ground is a pigment too, and it is on every card. Gold runs from the red
+ * bole showing at the worn edges through the ochre leaf itself; silver and
+ * paper carry almost no chroma of their own beyond a warm or cool bole. */
+export const GROUND_BAND = {
+  gold:   [340,  65],
+  silver: [  0,  50],
+  paper:  [ 20,  65]
+};
+
+/** True when a hue in degrees falls inside a possibly-wrapping band. */
+export function inBand(hue, [lo, hi]) {
+  const h = ((hue % 360) + 360) % 360;
+  return lo <= hi ? h >= lo && h <= hi : h >= lo || h <= hi;
+}
+
+export default { STYLE, PIGMENT, GROUND_BAND, inBand, GROUND, HALO, ASCENT, MAJOR_ACCENT, MAJOR_SPEC, SCENE };

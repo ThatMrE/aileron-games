@@ -1,7 +1,7 @@
 /* Single source of truth for the 78 cards.
    Pulls the deck definition straight out of tarot.html (so card names, suits
-   and ids can never drift from the app) and joins it to the hand-written
-   prompts in docs/tarot-art-prompts.md. */
+   and ids can never drift from the app). Prompts are not here: they are built
+   from the art contract by scripts/lib/prompt.mjs. */
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
@@ -25,29 +25,20 @@ export function loadDeck() {
   return fn();
 }
 
-/** Parse docs/tarot-art-prompts.md into { cardName -> prompt }. */
-export function loadPrompts() {
-  const md = readFileSync(join(ROOT, 'docs', 'tarot-art-prompts.md'), 'utf8');
-  const out = new Map();
-  // **0 · Unsequenced** *(The Fool)*   /   **Ace of Plasmids**
-  const re = /^\*\*(.+?)\*\*[^\n]*\n```\n(Biopunk[\s\S]*?)\n```/gm;
-  let m;
-  while ((m = re.exec(md)) !== null) {
-    let label = m[1].replace(/^[IVXLC\d]+\s*·\s*/, '').trim();  // drop "XII · "
-    out.set(label, m[2].trim());
-  }
-  return out;
-}
+/* loadPrompts() used to live here. It read docs/tarot-art-prompts.md — the
+ * hand-written Midjourney prompts from November, still asking for --ar 2:3 and
+ * --ar 17:20 — and hung the result on every record as `prompt`. gen-art.mjs
+ * then generated the deck from those, while the real art direction sat in
+ * recraft-scenes.mjs and could only reach a card if a person copied it by hand.
+ * That is why the deck had more than one hand. Prompts are built in
+ * scripts/lib/prompt.mjs now, from the contract, for everyone.
+ */
 
 /** The 78 records the generator works from. */
 export function buildRecords() {
   const { DECK } = loadDeck();
-  const prompts = loadPrompts();
-  const unmatched = [];
   const records = DECK.map(c => {
     const name = String(c.name).replace(/&#8209;/g, '-').replace(/&amp;/g, '&');
-    const prompt = prompts.get(name);
-    if (!prompt) unmatched.push(name);
     return {
       id: c.id,
       name,
@@ -56,9 +47,8 @@ export function buildRecords() {
       suit: c.suit ? c.suit.name : null,
       element: c.suit ? c.suit.element : null,
       rank: c.rank || null,
-      rn: c.rn || null,
-      prompt: prompt || null
+      rn: c.rn || null
     };
   });
-  return { records, unmatched, promptCount: prompts.size };
+  return { records };
 }

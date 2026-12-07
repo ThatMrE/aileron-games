@@ -1,0 +1,92 @@
+/* The one place a card's prompt is built.
+ *
+ * Before this module there were two art directions living in the repo at once.
+ * docs/tarot-art-prompts.md held hand-written Midjourney prompts from November,
+ * still asking for --ar 2:3 and --ar 17:20 — the aspect bug that was supposedly
+ * fixed everywhere — and scripts/lib/deck.mjs read that file, so buildRecords()
+ * carried those prompts, so gen-art.mjs generated from them. Meanwhile the real
+ * art direction, the icon-logic contract in recraft-scenes.mjs, reached a card
+ * only through docs/tarot-recraft-pack.md, which a person had to copy by hand.
+ *
+ * So the deck had two hands because it had two scripts. Whichever pack you
+ * happened to open decided what the card looked like. Everything that builds a
+ * prompt now comes through here.
+ */
+import { STYLE, GROUND, HALO, ASCENT, MAJOR_SPEC, SCENE } from './recraft-scenes.mjs';
+import { SCENE_MINORS, SUIT_ARRANGEMENT, SUIT_PROP, SUIT_MOTIF, COURT_TIER, FIGURELESS }
+  from './recraft-scenes-minors.mjs';
+import { suitKey, idxOf, isCourt, paletteClause } from './palette.mjs';
+
+export const tidy = s => s.replace(/\s+/g, ' ').trim();
+export const SCENES = { ...SCENE, ...SCENE_MINORS };
+
+/** Ground class: metal means a person, paper means a count of objects. */
+function groundFor(r) {
+  if (r.arcana === 'major') return GROUND.gold;
+  if (idxOf(r) >= 10) return GROUND.silver;
+  return GROUND.paper.replace('a colony lattice of linked cells', SUIT_MOTIF[suitKey(r)]);
+}
+
+/** Nimbus grade. Numbered minors carry none: labour makes no claim. */
+function haloFor(r) {
+  if (r.arcana === 'major') return HALO[MAJOR_SPEC[r.id].halo];
+  if (isCourt(r)) return HALO[COURT_TIER[r.rank].halo];
+  return HALO.none;
+}
+
+/** The parity clause that keeps a count readable at a glance. */
+function parityFor(r) {
+  if (r.arcana !== 'minor' || isCourt(r)) return '';
+  const n = idxOf(r) + 1;                    // Ace is 1
+  const arrangement = SUIT_ARRANGEMENT[suitKey(r)];
+  if (n === 1) return arrangement;
+  return n % 2 === 0
+    ? `${arrangement} There are ${n} of them and the count is even, so they close into a complete symmetrical arrangement.`
+    : `${arrangement} There are ${n} of them and the count is odd, so ${n - 1} close into a symmetrical arrangement and one more stands fully rendered upright through the centre, breaking the symmetry so the count stays readable at a glance.`;
+}
+
+/* Staging. Numbered minors are stage pictures; courts and majors are not. */
+const STAGING_EMPTY = 'Staging: a shallow playing area, a low hard horizon in the lower third with plain sky above it, and the middle distance suppressed. The counted props stand clear against the sky.';
+const STAGING = 'Staging: a shallow playing area like a stage set, a low hard horizon in the lower third with ' +
+  'plain sky above it, the middle distance suppressed, and the counted props held clear of the costume ' +
+  'silhouette at chest-to-head height so they read against the sky. Costume, not clothes.';
+
+export const nimbusName = r => r.arcana === 'major' ? MAJOR_SPEC[r.id].halo
+  : isCourt(r) ? COURT_TIER[r.rank].halo : 'none';
+
+export function partsFor(r) {
+  const parts = [STYLE, groundFor(r), haloFor(r)];
+
+  if (r.arcana === 'major') {
+    parts.push(ASCENT[MAJOR_SPEC[r.id].ascent]);
+  } else if (isCourt(r)) {
+    parts.push(`Court card, ${r.rank} rank. ${COURT_TIER[r.rank].posture}`);
+  } else {
+    parts.push(parityFor(r));
+    parts.push(FIGURELESS.has(r.id) ? STAGING_EMPTY : STAGING);
+  }
+
+  if (r.arcana === 'minor') parts.push(SUIT_PROP[suitKey(r)]);
+  parts.push(paletteClause(r));
+  parts.push(tidy(SCENES[r.id]));
+  return parts;
+}
+
+/** The whole prompt: shared contract first, then this card. */
+export const promptFor = r => tidy(partsFor(r).join(' '));
+
+/** Everything but the shared contract, for a saved custom style. */
+export const tailFor = r => tidy(partsFor(r).slice(1).join(' '));
+
+/** Both halves must agree or nothing should generate. Throws with the detail. */
+export function assertScenesCover(records) {
+  const ids = new Set(records.map(r => r.id));
+  const missing = records.filter(r => !SCENES[r.id]).map(r => r.id);
+  const orphan = Object.keys(SCENES).filter(k => !ids.has(k));
+  const noSpec = records.filter(r => r.arcana === 'major' && !MAJOR_SPEC[r.id]).map(r => r.id);
+  const bad = [];
+  if (missing.length) bad.push(`no scene written for: ${missing.join(', ')}`);
+  if (orphan.length) bad.push(`scene for a card not in the deck: ${orphan.join(', ')}`);
+  if (noSpec.length) bad.push(`no nimbus/ascent spec for: ${noSpec.join(', ')}`);
+  if (bad.length) throw new Error(bad.join('\n'));
+}
