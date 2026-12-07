@@ -257,6 +257,16 @@ short — so every proportion judgement made on screen was made in a shape the
 printed deck could not be. One term, *print run*, names the ink/paper pair
 everywhere: in the control, in the strain line, in the code and here.
 
+**The Back Cannot Be Read Rule.** The verso is 180 degrees rotationally
+symmetric, because the deck deals about a third of its cards reversed and a
+back that is any other way up tells a reader which cards are reversed before
+one is turned. It is not eyeballed: every off-centre mark is built once and
+drawn twice, the second time rotated half a turn about the centre, so the two
+halves are the same marks by construction. The name is therefore set twice,
+once inverted. Only marks that are already their own rotation sit outside
+that - the plate rects, and the nimbus, whose rays alternate every fourth of
+forty-eight, so half a turn lands them on themselves.
+
 **The One Palette Rule.** The deck prints in one ink on one paper: #33241A
 bistre on #EFE7D7 laid rag. There were eight seeded palettes, which worked
 while the deck drew itself and the seed reached every mark on a card. Painted

@@ -1558,27 +1558,46 @@ function renderBack(strain, opts){
   const r = RNG(strain.seed + '|back');
 
   /* The verso of an atlas sheet: the plate mark shows through, the binder's
-     rule runs across, and the series is set in the middle. No pattern of
-     glowing hexagons -- paper, and what the press left on it. */
-  let laid = '';
-  for(let y = 70; y < CH - 60; y += 9){
-    laid += '<line x1="34" y1="'+y+'" x2="'+(CW-34)+'" y2="'+y+'" stroke="'+P.ink+'" stroke-width="0.7" opacity="'+N(r.range(.12,.20))+'"/>';
+     rule runs across, and the series is set in the middle.
+
+     It has to be 180 degrees rotationally symmetric. This deck deals about a
+     third of its cards reversed, and the old back - WETWARE above the nimbus,
+     ARCANA below, laid lines starting 70 from the top and stopping 60 from the
+     bottom - told you which way up a face-down card was. A reader could take
+     the reversals off the backs before a single card turned over.
+
+     Symmetry is not something to eyeball here, so it is not eyeballed: every
+     off-centre mark is built once as HALF, and the card draws HALF and then
+     HALF rotated 180 degrees about the centre. The two are the same marks by
+     construction, so the back cannot disagree with itself. Only things that
+     are already their own rotation stay outside it - the plate rects and the
+     nimbus, whose 48 rays alternate every fourth, and 24 is a multiple of 4,
+     so turning it half a turn lands it exactly on itself.
+
+     The name is set twice because of this: once up the way, once inverted.
+     That is how a playing card carries a word at all. */
+  const MID = CH / 2;
+  let half = '';
+  for(let y = 70; y < MID - 4; y += 9){
+    half += '<line x1="34" y1="'+N(y)+'" x2="'+(CW-34)+'" y2="'+N(y)+'" stroke="'+P.ink+'" stroke-width="0.7" opacity="'+N(r.range(.12,.20))+'"/>';
   }
+  half += '<line x1="34" y1="'+N(CH*0.365)+'" x2="'+(CW-34)+'" y2="'+N(CH*0.365)+'" stroke="'+P.ink+'" stroke-width="0.6" opacity=".4"/>'+
+          '<text x="'+(CW/2)+'" y="'+N(CH*0.30)+'" text-anchor="middle" font-family="Bodoni Moda, Georgia, serif" '+
+            'font-size="15" font-weight="700" fill="'+P.ink+'" letter-spacing="3.4">WETWARE ARCANA</text>';
+
   return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+(bleed ? bleedBox() : '0 0 '+CW+' '+CH)+'" role="img" aria-label="Card back">'+
    (bleed ? '<rect x="'+N(-BLEED)+'" y="'+N(-BLEED)+'" width="'+N(CW+BLEED*2)+'" height="'+N(CH+BLEED*2)+'" fill="'+P.bg2+'"/>' : '')+
    '<defs><clipPath id="bc'+uid+'"><rect width="'+CW+'" height="'+CH+'" rx="3"/></clipPath></defs>'+
    '<rect width="'+CW+'" height="'+CH+'" rx="3" fill="'+P.bg2+'"/>'+
    '<rect x="0.6" y="0.6" width="'+(CW-1.2)+'" height="'+(CH-1.2)+'" rx="3" fill="none" stroke="'+P.bg+'" stroke-width="1.2"/>'+
-   '<g clip-path="url(#bc'+uid+')">'+laid+'</g>'+
+   '<g clip-path="url(#bc'+uid+')">'+
+     half +
+     '<g transform="rotate(180 '+(CW/2)+' '+N(MID)+')">'+ half +'</g>'+
+   '</g>'+
    '<rect x="12" y="12" width="'+(CW-24)+'" height="'+(CH-24)+'" fill="none" stroke="'+P.ink+'" stroke-width="1.1" opacity=".30"/>'+
    '<rect x="20" y="20" width="'+(CW-40)+'" height="'+(CH-40)+'" fill="none" stroke="'+P.ink+'" stroke-width="0.7" opacity=".28"/>'+
    /* the struck nimbus, empty, waiting for whoever is drawn into it */
-   halo(CW/2, N(CH*0.5), GOLD) +
-   '<line x1="34" y1="'+N(CH*0.365)+'" x2="'+(CW-34)+'" y2="'+N(CH*0.365)+'" stroke="'+P.ink+'" stroke-width="0.6" opacity=".4"/>'+
-   '<line x1="34" y1="'+N(CH*0.638)+'" x2="'+(CW-34)+'" y2="'+N(CH*0.638)+'" stroke="'+P.ink+'" stroke-width="0.6" opacity=".4"/>'+
-   '<text x="'+(CW/2)+'" y="'+N(CH*0.319)+'" text-anchor="middle" font-family="Bodoni Moda, Georgia, serif" font-size="17" font-weight="700" fill="'+P.ink+'" letter-spacing="5">WETWARE</text>'+
-   '<text x="'+(CW/2)+'" y="'+N(CH*0.704)+'" text-anchor="middle" font-family="Bodoni Moda, Georgia, serif" font-size="17" font-weight="700" fill="'+P.ink+'" letter-spacing="5">ARCANA</text>'+
-
+   halo(CW/2, N(MID), GOLD) +
    '</svg>';
 }
 
