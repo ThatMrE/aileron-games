@@ -197,10 +197,10 @@ actually mix — nothing in it depends on a backlight.
   tab. It is the same gold bitten deep enough to carry reversed type.
 
 ### Secondary
-- **Vermilion** (`{colors.vermilion}`): The key-letter red. It names biology —
-  the A/B/C key letters on the figure and their lines below, the reversal marker
-  in a spread caption, the modal's upright/reversed headings. It is the colour of
-  *naming*, nothing else.
+- **Vermilion** (`{colors.vermilion}`): The naming red. It marks the separator
+  between a card's keywords, the off-register note on a mutated plate, the
+  reversal marker in a spread caption and the modal's upright/reversed headings.
+  It is the colour of *naming*, nothing else.
 - **Oxblood** (`{colors.oxblood}`): Emphasis and consequence. The caret, the
   global focus-visible outline, link underline colour, the install control, the
   off-register notice on a mutated plate, and the bolded clause in the lede.
@@ -267,7 +267,16 @@ in it glows. Every line colour in every run clears 4.5:1 on its own sheet.
 
 Both faces ship from `assets/fonts/` as woff2, one file per unicode subset, so a
 reading never waits on a network and the installed app carries its own
-lettering. There is no monospace face and no third family.
+lettering. There is no monospace face.
+
+**Lazy S** (`assets/fonts/lazy-s.woff2`, 692 bytes) is not a third typeface. It
+is one glyph — U+223E, the inverted lazy S that parts the keywords on every
+card — subset out of Noto Sans Math and declared with `unicode-range: U+223E`,
+so it is fetched for that character and nothing else. It exists because the
+mark is in neither Bodoni Moda nor EB Garamond. Bodoni publishes a math subset
+whose declared range covers U+223E, but the file carries 131 codepoints and
+U+223E is not among them; this was read out of the font, not taken from the
+CSS. Treat it as punctuation that happens to arrive in its own file.
 
 **Character:** A didone against an old-style garamond — the letterpress title
 plate above the atlas's running text. Bodoni's high contrast and flat serifs
@@ -300,22 +309,25 @@ readable. The pairing is a book, not an interface.
   same atlas and gets a roman numeral in the same hand.
 - **Series** (EB Garamond, 11 units, letter-spacing 2.6, uppercase, 0.72
   opacity): Top right — `ARCANUM` or the suit name.
-- **Plate key** (EB Garamond, 11 units, with the italic vermilion letter as a
-  tspan): The lettered key below the plate.
-- **Lot and run** (EB Garamond, 10 units, letter-spacing 0.8, 0.62 opacity): The
-  footer of the sheet. This is the floor.
+- **Plate key** (EB Garamond, 11 units, centred): The card's three keywords on
+  one line below the title, parted by U+223E set at 7.5 units in `a2`. The
+  keywords were once lettered A / B / C with matching discs on the artwork; the
+  discs covered the thing they pointed at and both are gone.
 
 ### Named Rules
 
 **The 6pt Floor Rule.** Nothing below **10 SVG units** is ever set as type on a
 card. At 70mm card width across a 320-unit viewBox, one unit is 0.219mm, so 10
-units is 2.19mm — the 6pt minimum a printed card needs. The only values at the
-floor are the lot number and the print-run name.
+units is 2.19mm — the 6pt minimum a printed card needs. Nothing on the card now
+sits at the floor: the lot number and print-run name, which did, have been taken
+off the face.
 
-**The Two-Faces Rule.** Bodoni Moda titles, EB Garamond everything else. There
-is no third family, no system display face, and no monospace. If something needs
-to look like data, it gets tabular numerals and letter-spacing, not a different
-family.
+**The Two-Faces Rule.** Bodoni Moda titles, EB Garamond everything else. No
+system display face and no monospace. If something needs to look like data, it
+gets tabular numerals and letter-spacing, not a different family. The one file
+beyond the two faces, `Lazy S`, carries a single punctuation mark and no
+letters at all, so it does not break the rule — nothing in the deck is *set*
+in it.
 
 ## Layout
 
@@ -482,21 +494,21 @@ element a printable mark:
 3. **The head.** Plate number left (Bodoni 17, tracked 1.5), series right (EB
    Garamond 11, tracked 2.6, uppercase, 0.72 opacity), closed by a 0.7-unit rule
    at 0.45 opacity.
-4. **The figure window.** 272 × 320 at (24, 56), filled with the run's `paper`.
+4. **The figure window.** 276 × 345 at (22, 56), filled with the run's `paper`.
+   That is exactly 4:5, which is both what the image generators return when
+   asked for this shape and what `scripts/import-art.mjs` crops to, so imported
+   art loses nothing.
    Inside it, clipped: the struck gold halo (a radial band, zero-opacity at
    centre and edge, 0.30 at 0.74 radius) behind two thin gold rings at radius 57
-   and 61.5; then the motif art; then the 38° hatch tone; then the key marks.
-   Closed with a 0.9-unit ink stroke at 0.55 opacity.
-5. **The lettered key.** Up to three letters A / B / C, each a 9-unit
-   paper-filled disc at 86% opacity with a 0.7-unit `a2` ring, the letter set in
-   italic Bodoni 12 in `a2`, anchored near (0.24, 0.28), (0.77, 0.45) and
-   (0.42, 0.79) of the window with a small seeded jitter. The same letters are
-   read back below the plate against the card's keywords. This is the card's
-   meaning, on the card.
-6. **The caption block.** A rule, then the card name in letterpress Bodoni caps
-   (22 units, 18 and two lines when it wraps), the Rider–Waite original in
-   italic EB Garamond 12 at 0.78 opacity, the key lines, a thin rule, and the lot
-   number and print-run name at the 10-unit floor.
+   and 61.5; then the motif art; then the 38° hatch tone. Closed with a 0.9-unit
+   ink stroke at 0.55 opacity. On a mutated plate the off-register note sits
+   inside the window at its foot, because it is a note about the plate.
+5. **The caption block.** A rule, then the card name in letterpress Bodoni caps
+   (22 units, 18 and two lines when it wraps), then the three keywords on one
+   centred line parted by U+223E. Nothing else. The Rider–Waite original, the
+   lot number and the print-run name were all printed here once and have all
+   been taken off: a concordance belongs beside a deck rather than on it, and
+   press bookkeeping does not belong on the face of a reading card.
 
 **The mutation treatment.** A mutation is a press fault, never a screen glitch:
 the whole head-and-window group is re-struck 1.6–3.2 units right and 0.8–2.2

@@ -11,6 +11,11 @@
         ],
         "createdAt": "2026-12-06T20:35:30.844Z",
         "reason": "laid chainlines on body::after: the evenly spaced mould wires of laid rag paper, the pinned world's actual substrate, not surface decoration"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "lazy s",
+        "createdAt": "2026-12-07T13:31:55.695Z"
       }
     ]
   }
