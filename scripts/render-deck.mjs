@@ -12,6 +12,10 @@
 import { createRequire } from 'node:module';
 const { chromium } = createRequire('/opt/node-tools/')('playwright');
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+
+/* Wide enough to stay sharp at 2x on the largest size the book shows. */
+const VIEW_W = 440;
 import { join } from 'node:path';
 
 import { dirname } from 'node:path';
@@ -29,7 +33,13 @@ for (const [id, rec] of Object.entries(man.cards)) {
   const p = join(ROOT, 'assets/tarot', rec.file);
   if (!existsSync(p)) continue;
   art.cards[id] = rec;
-  art.data[id] = 'data:image/webp;base64,' + readFileSync(p).toString('base64');
+  /* The plates are stored at print resolution, 1024x1280 for 431 DPI across a
+     60mm window. The plate book shows them about 120px wide, so embedding them
+     whole oversamples by eight and would push the page past the 16MB an
+     artifact may carry. Downsample for viewing; assets/ keeps the print file. */
+  const small = execFileSync('convert',
+    [p, '-resize', `${VIEW_W}x`, '-quality', '80', 'WEBP:-'], { maxBuffer: 1 << 28 });
+  art.data[id] = 'data:image/webp;base64,' + small.toString('base64');
 }
 
 const b = await chromium.launch();

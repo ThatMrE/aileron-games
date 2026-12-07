@@ -19,7 +19,26 @@ import { dirname, join, basename, extname } from 'node:path';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(ROOT, 'assets', 'tarot');
 const MANIFEST = join(OUT, 'art-manifest.json');
-const ART_W = 816, ART_H = 1020;                // the card's 4:5 art window
+/* The card's 4:5 art window, in pixels, and this is a PRINT number.
+ *
+ * The window is 276 x 345 units; at 70mm across the card one unit is 0.2188mm,
+ * so the window is 60.4 x 75.5mm on paper. A printer wants 300 DPI for raster
+ * art, which is 713 x 891 px, and tarot.html's EXPORT_DPI of 600 would want
+ * 1426 x 1783.
+ *
+ * This was 816 x 1020, which is 343 DPI: over the 300 floor, but the plates
+ * arrive from the generator at 1024 x 1280, so the importer was throwing away
+ * a fifth of the linear resolution on the way in, for nothing. 1024 x 1280 is
+ * 431 DPI and is what the source actually holds. It is not 600, and nothing
+ * here will make it 600 - the model returns 1024 on the long edge whatever
+ * size is asked for - so the vector furniture exports at 600 and the painted
+ * art is resampled up into it, which is ordinary for mixed vector and raster
+ * work and comfortably clears the floor that matters.
+ *
+ * Do not raise this past what the source holds: that invents pixels and makes
+ * the file look like it carries detail it does not.
+ */
+const ART_W = 1024, ART_H = 1280;
 const IMAGE_EXT = new Set(['.png', '.jpg', '.jpeg', '.webp', '.avif']);
 
 const src = process.argv[2];

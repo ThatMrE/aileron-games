@@ -1412,7 +1412,16 @@ async function inlineArt(id){
    moves anyway. */
 const CW = 320, CH = 549;
 const CARD_MM_W = 70, CARD_MM_H = 120;   // the physical card these units describe
-const EXPORT_DPI = 600;                  // what a card printer asks for
+/* 600 is what a card printer asks for, and it is what the drawn furniture -
+   rules, lettering, nimbus, suit marks - actually exports at, because those
+   are vector and resample for free. The painted plates do not reach it. The
+   art window is 60.4 x 75.5mm, so 600 DPI would want 1426px across it, and
+   the generator returns 1024 whatever size it is asked for: 431 DPI. That is
+   well over the 300 a printer needs for raster art, and the plates are
+   resampled up into the 600 DPI export, which is ordinary for mixed vector
+   and raster work. Said plainly here because the constant on its own reads
+   as a promise about the artwork, and it is not one. */
+const EXPORT_DPI = 600;
 /* 3mm past the trim on every edge, which is what a card printer asks for and
    what stops a guillotine 1.6mm off true from leaving a pale sliver along an
    edge. The trim box keeps its origin at 0,0 so every coordinate on the card

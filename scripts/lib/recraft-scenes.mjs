@@ -23,7 +23,7 @@
 
 /** The contract every one of the 78 inherits, verbatim. */
 export const STYLE = [
-  // Frame. 4:5 is the plate's art window (816x1020 in scripts/import-art.mjs),
+  // Frame. 4:5 is the plate's art window (1024x1280 in scripts/import-art.mjs),
   // NOT the card. A finished card is 7:12; the caption below the window takes
   // the difference. Asking for 7:12 here was a real bug: import-art.mjs
   // resizes to fill and crops from the centre, so a 7:12 image lost 33.8% of

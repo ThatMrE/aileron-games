@@ -39,7 +39,7 @@ import { buildRecords } from './lib/deck.mjs';
 import { promptFor, assertScenesCover } from './lib/prompt.mjs';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, writeFileSync, readFileSync, existsSync, rmSync } from 'node:fs';
+import { mkdirSync, writeFileSync, readFileSync, existsSync, rmSync, statSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
@@ -192,7 +192,19 @@ function cmdSync() {
     // every card's keywords. Left out, an offline reading loses them.
     "  '/assets/fonts/eb-garamond-greek.woff2'", "  '/assets/fonts/lazy-s.woff2'"
   ];
-  if (files.length) list.push("  '/assets/tarot/art-manifest.json'", ...files);
+  /* The manifest goes in the shell - it is a few hundred bytes and the page
+     needs it to know which cards are painted. The plates themselves do NOT.
+     They are stored at print resolution now, 431 DPI, and precaching all of
+     them meant every first visit pulled 12MB before the page would work.
+     addAll is atomic too, so one failed plate out of sixty and the worker
+     never installs at all. The fetch handler already caches same-origin
+     responses first-hit, so a plate is cached the first time it is actually
+     looked at, which is a handful per reading rather than all 78. */
+  if (files.length) list.push("  '/assets/tarot/art-manifest.json'");
+  const artBytes = Object.values(man.cards).reduce((n, c) => {
+    const f = join(OUT, c.file);
+    return n + (existsSync(f) ? statSync(f).size : 0);
+  }, 0);
 
   sw = sw.replace(/const PRECACHE = \[[\s\S]*?\n\];/,
     'const PRECACHE = [\n' + list.join(',\n') + '\n];');
@@ -202,7 +214,8 @@ function cmdSync() {
   sw = sw.replace(/const CACHE_VERSION = 'tarot-v\d+'/, `const CACHE_VERSION = 'tarot-v${next}'`);
 
   writeFileSync(swPath, sw);
-  console.log(`tarot-sw.js: ${list.length} precache entries (${files.length} art files), cache bumped to tarot-v${next}`);
+  console.log(`tarot-sw.js: ${list.length} precache entries, cache bumped to tarot-v${next}`);
+  console.log(`  ${files.length} plates (${(artBytes / 1048576).toFixed(1)}MB) cache on first view, not on install`);
 }
 
 async function cmdGenerate(ids) {
