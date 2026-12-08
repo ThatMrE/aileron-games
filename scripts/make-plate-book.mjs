@@ -172,7 +172,7 @@ h1,h2,h3{font-family:var(--display);font-weight:500;text-wrap:balance;margin:0}
 .mast .sub{font-style:italic;color:var(--muted);font-size:1.15rem;margin:.5rem 0 0}
 .facts{display:flex;flex-wrap:wrap;gap:.5rem 2.2rem;margin:1.6rem 0 0;padding:0;list-style:none}
 .facts div{display:flex;flex-direction:column;gap:.1rem;min-width:0}
-.facts dt{font-family:var(--display);font-size:.68rem;letter-spacing:.14em;
+.facts dt{font-family:var(--display);font-size:.72rem;letter-spacing:.14em;
   text-transform:uppercase;color:var(--muted)}
 .facts dd{margin:0;font-variant-numeric:tabular-nums;font-size:1.02rem}
 
@@ -205,19 +205,19 @@ nav a:hover,nav a:focus-visible{color:var(--ink);border-color:var(--rule)}
 .plate{margin:0;min-width:0}
 .plate svg{display:block;width:100%;height:auto;border:1px solid var(--rule);
   border-radius:1px;background:var(--paper)}
-.plate figcaption{font-family:var(--display);font-size:.6rem;letter-spacing:.13em;
+.plate figcaption{font-family:var(--display);font-size:.72rem;letter-spacing:.13em;
   text-transform:uppercase;color:var(--muted);margin-top:.45rem;text-align:center}
 .plate.is-painted figcaption{color:var(--ox)}
 .plate.is-painted svg{outline:1px solid var(--gold);outline-offset:2px}
 .text{min-width:0}
-.eyebrow{font-family:var(--display);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;
+.eyebrow{font-family:var(--display);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;
   color:var(--muted);margin:0}
 .dot{margin:0 .45em}
 .text h3{font-size:1.5rem;line-height:1.1;margin:.18rem 0 .3rem}
 .keys{margin:0 0 .7rem;color:var(--wash);font-style:italic;font-size:.97rem}
 .sep{font-style:normal;color:var(--gold)}
 dl{margin:0;display:grid;gap:.15rem}
-dt{font-family:var(--display);font-size:.63rem;letter-spacing:.15em;text-transform:uppercase;
+dt{font-family:var(--display);font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;
   color:var(--gold);margin-top:.5rem}
 dt:first-child{margin-top:0}
 dd{margin:0;font-size:.99rem;line-height:1.5}
