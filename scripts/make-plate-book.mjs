@@ -198,9 +198,11 @@ ${bySuit.map(({ suit, cards: cs }) => section(
 
 <footer><div class="wrap">
   <p>Every plate above is rendered by <code>tarot.html</code> itself, so this is
-  what the deck actually draws rather than a mock-up of it. Two cards carry
-  painted artwork; the other ${cards.length - painted.length} show the procedural
-  art the page generates, and are marked <em>drawn</em>.</p>
+  what the deck actually draws rather than a mock-up of it.${painted.length === cards.length
+    ? ' Every card carries painted artwork.'
+    : ` ${painted.length} of the ${cards.length} carry painted artwork; the other ` +
+      `${cards.length - painted.length} show the procedural art the page generates, ` +
+      `and are marked <em>drawn</em>.`}</p>
   <p>Court ranks run ${meta.ranks.slice(10).join(', ')}. Card names, keywords and
   both meanings are read out of the deck at build time, never retyped.</p>
 </div></footer>`;
