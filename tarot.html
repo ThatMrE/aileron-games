@@ -311,6 +311,37 @@
   .slot .slotctl button:hover,.slot .slotctl button:focus-visible{color:var(--text);border-color:var(--cyan);outline:none}
   .building .cardbox{cursor:pointer}
 
+  /* ── the share panel ──────────────────────────────────────────────
+     What you are about to send, shown before you send it: the bench in
+     miniature, then the link itself. */
+  #share{max-width:min(720px,94vw);width:min(720px,94vw)}
+  .sh-head{padding:1.25rem 1.35rem .2rem}
+  .sh-head h2{font-family:'Bodoni Moda',Georgia,serif;font-weight:500;
+    margin:0 2.4rem .25rem 0;font-size:1.3rem}
+  .sh-sub{font-family:'EB Garamond',Georgia,serif;color:var(--muted);margin:0;font-size:.92rem}
+  .sh-preview{display:flex;flex-wrap:wrap;gap:.7rem;justify-content:center;
+    padding:1.1rem 1.35rem;background:var(--card-bg);margin:1rem 0 0;
+    border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+  .sh-slot{width:84px;display:flex;flex-direction:column;gap:.3rem;align-items:center}
+  .sh-slot .shell{width:100%;aspect-ratio:320/549;border-radius:2px;overflow:hidden;
+    box-shadow:0 6px 14px rgba(74,55,38,.24);background:var(--plate)}
+  .sh-slot svg{display:block;width:100%;height:100%}
+  .sh-slot .shell.rev svg{transform:rotate(180deg)}
+  .sh-slot .shell.empty{border:1px dashed var(--border);box-shadow:none;
+    display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:1.1rem}
+  .sh-slot .lbl{font-family:'EB Garamond',Georgia,serif;font-size:.64rem;
+    letter-spacing:.05em;text-transform:uppercase;color:var(--muted);text-align:center;line-height:1.25}
+  .sh-foot{padding:1.1rem 1.35rem 1.4rem}
+  .sh-linklab{display:block;font-family:'Bodoni Moda',Georgia,serif;font-size:.64rem;
+    letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:.35rem}
+  #sh-link{width:100%;font-family:'EB Garamond',Georgia,serif;font-size:16px;
+    padding:.6rem .7rem;border:1px solid var(--border);border-radius:2px;
+    background:rgba(255,255,255,.5);color:var(--text);min-height:44px}
+  #sh-link:focus-visible{outline:2px solid var(--cyan);outline-offset:1px}
+  .sh-foot .btnrow{margin-top:.8rem}
+  .sh-note{font-family:'EB Garamond',Georgia,serif;font-size:.84rem;color:var(--muted);
+    margin:.85rem 0 0;max-width:52ch}
+
   /* ── the card picker ── */
   #picker{border:1px solid var(--border);border-radius:4px;background:var(--dark2);
     color:var(--text);padding:0;max-width:min(980px,94vw);width:min(980px,94vw);
@@ -405,6 +436,13 @@
     .slot .pos{font-size:.74rem}
     .slot .cap{font-size:.74rem}
 
+    /* share panel: tighter gutters, and the preview cards a touch smaller so
+       a twelve-card spread still reads as a grid rather than a column */
+    .sh-head{padding:1.1rem 1rem .2rem}
+    .sh-preview{padding:.9rem .7rem;gap:.55rem}
+    .sh-slot{width:72px}
+    .sh-foot{padding:1rem 1rem 1.3rem}
+
     /* the build controls under each slot: thumb-sized, and allowed to wrap */
     .slot .slotctl{gap:.35rem}
     .slot .slotctl button{min-height:44px;padding:.3rem .6rem;font-size:.76rem;
@@ -488,7 +526,7 @@
       </div>
       <div class="btnrow">
         <button class="btn btn-cyan" id="reseed">Pull a new sheet</button>
-        <button class="btn" id="copylink">Copy link</button>
+        <button class="btn" id="copylink">Copy strain link</button>
         <button class="btn btn-install" id="installBtn" type="button" hidden>Install</button>
       </div>
     </div>
@@ -512,7 +550,7 @@
       <button class="btn" id="revealall">Reveal all</button>
       <button class="btn" id="build">Build it yourself</button>
       <button class="btn" id="copyread">Copy reading</button>
-      <button class="btn" id="copylink">Copy link</button>
+      <button class="btn" id="sharebtn">Share</button>
       <label class="chip" id="revchip" style="display:inline-flex;align-items:center;gap:.5rem;cursor:pointer">
         <input type="checkbox" id="allowrev" checked style="accent-color:var(--cyan)"> Reversals
       </label>
@@ -538,6 +576,26 @@
 
   <p class="disclaim">Wetware Arcana is a generative art toy. It is not divination, and it is definitely not medical advice.</p>
 </div>
+
+<dialog id="share">
+  <button class="m-close" id="sh-close" aria-label="Close">&#10005;</button>
+  <div class="sh-head">
+    <h2 id="sh-title">Link copied</h2>
+    <p class="sh-sub" id="sh-sub"></p>
+  </div>
+  <div class="sh-preview" id="sh-preview"></div>
+  <div class="sh-foot">
+    <label class="sh-linklab" for="sh-link">The link</label>
+    <input type="text" id="sh-link" readonly spellcheck="false">
+    <div class="btnrow">
+      <button class="btn btn-cyan" id="sh-copy">Copy link</button>
+      <button class="btn" id="sh-native" hidden>Share&hellip;</button>
+      <button class="btn" id="sh-reading">Copy reading</button>
+    </div>
+    <p class="sh-note">Anyone opening this link gets the same cards in the same
+    positions, the same way up, off the same strain.</p>
+  </div>
+</dialog>
 
 <dialog id="picker">
   <button class="m-close" id="p-close" aria-label="Close">&#10005;</button>
@@ -2017,7 +2075,7 @@ function setMode(m){
   $('revealall').hidden = building;
   $('revchip').hidden = building;
   $('readnote').innerHTML = building
-    ? 'Fill each position with the card you want. Click an empty bed to choose one, <b>Change</b> to swap it, <b>Reverse</b> to turn it, <b>Clear</b> to empty the position. Anything already dealt stays on the bench, so you can deal first and then adjust. Once every position is filled you get the same lab report a dealt spread gets &mdash; and <b>Copy link</b> gives you a URL that rebuilds this exact spread.'
+    ? 'Fill each position with the card you want. Click an empty bed to choose one, <b>Change</b> to swap it, <b>Reverse</b> to turn it, <b>Clear</b> to empty the position. Anything already dealt stays on the bench, so you can deal first and then adjust. Once every position is filled you get the same lab report a dealt spread gets &mdash; and <b>Share</b> copies a link that rebuilds this exact spread.'
     : 'Pick a spread, then deal. Cards land face down &mdash; click one to flip it, or reveal the whole panel at once. Reversals are on by default. A reversed card is the same organism under different conditions.';
   if(building) emptyDraw(true); else state.draw = [];
   $('report').hidden = true;
@@ -2030,6 +2088,57 @@ function setMode(m){
 function afterBuildChange(){
   if(complete()) renderReport(); else $('report').hidden = true;
   writeHash();
+}
+
+/* ---------- the share panel ----------
+   The button copies first and shows you what it copied second, so the common
+   case is one click and the panel is confirmation rather than a step. */
+async function copyLink(){
+  writeHash();
+  try { await navigator.clipboard.writeText(location.href); return true; }
+  catch(e){ return false; }
+}
+
+function shareBlurb(){
+  const n = state.draw.filter(d => d && d.card).length;
+  if(!n) return 'Nothing on the bench yet, so this link shares the strain itself — ' +
+    'whoever opens it draws from the same print run.';
+  const whole = complete();
+  return plain(state.spread.name) + ' \u00b7 ' + n + ' card' + (n===1?'':'s') +
+    (whole ? '' : ' so far') + ' \u00b7 strain ' + plain(state.strain.name);
+}
+
+function renderSharePreview(){
+  const host = $('sh-preview');
+  host.innerHTML = '';
+  if(!state.draw.length){
+    host.innerHTML = '<div class="sh-slot"><span class="shell">' +
+      renderBack(state.strain) + '</span><span class="lbl">the strain</span></div>';
+    return;
+  }
+  state.draw.forEach(d=>{
+    const slot = document.createElement('div');
+    slot.className = 'sh-slot';
+    slot.innerHTML = (d.card
+        ? '<span class="shell' + (d.reversed ? ' rev' : '') + '">' +
+            renderCard(d.card, state.strain) + '</span>'
+        : '<span class="shell empty" aria-hidden="true">+</span>') +
+      '<span class="lbl">' + d.pos.t + '</span>';
+    host.appendChild(slot);
+  });
+}
+
+async function openShare(){
+  const copied = await copyLink();
+  $('sh-title').textContent = copied ? 'Link copied' : 'Your link';
+  $('sh-sub').textContent = shareBlurb();
+  $('sh-link').value = location.href;
+  renderSharePreview();
+  /* The native sheet only exists on devices that have one. */
+  $('sh-native').hidden = typeof navigator.share !== 'function';
+  $('sh-reading').hidden = !complete();
+  $('share').showModal();
+  if(!copied) $('sh-link').select();
 }
 
 /* ---------- the card picker ---------- */
@@ -2380,20 +2489,40 @@ function renderCodex(){
     if(state.draw.length) deal();
   });
   $('copylink').addEventListener('click', async ()=>{
-    try { await navigator.clipboard.writeText(location.href); $('copylink').textContent = 'Copied'; }
+    /* Deliberately not location.href: the hash may hold a whole spread, and
+       nobody pressing a button under "Strain seed" means to send their
+       reading. Share has that job. */
+    const strainLink = location.origin + location.pathname + '#' + encodeURIComponent(state.seed);
+    try { await navigator.clipboard.writeText(strainLink); $('copylink').textContent = 'Copied'; }
     catch(e){ $('copylink').textContent = 'Copy failed'; }
-    setTimeout(()=>{ $('copylink').textContent = 'Copy link'; }, 1600);
+    setTimeout(()=>{ $('copylink').textContent = 'Copy strain link'; }, 1600);
   });
 
   // reading controls
   $('deal').addEventListener('click', deal);
   $('build').addEventListener('click', ()=>setMode(state.mode === 'build' ? 'deal' : 'build'));
-  $('copylink').addEventListener('click', async ()=>{
-    writeHash();
-    const b = $('copylink');
-    try { await navigator.clipboard.writeText(location.href); b.textContent = 'Link copied'; }
-    catch(e){ b.textContent = 'Copy failed'; }
+  $('sharebtn').addEventListener('click', openShare);
+  $('sh-close').addEventListener('click', ()=>$('share').close());
+  $('sh-copy').addEventListener('click', async ()=>{
+    const b = $('sh-copy');
+    b.textContent = (await copyLink()) ? 'Copied' : 'Copy failed';
     setTimeout(()=>{ b.textContent = 'Copy link'; }, 1600);
+  });
+  $('sh-reading').addEventListener('click', async ()=>{
+    const b = $('sh-reading');
+    try { await navigator.clipboard.writeText(readingText()); b.textContent = 'Copied'; }
+    catch(e){ b.textContent = 'Copy failed'; }
+    setTimeout(()=>{ b.textContent = 'Copy reading'; }, 1600);
+  });
+  $('sh-native').addEventListener('click', async ()=>{
+    writeHash();
+    try {
+      await navigator.share({
+        title: 'Wetware Arcana — ' + plain(state.spread.name),
+        text: shareBlurb(),
+        url: location.href
+      });
+    } catch(e){ /* the sheet was dismissed, which is not an error worth showing */ }
   });
   $('p-close').addEventListener('click', ()=>$('picker').close());
   $('p-search').addEventListener('input', ()=>{ state.pickQuery = $('p-search').value; renderPicker(); });
