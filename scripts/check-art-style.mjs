@@ -88,6 +88,21 @@ function binsFrom(h) {
   return n ? bins.map(x => x / n) : bins;
 }
 
+/* ---- a plate that is not a plate ----
+ *
+ * One generation came back a blank white canvas, and every check here passed
+ * it: no chroma means nothing off-palette, no contour means no frame, and the
+ * ornament figure is advisory. It would have gone to the printer as a blank
+ * card. Flatness across the whole image catches it - a real plate's greyscale
+ * standard deviation runs around 0.15 to 0.25, the blank measured 0.002.
+ */
+function emptiness(file) {
+  return parseFloat(execFileSync('convert',
+    [file, '-colorspace', 'Gray', '-format', '%[fx:standard_deviation]', 'info:'],
+    { maxBuffer: 1 << 28 }).toString());
+}
+const BLANK_MAX = 0.02;
+
 /* ---- the frame the contract forbids ----
  *
  * "No border, no title plate" is in the contract, and a generator breaks it
@@ -238,9 +253,11 @@ for (const r of todo) {
   const file = fileOf(r);
   const { offShare, looseShare, off, bands } = checkCard(r, file);
   const border = borderScore(file);
+  const blank = emptiness(file);
   const flat = flatness(file);
   const framed = border.score > BORDER_MAX;
-  const bad = offShare > TOLERANCE || framed;
+  const isBlank = blank < BLANK_MAX;
+  const bad = offShare > TOLERANCE || framed || isBlank;
   if (bad) failed++;
   const band = bands.map(([a, b]) => `${a}-${b}`).join(' u ');
   console.log(`${bad ? 'FAIL' : 'ok  '} ${r.id.padEnd(4)} ${r.name.padEnd(22)} ` +
@@ -248,6 +265,9 @@ for (const r of todo) {
     `(${(looseShare * 100).toFixed(1)}% incl. seams)  ` +
     `frame ${border.score.toFixed(2)}  ornament ${(flat / STYLE_KEY_FLATNESS).toFixed(2)}x  ` +
     `accent ${accentFor(r).slice(0, 22).padEnd(24)} ${groundKey(r)} ${band}`);
+  if (isBlank)
+    console.log(`        BLANK PLATE: the whole image is one flat tone (stddev ` +
+      `${blank.toFixed(3)}). The generator returned an empty canvas.`);
   if (framed)
     console.log(`        drew a frame: a contour runs all four edges at inset ${border.inset}. ` +
                 `The contract forbids a border; the page draws the card furniture.`);
