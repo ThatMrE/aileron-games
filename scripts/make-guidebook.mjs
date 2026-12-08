@@ -28,7 +28,7 @@ function loadAll() {
   const idx = script.indexOf(marker);
   if (idx < 0) throw new Error('tarot.html: STATE + UI marker not found — extraction needs updating');
   const fn = new Function(script.slice(0, idx) +
-    '\n return { DECK, SUITS, MAJORS, RANKS, TRAD_RANKS, SPREADS, SPREAD_GROUPS, PALETTE, CW, CH, MUT_PHRASES };');
+    '\n return { DECK, SUITS, MAJORS, RANKS, TRAD_RANKS, SPREADS, SPREAD_GROUPS, PALETTE, CW, CH };');
   return fn();
 }
 
@@ -126,10 +126,9 @@ w('## Colophon', '',
   'accents. Nothing in the deck depends on emitted light: every effect is a flat',
   'shape or a drawn line, because printed ink emits nothing.', '',
   'Set in Bodoni Moda and EB Garamond.', '',
-  'Each seed grows a *print run* — a strain name, a lot, a passage number, and',
-  `between three and eight cards that came off the press off register. The`,
-  'archetypes never move. The seed changes the paperwork and the faults, never',
-  'what a card means.', '',
+  'Each seed grows a *print run* — a strain name, a lot and a passage number,',
+  'and the procedural art on any card without a painted plate. The archetypes',
+  'never move. The seed changes the paperwork, never what a card means.', '',
   '---', '',
   '*Generated from the deck itself by `scripts/make-guidebook.mjs`. Do not edit',
   'this file by hand: card facts live in `tarot.html`, the prose lives in the',

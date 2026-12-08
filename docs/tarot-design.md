@@ -84,10 +84,6 @@ time you load that seed, and changing the seed re-rolls the whole run at once.
   angles, blob jitter, noise fields and stroke weights. No two seeds draw the same helix.
 - **Strain identity** — organism name, lot number and passage number, stamped on the
   bottom of every card and on the back.
-- **Print mutations** — 3–8 cards per run come out defective. The defect is *printed on
-  the card* (glitch bands, a `MUT` stamp) and named in the card's reading: "a transposon
-  jumped in from the card before it". A mutated card reads differently, and only in your
-  deck.
 
 ## Art engine
 
@@ -147,7 +143,7 @@ SVGs never collides — and so a single exported card is self-contained.
   flip, as the front comes round. All of it is CSS keyframes on four extra elements
   per slot, and all of it collapses to a plain fade under
   `prefers-reduced-motion: reduce`.
-- **Lab report** — position, card, orientation, meaning, plus any print mutation. A
+- **Lab report** — position, card, orientation and meaning. A
   synthesis line reads the shape of the spread itself: majors-heavy vs. bench work,
   dominant suit, proportion reversed.
 - **Print run** — all 78 cards as this seed grew them, filterable by arcana or suit,
@@ -242,9 +238,9 @@ cannot hold an API key, and 78 generations should happen once rather than per
 visitor. The key is read from `GEMINI_API_KEY` at generation time only.
 
 **Design decisions worth keeping.** Only the art *window* is replaced — frame,
-numeral, name plate, barcode and the per-seed strain identity and print
-mutations stay procedural, so every seed still produces a distinct print run
-over the same illustrations. The glow filter is skipped for painted cards
+numeral, name plate, barcode and the per-seed strain identity stay procedural,
+so every seed still produces a distinct print run over the same
+illustrations. The glow filter is skipped for painted cards
 (it is for linework). Exports inline the bitmap as a data URI first, because
 an SVG loaded from a blob will not resolve a relative `href`. `sync` adds the
 art to the service worker precache so installed copies stay fully offline.

@@ -176,7 +176,6 @@ printable pigments, all sitting *inside* the lines.
 - Lettered vermilion key (A / B / C) struck onto the figure and read back below it
 - Plate marks and letterpress rules instead of borders and boxes
 - One print palette: #EFE7D7 laid paper, #33241A bistre ink, CMYK-safe
-- A mutation is a press fault (second strike off register), never a screen glitch
 
 ## Colors
 
@@ -198,12 +197,11 @@ actually mix — nothing in it depends on a backlight.
 
 ### Secondary
 - **Vermilion** (`{colors.vermilion}`): The naming red. It marks the separator
-  between a card's keywords, the off-register note on a mutated plate, the
-  reversal marker in a spread caption and the modal's upright/reversed headings.
-  It is the colour of *naming*, nothing else.
+  between a card's keywords, the reversal marker in a spread caption and the
+  modal's upright/reversed headings. It is the colour of *naming*, nothing else.
 - **Oxblood** (`{colors.oxblood}`): Emphasis and consequence. The caret, the
-  global focus-visible outline, link underline colour, the install control, the
-  off-register notice on a mutated plate, and the bolded clause in the lede.
+  global focus-visible outline, link underline colour, the install control, and
+  the bolded clause in the lede.
 
 ### Tertiary
 - **Verdigris** (`{colors.verdigris}`): The cool translucent wash. It balances
@@ -567,19 +565,13 @@ element a printable mark:
    Inside it, clipped: the struck gold halo (a radial band, zero-opacity at
    centre and edge, 0.30 at 0.74 radius) behind two thin gold rings at radius 57
    and 61.5; then the motif art; then the 38° hatch tone. Closed with a 0.9-unit
-   ink stroke at 0.55 opacity. On a mutated plate the off-register note sits
-   inside the window at its foot, because it is a note about the plate.
+   ink stroke at 0.55 opacity.
 5. **The caption block.** A rule, then the card name in letterpress Bodoni caps
    (22 units, 18 and two lines when it wraps), then the three keywords on one
    centred line parted by U+223E. Nothing else. The Rider–Waite original, the
    lot number and the print-run name were all printed here once and have all
    been taken off: a concordance belongs beside a deck rather than on it, and
    press bookkeeping does not belong on the face of a reading card.
-
-**The mutation treatment.** A mutation is a press fault, never a screen glitch:
-the whole head-and-window group is re-struck 1.6–3.2 units right and 0.8–2.2
-units up in `a2` at 0.34 opacity, so the plate ghosts, and the words
-`off register` are set in italic 10-unit type at the top right.
 
 ### The Card Verso
 
@@ -636,8 +628,8 @@ bloom and scan are set to `display: none`, and the deal degrades to a 0.3s fade.
 - **Do** give every card box `aspect-ratio: 320/549`, the card's real proportion.
 - **Do** theme the browser's own surfaces — selection, caret, accent, scrollbar,
   focus ring, underline offset, tabular numerals — in ink.
-- **Do** let a seed change palette, mutation and defect only. The archetypes and
-  their meanings are fixed.
+- **Do** let a seed change the palette and the strain's paperwork only. The
+  archetypes and their meanings are fixed.
 
 ### Don't:
 - **Don't** introduce anything that depends on emitted light: no glow, no
@@ -656,8 +648,6 @@ bloom and scan are set to `display: none`, and the deal degrades to a 0.3s fade.
   the lettered key carry identity.
 - **Don't** add a new `--`-prefixed colour under one of the inherited terminal
   names. Add an honestly-named property instead.
-- **Don't** render a defect as a digital artifact. A mutation is a second strike
-  off register, with ghosting and a printed notice.
 - **Don't** add a kicker, eyebrow, or small uppercase label above a heading as a
   system pattern. Two survive in the Codex dialog as a carried defect, not as
   house style.

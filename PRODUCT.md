@@ -27,8 +27,8 @@ lab. The Magician splices. Death is Apoptosis. The suits are Plasmids, Flasks,
 Pipettes and Colonies.
 
 The archetypes are fixed and are not randomised. The deck has one palette.
-A seed string changes the *print run*: its lot, its passage number, and which
-handful of cards came off the press off register.
+A seed string changes the *print run*: its strain name, its lot and its
+passage number, and the procedural art on any card without a painted plate.
 
 ## Positioning
 
@@ -78,7 +78,7 @@ in `docs/tarot-design.md`):
   already depends on `tarot-sw.js` and `assets/tarot/`.
 
 **Terminology** (deck-specific, must be preserved): arcana, strain, print run,
-passage, lot, mutation. Suits are Plasmids (Wands), Flasks (Cups),
+passage, lot. Suits are Plasmids (Wands), Flasks (Cups),
 Pipettes (Swords), Colonies (Coins). Court ranks are Aliquot, Kinesis,
 Quorum, Ferment.
 
@@ -117,7 +117,7 @@ Future work must not invent them.
 3. **Design for ink, show in light.** Screen is where the deck lives today and
    print is where it is going; nothing structural may depend on emitted light.
 4. **The seed changes the print run, never the meaning.** Randomness touches
-   palette, mutation and defect — never which card means what.
+   the strain's paperwork and the procedural art — never which card means what.
 5. **Offline is not a feature, it is the baseline.** A reading must not require
    a network.
 

@@ -633,10 +633,9 @@ shape or a drawn line, because printed ink emits nothing.
 
 Set in Bodoni Moda and EB Garamond.
 
-Each seed grows a *print run* — a strain name, a lot, a passage number, and
-between three and eight cards that came off the press off register. The
-archetypes never move. The seed changes the paperwork and the faults, never
-what a card means.
+Each seed grows a *print run* — a strain name, a lot and a passage number,
+and the procedural art on any card without a painted plate. The archetypes
+never move. The seed changes the paperwork, never what a card means.
 
 ---
 
