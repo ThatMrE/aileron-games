@@ -6,6 +6,13 @@
  *   node scripts/make-plate-book.mjs <in.json> <out.html>
  *   node scripts/make-plate-book.mjs <in.json> --site <dir>
  *
+ * By default each plate is inlined in the page as a base64 data URI, which
+ * makes one self-contained 6MB file. --plates <dir> --plate-url <base> writes
+ * the plates out as .webp files instead and points the page at them, which is
+ * what a page served from a real site wants: the HTML drops to about 2MB of
+ * SVG that gzips well, and each plate is then a separately cacheable file the
+ * browser can skip while it is off screen. --home <url> adds a back link.
+ *
  * --site writes a complete standalone Netlify site into <dir>: the page as
  * index.html plus its netlify.toml. It lives here rather than in the tree
  * because dist/ is gitignored, so a hand-made config beside the output would
@@ -24,12 +31,23 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 
 const [, , IN, ...rest] = process.argv;
-const siteIdx = rest.indexOf('--site');
-const SITE = siteIdx === -1 ? null : rest[siteIdx + 1];
-const OUT = SITE ? null : rest[0];
+const flag = n => { const i = rest.indexOf(n); return i === -1 ? null : rest[i + 1] || null; };
+const SITE = flag('--site');
+const PLATES = flag('--plates');
+const PLATE_URL = flag('--plate-url');
+const HOME = flag('--home');
+const OUT = SITE ? null : (rest[0] && !rest[0].startsWith('--') ? rest[0] : null);
 if (!IN || (!OUT && !SITE)) {
   console.error('usage: make-plate-book.mjs <in.json> <out.html>\n' +
-                '       make-plate-book.mjs <in.json> --site <dir>');
+                '       make-plate-book.mjs <in.json> --site <dir>\n' +
+                '       ... [--plates <dir> --plate-url <base>] [--home <url>]');
+  process.exit(1);
+}
+/* Writing the plates out without saying where the page should look for them
+   would silently produce a page with 78 broken images, so require both. */
+if (!!PLATES !== !!PLATE_URL) {
+  console.error('--plates and --plate-url go together: one names the directory to\n' +
+                'write the .webp files into, the other the URL base the page uses.');
   process.exit(1);
 }
 const { cards, meta, painted } = JSON.parse(readFileSync(IN, 'utf8'));
@@ -38,11 +56,43 @@ const PAINTED = new Set(painted);
 const esc = s => String(s).replace(/&(?!#?\w+;)/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const KEYSEP = ' <span class="sep">∾</span> ';
 
+/* The painted plate arrives inside the card's SVG as a data URI, because the
+   browser that rendered the face could not fetch file:// . With --plates we
+   decode it back to a file and point the SVG at that instead. A card with no
+   painted plate has no data URI and passes through untouched. */
+const PLATE_RE = /href="data:image\/webp;base64,([A-Za-z0-9+/=]+)"/;
+const plateBase = PLATE_URL ? PLATE_URL.replace(/\/+$/, '') : null;
+const plateFiles = [];
+let plateBytes = 0;
+if (PLATES) mkdirSync(PLATES, { recursive: true });
+
+/* An SVG <image> has no loading="lazy", and content-visibility does not hold
+   its fetch back either - measured: all 78 plates were requested on load. So
+   the ones past the first screen carry the URL in data-href and a small
+   observer promotes it as they come into view. The first EAGER cards keep a
+   real href so the page is complete the moment it paints, and so that a reader
+   with no JavaScript still sees plates rather than an empty grid. */
+const EAGER = 12;
+let seen = 0;
+function plateOf(c) {
+  if (!PLATES) return c.svg;
+  const m = c.svg.match(PLATE_RE);
+  if (!m) return c.svg;
+  const buf = Buffer.from(m[1], 'base64');
+  const file = `${c.id}.webp`;
+  writeFileSync(join(PLATES, file), buf);
+  plateFiles.push(file);
+  plateBytes += buf.length;
+  const url = `${plateBase}/${file}`;
+  const attr = seen++ < EAGER ? `href="${url}"` : `data-href="${url}"`;
+  return c.svg.replace(PLATE_RE, attr);
+}
+
 /* One card: the plate, then everything the deck says about it. */
 const entry = c => `
 <article class="card" id="${c.id}">
   <figure class="plate${PAINTED.has(c.id) ? ' is-painted' : ''}">
-    ${c.svg}
+    ${plateOf(c)}
     <figcaption>${PAINTED.has(c.id) ? 'painted plate' : 'drawn'}</figcaption>
   </figure>
   <div class="text">
@@ -71,7 +121,19 @@ const section = (id, kicker, title, blurb, list) => `
   <div class="grid">${list.map(entry).join('')}</div>
 </section>`;
 
-const html = `<title>Wetware Arcana Plate Book</title>
+const DESC = `All ${cards.length} cards of the Wetware Arcana biopunk tarot deck, `
+  + `each plate beside its own upright and reversed meanings.`;
+
+const html = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wetware Arcana Plate Book</title>
+<meta name="description" content="${esc(DESC)}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Wetware Arcana Plate Book">
+<meta property="og:description" content="${esc(DESC)}">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -136,7 +198,10 @@ nav a:hover,nav a:focus-visible{color:var(--ink);border-color:var(--rule)}
 
 .grid{display:grid;gap:2.6rem 2rem;grid-template-columns:repeat(auto-fill,minmax(310px,1fr))}
 .card{display:grid;grid-template-columns:118px 1fr;gap:1.1rem;align-items:start;min-width:0;
-  scroll-margin-top:5rem}
+  scroll-margin-top:5rem;
+  /* 78 plates on one page: skip laying out and painting the ones off screen.
+     The placeholder height keeps the scrollbar honest while they are skipped. */
+  content-visibility:auto;contain-intrinsic-size:auto 230px}
 .plate{margin:0;min-width:0}
 .plate svg{display:block;width:100%;height:auto;border:1px solid var(--rule);
   border-radius:1px;background:var(--paper)}
@@ -158,6 +223,13 @@ dt:first-child{margin-top:0}
 dd{margin:0;font-size:.99rem;line-height:1.5}
 dd:last-of-type{color:var(--muted)}
 
+.nojs{border:1px solid var(--rule);padding:.85rem 1.05rem;margin:1.3rem 0 0;
+  color:var(--muted);font-size:.95rem;max-width:62ch}
+.home{margin:0 0 1.1rem}
+.home a{color:var(--muted);text-decoration:none;font-family:var(--display);
+  font-size:.72rem;letter-spacing:.14em;text-transform:uppercase}
+.home a:hover,.home a:focus-visible{color:var(--ink)}
+
 footer{border-top:1px solid var(--rule);padding-block:2.4rem 3.4rem;color:var(--muted);font-size:.95rem}
 footer p{max-width:62ch;margin:0 0 .7rem}
 @media (max-width:420px){
@@ -166,10 +238,16 @@ footer p{max-width:62ch;margin:0 0 .7rem}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+</head>
+<body>
 
 <header class="mast"><div class="wrap">
+  ${HOME ? `<p class="home"><a href="${HOME}">&larr; Aileron Games</a></p>` : ''}
   <h1>Wetware Arcana</h1>
   <p class="sub">All seventy-eight plates, and what each one says</p>
+  ${PLATES ? `<noscript><p class="nojs">The first ${EAGER} plates are in the page. The rest
+  load as you scroll, which needs JavaScript &mdash; without it every card still
+  carries its full description, but only these ${EAGER} show their artwork.</p></noscript>` : ''}
   <dl class="facts">
     <div><dt>Cards</dt><dd>${cards.length}</dd></div>
     <div><dt>Plate</dt><dd>${meta.CW} &times; ${meta.CH}</dd></div>
@@ -205,7 +283,39 @@ ${bySuit.map(({ suit, cards: cs }) => section(
       `and are marked <em>drawn</em>.`}</p>
   <p>Court ranks run ${meta.ranks.slice(10).join(', ')}. Card names, keywords and
   both meanings are read out of the deck at build time, never retyped.</p>
-</div></footer>`;
+</div></footer>
+${PLATES ? `
+<script>
+/* Promote data-href to href a screen ahead of the reader. One observer for the
+   whole page; each plate is unobserved once it has been given its URL. */
+(function () {
+  var lazy = document.querySelectorAll('.plate svg image[data-href]');
+  if (!lazy.length) return;
+  var show = function (img) {
+    var u = img.getAttribute('data-href');
+    if (!u) return;
+    img.setAttributeNS('http://www.w3.org/1999/xlink', 'href', u);
+    img.setAttribute('href', u);
+    img.removeAttribute('data-href');
+  };
+  if (!('IntersectionObserver' in window)) {
+    /* No observer: show everything rather than nothing. */
+    Array.prototype.forEach.call(lazy, show);
+    return;
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      show(e.target);
+      io.unobserve(e.target);
+    });
+  }, { rootMargin: '1200px 0px' });
+  Array.prototype.forEach.call(lazy, function (img) { io.observe(img); });
+}());
+</script>` : ''}
+
+</body>
+</html>`;
 
 const NETLIFY_TOML = `# Standalone plate book for Wetware Arcana: one page, no build step.
 # Generated by scripts/make-plate-book.mjs --site. Do not edit by hand.
@@ -225,7 +335,8 @@ const NETLIFY_TOML = `# Standalone plate book for Wetware Arcana: one page, no b
     Cache-Control = "public, max-age=0, must-revalidate"
 `;
 
-const size = `${cards.length} plates, ${(html.length / 1048576).toFixed(2)} MB`;
+const size = `${cards.length} plates, ${(html.length / 1048576).toFixed(2)} MB`
+  + (PLATES ? ` + ${plateFiles.length} webp (${(plateBytes / 1048576).toFixed(2)} MB) in ${PLATES}/` : '');
 if (SITE) {
   mkdirSync(SITE, { recursive: true });
   writeFileSync(join(SITE, 'index.html'), html);

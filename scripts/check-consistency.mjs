@@ -47,9 +47,12 @@ const ranks = [...new Set(records.filter(r => r.rank).map(r => r.rank))];
 const courts = ranks.slice(-4);
 
 /* ---- claims that must not appear anywhere ---- */
+/* index.html is in here because it is the page that describes the deck to
+   people who have not opened it yet: it had been naming three suits the deck
+   does not have, and nothing was checking it. */
 const DOCS = ['DESIGN.md', 'PRODUCT.md', 'README.md', 'docs/guidebook.md',
   'docs/tarot-design.md', 'docs/tarot-recraft-pack.md', 'docs/tarot-gemini-pack.md',
-  'docs/tarot-grok-pack.md', 'tarot.html'].filter(f => read(f));
+  'docs/tarot-grok-pack.md', 'tarot.html', 'index.html'].filter(f => read(f));
 
 const RETIRED = [
   ['17:20',            'the old art-window ratio; it is 4:5'],
