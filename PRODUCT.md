@@ -44,7 +44,14 @@ truthfully claim this.
 - 14 spreads are implemented, from single-card draws to the Celtic Cross.
 - Cards are drawn, flipped, and read upright or reversed; a Codex lists the
   full deck with both meanings.
+- A spread can also be built by hand: choose the card and the orientation for
+  each position rather than dealing one.
 - A seed string is shareable, so two people can draw from the same print run.
+  A link now carries the bench as well — the spread, the card in each
+  position and which way up — so a particular reading can be sent to someone,
+  dealt or built.
+- `tarot-plates.html` is the whole deck on one page, each plate beside its own
+  upright and reversed meanings.
 
 ## Capabilities and Constraints
 
@@ -86,13 +93,15 @@ Quorum, Ferment.
 
 ## Evidence on Hand
 
-- `tarot.html` — the working deck: 78 cards, 14 spreads, Codex, seeded
-  generation, export.
+- `tarot.html` — the working deck: 78 cards, 14 spreads, a hand-built spread
+  mode, shareable spread links, Codex, seeded generation, export.
 - `docs/tarot-design.md` — the full card list and the reasoning behind each
   substitution.
 - `docs/tarot-art-prompts.md` — 78 written art briefs, one per card.
-- `assets/tarot/` — 2 painted cards (M1 Splicer, M16 Lysis), generated from
-  those briefs. The art direction behind them is not settled.
+- `assets/tarot/` — all 78 painted plates, stored at 1024x1280 for 431 DPI
+  across the 60mm art window. The art direction is settled: one closed palette
+  per card, checked by `scripts/check-art-style.mjs`.
+- `assets/tarot/book/` — the same plates downsampled for the web page.
 - A 97-pin reference board supplied by the user, "Halos — Deification of
   Humans."
 

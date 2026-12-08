@@ -232,9 +232,21 @@ dd:last-of-type{color:var(--muted)}
 
 footer{border-top:1px solid var(--rule);padding-block:2.4rem 3.4rem;color:var(--muted);font-size:.95rem}
 footer p{max-width:62ch;margin:0 0 .7rem}
-@media (max-width:420px){
+@media (max-width:640px){
+  /* Phones: one card per row, a slightly larger plate (the text column no
+     longer has to share the width), and thumb-sized targets in the index. */
   .grid{grid-template-columns:1fr;gap:2.2rem}
-  .card{grid-template-columns:96px 1fr;gap:.9rem}
+  .card{grid-template-columns:104px 1fr;gap:1rem}
+  .mast{padding-block:2.2rem 1.4rem}
+  nav .wrap{padding-block:0}
+  nav a{min-height:44px;display:inline-flex;align-items:center;font-size:.76rem}
+  .home a{min-height:44px;display:inline-flex;align-items:center;font-size:.76rem}
+  .text h3{font-size:1.4rem}
+  dd{font-size:1rem;line-height:1.55}
+  .keys{font-size:1rem}
+}
+@media (max-width:380px){
+  .card{grid-template-columns:88px 1fr;gap:.85rem}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>

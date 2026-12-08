@@ -287,6 +287,48 @@
 
   .disclaim{font-family:'EB Garamond',Georgia,serif;font-size:.86rem;font-style:italic;color:#6b5742;text-align:center;margin-top:2rem}
 
+  /* .btn and .chip both set display, which beats the browser's own rule for
+     [hidden]; without this the buttons build mode hides stay on screen. */
+  [hidden]{display:none!important}
+
+  /* ── building a spread by hand ──────────────────────────────────────
+     In build mode a slot is either a chosen card or an empty bed waiting for
+     one. The bed keeps the card's aspect ratio so the layout does not jump
+     when a card lands in it. */
+  .slot .bed{width:100%;aspect-ratio:320/549;border:1px dashed var(--border);
+    border-radius:3px;background:rgba(51,36,26,.03);color:var(--muted);cursor:pointer;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.35rem;
+    font-family:'EB Garamond',Georgia,serif;font-size:.8rem;line-height:1.3;padding:.6rem;
+    transition:border-color .18s,background .18s,color .18s}
+  .slot .bed:hover,.slot .bed:focus-visible{border-color:var(--cyan);color:var(--text);
+    background:rgba(51,36,26,.06);outline:none}
+  .slot .bed .plus{font-size:1.5rem;line-height:1}
+  .slot .slotctl{display:flex;gap:.3rem;justify-content:center;margin-top:.35rem;flex-wrap:wrap}
+  .slot .slotctl button{font-family:'EB Garamond',Georgia,serif;font-size:.68rem;
+    letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:none;
+    border:1px solid var(--border);border-radius:2px;padding:.22rem .45rem;cursor:pointer;
+    transition:color .15s,border-color .15s}
+  .slot .slotctl button:hover,.slot .slotctl button:focus-visible{color:var(--text);border-color:var(--cyan);outline:none}
+  .building .cardbox{cursor:pointer}
+
+  /* ── the card picker ── */
+  #picker{border:1px solid var(--border);border-radius:4px;background:var(--dark2);
+    color:var(--text);padding:0;max-width:min(980px,94vw);width:min(980px,94vw);
+    max-height:88vh;overflow:auto;position:relative}
+  #picker::backdrop{background:rgba(26,18,12,.62)}
+  .p-head{position:sticky;top:0;z-index:2;background:var(--dark2);padding:1.2rem 1.3rem .8rem;
+    border-bottom:1px solid var(--border)}
+  /* The header is sticky, so the close button has to sit above it. */
+  #p-close{z-index:3}
+  .p-head h2{font-family:'Bodoni Moda',Georgia,serif;font-weight:500;margin:0 2.4rem .6rem 0;font-size:1.3rem}
+  #p-search{width:100%;font-family:'EB Garamond',Georgia,serif;font-size:16px;
+    padding:.6rem .7rem;border:1px solid var(--border);border-radius:2px;
+    background:rgba(255,255,255,.5);color:var(--text);min-height:44px}
+  #p-search:focus-visible{outline:2px solid var(--cyan);outline-offset:1px}
+  .p-note{font-family:'EB Garamond',Georgia,serif;font-size:.8rem;color:var(--muted);margin:.55rem 0 0}
+  .p-grid{padding:1.1rem 1.3rem 1.4rem}
+  .p-grid .gcard .lbl i{font-style:italic;color:var(--oxblood)}
+
   /* ── embed mode — an embedded copy shows only the reading bench ── */
   html.embed body::before{display:none}
   html.embed nav, html.embed footer, html.embed .tabs, html.embed .disclaim,
@@ -348,12 +390,26 @@
     .chip{font-size:.95rem;padding:.55rem 1rem;min-height:44px;display:inline-flex;flex-direction:column;justify-content:center}
     .chip small{font-size:.72rem}
 
+    /* nav: the links were 15px tall, the logo 25px. The bar keeps its height
+       because the padding is vertical-centred, not stacked. */
+    nav{padding-top:.35rem;padding-bottom:.35rem}
+    .nav-links{gap:.75rem}
+    .nav-links a{font-size:.8rem;min-height:44px;padding:0 .35rem;
+      display:inline-flex;align-items:center}
+    .nav-logo{min-height:44px;display:inline-flex;align-items:center}
+
     /* reversals toggle chip: keep the checkbox comfortably tappable */
-    #allowrev{width:20px;height:20px}
+    #allowrev{width:24px;height:24px}
 
     /* slot labels + captions readable */
     .slot .pos{font-size:.74rem}
     .slot .cap{font-size:.74rem}
+
+    /* the build controls under each slot: thumb-sized, and allowed to wrap */
+    .slot .slotctl{gap:.35rem}
+    .slot .slotctl button{min-height:44px;padding:.3rem .6rem;font-size:.76rem;
+      display:inline-flex;align-items:center}
+    .slot .bed{font-size:.86rem}
 
     /* card table fits narrow screens; page never scrolls sideways */
     .table{grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1.4rem .8rem}
@@ -449,13 +505,15 @@
 
   <section class="panel" id="panel-read" role="tabpanel" aria-labelledby="tab-read">
     <h2 class="sec-title">Assay</h2>
-    <p class="sec-note">Pick a spread, then deal. Cards land face down &mdash; click one to flip it, or reveal the whole panel at once. Reversals are on by default. A reversed card is the same organism under different conditions.</p>
+    <p class="sec-note" id="readnote">Pick a spread, then deal. Cards land face down &mdash; click one to flip it, or reveal the whole panel at once. Reversals are on by default. A reversed card is the same organism under different conditions.</p>
     <div class="spread-picker" id="spreads"></div>
     <div class="btnrow">
       <button class="btn btn-cyan" id="deal">Deal</button>
       <button class="btn" id="revealall">Reveal all</button>
+      <button class="btn" id="build">Build it yourself</button>
       <button class="btn" id="copyread">Copy reading</button>
-      <label class="chip" style="display:inline-flex;align-items:center;gap:.5rem;cursor:pointer">
+      <button class="btn" id="copylink">Copy link</button>
+      <label class="chip" id="revchip" style="display:inline-flex;align-items:center;gap:.5rem;cursor:pointer">
         <input type="checkbox" id="allowrev" checked style="accent-color:var(--cyan)"> Reversals
       </label>
     </div>
@@ -480,6 +538,17 @@
 
   <p class="disclaim">Wetware Arcana is a generative art toy. It is not divination, and it is definitely not medical advice.</p>
 </div>
+
+<dialog id="picker">
+  <button class="m-close" id="p-close" aria-label="Close">&#10005;</button>
+  <div class="p-head">
+    <h2 id="p-title">Choose a card</h2>
+    <input type="search" id="p-search" placeholder="Search name, suit or traditional name" autocomplete="off">
+    <div class="filters" id="p-filters"></div>
+    <p class="p-note" id="p-note"></p>
+  </div>
+  <div class="gallery p-grid" id="p-grid"></div>
+</dialog>
 
 <dialog id="modal">
   <button class="m-close" id="m-close" aria-label="Close">&#10005;</button>
@@ -1733,7 +1802,16 @@ const SPREAD_GROUPS = ['Quick','Structured','Deep'];
    ============================================================ */
 const $ = id => document.getElementById(id);
 const state = { seed:'', strain:null, spread:SPREADS.find(s=>s.id==='dogma'),
-  draw:[], reversals:true, filter:'all', modalCard:null, modalRev:false };
+  draw:[], reversals:true, filter:'all', modalCard:null, modalRev:false,
+  /* 'deal' draws at random and hides the cards; 'build' lets you put a named
+     card in each position yourself. A built spread and a dealt one are the
+     same shape, so everything downstream — the report, the copied reading,
+     the share link — works on either. */
+  mode:'deal', pickIdx:-1, pickFilter:'all', pickQuery:'' };
+
+/* A slot can be empty while a spread is being built, so nothing that reads
+   the cards may run until every position is filled. */
+function complete(){ return state.draw.length > 0 && state.draw.every(d => d && d.card); }
 
 function randomSeed(){
   const a = ['crispr','ferment','graft','codon','plasmid','viral','tissue','clone','marrow','enzyme','vector','strain','culture','wetware','mycelium','apoptic'];
@@ -1752,7 +1830,7 @@ function setSeed(seed, opts){
     'Strain <b>' + esc(s.name) + '</b>' +
     '<span>' + esc(s.lot) + ' &#183; passage ' + esc(s.passage) + '</span>' +
     '<span><b>' + Object.keys(s.muts).length + '</b> mutated card' + (Object.keys(s.muts).length===1?'':'s') + ' in this run</span>';
-  if(location.hash.slice(1) !== encodeURIComponent(seed)) history.replaceState(null,'','#'+encodeURIComponent(seed));
+  writeHash();
   renderHeroPlate();
   renderGallery();
   if(state.draw.length) renderTable(true);
@@ -1771,6 +1849,63 @@ function renderHeroPlate(){
     (s.muts[card.id] ? ', off register in this run' : '');
 }
 
+/* ---------- the shareable link ----------
+   The hash used to hold nothing but the seed, and still does when there is no
+   spread on the bench, so every link ever shared keeps working. Once there
+   are cards it carries the whole bench instead: which spread, which card in
+   which position, and which way up. That is what makes a spread you put
+   together by hand something you can send to somebody. */
+let restoring = false;
+
+function encodeCards(){
+  return state.draw.map(d => d && d.card ? d.card.id + (d.reversed ? 'r' : '') : '-').join('.');
+}
+
+function writeHash(){
+  if(restoring) return;
+  const any = state.draw.some(d => d && d.card);
+  const h = any
+    ? '#seed=' + encodeURIComponent(state.seed) +
+      '&spread=' + encodeURIComponent(state.spread.id) +
+      '&cards=' + encodeCards() +
+      (state.mode === 'build' ? '&mode=build' : '')
+    : '#' + encodeURIComponent(state.seed);
+  if(location.hash !== h) history.replaceState(null, '', h);
+}
+
+/* Returns {seed, spread, cards, mode} from either hash form. */
+function readHash(){
+  const raw = location.hash.slice(1);
+  if(!raw) return {};
+  if(raw.indexOf('=') === -1) return { seed: decodeURIComponent(raw) };
+  const q = new URLSearchParams(raw);
+  return { seed: q.get('seed') || '', spread: q.get('spread') || '',
+           cards: q.get('cards') || '', mode: q.get('mode') || '' };
+}
+
+/* Rebuild a bench from a link. Anything unrecognised is ignored rather than
+   thrown: a half-valid link should still open the deck, not a blank page. */
+function restoreFromHash(h){
+  const sp = SPREADS.find(x => x.id === h.spread);
+  if(!sp || !h.cards) return false;
+  const parts = h.cards.split('.');
+  if(parts.length !== sp.pos.length) return false;
+  const byId = {};
+  DECK.forEach(c => { byId[c.id] = c; });
+  const draw = parts.map((tok,i)=>{
+    if(tok === '-' || !tok) return { card:null, reversed:false, revealed:true, pos:sp.pos[i] };
+    const rev = /r$/.test(tok);
+    const card = byId[rev ? tok.slice(0,-1) : tok];
+    if(!card) return null;
+    return { card, reversed:rev, revealed:true, pos:sp.pos[i] };
+  });
+  if(draw.some(d => d === null)) return false;
+  state.spread = sp;
+  state.draw = draw;
+  state.mode = h.mode === 'build' || draw.some(d=>!d.card) ? 'build' : 'deal';
+  return true;
+}
+
 /* ---------- reading ---------- */
 function deal(){
   const spread = state.spread;
@@ -1782,6 +1917,9 @@ function deal(){
   }));
   renderTable();
   $('report').hidden = true;
+  /* A dealt spread is as shareable as a built one: the link pins the cards
+     that actually landed, which the seed alone never did. */
+  writeHash();
 }
 
 function renderTable(keepRevealed){
@@ -1792,32 +1930,174 @@ function renderTable(keepRevealed){
   t.style.cssText = sp.cells
     ? '--cols:' + sp.cols + (sp.compact ? ';--cardmax:' + sp.compact : '')
     : '';
+  t.classList.toggle('building', state.mode === 'build');
   if(!state.draw.length){
     t.innerHTML = '<p class="sec-note" style="grid-column:1/-1;text-align:center">No cards on the bench. Press <b>Deal</b>.</p>';
     return;
   }
   state.draw.forEach((d,i)=>{
-    if(!keepRevealed) d.revealed = false;
     const slot = document.createElement('div');
     slot.className = 'slot';
     if(sp.cells && sp.cells[i]) slot.style.cssText = '--c:' + sp.cells[i][0] + ';--r:' + sp.cells[i][1];
-    slot.innerHTML =
-      '<div class="pos">' + d.pos.t + '</div>' +
-      '<button class="cardbox' + (d.revealed?' revealed':'') + ' dealing" style="--d:' + (i*0.085) + 's" aria-label="' +
-        esc(plain(d.pos.t)) + ' — reveal card">' +
+    const pos = '<div class="pos">' + d.pos.t + '</div>';
+
+    /* An empty bed, waiting for a card. */
+    if(!d.card){
+      slot.innerHTML = pos +
+        '<button class="bed" aria-label="' + esc(plain(d.pos.t)) + ' — choose a card">' +
+          '<span class="plus" aria-hidden="true">+</span>' +
+          '<span>Choose a card</span></button>' +
+        '<div class="cap">' + esc(plain(d.pos.d)) + '</div>';
+      slot.querySelector('.bed').addEventListener('click', ()=>openPicker(i));
+      t.appendChild(slot);
+      return;
+    }
+
+    /* A card you placed is face up from the start: you already know it. A
+       dealt one keeps its face-down flip. */
+    const built = state.mode === 'build';
+    if(built) d.revealed = true;
+    else if(!keepRevealed) d.revealed = false;
+    slot.innerHTML = pos +
+      '<button class="cardbox' + (d.revealed?' revealed':'') + (built?'':' dealing') +
+        '" style="--d:' + (i*0.085) + 's" aria-label="' +
+        esc(plain(d.pos.t)) + (built ? ' — ' + esc(plain(d.card.name)) : ' — reveal card') + '">' +
         '<span class="drop"></span><span class="bloom"></span>' +
         '<div class="flipper">' +
           '<div class="face back">' + renderBack(state.strain) + '</div>' +
           '<div class="face front' + (d.reversed?' rev':'') + '">' + renderCard(d.card, state.strain) + '</div>' +
         '</div>' +
         '<span class="scan"></span></button>' +
-      '<div class="cap">' + (d.revealed ? esc(plain(d.card.name)) + (d.reversed?' <em>rev</em>':'') : '&#183;&#183;&#183;') + '</div>';
+      '<div class="cap">' + (d.revealed ? esc(plain(d.card.name)) + (d.reversed?' <em>rev</em>':'') : '&#183;&#183;&#183;') + '</div>' +
+      (built
+        ? '<div class="slotctl">' +
+            '<button type="button" data-a="swap">Change</button>' +
+            '<button type="button" data-a="flip">' + (d.reversed ? 'Upright' : 'Reverse') + '</button>' +
+            '<button type="button" data-a="clear">Clear</button>' +
+          '</div>'
+        : '');
     const btn = slot.querySelector('.cardbox');
     btn.addEventListener('click', ()=>{
+      if(built){ openModal(d.card, d.reversed); return; }
       if(!d.revealed){ flipUp(d, btn); maybeReport(); }
       else { openModal(d.card, d.reversed); }
     });
+    slot.querySelectorAll('.slotctl button').forEach(b=>{
+      b.addEventListener('click', ()=>{
+        const a = b.dataset.a;
+        if(a === 'swap') return openPicker(i);
+        if(a === 'flip') d.reversed = !d.reversed;
+        if(a === 'clear'){ d.card = null; d.reversed = false; }
+        renderTable(true);
+        afterBuildChange();
+      });
+    });
     t.appendChild(slot);
+  });
+}
+
+/* ---------- building a spread by hand ---------- */
+
+/* Lay out empty beds for the current spread, keeping whatever is already in a
+   position that still exists when the spread changes size. */
+function emptyDraw(keep){
+  const prev = keep ? state.draw : [];
+  state.draw = state.spread.pos.map((p,i)=>({
+    card: (prev[i] && prev[i].card) || null,
+    reversed: prev[i] ? !!prev[i].reversed : false,
+    revealed: true, pos: p
+  }));
+}
+
+function setMode(m){
+  state.mode = m;
+  const building = m === 'build';
+  $('build').textContent = building ? 'Back to dealing' : 'Build it yourself';
+  $('deal').hidden = building;
+  $('revealall').hidden = building;
+  $('revchip').hidden = building;
+  $('readnote').innerHTML = building
+    ? 'Fill each position with the card you want. Click an empty bed to choose one, <b>Change</b> to swap it, <b>Reverse</b> to turn it, <b>Clear</b> to empty the position. Anything already dealt stays on the bench, so you can deal first and then adjust. Once every position is filled you get the same lab report a dealt spread gets &mdash; and <b>Copy link</b> gives you a URL that rebuilds this exact spread.'
+    : 'Pick a spread, then deal. Cards land face down &mdash; click one to flip it, or reveal the whole panel at once. Reversals are on by default. A reversed card is the same organism under different conditions.';
+  if(building) emptyDraw(true); else state.draw = [];
+  $('report').hidden = true;
+  renderTable(true);
+  if(building) afterBuildChange();
+  writeHash();
+}
+
+/* Called whenever a built spread changes: show the report once it is whole. */
+function afterBuildChange(){
+  if(complete()) renderReport(); else $('report').hidden = true;
+  writeHash();
+}
+
+/* ---------- the card picker ---------- */
+function openPicker(i){
+  state.pickIdx = i;
+  state.pickQuery = '';
+  $('p-search').value = '';
+  const d = state.draw[i];
+  $('p-title').textContent = 'Choose a card for \u201c' + plain(d.pos.t) + '\u201d';
+  $('p-note').textContent = plain(d.pos.d) +
+    '. Cards already on the bench are marked; you can still use one twice if you mean to.';
+  renderPickerFilters();
+  renderPicker();
+  $('picker').showModal();
+  /* Focusing the search field on a phone would raise the keyboard over the
+     cards, so only do it where there is a pointer. */
+  if(window.matchMedia && window.matchMedia('(hover:hover)').matches) $('p-search').focus();
+}
+
+function renderPickerFilters(){
+  const f = $('p-filters');
+  const groups = [{id:'all',name:'All 78'},{id:'major',name:'Majors'}]
+    .concat(SUITS.map(s=>({id:s.id,name:plain(s.name)})));
+  f.innerHTML = groups.map(g=>
+    '<button class="chip" data-f="' + g.id + '" aria-pressed="' + (g.id===state.pickFilter) + '">' +
+      esc(g.name) + '</button>').join('');
+  f.querySelectorAll('.chip').forEach(b=>b.addEventListener('click', ()=>{
+    state.pickFilter = b.dataset.f;
+    renderPickerFilters(); renderPicker();
+  }));
+}
+
+function pickerDeck(){
+  const q = state.pickQuery.trim().toLowerCase();
+  return DECK.filter(c=>{
+    if(state.pickFilter === 'major' && c.arcana !== 'major') return false;
+    if(state.pickFilter !== 'all' && state.pickFilter !== 'major' &&
+       (!c.suit || c.suit.id !== state.pickFilter)) return false;
+    if(!q) return true;
+    const hay = [plain(c.name), plain(c.trad), c.suit ? plain(c.suit.name) : 'major arcana',
+                 c.keys.join(' ')].join(' ').toLowerCase();
+    return hay.indexOf(q) !== -1;
+  });
+}
+
+function renderPicker(){
+  const g = $('p-grid');
+  const used = new Set(state.draw.filter(d=>d && d.card).map(d=>d.card.id));
+  const list = pickerDeck();
+  g.innerHTML = '';
+  if(!list.length){
+    g.innerHTML = '<p class="sec-note" style="grid-column:1/-1">Nothing in the deck matches that.</p>';
+    return;
+  }
+  list.forEach(c=>{
+    const b = document.createElement('button');
+    b.className = 'gcard';
+    b.innerHTML = '<span class="shell">' + renderCard(c, state.strain) + '</span>' +
+      '<span class="lbl">' + esc(plain(c.name)) +
+        (used.has(c.id) ? ' <i>on the bench</i>' : '') + '</span>';
+    b.addEventListener('click', ()=>{
+      const d = state.draw[state.pickIdx];
+      if(d){ d.card = c; d.revealed = true; }
+      $('picker').close();
+      renderTable(true);
+      afterBuildChange();
+    });
+    g.appendChild(b);
   });
 }
 
@@ -1906,7 +2186,7 @@ function renderReport(){
 }
 
 function readingText(){
-  if(!state.draw.length) return '';
+  if(!complete()) return '';
   const L = ['WETWARE ARCANA — ' + plain(state.spread.name),
              'Strain ' + plain(state.strain.name) + ' · ' + state.strain.lot,
              'Seed: ' + state.seed, ''];
@@ -2057,7 +2337,8 @@ function renderCodex(){
     $('spreads').querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed', c===b));
     // a yes/no read is meaningless without reversals — turn them on visibly
     if(state.spread.verdict && !state.reversals){ state.reversals = true; $('allowrev').checked = true; }
-    deal();
+    if(state.mode === 'build'){ emptyDraw(true); renderTable(true); afterBuildChange(); }
+    else deal();
   });
 
   // filters
@@ -2106,6 +2387,16 @@ function renderCodex(){
 
   // reading controls
   $('deal').addEventListener('click', deal);
+  $('build').addEventListener('click', ()=>setMode(state.mode === 'build' ? 'deal' : 'build'));
+  $('copylink').addEventListener('click', async ()=>{
+    writeHash();
+    const b = $('copylink');
+    try { await navigator.clipboard.writeText(location.href); b.textContent = 'Link copied'; }
+    catch(e){ b.textContent = 'Copy failed'; }
+    setTimeout(()=>{ b.textContent = 'Copy link'; }, 1600);
+  });
+  $('p-close').addEventListener('click', ()=>$('picker').close());
+  $('p-search').addEventListener('input', ()=>{ state.pickQuery = $('p-search').value; renderPicker(); });
   $('revealall').addEventListener('click', revealAll);
   $('allowrev').addEventListener('change', e=>{ state.reversals = e.target.checked; });
   $('copyread').addEventListener('click', async ()=>{
@@ -2131,9 +2422,23 @@ function renderCodex(){
 
   renderCodex();
   loadArt();
-  const fromHash = decodeURIComponent(location.hash.slice(1) || '');
-  setSeed(fromHash || randomSeed());
-  renderTable();
+  const h = readHash();
+  /* Restore before the first render so a shared link opens on its own bench
+     rather than flashing an empty one. setSeed would rewrite the hash from
+     the half-built state, so hold it off until the bench is in place. */
+  restoring = true;
+  setSeed(h.seed || randomSeed());
+  const restored = restoreFromHash(h);
+  restoring = false;
+  if(restored){
+    if(state.mode === 'build') setMode('build');
+    else { renderTable(true); if(complete()) renderReport(); writeHash(); }
+    /* The chips were drawn from the default spread; the link may name another. */
+    $('spreads').querySelectorAll('.chip').forEach(c=>
+      c.setAttribute('aria-pressed', c.dataset.s === state.spread.id));
+  } else {
+    renderTable();
+  }
 
   // embed mode: deal straight away and keep the host iframe sized to content
   if(document.documentElement.classList.contains('embed')){
