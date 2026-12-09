@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Godsplice — Playable Wireframe · Aileron Games</title>
+<title>Godsplice &middot; Playable Wireframe · Aileron Games</title>
 <meta name="description" content="Godsplice: an 8-bit narrative RPG. San Francisco, Christmas week 2049. Two gods want you as their saint. A playable wireframe of the design.">
-<meta property="og:title" content="Godsplice — Playable Wireframe">
+<meta property="og:title" content="Godsplice &middot; Playable Wireframe">
 <meta property="og:description" content="An 8-bit narrative RPG. San Francisco, Christmas week 2049. Two gods want you as their saint. Six nights, six columns.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230d0a14'/%3E%3Crect x='4' y='3' width='8' height='6' fill='%23f6cfae'/%3E%3Crect x='3' y='9' width='10' height='5' fill='%23e8e4dc'/%3E%3Crect x='6' y='5' width='1' height='1' fill='%230d0a14'/%3E%3Crect x='9' y='5' width='1' height='1' fill='%23d32f3f'/%3E%3C/svg%3E">
@@ -395,7 +395,7 @@ const CAST = [
  { id:"pell", n:"Augustus Pell", full:"Augustus \"the Hog\" Pell", f:"law", age:61, role:"Former police chief running in the recall. Offers help that taints.", look:"Heavy, rust-and-orange ramp, jowls, a cop's moustache. Ugly and of the City.", q:"I can make your data true faster.", spec:{ skin:1, hair:"buzz", hc:"#8a5a3a", top:"#7a3b22", acc:["mustache"], mouth:"flat", wide:true, rust:true } },
  { id:"hale", n:"Dr. Imogen Hale", full:"Dr. Imogen Hale", f:"order", age:52, role:"Neurosurgeon, Keeper of the Pattern, leader of the Order's Penitents. The inside ally.", look:"Grey streak in black hair, surgical loupes pushed up, a denim apron's gold thread.", q:"I said the cingulate work wasn't ready. Twice.", spec:{ skin:1, hair:"bob", hc:"#2a2a2e", streak:true, top:"#2a3a5a", acc:["loupes","ring"], mouth:"flat" } },
  { id:"vail", n:"Cornelius Vail", full:"Cornelius Vail", f:"order", age:84, role:"Warden of the Auric Order. Loved Julian like a son.", look:"Bald, white brows, an 1849 gold-pan pendant, a faint gold ring in his aura.", q:"The fire took the warehouse. The box survived.", spec:{ skin:0, hair:"bald", top:"#3a2a1a", acc:["ring","pendant","brows"], mouth:"flat", wrinkles:true } },
- { id:"ostrander", n:"Judge Ostrander", full:"Judge Harlan Ostrander", f:"law", age:67, role:"Presiding judge in BFF v. City. Fair, careful — and a Fellow of the Halo.", look:"Judicial black, silver side-part, a gold ring in his aura only the Blood Eye can see.", q:"Counsel will confine herself to the evidence.", spec:{ skin:1, hair:"short", hc:"#c0c0c8", top:"#121218", acc:["ring","judge"], mouth:"flat" } },
+ { id:"ostrander", n:"Judge Ostrander", full:"Judge Harlan Ostrander", f:"law", age:67, role:"Presiding judge in BFF v. City. Fair, careful, and a Fellow of the Halo.", look:"Judicial black, silver side-part, a gold ring in his aura only the Blood Eye can see.", q:"Counsel will confine herself to the evidence.", spec:{ skin:1, hair:"short", hc:"#c0c0c8", top:"#121218", acc:["ring","judge"], mouth:"flat" } },
  { id:"mags", n:"Mags Oduya", full:"Margarethe \"Mags\" Oduya", f:"law", age:45, role:"Lead counsel, Biological Frontier Foundation. Fights Proposition F.", look:"Short natural hair, a bright suit, a stack of paper briefs.", q:"Personhood isn't a score. Try me.", spec:{ skin:3, hair:"crop", hc:"#151010", top:"#d9682a", acc:["earring"], mouth:"smile" } },
  { id:"desh", n:"Desh", full:"Desh", f:"city", age:29, role:"Survivor of the Oakland Burn. Writes to Mondo 3000 with a typing aid. The sharpest reader.", look:"Burn scars on one cheek, a head-mounted typing aid, a hoodie.", q:"I scored 31 on your test. I have opinions about your test.", spec:{ skin:2, hair:"short", hc:"#1a120c", top:"#3a3a48", acc:["burn","typing"], mouth:"flat" } },
  { id:"benny", n:"Benny Two-Tanks", full:"Benny Marchetti", f:"city", age:54, role:"Old contact, dealer, ex-medical-gas driver. The Craving trigger.", look:"A gut, a leather jacket that smells of nitrous, reading glasses on a chain.", q:"Kid. You look like hell. Sit down.", spec:{ skin:1, hair:"slick", hc:"#3a2a22", top:"#2a1c16", acc:["readchain","stubble"], mouth:"smirk", wide:true } },
@@ -1740,7 +1740,7 @@ function chooseBeat(v) {
 }
 function takeBoon(i) {
   const sc = S.scene, o = sc.offer, b = o.items[i]; S.boons.push(b[0]); addWorship(o.k === "gold" ? "saint" : "helix", 1, true);
-  sc.lines.push({ txt: `${o.k === "gold" ? "Blessing" : "Splice"}: ${b[0]} — ${b[1]}. ${o.k === "gold" ? "Sainthood" : "Helix"} +1${(o.k === "gold" ? S.saint : S.helix) >= 7 ? " (boons stop at 7)" : ""}.` });
+  sc.lines.push({ txt: `${o.k === "gold" ? "Blessing" : "Splice"}: ${b[0]}, ${b[1]}. ${o.k === "gold" ? "Sainthood" : "Helix"} +1${(o.k === "gold" ? S.saint : S.helix) >= 7 ? " (boons stop at 7)" : ""}.` });
   sc.offer = null; render();
 }
 function refuseBoon() { const sc = S.scene; sc.lines.push({ txt: "You refuse. The door closes politely." }); sc.offer = null; render(); }
@@ -2629,7 +2629,7 @@ function scrParty() {
     const stats = Object.keys(STAT_LABEL).map(k => { const d = s[k] - base[k]; return `<span><b>${STAT_LABEL[k]}</b> ${k === "hp" ? `${ch.hp}/${s.hp}` : k === "sp" ? `${ch.sp}/${s.sp}` : s[k]}${d ? ` <i class="${d > 0 ? "up" : "dn"}">${d > 0 ? "+" : ""}${d}</i>` : ""}</span>`; }).join("");
     const extra = [mods.stres && "Resists status", mods.cashx && `+${Math.round(mods.cashx * 100)}% cash`, mods.xpx && `+${Math.round(mods.xpx * 100)}% XP`, mods.autolife && "Gets back up once per fight"].filter(Boolean).join(" · ");
     const slots = ["weapon", "armor", "acc"].map(sl => { const cur = ch.eq[sl], own = Object.entries(S.inv).filter(([it, n]) => n > 0 && BX.ITEMS[it] && BX.ITEMS[it].slot === sl && BX.canEquip(id, it) && it !== cur).map(([it]) => it);
-      return `<label class="slot">${SLOT_NAME[sl]}<select data-act="equip" data-arg="${id}:${sl}" aria-label="${H.n} ${SLOT_NAME[sl]}"><option value="">— nothing —</option>${cur ? `<option value="${cur}" selected>${esc(BX.ITEMS[cur].n)} (${esc(BX.ITEMS[cur].d)})</option>` : ""}${own.map(it => `<option value="${it}">${esc(BX.ITEMS[it].n)} (${esc(BX.ITEMS[it].d)})</option>`).join("")}</select></label>`; }).join("");
+      return `<label class="slot">${SLOT_NAME[sl]}<select data-act="equip" data-arg="${id}:${sl}" aria-label="${H.n} ${SLOT_NAME[sl]}"><option value="">(nothing)</option>${cur ? `<option value="${cur}" selected>${esc(BX.ITEMS[cur].n)} (${esc(BX.ITEMS[cur].d)})</option>` : ""}${own.map(it => `<option value="${it}">${esc(BX.ITEMS[it].n)} (${esc(BX.ITEMS[it].d)})</option>`).join("")}</select></label>`; }).join("");
     const sk = H.skills.map(([k, l]) => `<li class="${ch.lv >= l ? "" : "locked"}"><b>${esc(BX.SKILLS[k].n)}</b> ${ch.lv >= l ? `${BX.SKILLS[k].cost} SP` : `at Lv ${l}`}<span class="note"> ${esc(BX.SKILLS[k].d)}</span></li>`).join("");
     return `<div class="pcard">${portrait(id, "big", H.n)}<div class="pmain"><div class="eyebrow">${esc(H.cls).toUpperCase()} · LV ${ch.lv}${ch.lv >= 20 ? " (MAX)" : ` · XP ${ch.xp}/${next}`}</div><h2>${esc(H.n).toUpperCase()}</h2>
       <div class="hp" style="--c:#a6e23f"><i style="width:${ch.hp / s.hp * 100}%"></i></div><div class="stats">${stats}</div>${extra ? `<p class="note">${extra}</p>` : ""}<div class="slots">${slots}</div><ul class="skills">${sk}</ul></div></div>`;
@@ -3498,7 +3498,7 @@ const ACT = {
   layout() { const L = S.notebook.filter(i => i.kind === "lead").length; if (!L || S.filed) return; S.layout = { target: "church", angle: "Satire", cover: 0, fab: 0 }; S.screen = "layout"; render(); },
   lay(a) { const [k, v] = a.split(":"); S.layout[k] = k === "cover" ? +v : k === "fab" ? +v : v; if (k === "target") S.layout.cover = 0; render(); },
   file() { fileColumn(); },
-  reply(a) { const [i, tone] = a.split(":"); const l = S.morning.letters[+i]; if (tone === "Vow") S.vow = clamp(S.vow + 1, 0, 10); if (tone === "Venom") S.venom = clamp(S.venom + 1, 0, 10); if (l.startsWith("Marisol")) S.flags.marisol = true; S.morning.replied = `You answered: "${l}" — in a ${tone} line.${l.startsWith("Marisol") ? " Marisol becomes a source." : ""}`; render(); },
+  reply(a) { const [i, tone] = a.split(":"); const l = S.morning.letters[+i]; if (tone === "Vow") S.vow = clamp(S.vow + 1, 0, 10); if (tone === "Venom") S.venom = clamp(S.venom + 1, 0, 10); if (l.startsWith("Marisol")) S.flags.marisol = true; S.morning.replied = `You answered: "${l}", in a ${tone} line.${l.startsWith("Marisol") ? " Marisol becomes a source." : ""}`; render(); },
   nextissue() { if (S.issue === 3 && !S.route) { lockRoute(); render(); return; } S.screen = S.at === "house" ? "house" : "map"; S.room = S.at === "house" ? "rest" : S.room; render(); },
   startissue(a) { startIssue(+a); render(); },
   sel(a) { S.sel = a; render(); },
