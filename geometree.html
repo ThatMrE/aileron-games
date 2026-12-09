@@ -704,6 +704,7 @@
   let reveal = null;            // active score-reveal animation
   let overworld = null;         // active World-Tree interstitial between levels
   let liftout = null;           // active lift-out sequence (the 2D → 3D threshold)
+  let tesser = null;            // active tesseract threshold (the 3D → 4D turn)
   let owJustPlayed = false;     // suppress the act-beat modal right after an interstitial
   let booting = true;           // suppress story beats during the initial restore
   const beatsShown = new Set();  // act-transition beats already played this journey
@@ -1143,6 +1144,89 @@
     if(t>=1) endLiftout();
   }
 
+  /* ---------- the tesseract threshold: the 3D → 4D turn ---------- */
+  function enterTesser(){
+    tesser = { t0: performance.now(), dur: 6800, V: tesseractV, E: hypercubeEdges(tesseractV) };
+    playWhoosh();
+  }
+  function endTesser(){
+    if(!tesser) return; tesser = null;
+    owJustPlayed = true; loadLevel(12); owJustPlayed = false;   // the threshold carried the narrative
+  }
+  function drawTesser(now, dt){
+    const te = tesser;
+    const t = Math.min(1, (now - te.t0)/te.dur);
+    const SC = Math.min(W,H)*0.26;
+    const wAmt = sstep(t,0.16,0.62);              // the fourth axis opens — the cube unfolds into a cube-of-cubes
+    const a4   = sstep(t,0.40,1.0)*2.3;           // the turn through the fourth (the shadow folds inside-out)
+    const ry = now*0.00022, rx = -0.30 + 0.12*Math.sin(now*0.00040);
+    const d = 4.3;
+    const pr3 = (x,y,z)=>{
+      const cyw=Math.cos(ry), syw=Math.sin(ry); let x1=x*cyw+z*syw, z1=-x*syw+z*cyw;
+      const cp=Math.cos(rx), sp=Math.sin(rx); const y1=y*cp - z1*sp, z2=y*sp + z1*cp;
+      const f=d/(d+z2);
+      return { sx: W/2 + x1*f*SC, sy: H/2 - y1*f*SC, z:z2, f };
+    };
+    // 16 vertices: scale w by wAmt (w=0 → the two cubes coincide → a single cube), rotate through 4D, project to screen
+    const P = te.V.map(v=>{ const p=project4to3([v[0],v[1],v[2],v[3]*wAmt], a4); return pr3(p[0],p[1],p[2]); });
+
+    // the void + a violet rot-glow welling up (at the source, the rot is strongest)
+    ctx.fillStyle='#04030a'; ctx.fillRect(0,0,W,H);
+    { const g=ctx.createRadialGradient(W/2,H/2,0, W/2,H/2, Math.min(W,H)*0.6);
+      g.addColorStop(0,'rgba(90,20,70,'+(0.12+0.12*wAmt)+')');
+      g.addColorStop(1,'rgba(4,3,10,0)'); ctx.fillStyle=g; ctx.fillRect(0,0,W,H); }
+    ctx.globalCompositeOperation='lighter';
+    for(let k=0;k<70;k++){ const sx=(k*149.3)%W, sy=(k*83.7)%(H*0.7);
+      ctx.fillStyle='rgba(210,180,255,'+(0.04+0.05*Math.sin(now/900+k))+')'; ctx.fillRect(sx,sy,1,1); }
+    ctx.globalCompositeOperation='source-over';
+
+    // edges, sorted far → near; inner cube (w=+1) and outer cube (w=−1) tinted apart, connectors dim
+    const segs = te.E.map(([i,j])=>{
+      const wsum = te.V[i][3]+te.V[j][3];
+      return { a:P[i], b:P[j], mz:(P[i].z+P[j].z)/2,
+               kind: wsum===2 ? 'inner' : (wsum===-2 ? 'outer' : 'link') };
+    }).sort((p,q)=> p.mz - q.mz);
+    ctx.globalCompositeOperation='lighter';
+    for(const s of segs){
+      const depth = Math.max(0, Math.min(1, (s.mz+1.6)/3.2));
+      let hue, light, alpha, lw;
+      if(s.kind==='inner'){ hue=300; light=78; alpha=0.45+0.45*wAmt; lw=2; }
+      else if(s.kind==='outer'){ hue=272; light=66; alpha=0.30+0.30*depth; lw=1.6; }
+      else { hue=288; light=70; alpha=(0.10+0.28*wAmt)*(0.5+0.5*depth); lw=1.2; }   // the fourth-axis struts — unseeable until you turn
+      ctx.strokeStyle='hsla('+hue+',100%,'+light+'%,'+alpha+')'; ctx.lineWidth=lw;
+      ctx.shadowColor='hsla('+hue+',100%,60%,'+(alpha*0.7)+')'; ctx.shadowBlur=8;
+      ctx.beginPath(); ctx.moveTo(s.a.sx,s.a.sy); ctx.lineTo(s.b.sx,s.b.sy); ctx.stroke();
+    }
+    ctx.shadowBlur=0; ctx.globalCompositeOperation='source-over';
+
+    // the "you" mote — a point that can now turn, tracing a path that dips through the fourth
+    { const mp = project4to3([0.0, 0.0, 0.0, Math.sin(now/520)*wAmt], a4); const s=pr3(mp[0],mp[1],mp[2]);
+      ctx.globalCompositeOperation='lighter';
+      for(let k=0;k<4;k++){ ctx.beginPath(); ctx.fillStyle='rgba(240,220,255,'+(0.5-0.11*k)+')';
+        ctx.arc(s.sx,s.sy,(6-k*1.3)+1.4*Math.sin(now/150),0,Math.PI*2); ctx.fill(); }
+      ctx.globalCompositeOperation='source-over';
+    }
+
+    // caption
+    ctx.save(); ctx.textAlign='center';
+    ctx.fillStyle='rgba(232,240,255,0.5)'; ctx.font="700 11px 'Space Mono', monospace";
+    ctx.fillText('THE FOURTH DIRECTION', W/2, 26);
+    let cap, violet=false, bold=false;
+    if(t<0.16){ cap='Depth is yours — length, width, height.'; }
+    else if(t<0.5){ cap='A direction remains that you cannot point to.'; violet=true; }
+    else if(t<0.82){ cap='Turn through the fourth.'; bold=true; }
+    else { cap='A cube of cubes — its shadow folds through itself.'; bold=true; }
+    ctx.globalAlpha=0.95;
+    ctx.fillStyle = violet ? 'hsl(300,100%,83%)' : 'rgba(232,240,255,0.94)';
+    ctx.font=(bold?'700 ':'400 ')+Math.round(Math.min(W,H)*0.037)+"px 'Inter', sans-serif";
+    wrapText(cap, W/2, H-50, W*0.82, Math.round(Math.min(W,H)*0.052));
+    ctx.globalAlpha=1; ctx.fillStyle='rgba(232,240,255,0.3)'; ctx.font="700 10px 'Space Mono', monospace";
+    ctx.fillText('click to continue', W/2, H-16);
+    ctx.restore();
+
+    if(t>=1) endTesser();
+  }
+
   /* ---------- rendering ---------- */
   function draw(now){
     const L = LEVELS[cur];
@@ -1175,6 +1259,7 @@
     ctx.globalCompositeOperation = 'source-over';
 
     // ── World-Tree interstitial takes over between levels ──
+    if(tesser){ drawTesser(now, dt); requestAnimationFrame(draw); return; }
     if(liftout){ drawLiftout(now, dt); requestAnimationFrame(draw); return; }
     if(overworld){ drawOverworld(now, dt); requestAnimationFrame(draw); return; }
 
@@ -1493,6 +1578,7 @@
   canvas.addEventListener('pointerdown', ev=>{
     ev.preventDefault();
     resumeAudio();
+    if(tesser){ endTesser(); return; }                             // click to skip the tesseract turn
     if(liftout){ endLiftout(); return; }                           // click to skip the lift-out
     if(overworld){ endOverworld(); return; }                       // click to skip the interstitial
     if(reveal && !reveal.finalized){ finalizeReveal(); return; }   // click to skip the reveal
@@ -1584,7 +1670,8 @@
   document.getElementById('growBtn').addEventListener('click', ()=>{
     document.getElementById('banner').classList.remove('show');
     if(cur === LEVELS.length-1){ showVictory(); return; }
-    if(cur === 6){ enterLiftout(); return; }   // the 2D → 3D threshold: the lift-out
+    if(cur === 6){ enterLiftout(); return; }    // the 2D → 3D threshold: the lift-out
+    if(cur === 11){ enterTesser(); return; }    // the 3D → 4D threshold: the turn through the fourth
     enterOverworld(cur, cur+1);   // climb the World-Tree between levels
   });
 
@@ -1685,6 +1772,7 @@
       if(e.key==='Enter'||e.key===' '||e.key==='Escape'){ e.preventDefault(); tapBeat(); }
       return;
     }
+    if(tesser && (e.key==='Enter'||e.key===' '||e.key==='Escape')){ e.preventDefault(); endTesser(); return; }
     if(liftout && (e.key==='Enter'||e.key===' '||e.key==='Escape')){ e.preventDefault(); endLiftout(); return; }
     if(overworld && (e.key==='Enter'||e.key===' '||e.key==='Escape')){ e.preventDefault(); endOverworld(); return; }
     if(e.key==='h'||e.key==='H') document.getElementById('hintBtn').click();
