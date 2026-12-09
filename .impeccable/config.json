@@ -124,6 +124,42 @@
         ],
         "createdAt": "2026-12-09T14:20:04.318Z",
         "reason": "site typeface since first commit"
+      },
+      {
+        "rule": "undersized-ui-text",
+        "value": "*",
+        "files": [
+          "dice.html"
+        ],
+        "createdAt": "2026-12-09T14:22:06.003Z",
+        "reason": "attribution unknown / pre-existing: Space Mono micro-labels at 0.58-0.72rem are the established terminal aesthetic on every aileron.games page; retypesetting the site ramp is outside this task"
+      },
+      {
+        "rule": "wide-tracking",
+        "value": "*",
+        "files": [
+          "dice.html"
+        ],
+        "createdAt": "2026-12-09T14:22:06.010Z",
+        "reason": "attribution unknown / pre-existing: wide-tracked Space Mono labels and taglines are the site voice on every page since first commit"
+      },
+      {
+        "rule": "undersized-ui-text",
+        "value": "*",
+        "files": [
+          "dice-rules.html"
+        ],
+        "createdAt": "2026-12-09T14:22:06.017Z",
+        "reason": "attribution unknown / pre-existing: Space Mono micro-labels at 0.58-0.72rem are the established terminal aesthetic on every aileron.games page; retypesetting the site ramp is outside this task"
+      },
+      {
+        "rule": "wide-tracking",
+        "value": "*",
+        "files": [
+          "dice-rules.html"
+        ],
+        "createdAt": "2026-12-09T14:22:06.024Z",
+        "reason": "attribution unknown / pre-existing: wide-tracked Space Mono labels and taglines are the site voice on every page since first commit"
       }
     ]
   }
