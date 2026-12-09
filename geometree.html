@@ -7,7 +7,7 @@
   <meta name="description" content="GeomeTree is a learning game about geometry as evolution. Trace each form's edges — from a single line up through the polygons and all five Platonic solids to the dodecahedron — then watch it unroll into 2D and score your path. A synesthetic, audio-reactive build.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Hanken+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
   <style>
     :root{
       --cyan:#00e5ff;
@@ -29,7 +29,7 @@
     body{
       background:var(--dark);
       color:var(--text);
-      font-family:'Inter',sans-serif;
+      font-family:'Hanken Grotesk',sans-serif;
       min-height:100vh;
       overflow-x:hidden;
       -webkit-font-smoothing:antialiased;
@@ -62,7 +62,7 @@
       letter-spacing:0.12em;text-transform:uppercase;color:var(--text);
       transition:color .2s,text-shadow .2s;
     }
-    .brand-logo .tri{color:var(--cyan);font-size:0.85em;text-shadow:0 0 18px rgba(0,229,255,0.5);}
+    .brand-logo .tri{color:var(--cyan);font-size:0.85em;}
     .brand-logo:hover{color:var(--cyan);}
     .nav-home{
       font-family:'Space Mono',monospace;font-size:0.7rem;letter-spacing:0.14em;
@@ -73,13 +73,12 @@
     /* masthead */
     header.mast{text-align:center;margin-bottom:1.4rem;}
     .mast .eyebrow{
-      font-family:'Space Mono',monospace;font-size:0.66rem;letter-spacing:0.24em;
+      font-family:'Space Mono',monospace;font-size:0.72rem;letter-spacing:0.1em;
       text-transform:uppercase;color:var(--cyan);margin-bottom:0.7rem;
     }
     .mast h1{
       font-family:'Orbitron',monospace;font-weight:900;
       font-size:clamp(2.2rem,7vw,4rem);letter-spacing:0.05em;line-height:1;
-      text-shadow:0 0 50px rgba(0,229,255,0.28);
     }
     .mast h1 .g{color:var(--cyan);}
     .mast .tagline{
@@ -164,8 +163,8 @@
     button,.btn,.ghostbtn,.skillbtn{
       -webkit-user-select:none;user-select:none;touch-action:manipulation;
     }
-    .btn-cyan{background:var(--cyan);color:var(--dark);box-shadow:0 0 22px rgba(0,229,255,0.35);}
-    .btn-cyan:hover{box-shadow:0 0 36px rgba(0,229,255,0.6);transform:translateY(-1px);}
+    .btn-cyan{background:var(--cyan);color:var(--dark);}
+    .btn-cyan:hover{background:#5cefff;transform:translateY(-1px);}
     .btn-outline{background:transparent;color:var(--cyan);border:1px solid rgba(0,229,255,0.4);}
     .btn-outline:hover{border-color:var(--cyan);background:rgba(0,229,255,0.08);}
 
@@ -312,9 +311,9 @@
     }
     .footer-logo{
       font-family:'Orbitron',monospace;font-size:0.82rem;font-weight:700;color:var(--cyan);
-      letter-spacing:0.08em;text-shadow:0 0 15px rgba(0,229,255,0.4);
+      letter-spacing:0.08em;
     }
-    footer .fnote{font-family:'Space Mono',monospace;font-size:0.62rem;color:rgba(232,240,255,0.25);letter-spacing:0.05em;}
+    footer .fnote{font-family:'Space Mono',monospace;font-size:0.72rem;color:rgba(232,240,255,0.5);letter-spacing:0.05em;}
 
     /* RPG story-beat overlay */
     .story-modal{
@@ -336,7 +335,7 @@
       text-shadow:0 0 18px rgba(240,171,252,0.5);
     }
     .story-card .sc-text{
-      font-family:'Inter',sans-serif;font-size:clamp(0.95rem,2.2vw,1.1rem);line-height:1.75;
+      font-family:'Hanken Grotesk',sans-serif;font-size:clamp(0.95rem,2.2vw,1.1rem);line-height:1.75;
       color:#e6e0f7;min-height:6.5em;white-space:pre-wrap;
     }
     .story-card .sc-text b{color:#fff;}
@@ -406,7 +405,7 @@
     </div>
 
     <header class="mast">
-      <p class="eyebrow">&#9652; Aileron Games &mdash; A Flatland RPG</p>
+      <p class="eyebrow">&#9652; Aileron Games &middot; A Flatland RPG</p>
       <h1><span class="g">Geome</span>Tree</h1>
       <p class="tagline">Save the dying World-Tree &mdash; build shapes, climb dimensions</p>
     </header>
