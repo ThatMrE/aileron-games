@@ -702,6 +702,8 @@
   let repeats = 0;              // repeated-edge attempts (penalised)
   let totalScore = 0;           // running total across stages
   let reveal = null;            // active score-reveal animation
+  let overworld = null;         // active World-Tree interstitial between levels
+  let owJustPlayed = false;     // suppress the act-beat modal right after an interstitial
   let booting = true;           // suppress story beats during the initial restore
   const beatsShown = new Set();  // act-transition beats already played this journey
   let typer = null;             // active typewriter interval
@@ -883,6 +885,163 @@
     return null;
   }
 
+  /* ---------- the living World-Tree: 3D interstitial between levels ---------- */
+  // one node per form, up a trunk in a golden-angle spiral (phyllotaxis)
+  const TREE_NODES = LEVELS.map((L,i)=>{
+    const t = i/(LEVELS.length-1);
+    const ang = i*2.39996323;                        // golden angle
+    const rad = 0.40 + 0.26*Math.sin(t*Math.PI);     // branches bulge at mid-trunk
+    return { i, L, hue:hueFor(i),
+             x:Math.cos(ang)*rad, y:-1.18 + t*2.36, z:Math.sin(ang)*rad,
+             thumb: owThumb(L) };
+  });
+  function owThumb(L){                                 // flatten a form to centred unit 2D points
+    const rx=-0.5, ry=0.6;
+    const base = L.d4 ? L.verts.map(v=>project4to3(v,0.6)) : L.verts;
+    let maxR=0; for(const v of base){ const r=Math.hypot(v[0],v[1],v[2]||0); if(r>maxR)maxR=r; }
+    const pts = base.map(v=>{
+      let x=v[0],y=v[1],z=v[2]||0;
+      if(L.d3||L.d4){ const cy=Math.cos(ry),sy=Math.sin(ry); let x1=x*cy+z*sy,z1=-x*sy+z*cy;
+        const cx=Math.cos(rx),sx=Math.sin(rx); let y1=y*cx-z1*sx; x=x1; y=y1; }
+      return [x/(maxR||1), y/(maxR||1)];
+    });
+    return { pts, edges:L.edges };
+  }
+  function owProject(x,y,z, ry,rx){
+    const cy=Math.cos(ry),sy=Math.sin(ry); let x1=x*cy+z*sy, z1=-x*sy+z*cy;
+    const cx=Math.cos(rx),sx=Math.sin(rx); let y1=y*cx-z1*sx, z2=y*sx+z1*cx;
+    return {x:x1,y:y1,z:z2};
+  }
+  const owMotes = [];
+  function initOwMotes(){
+    owMotes.length=0;
+    for(let i=0;i<44;i++) owMotes.push({ ang:Math.random()*6.283, rad:0.3+Math.random()*0.95,
+      y:-1.25+Math.random()*2.55, spin:(Math.random()<0.5?-1:1)*(0.05+Math.random()*0.2),
+      tw:Math.random()*6.283, seed:Math.random() });
+  }
+  function wrapText(text, x, y, maxW, lh){
+    const words=text.split(' '); let line=''; const lines=[];
+    for(const w of words){ const test=line?line+' '+w:w;
+      if(ctx.measureText(test).width>maxW && line){ lines.push(line); line=w; } else line=test; }
+    if(line) lines.push(line);
+    const startY = y - (lines.length-1)*lh;
+    lines.forEach((ln,k)=> ctx.fillText(ln, x, startY+k*lh));
+  }
+  const owNarr = {
+    1:'You wake into width. The Flat is already dying.',
+    2:'A mote winks out in the dark below.',
+    3:'The rot climbs a branch behind you.',
+    4:'You rise. The world dims to make room.',
+    5:'The crooked branches — where the rot first warped the true.',
+    6:'Even the broken shapes still close.',
+    7:'▲ Something lifts you out of the plane. You can turn now.',
+    8:'Depth is yours. The lower branches are only shadow.',
+    9:'Below, the Flat has gone nearly dark.',
+    10:'The imaginary planes press through. The rot is loudest here.',
+    11:'The crown is close. Hold it against the dark.',
+    12:'▲ A door past depth. You turn toward the seed.'
+  };
+  function enterOverworld(from, to){
+    overworld = { t0: performance.now(), from, to,
+                  dur: (to===7||to===12) ? 5200 : 4200,
+                  text: owNarr[to] || '', threshold: (to===7||to===12) };
+    playWhoosh();
+  }
+  function endOverworld(){
+    if(!overworld) return;
+    const to = overworld.to; overworld = null;
+    owJustPlayed = true; loadLevel(to); owJustPlayed = false;   // interstitial carried the narrative
+  }
+  function drawOverworld(now, dt){
+    const ow = overworld;
+    const t = Math.min(1, (now - ow.t0)/ow.dur);
+    const ease = 1-Math.pow(1-t,3);
+    const climb = Math.max(0, Math.min(1, (t-0.18)/0.6));      // the "you" mote's ascent
+    const ry = now*0.00020, rx = -0.34 + 0.08*Math.sin(now*0.00035);
+    const scale = Math.min(W,H)*0.33, cx=W/2, cy=H/2;
+    const P = p => { const q=owProject(p.x,p.y,p.z, ry,rx); return { sx:cx+q.x*scale, sy:cy-q.y*scale, z:q.z }; };
+
+    // backdrop: void + a rising rot glow up the trunk to just below you
+    { const climbH = 0.12 + (ow.to/(LEVELS.length-1))*0.8;
+      const g=ctx.createLinearGradient(0,H,0,0);
+      g.addColorStop(0,'rgba(70,10,14,0.30)');
+      g.addColorStop(Math.min(0.96,climbH),'rgba(30,6,10,0.08)');
+      g.addColorStop(1,'rgba(2,4,10,0)');
+      ctx.fillStyle=g; ctx.fillRect(0,0,W,H); }
+
+    // trunk
+    const top=P({x:0,y:1.45,z:0}), bot=P({x:0,y:-1.35,z:0});
+    ctx.strokeStyle='rgba(180,200,230,0.16)'; ctx.lineWidth=2.4;
+    ctx.beginPath(); ctx.moveTo(bot.sx,bot.sy); ctx.lineTo(top.sx,top.sy); ctx.stroke();
+
+    // dying motes drifting around the tree, fewer alive the higher you've climbed
+    ctx.globalCompositeOperation='lighter';
+    const aliveFrac = 1 - (ow.to/(LEVELS.length-1))*0.85;
+    for(const m of owMotes){
+      m.ang += m.spin*dt;
+      const s=P({x:Math.cos(m.ang)*m.rad, y:m.y, z:Math.sin(m.ang)*m.rad});
+      const alive = m.seed < aliveFrac;
+      ctx.beginPath();
+      ctx.fillStyle = alive ? 'rgba(200,230,255,'+(0.16+0.16*Math.sin(now/600+m.tw))+')' : 'rgba(150,45,52,0.05)';
+      ctx.arc(s.sx,s.sy, 1.4, 0, Math.PI*2); ctx.fill();
+    }
+    ctx.globalCompositeOperation='source-over';
+
+    // nodes, far -> near
+    const proj = TREE_NODES.map(n=>({ n, s:P(n) })).sort((a,b)=>a.s.z-b.s.z);
+    for(const {n,s} of proj){
+      const depth = Math.max(0,Math.min(1,(s.z+1.6)/3.2));
+      const i=n.i, isTarget = (i===ow.to);
+      let hue=n.hue, sat=90, light, alpha, rotting=false;
+      if(isTarget){ sat=100; light=74; alpha=0.5+0.5*climb; }
+      else if(i<ow.to){ rotting=true; hue=357; sat=72; light=44; alpha=0.16+0.14*depth; }
+      else { light=58; alpha=0.13+0.12*depth; }
+      const flick = rotting ? (0.55+0.45*Math.sin(now/130+i)) : 1;
+      // branch stem
+      const stem=P({x:0,y:n.y,z:0});
+      ctx.beginPath(); ctx.strokeStyle='hsla('+hue+','+sat+'%,'+light+'%,'+(alpha*0.5*flick)+')'; ctx.lineWidth=1.1;
+      ctx.moveTo(stem.sx,stem.sy); ctx.lineTo(s.sx,s.sy); ctx.stroke();
+      // mini wireframe
+      const r = (9 + 17*depth) * (isTarget ? 1.15+0.14*Math.sin(now/160) : 1);
+      const spin = now*0.0004 + i, cs=Math.cos(spin), sn=Math.sin(spin);
+      ctx.lineWidth = isTarget ? 2 : 1.1;
+      ctx.strokeStyle='hsla('+hue+','+sat+'%,'+Math.min(92,light+10)+'%,'+(alpha*flick)+')';
+      ctx.shadowColor='hsla('+hue+',100%,55%,'+(alpha*0.6)+')'; ctx.shadowBlur=isTarget?12:3;
+      for(const [a,b] of n.thumb.edges){
+        const pa=n.thumb.pts[a], pb=n.thumb.pts[b];
+        ctx.beginPath();
+        ctx.moveTo(s.sx+(pa[0]*cs-pa[1]*sn)*r, s.sy-(pa[0]*sn+pa[1]*cs)*r);
+        ctx.lineTo(s.sx+(pb[0]*cs-pb[1]*sn)*r, s.sy-(pb[0]*sn+pb[1]*cs)*r);
+        ctx.stroke();
+      }
+      ctx.shadowBlur=0;
+    }
+
+    // the "you" mote, ascending from branch to branch
+    { const a=TREE_NODES[ow.from], b=TREE_NODES[ow.to], f=climb*ease;
+      const s=P({x:a.x+(b.x-a.x)*f, y:a.y+(b.y-a.y)*f, z:a.z+(b.z-a.z)*f});
+      ctx.globalCompositeOperation='lighter';
+      for(let k=0;k<3;k++){ ctx.beginPath(); ctx.fillStyle='rgba(220,250,255,'+(0.5-0.14*k)+')';
+        ctx.arc(s.sx,s.sy, (5-k*1.2)+1.4*Math.sin(now/150),0,Math.PI*2); ctx.fill(); }
+      ctx.globalCompositeOperation='source-over';
+    }
+
+    // caption
+    ctx.save(); ctx.textAlign='center';
+    ctx.fillStyle='rgba(232,240,255,0.5)'; ctx.font="700 11px 'Space Mono', monospace";
+    ctx.fillText('THE WORLD-TREE', W/2, 26);
+    ctx.globalAlpha = Math.max(0, Math.min(1,(t-0.2)/0.25));
+    ctx.fillStyle = ow.threshold ? 'hsl('+hueFor(ow.to)+',100%,80%)' : 'rgba(232,240,255,0.92)';
+    ctx.font = (ow.threshold?'700 ':'400 ') + Math.round(Math.min(W,H)*0.036)+"px 'Inter', sans-serif";
+    wrapText(ow.text, W/2, H-50, W*0.82, Math.round(Math.min(W,H)*0.052));
+    ctx.globalAlpha=1;
+    ctx.fillStyle='rgba(232,240,255,0.3)'; ctx.font="700 10px 'Space Mono', monospace";
+    ctx.fillText('click to continue', W/2, H-16);
+    ctx.restore();
+
+    if(t>=1) endOverworld();
+  }
+
   /* ---------- rendering ---------- */
   function draw(now){
     const L = LEVELS[cur];
@@ -913,6 +1072,9 @@
       ctx.arc(m.x*W, m.y*H, m.size, 0, Math.PI*2); ctx.fill();
     }
     ctx.globalCompositeOperation = 'source-over';
+
+    // ── World-Tree interstitial takes over between levels ──
+    if(overworld){ drawOverworld(now, dt); requestAnimationFrame(draw); return; }
 
     // ── score reveal takes over once a form is complete ──
     if(reveal){ drawReveal(now, dt); requestAnimationFrame(draw); return; }
@@ -1229,6 +1391,7 @@
   canvas.addEventListener('pointerdown', ev=>{
     ev.preventDefault();
     resumeAudio();
+    if(overworld){ endOverworld(); return; }                       // click to skip the interstitial
     if(reveal && !reveal.finalized){ finalizeReveal(); return; }   // click to skip the reveal
     canvas.setPointerCapture(ev.pointerId);
     const p = localXY(ev);
@@ -1318,8 +1481,7 @@
   document.getElementById('growBtn').addEventListener('click', ()=>{
     document.getElementById('banner').classList.remove('show');
     if(cur === LEVELS.length-1){ showVictory(); return; }
-    playWhoosh();
-    loadLevel(cur+1);
+    enterOverworld(cur, cur+1);   // climb the World-Tree between levels
   });
 
   function showVictory(){
@@ -1361,7 +1523,7 @@
     document.getElementById('blurbText').innerHTML = L.fact;
     updateEdgeCount();
     markTree();
-    if(!booting && BEATS[i] && !beatsShown.has(i)){ beatsShown.add(i); showStoryBeat(BEATS[i].act, BEATS[i].text, null); }
+    if(!booting && !owJustPlayed && BEATS[i] && !beatsShown.has(i)){ beatsShown.add(i); showStoryBeat(BEATS[i].act, BEATS[i].text, null); }
   }
   function updateEdgeCount(){
     document.getElementById('edgeDone').textContent = placed.size;
@@ -1419,6 +1581,7 @@
       if(e.key==='Enter'||e.key===' '||e.key==='Escape'){ e.preventDefault(); tapBeat(); }
       return;
     }
+    if(overworld && (e.key==='Enter'||e.key===' '||e.key==='Escape')){ e.preventDefault(); endOverworld(); return; }
     if(e.key==='h'||e.key==='H') document.getElementById('hintBtn').click();
     if(e.key==='r'||e.key==='R') document.getElementById('resetBtn').click();
     if(e.key==='z'||e.key==='Z') doRewind();
@@ -1538,6 +1701,7 @@
   function boot(){
     resize();
     initMotes();
+    initOwMotes();
     buildTree();
     syncSoundBtn();
     doneCount = loadProgress();
