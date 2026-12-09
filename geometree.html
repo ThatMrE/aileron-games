@@ -705,6 +705,7 @@
   let overworld = null;         // active World-Tree interstitial between levels
   let liftout = null;           // active lift-out sequence (the 2D → 3D threshold)
   let tesser = null;            // active tesseract threshold (the 3D → 4D turn)
+  let finale = null;            // active seed-planting finale (after victory)
   let owJustPlayed = false;     // suppress the act-beat modal right after an interstitial
   let booting = true;           // suppress story beats during the initial restore
   const beatsShown = new Set();  // act-transition beats already played this journey
@@ -1227,6 +1228,137 @@
     if(t>=1) endTesser();
   }
 
+  /* ---------- the seed-planting finale (after victory) ---------- */
+  function enterFinale(){
+    finale = { t0: performance.now(), pt0: performance.now(), phase:'grow',
+               holding:false, charge:0, released:false, seedE: hypercubeEdges(tesseractV) };
+    playWhoosh();
+  }
+  function endFinale(){
+    if(!finale) return; finale = null;
+    playChord();
+    const v = document.getElementById('victory');
+    v.classList.add('show'); v.scrollIntoView({behavior:'smooth', block:'center'});
+  }
+  function drawSeedGlyph(x, y, now, size, bright, E){
+    const a = now*0.0011, ca=Math.cos(now*0.0007), sa=Math.sin(now*0.0007), s=size/2.6;
+    const Q = tesseractV.map(v=>{ const p=project4to3(v,a); const X=p[0]*ca+p[2]*sa, Y=p[1];
+      return { sx:x+X*s, sy:y-Y*s }; });
+    ctx.globalCompositeOperation='lighter';
+    ctx.strokeStyle='hsla(150,90%,80%,'+(0.5*bright)+')'; ctx.lineWidth=1.1;
+    ctx.shadowColor='hsla(150,100%,70%,'+(0.8*bright)+')'; ctx.shadowBlur=12*bright;
+    for(const [i,j] of E){ ctx.beginPath(); ctx.moveTo(Q[i].sx,Q[i].sy); ctx.lineTo(Q[j].sx,Q[j].sy); ctx.stroke(); }
+    ctx.shadowBlur=0;
+    ctx.beginPath(); ctx.fillStyle='rgba(222,255,236,'+(0.75*bright)+')'; ctx.arc(x,y,2.4,0,Math.PI*2); ctx.fill();
+    ctx.globalCompositeOperation='source-over';
+  }
+  function drawFinale(now, dt){
+    const fn = finale, el = now - fn.pt0;
+    // auto-advancing phases; 'hold' waits for the player's weighted hold + release
+    if(fn.phase==='grow'    && el>2600){ fn.phase='dim';     fn.pt0=now; }
+    else if(fn.phase==='dim' && el>2200){ fn.phase='descend'; fn.pt0=now; }
+    else if(fn.phase==='descend' && el>2200){ fn.phase='hold'; fn.pt0=now; }
+    else if(fn.phase==='hold' && el>16000 && !fn.released){ fn.released=true; fn.charge=Math.max(fn.charge,0.5); fn.phase='plant'; fn.pt0=now; }  // no-fail: never soft-locks
+    else if(fn.phase==='plant' && el>2900){ endFinale(); return; }
+    if(fn.phase==='hold' && fn.holding) fn.charge = Math.min(1, fn.charge + dt/1.1);
+
+    const ry=now*0.00016, rx=-0.34, scale=Math.min(W,H)*0.30, cx=W/2, cy=H*0.44;
+    const P = p => { const q=owProject(p.x,p.y,p.z, ry,rx); return { sx:cx+q.x*scale, sy:cy-q.y*scale, z:q.z }; };
+    const soilY = H*0.82;
+
+    // life = how lit the Tree is; falls as the rot returns
+    let life;
+    if(fn.phase==='grow') life = 0.5 + 0.5*sstep(el,300,2400);
+    else if(fn.phase==='dim') life = 1 - 0.8*sstep(el,0,2000);
+    else life = 0.2;
+    const rotF = 1 - (life-0.2)/0.8;   // 0 at full light → 1 when dim
+
+    ctx.fillStyle='#03040a'; ctx.fillRect(0,0,W,H);
+    // fresh dark soil at the base
+    { const g=ctx.createLinearGradient(0,soilY-40,0,H);
+      g.addColorStop(0,'rgba(10,6,16,0)'); g.addColorStop(1,'rgba(34,9,15,0.55)');
+      ctx.fillStyle=g; ctx.fillRect(0,soilY-40,W,H-soilY+40);
+      ctx.strokeStyle='rgba(120,90,140,'+(0.12+0.2*rotF)+')'; ctx.lineWidth=1;
+      ctx.beginPath(); ctx.moveTo(0,soilY); ctx.lineTo(W,soilY); ctx.stroke(); }
+
+    const planting = (fn.phase==='plant'), plantP = planting ? Math.min(1, el/2900) : 0;
+    const treeAlpha = planting ? (1 - sstep(plantP,0,0.45)) : 1;   // the old Tree fades as the new seed takes
+    if(treeAlpha>0.01){
+      ctx.globalAlpha=treeAlpha;
+      const top=P({x:0,y:1.5,z:0}), bot=P({x:0,y:-1.35,z:0});
+      ctx.strokeStyle='hsla(150,40%,70%,'+(0.14*life)+')'; ctx.lineWidth=2.4;
+      ctx.beginPath(); ctx.moveTo(bot.sx,bot.sy); ctx.lineTo(top.sx,top.sy); ctx.stroke();
+      const proj = TREE_NODES.map(n=>({ n, s:P(n) })).sort((a,b)=>a.s.z-b.s.z);
+      ctx.globalCompositeOperation='lighter';
+      for(const {n,s} of proj){
+        const depth=Math.max(0,Math.min(1,(s.z+1.6)/3.2));
+        const hue = n.hue*(1-rotF) + 357*rotF;
+        const light=50+20*life, alpha=(0.12+0.16*depth)*(0.3+0.7*life)*(0.6+0.4*Math.sin(now/600+n.i)*rotF+0.4*(1-rotF));
+        const r=7+13*depth, spin=now*0.0004+n.i, cs=Math.cos(spin), sn=Math.sin(spin);
+        ctx.strokeStyle='hsla('+hue+',90%,'+light+'%,'+Math.max(0,alpha)+')'; ctx.lineWidth=1.2;
+        for(const [a,b] of n.thumb.edges){ const pa=n.thumb.pts[a], pb=n.thumb.pts[b];
+          ctx.beginPath();
+          ctx.moveTo(s.sx+(pa[0]*cs-pa[1]*sn)*r, s.sy-(pa[0]*sn+pa[1]*cs)*r);
+          ctx.lineTo(s.sx+(pb[0]*cs-pb[1]*sn)*r, s.sy-(pb[0]*sn+pb[1]*cs)*r);
+          ctx.stroke(); }
+      }
+      ctx.globalCompositeOperation='source-over'; ctx.globalAlpha=1;
+    }
+
+    // the seed, carried by "you" from the crown down into the dark
+    const crown = P(TREE_NODES[TREE_NODES.length-1]);
+    let seedX=W/2, seedY=soilY-18, seedShow=true;
+    if(fn.phase==='grow' || fn.phase==='dim'){ seedX=crown.sx; seedY=crown.sy; }
+    else if(fn.phase==='descend'){ const q=sstep(el,0,2200); seedX=crown.sx+(W/2-crown.sx)*q; seedY=crown.sy+((soilY-18)-crown.sy)*q;
+      ctx.strokeStyle='rgba(200,255,220,0.18)'; ctx.lineWidth=1.2;   // a faint fall-line
+      ctx.beginPath(); ctx.moveTo(crown.sx,crown.sy); ctx.lineTo(seedX,seedY); ctx.stroke(); }
+    else if(fn.phase==='hold'){ seedY = soilY-18 - 4*Math.sin(now/300); }
+    else { const q=plantP; seedY=(soilY-18)+sstep(q,0,0.3)*18; if(q>0.3) seedShow=false; }
+    if(seedShow){ const chargeGlow=(fn.phase==='hold'||fn.phase==='plant')?fn.charge:0;
+      drawSeedGlyph(seedX, seedY, now, 11+7*chargeGlow, 0.7+0.3*chargeGlow, fn.seedE); }
+
+    // the weighted-hold charge ring
+    if(fn.phase==='hold'){
+      ctx.beginPath(); ctx.strokeStyle='rgba(124,255,178,0.18)'; ctx.lineWidth=3;
+      ctx.arc(W/2, soilY-18, 27, 0, Math.PI*2); ctx.stroke();
+      ctx.beginPath(); ctx.strokeStyle='rgba(124,255,178,0.9)'; ctx.lineWidth=3;
+      ctx.arc(W/2, soilY-18, 27, -Math.PI/2, -Math.PI/2+Math.PI*2*fn.charge); ctx.stroke();
+    }
+
+    // the planting: a bloom, then a new first edge waking in the black — the cycle begins again
+    if(planting){
+      const q=plantP;
+      if(q<0.62){ const bl=sstep(q,0.22,0.5), rad=(Math.min(W,H)*0.05 + Math.min(W,H)*0.26*bl)*(0.6+0.6*fn.charge);
+        ctx.globalCompositeOperation='lighter'; ctx.beginPath();
+        ctx.strokeStyle='hsla(150,90%,80%,'+(0.55*(1-bl))+')'; ctx.lineWidth=2;
+        ctx.arc(W/2,soilY-18,rad,0,Math.PI*2); ctx.stroke(); ctx.globalCompositeOperation='source-over'; }
+      if(q>0.45){ const e=sstep(q,0.5,0.92), yb=soilY-18, half=Math.min(W,H)*0.12*e;
+        ctx.globalCompositeOperation='lighter';
+        ctx.strokeStyle='hsla(187,100%,80%,'+(0.3+0.6*e)+')'; ctx.lineWidth=2.2;
+        ctx.beginPath(); ctx.moveTo(W/2-half,yb); ctx.lineTo(W/2+half,yb); ctx.stroke();
+        for(const sx of [W/2-half, W/2+half]){ ctx.beginPath(); ctx.fillStyle='rgba(220,250,255,'+(0.5+0.4*e)+')'; ctx.arc(sx,yb,3,0,Math.PI*2); ctx.fill(); }
+        ctx.globalCompositeOperation='source-over'; }
+    }
+
+    // caption
+    ctx.save(); ctx.textAlign='center';
+    ctx.fillStyle='rgba(232,240,255,0.5)'; ctx.font="700 11px 'Space Mono', monospace";
+    ctx.fillText('THE SEED', W/2, 26);
+    let cap, hold=false;
+    if(fn.phase==='grow') cap='The rot breaks. The World-Tree stands whole.';
+    else if(fn.phase==='dim') cap='But every tree is mortal — even this one.';
+    else if(fn.phase==='descend') cap='You carry the seed down, into fresh dark.';
+    else if(fn.phase==='hold'){ cap = fn.charge>0.03 ? 'Let go.' : 'Hold to press the seed into the dark.'; hold=true; }
+    else cap='Length, then width, then depth. Begin again.';
+    ctx.globalAlpha=0.95;
+    ctx.fillStyle = hold ? 'hsl(150,90%,80%)' : 'rgba(232,240,255,0.94)';
+    ctx.font=(hold?'700 ':'400 ')+Math.round(Math.min(W,H)*0.037)+"px 'Inter', sans-serif";
+    wrapText(cap, W/2, H-54, W*0.82, Math.round(Math.min(W,H)*0.052));
+    ctx.globalAlpha=1; ctx.fillStyle='rgba(232,240,255,0.32)'; ctx.font="700 10px 'Space Mono', monospace";
+    if(fn.phase==='hold') ctx.fillText(fn.holding?'…hold…':'press and hold', W/2, H-18);
+    ctx.restore();
+  }
+
   /* ---------- rendering ---------- */
   function draw(now){
     const L = LEVELS[cur];
@@ -1259,6 +1391,7 @@
     ctx.globalCompositeOperation = 'source-over';
 
     // ── World-Tree interstitial takes over between levels ──
+    if(finale){ drawFinale(now, dt); requestAnimationFrame(draw); return; }
     if(tesser){ drawTesser(now, dt); requestAnimationFrame(draw); return; }
     if(liftout){ drawLiftout(now, dt); requestAnimationFrame(draw); return; }
     if(overworld){ drawOverworld(now, dt); requestAnimationFrame(draw); return; }
@@ -1578,6 +1711,7 @@
   canvas.addEventListener('pointerdown', ev=>{
     ev.preventDefault();
     resumeAudio();
+    if(finale){ if(finale.phase==='hold') finale.holding=true; return; }   // press to begin the weighted hold
     if(tesser){ endTesser(); return; }                             // click to skip the tesseract turn
     if(liftout){ endLiftout(); return; }                           // click to skip the lift-out
     if(overworld){ endOverworld(); return; }                       // click to skip the interstitial
@@ -1605,6 +1739,7 @@
     if(!completed) hoverV = nearestVertex(p.x,p.y);
   });
   function endPointer(ev){
+    if(finale){ if(finale.phase==='hold' && finale.holding && !finale.released){ finale.released=true; finale.phase='plant'; finale.pt0=performance.now(); } finale.holding=false; return; }   // release = let go
     const p = localXY(ev);
     const wasClick = down && !down.moved;
     down=null; pointer.active=false;
@@ -1615,6 +1750,11 @@
   }
   canvas.addEventListener('pointerup', endPointer);
   canvas.addEventListener('pointercancel', ()=>{ down=null; pointer.active=false; });
+  window.addEventListener('keyup', e=>{   // release the weighted hold → plant the seed
+    if(finale && finale.phase==='hold' && finale.holding && !finale.released && (e.key===' '||e.key==='Enter')){
+      e.preventDefault(); finale.released=true; finale.phase='plant'; finale.pt0=performance.now(); finale.holding=false;
+    }
+  });
   canvas.addEventListener('pointerleave', ()=>{ if(!down){ hoverV=-1; pointer.x=-999; } });
 
   function handleVertexClick(v){
@@ -1679,11 +1819,7 @@
     spawnShower(curHue);
     const vs = document.getElementById('vicScore');
     if(vs) vs.textContent = 'Final score: '+totalScore+' / '+(LEVELS.length*STAGE_MAX);
-    showStoryBeat('Epilogue &middot; The Seed', EPILOGUE, ()=>{
-      playChord();
-      document.getElementById('victory').classList.add('show');
-      document.getElementById('victory').scrollIntoView({behavior:'smooth', block:'center'});
-    });
+    enterFinale();   // the animated seed-planting finale carries the epilogue, then shows the victory card
   }
 
   function loadLevel(i){
@@ -1773,6 +1909,7 @@
       if(e.key==='Enter'||e.key===' '||e.key==='Escape'){ e.preventDefault(); tapBeat(); }
       return;
     }
+    if(finale){ if((e.key===' '||e.key==='Enter') && finale.phase==='hold'){ e.preventDefault(); finale.holding=true; } return; }
     if(tesser && (e.key==='Enter'||e.key===' '||e.key==='Escape')){ e.preventDefault(); endTesser(); return; }
     if(liftout && (e.key==='Enter'||e.key===' '||e.key==='Escape')){ e.preventDefault(); endLiftout(); return; }
     if(overworld && (e.key==='Enter'||e.key===' '||e.key==='Escape')){ e.preventDefault(); endOverworld(); return; }
