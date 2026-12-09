@@ -1602,6 +1602,12 @@ async function loadArt(){
     const man = await res.json();
     ART.cards = man.cards || {};
     if(Object.keys(ART.cards).length){
+      /* The hero is drawn during init, before this fetch resolves, so it was
+         the one card on the page still showing procedural art while the
+         gallery behind it showed all 78 painted. The plate it picks is a pure
+         function of the seed, so re-drawing it swaps in the painted art
+         without changing which card is on show. */
+      renderHeroPlate();
       renderGallery();
       if(state.draw.length) renderTable(true);
     }
