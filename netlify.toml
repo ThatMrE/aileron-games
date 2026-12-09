@@ -32,3 +32,13 @@
   from = "/godsplice/"
   to = "/godsplice.html"
   status = 200
+
+# /planning/ held internal campaign docs. The rule did its job - the path 404s
+# - but the repository itself is public, so the files were readable on GitHub
+# whether or not the site served them, and they have been removed. The rule
+# stays as a guard in case the directory comes back.
+[[redirects]]
+  from = "/planning/*"
+  to = "/index.html"
+  status = 404
+  force = true

@@ -1,7 +1,7 @@
 /* God Does Not Play Dice — service worker.
    Precaches the game so it runs offline as an installed app;
    fonts are runtime-cached; everything else passes through. */
-const VERSION = "gdnpd-v1";
+const VERSION = "gdnpd-v3";
 const PRECACHE = [
   "/dice.html",
   "/dice-rules.html",
@@ -9,7 +9,15 @@ const PRECACHE = [
   "/icons/icon-192.png",
   "/icons/icon-512.png",
   "/icons/icon-192-maskable.png",
-  "/icons/icon-512-maskable.png"
+  "/icons/icon-512-maskable.png",
+  "/cards/u.jpg",
+  "/cards/d.jpg",
+  "/cards/s.jpg",
+  "/cards/c.jpg",
+  "/cards/b.jpg",
+  "/cards/e.jpg",
+  "/cards/mu.jpg",
+  "/cards/back.jpg"
 ];
 const FONT_HOSTS = ["fonts.googleapis.com", "fonts.gstatic.com"];
 

@@ -4,7 +4,7 @@ description: A biopunk tarot deck drawn as anatomical atlas plates, pulled in in
 colors:
   bistre-ink: "#33241a"
   bistre-light: "#6b5742"
-  struck-gold: "#8c5a1f"
+  struck-gold: "#744b1a"
   gold-ornament: "#b08235"
   vermilion: "#a8321e"
   oxblood: "#7a2222"
@@ -186,8 +186,19 @@ actually mix — nothing in it depends on a backlight.
 - **Struck Gold** (`{colors.struck-gold}`): The primary accent, and dark enough
   to read as text on paper. It carries interactive affordance everywhere: field
   labels, nav logo, active chip borders, slot position labels, focus outlines on
-  card buttons, and the hero's emphasised word. On a card it is the halo and the
-  nimbus rays on the verso.
+  card buttons, and the hero's emphasised word.
+
+  It was `#8C5A1F` until it was measured: 4.29:1 on the laid sheet and 3.46:1
+  on a selected chip, both under AA for text that size. `#744B1A` is the
+  nearest value on the same hue that clears 4.5:1 on every background the
+  accent is actually set on — chip tint, laid paper, report band, plate
+  ground.
+
+  **The plate's gold did not move.** On a card the halo and the verso's nimbus
+  rays are `PALETTE.a1`, still `#8C5A1F`. That is a printed ink chosen for
+  CMYK, not screen text, and the painted plates were made against it: pulling
+  the frame darker than the artwork inside it would show. The two are
+  deliberately a shade apart, and resyncing them would undo one or the other.
 - **Gold Ornament** (`{colors.gold-ornament}`): A lighter burnished gold reserved
   for ornament and rules — including the selection highlight. Never body text; it
   does not clear contrast at text sizes.
