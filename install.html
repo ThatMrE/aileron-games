@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Install Pun Bearable — the app</title>
+  <title>Install Pun Bearable &middot; the app</title>
   <meta name="description" content="Install Pun Bearable on your phone in one tap. Free, works offline, no app store needed.">
   <link rel="manifest" href="/pun-bearable.webmanifest">
   <meta name="theme-color" content="#000000">
@@ -89,7 +89,7 @@
       <p class="hint" id="hint">Preparing&hellip;</p>
     </div>
 
-    <div class="success" id="success">&#x2713; Installed — check your home screen.</div>
+    <div class="success" id="success">&#x2713; Installed, check your home screen.</div>
 
     <section class="steps" id="steps" aria-live="polite">
       <h2 id="stepsTitle">How to install</h2>
@@ -102,7 +102,7 @@
       <div class="feat"><div class="fi">&#x26F6;</div><div class="ft">Full-screen<br>no browser bar</div></div>
     </div>
 
-    <p class="alt">Prefer the Play Store version? It&rsquo;s on the way &mdash; <a href="punbearable.html">play instantly in your browser</a> meanwhile.</p>
+    <p class="alt">Prefer the Play Store version? It&rsquo;s on the way, <a href="punbearable.html">play instantly in your browser</a> meanwhile.</p>
   </main>
 
   <footer><p>&#9650; Aileron Games &middot; Pun Bearable</p></footer>
@@ -157,7 +157,7 @@
         e.preventDefault();
         deferred = e;
         setLabel(isAndroid ? 'Install on Android' : 'Install app');
-        setHint('Ready &mdash; tap to install.');
+        setHint('Ready, tap to install.');
         steps.classList.remove('show');
       });
 
@@ -166,12 +166,12 @@
       var ANDROID_STEPS = [
         'Tap the <b>&#8942; menu</b> (top-right of Chrome).',
         'Choose <b>Add to Home screen</b> (or <b>Install app</b>).',
-        'Tap <b>Install</b> &mdash; Pun Bearable appears on your home screen.'
+        'Tap <b>Install</b>, Pun Bearable appears on your home screen.'
       ];
       var IOS_STEPS = [
         'Tap the <b>Share</b> button (the box with an up-arrow).',
         'Scroll down and tap <b>Add to Home Screen</b>.',
-        'Tap <b>Add</b> &mdash; the bear icon appears on your home screen.'
+        'Tap <b>Add</b>, the bear icon appears on your home screen.'
       ];
       var DESKTOP_STEPS = [
         'Open <b>aileron.games/install</b> on your <b>Android phone</b> in Chrome.',
@@ -185,14 +185,14 @@
           deferred.prompt();
           deferred.userChoice.then(function (choice) {
             if (choice && choice.outcome === 'accepted') { done(); }
-            else { setHint('No problem &mdash; tap Install whenever you&rsquo;re ready.'); }
+            else { setHint('No problem, tap Install whenever you&rsquo;re ready.'); }
             deferred = null;
           });
           return;
         }
         // No native prompt available yet — show exact manual steps for the platform.
         if (isIOS) { showSteps('Add to your iPhone', IOS_STEPS); setHint('Two taps in Safari&rsquo;s Share menu.'); }
-        else if (isChromiumAndroid) { showSteps('Add to your Android home screen', ANDROID_STEPS); setHint('Your browser will offer a one-tap install shortly &mdash; or use these steps now.'); }
+        else if (isChromiumAndroid) { showSteps('Add to your Android home screen', ANDROID_STEPS); setHint('Your browser will offer a one-tap install shortly, or use these steps now.'); }
         else if (isAndroid) { showSteps('Open in Chrome to install', ANDROID_STEPS); setHint('Install works best in Chrome for Android.'); }
         else { showSteps('Install on your phone', DESKTOP_STEPS); setHint('The one-tap install lives on your phone.'); }
       });

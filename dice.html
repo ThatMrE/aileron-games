@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>God Does Not Play Dice &mdash; A Standard Model Card Duel | Aileron Games</title>
+  <title>God Does Not Play Dice &middot; A Standard Model Card Duel | Aileron Games</title>
   <meta name="description" content="God Does Not Play Dice: collide quarks and leptons at real Feynman vertices, harvest gauge bosons, assemble hadrons, and spend hidden variables to overrule quantum probability. Formerly HIGGS.">
   <meta name="theme-color" content="#050812">
   <meta name="mobile-web-app-capable" content="yes">
@@ -329,7 +329,7 @@
     <!-- Opponent hand (face down) -->
     <div class="lane">
       <div class="lane-head">
-        <span class="lane-title" style="color:var(--pink)">&#x1F916; Copenhagen AI &mdash; hand</span>
+        <span class="lane-title" style="color:var(--pink)">&#x1F916; Copenhagen AI, hand</span>
         <span class="lane-title" id="aiInfo"></span>
       </div>
       <div class="lane-row" id="aiHand"></div>
@@ -338,7 +338,7 @@
     <!-- Shared collider -->
     <div class="lane" style="border-color:rgba(255,209,102,0.3);">
       <div class="lane-head">
-        <span class="lane-title mid">&#x269B;&#xFE0F; The Collider &mdash; shared beamline (anyone may collide with anything here)</span>
+        <span class="lane-title mid">&#x269B;&#xFE0F; The Collider, shared beamline (anyone may collide with anything here)</span>
         <span class="lane-title" id="colInfo"></span>
       </div>
       <div class="lane-row" id="collider"></div>
@@ -355,7 +355,7 @@
     <!-- Your hand -->
     <div class="lane">
       <div class="lane-head">
-        <span class="lane-title you">&#x1F0CF; Your hand &mdash; tap a card, then a target</span>
+        <span class="lane-title you">&#x1F0CF; Your hand, tap a card, then a target</span>
         <span class="lane-title" id="youInfo"></span>
       </div>
       <div class="lane-row" id="youHand"></div>
@@ -364,7 +364,7 @@
     <!-- Mahjong wall -->
     <div class="wall" id="wall">
       <div class="wall-head" onclick="document.getElementById('wall').classList.toggle('open')">
-        <span class="lane-title mid">&#x1F004; The Wall of Diagrams &mdash; every legal collision &amp; its odds</span>
+        <span class="lane-title mid">&#x1F004; The Wall of Diagrams, every legal collision &amp; its odds</span>
         <span class="lane-title">tap to open/close</span>
       </div>
       <div class="wall-body" id="wallBody"></div>
@@ -384,7 +384,7 @@
   </main>
 
   <div class="footer-mini">
-    GOD DOES NOT PLAY DICE &mdash; every card, vertex &amp; probability is drawn from the Standard Model (compressed for play).<br>
+    GOD DOES NOT PLAY DICE, every card, vertex &amp; probability is drawn from the Standard Model (compressed for play).<br>
     <a href="dice-rules.html">Full rules, card list &amp; design notes &rarr;</a> &nbsp;&middot;&nbsp;
     <a href="GodDoesNotPlayDice.apk" download>&#x1F4F1; Android APK (33 KB)</a>
   </div>
@@ -510,10 +510,10 @@ function collideOptions(hk, st){
   if(isL(hk) || isL(tk)){
     if(isL(hk)&&isL(tk)){
       if(P[hk].flav!==P[tk].flav) return {illegal:"Lepton flavor is conserved: e and μ lines never meet at a vertex."};
-      if(P[hk].type===P[tk].type) return {illegal:"Same-charge leptons repel — no annihilation vertex."};
+      if(P[hk].type===P[tk].type) return {illegal:"Same-charge leptons repel, no annihilation vertex."};
       return {outcomes:[ {p:55,kind:"boson",b:"gamma"}, {p:45,kind:"boson",b:"Z"} ]};
     }
-    return {illegal:"No low-energy quark–lepton vertex in this game (that's deep inelastic scattering — expansion pack)."};
+    return {illegal:"No low-energy quark–lepton vertex in this game (that's deep inelastic scattering, expansion pack)."};
   }
   // quark-quark / anti-anti → diquark
   if(isQ(hk)&&isQ(tk))  return {outcomes:[{p:100,kind:"di"}], det:true};
@@ -567,9 +567,9 @@ function newGame(){
   const heads = Math.random()<0.5;
   G.turn = heads ? "you" : "ai";
   (heads?G.you:G.ai).tok += 1;   // the opener gets a hidden variable: the shared collider favors the reactive seat
-  G.toss = heads ? "Heads — you open the beam and pocket a hidden variable." :
-                   "Tails — the AI opens the beam and pockets a hidden variable.";
-  logMsg("sys","— A new run. First to "+TARGET+" points, or detect the Higgs. —");
+  G.toss = heads ? "Heads, you open the beam and pocket a hidden variable." :
+                   "Tails, the AI opens the beam and pockets a hidden variable.";
+  logMsg("sys","A new run. First to "+TARGET+" points, or detect the Higgs.");
   logMsg("sys",G.toss);
   render();
   if(G.turn==="ai" && !HEADLESS) setTimeout(aiAct, 800);
@@ -639,7 +639,7 @@ function actCollide(who, handIdx, stackIdx, fixedIdx){
   if(fixedIdx!=null && !co.det){
     if(p.tok<1) return false;
     p.tok--; oc=co.outcomes[fixedIdx];
-    logMsg("fx",(who==="you"?"You spend":"AI spends")+" a hidden variable — no dice. Outcome chosen: "+ocLabel(oc)+".");
+    logMsg("fx",(who==="you"?"You spend":"AI spends")+" a hidden variable, no dice. Outcome chosen: "+ocLabel(oc)+".");
   } else {
     oc=roll(co.outcomes);
   }
@@ -655,14 +655,14 @@ function actFuse(who, useTok){
   let oc;
   if(useTok && p.tok>=FUSE.tokCost){
     p.tok-=FUSE.tokCost; oc=FUSE.outcomes[0];
-    logMsg("fx",(who==="you"?"You spend":"AI spends")+" 3 hidden variables — Einstein's gambit. The Higgs is chosen, not rolled.");
+    logMsg("fx",(who==="you"?"You spend":"AI spends")+" 3 hidden variables, Einstein's gambit. The Higgs is chosen, not rolled.");
   } else oc=roll(FUSE.outcomes);
   // consume two gluons
   G.stacks.splice(gi[1],1); G.stacks.splice(gi[0],1);
   if(oc.kind==="higgs"){
     p.score+=20; p.pile.push({name:"H",pts:20});
-    logMsg("win","★ g + g → H — the Higgs boson! +20 to "+(who==="you"?"you":"the AI")+".");
-    animate(["g","g"],{kind:"higgs"},"g + g → H","Gluon fusion — the boson that gives mass");
+    logMsg("win","★ g + g → H, the Higgs boson! +20 to "+(who==="you"?"you":"the AI")+".");
+    animate(["g","g"],{kind:"higgs"},"g + g → H","Gluon fusion, the boson that gives mass");
     finishGame();
   } else {
     const c1=mkCard("c"), c2=mkCard("cbar");
@@ -687,8 +687,8 @@ function applyOutcome(who, oc, card, st, stackIdx){
   const inSyms=[card.k, st.type==="di"?"di:"+st.keys.map(k=>P[k].sym).join(""):st.keys[0]];
   if(oc.kind==="di"){
     G.stacks[stackIdx]={type:"di", anti:isAQ(card.k), keys:[st.keys[0],card.k], cards:[st.cards[0],card]};
-    logMsg(who,whoNm+" bind"+(who==="you"?"":"s")+" "+P[st.keys[0]].sym+"+"+P[card.k].sym+" into a diquark. One more completes a baryon — for anyone.");
-    animate(inSyms,{kind:"di"},P[st.keys[0]].sym+" + "+P[card.k].sym+" → diquark","Strong force — gluon binding");
+    logMsg(who,whoNm+" bind"+(who==="you"?"":"s")+" "+P[st.keys[0]].sym+"+"+P[card.k].sym+" into a diquark. One more completes a baryon, for anyone.");
+    animate(inSyms,{kind:"di"},P[st.keys[0]].sym+" + "+P[card.k].sym+" → diquark","Strong force, gluon binding");
     return;
   }
   if(oc.kind==="meson"||oc.kind==="onium"||oc.kind==="baryon"){
@@ -702,8 +702,8 @@ function applyOutcome(who, oc, card, st, stackIdx){
     }
     G.removed.push(card, ...st.cards);
     G.stacks.splice(stackIdx,1);
-    logMsg("ok","✔ "+whoNm+": "+ocLabel(oc)+" pts — "+(oc.kind==="baryon"?"baryon assembled":oc.kind==="onium"?"bound state":"hadronization")+".");
-    animate(inSyms,oc,collFormula(card,st,oc),oc.kind==="baryon"?"Confinement — three quarks, one hadron":"Hadronization");
+    logMsg("ok","✔ "+whoNm+": "+ocLabel(oc)+" pts, "+(oc.kind==="baryon"?"baryon assembled":oc.kind==="onium"?"bound state":"hadronization")+".");
+    animate(inSyms,oc,collFormula(card,st,oc),oc.kind==="baryon"?"Confinement, three quarks, one hadron":"Hadronization");
     reseed();
     checkWin();
     return;
@@ -753,14 +753,14 @@ function checkWin(){
 function endByDeck(){
   if(G.lastRound||G.over) return;
   G.lastRound=true; G.lastTurns=2;
-  logMsg("sys","— The beam dumps: deck exhausted. One more turn each. —");
+  logMsg("sys","The beam dumps: deck exhausted. One more turn each.");
 }
 function finishGame(){
   if(G.over) return;
   G.over=true;
   G.winner = G.you.score>G.ai.score ? "you" : (G.ai.score>G.you.score ? "ai" : "tie");
-  logMsg("win", G.winner==="tie" ? "— Superposition: a perfect tie. —" :
-    "★ "+(G.winner==="you"?"YOU WIN":"THE COPENHAGEN AI WINS")+" — "+G.you.score+" : "+G.ai.score+" ★");
+  logMsg("win", G.winner==="tie" ? "Superposition: a perfect tie." :
+    "★ "+(G.winner==="you"?"YOU WIN":"THE COPENHAGEN AI WINS")+", "+G.you.score+" : "+G.ai.score+" ★");
   render();
   if(!HEADLESS) setTimeout(()=>showWin(), 1600);
 }
@@ -883,14 +883,14 @@ function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
 function stackHTML(s, i){
   const target = G.sel!=null && G.turn==="you" && !G.over && !collideOptions(G.you.hand[G.sel].k, s).illegal;
   if(s.type==="gluon"){
-    return '<div class="pcard'+(target?' target':'')+'" onclick="clickStack('+i+')" title="gluon — fusion fuel">'+
+    return '<div class="pcard'+(target?' target':'')+'" onclick="clickStack('+i+')" title="gluon, fusion fuel">'+
       '<svg width="66" height="92" viewBox="0 0 66 92"><rect x="1.5" y="1.5" width="63" height="89" rx="7" fill="rgba(5,8,18,0.92)" stroke="rgba(255,209,102,0.6)" stroke-width="1.5"/>'+
       coilPath(10,34,56,34,"#ffd166",4)+
       '<text x="33" y="60" text-anchor="middle" font-family="Orbitron,monospace" font-weight="700" font-size="15" fill="#ffd166">g</text>'+
       '<text x="33" y="76" text-anchor="middle" font-family="Space Mono,monospace" font-size="6.5" fill="rgba(232,240,255,0.5)">gluon</text></svg></div>';
   }
   if(s.type==="di"){
-    return '<div class="pcard'+(target?' target':'')+'" onclick="clickStack('+i+')" title="diquark — one more quark makes a baryon" style="display:flex;">'+
+    return '<div class="pcard'+(target?' target':'')+'" onclick="clickStack('+i+')" title="diquark, one more quark makes a baryon" style="display:flex;">'+
       '<div style="margin-right:-34px;">'+cardSVG(s.cards[0],true)+'</div>'+cardSVG(s.cards[1],true)+'</div>';
   }
   return '<div class="pcard'+(target?' target':'')+'" onclick="clickStack('+i+')">'+cardSVG(s.cards[0],true)+'</div>';
@@ -915,7 +915,7 @@ function render(){
   document.getElementById("collider").innerHTML = G.stacks.map((s,i)=>stackHTML(s,i)).join("") || '<span class="empty-hint">awaiting beam…</span>';
   document.getElementById("youHand").innerHTML = y.hand.map((c,i)=>
     '<div class="pcard'+(G.sel===i?' sel':'')+'" onclick="clickHand('+i+')">'+cardSVG(c,false)+'</div>'
-  ).join("") || '<span class="empty-hint">empty hand — draw or salvage</span>';
+  ).join("") || '<span class="empty-hint">empty hand, draw or salvage</span>';
   renderChamber(); renderControls(); renderPiles(); renderWall();
   const lg=document.getElementById("log");
   lg.innerHTML=G.log.map(l=>'<div class="log-line '+l.kind+'">'+l.text+'</div>').join("");
@@ -928,7 +928,7 @@ function renderPiles(){
 }
 function renderChamber(){
   const el=document.getElementById("chamberBody");
-  if(G.over){ el.innerHTML='<div class="chamber-hint">Run complete — '+G.you.score+' : '+G.ai.score+'. Press NEW RUN.</div>'; return; }
+  if(G.over){ el.innerHTML='<div class="chamber-hint">Run complete, '+G.you.score+' : '+G.ai.score+'. Press NEW RUN.</div>'; return; }
   if(G.turn!=="you"){ el.innerHTML='<div class="chamber-hint">The Copenhagen AI is collapsing its wavefunction…</div>'; return; }
   if(!G.pending){
     el.innerHTML='<div class="chamber-hint">One action per turn: <b>collide</b> (card &rarr; collider target), <b>draw 2</b>, <b>salvage</b> the debris, or <b>fuse</b> two gluons.<br>'+
@@ -939,9 +939,9 @@ function renderChamber(){
   const card=G.you.hand[handIdx], st=G.stacks[stackIdx];
   const canFix=!opts.det && G.you.tok>0;
   el.innerHTML =
-    '<div class="chamber-hint" style="padding-bottom:0.6rem;">'+esc(P[card.k].sym)+' &rarr; '+(st.type==="di"?"diquark":st.type==="gluon"?"gluon":esc(P[st.keys[0]].sym))+' &mdash; possible outcomes:</div>'+
+    '<div class="chamber-hint" style="padding-bottom:0.6rem;">'+esc(P[card.k].sym)+' &rarr; '+(st.type==="di"?"diquark":st.type==="gluon"?"gluon":esc(P[st.keys[0]].sym))+', possible outcomes:</div>'+
     opts.outcomes.map((oc,i)=>{
-      const fx = oc.kind==="boson"?BOSON[oc.b].fx : oc.kind==="di"?"Bound state parks in the collider — a third quark (anyone's) completes the baryon." : "";
+      const fx = oc.kind==="boson"?BOSON[oc.b].fx : oc.kind==="di"?"Bound state parks in the collider, a third quark (anyone's) completes the baryon." : "";
       return '<div class="outcome-row">'+
         '<span class="oc-name">'+ocLabel(oc)+'</span>'+
         '<span class="oc-meta">'+
@@ -996,7 +996,7 @@ function tryFuse(){
     el.innerHTML='<div class="chamber-hint">g + g fusion: <span class="oc-prob">30%</span> Higgs (+20, ends the run) / 70% c c̅ pair to hand.</div>'+
       '<div style="text-align:center;margin-top:0.5rem;">'+
       '<button class="btn btn-cyan" onclick="actFuse(\'you\',false)">⚄ Roll it</button> '+
-      '<button class="btn btn-gold" onclick="actFuse(\'you\',true)">Einstein’s gambit — 3 hv, guaranteed H</button> '+
+      '<button class="btn btn-gold" onclick="actFuse(\'you\',true)">Einstein’s gambit, 3 hv, guaranteed H</button> '+
       '<button class="btn btn-outline" onclick="render()">Cancel</button></div>';
   } else actFuse("you",false);
 }
@@ -1075,30 +1075,30 @@ function renderWall(){
   el.dataset.done=1;
   const t=(f,d,forbid)=>'<div class="tile'+(forbid?' forbid':'')+'"><div class="tile-f">'+f+'</div><div class="tile-d">'+d+'</div></div>';
   el.innerHTML =
-    '<div class="wall-group">Annihilation (same flavor) — boson factory</div><div class="tiles">'+
-    t("q + q̅ → g | γ | Z","<span class='pr'>55/25/20%</span> — u,d,s pairs")+
-    t("c + c̅ → g|γ|Z | J/ψ","<span class='pr'>35/15/15/35%</span> — J/ψ <span class='pt'>4 pts +1 hv</span>")+
-    t("b + b̅ → g|γ|Z | Υ","<span class='pr'>30/15/15/40%</span> — Υ <span class='pt'>5 pts +1 hv</span>")+
-    t("e⁻ + e⁺ → γ | Z","<span class='pr'>55/45%</span> — same for μ⁻μ⁺")+
-    '</div><div class="wall-group">Hadronization (different flavors) — mesons</div><div class="tiles">'+
-    t("u + d̅ → π⁺ | W⁺","<span class='pr'>75/25%</span> — π <span class='pt'>2 pts</span>; charged pairs risk a W")+
-    t("u/d + s̅ → K | W","<span class='pr'>75–100%</span> — K <span class='pt'>3 pts</span>; neutral pairs always hadronize")+
-    t("c + u̅/d̅/s̅ → D | W","<span class='pr'>75–100%</span> — D <span class='pt'>4 pts</span>")+
-    t("b + u̅/d̅/s̅ → B | W","<span class='pr'>75–100%</span> — B <span class='pt'>5 pts</span> &middot; Bᴄ <span class='pt'>6</span>")+
-    '</div><div class="wall-group">Baryon assembly — the strong force always binds</div><div class="tiles">'+
-    t("q + q → diquark","<span class='pr'>100%</span> — parks in the collider; anyone may finish it")+
-    t("diquark + q → baryon","<span class='pr'>100%</span> — p/n <span class='pt'>6</span>, Σ/Λ <span class='pt'>7</span>, Ξ <span class='pt'>8</span>, Ω⁻ <span class='pt'>10 +1 hv</span>")+
-    t("3 antiquarks → antibaryon","same table — antimatter pays the same")+
-    '</div><div class="wall-group">Gluon fusion — the endgame</div><div class="tiles">'+
+    '<div class="wall-group">Annihilation (same flavor), boson factory</div><div class="tiles">'+
+    t("q + q̅ → g | γ | Z","<span class='pr'>55/25/20%</span>, u,d,s pairs")+
+    t("c + c̅ → g|γ|Z | J/ψ","<span class='pr'>35/15/15/35%</span>, J/ψ <span class='pt'>4 pts +1 hv</span>")+
+    t("b + b̅ → g|γ|Z | Υ","<span class='pr'>30/15/15/40%</span>, Υ <span class='pt'>5 pts +1 hv</span>")+
+    t("e⁻ + e⁺ → γ | Z","<span class='pr'>55/45%</span>, same for μ⁻μ⁺")+
+    '</div><div class="wall-group">Hadronization (different flavors), mesons</div><div class="tiles">'+
+    t("u + d̅ → π⁺ | W⁺","<span class='pr'>75/25%</span>, π <span class='pt'>2 pts</span>; charged pairs risk a W")+
+    t("u/d + s̅ → K | W","<span class='pr'>75–100%</span>, K <span class='pt'>3 pts</span>; neutral pairs always hadronize")+
+    t("c + u̅/d̅/s̅ → D | W","<span class='pr'>75–100%</span>, D <span class='pt'>4 pts</span>")+
+    t("b + u̅/d̅/s̅ → B | W","<span class='pr'>75–100%</span>, B <span class='pt'>5 pts</span> &middot; Bᴄ <span class='pt'>6</span>")+
+    '</div><div class="wall-group">Baryon assembly, the strong force always binds</div><div class="tiles">'+
+    t("q + q → diquark","<span class='pr'>100%</span>, parks in the collider; anyone may finish it")+
+    t("diquark + q → baryon","<span class='pr'>100%</span>, p/n <span class='pt'>6</span>, Σ/Λ <span class='pt'>7</span>, Ξ <span class='pt'>8</span>, Ω⁻ <span class='pt'>10 +1 hv</span>")+
+    t("3 antiquarks → antibaryon","same table, antimatter pays the same")+
+    '</div><div class="wall-group">Gluon fusion, the endgame</div><div class="tiles">'+
     t("g + g → H | c c̅","<span class='pr'>30%</span> Higgs <span class='pt'>+20, ends run</span> / <span class='pr'>70%</span> pair to hand")+
     t("Einstein’s gambit","spend <span class='pt'>3 hidden variables</span>: skip the dice, take the Higgs")+
     '</div><div class="wall-group">Forbidden vertices (real conservation laws)</div><div class="tiles">'+
-    t("e + μ","lepton flavor is conserved — no vertex",1)+
+    t("e + μ","lepton flavor is conserved, no vertex",1)+
     t("quark + lepton","no low-energy channel here",1)+
-    t("q + q̅′ → Z","no flavor-changing neutral currents (the GIM mechanism) — neutral cross-flavor pairs can only hadronize",1)+
-    t("q̅ + diquark","color cannot close — baryons need 3 matching quarks",1)+
+    t("q + q̅′ → Z","no flavor-changing neutral currents (the GIM mechanism), neutral cross-flavor pairs can only hadronize",1)+
+    t("q̅ + diquark","color cannot close, baryons need 3 matching quarks",1)+
     t("t (top quark)","not in the deck: decays in 5×10⁻²⁵ s, before it can hadronize",1)+
-    t("graviton","gravity is not in the Standard Model — there is no card for it",1)+
+    t("graviton","gravity is not in the Standard Model, there is no card for it",1)+
     '</div>';
 }
 
@@ -1113,7 +1113,7 @@ function showWin(){
   document.getElementById("modalBody").innerHTML =
     '<h2 class="'+(w==="you"?"win-head":"")+'">'+(w==="tie"?"⚛️ SUPERPOSITION":(w==="you"?"★ DETERMINISM WINS":"☠ THE DICE WIN"))+'</h2>'+
     '<p>Final score '+G.you.score+' : '+G.ai.score+'. '+(w==="you"
-      ?"You bent probability to your will — Einstein sends his regards."
+      ?"You bent probability to your will, Einstein sends his regards."
       :w==="ai"?"The Copenhagen interpretation collapses in its own favor. Bohr smiles.":"Neither player collapsed the advantage.")+'</p>'+
     '<p style="font-size:0.8rem;color:rgba(232,240,255,0.45)">Every collision you resolved was a real Standard-Model vertex; every forbidden play was a real conservation law.</p>'+
     '<div class="modal-close"><button class="btn btn-cyan" onclick="closeOverlay();newGame()">↻ Play Again</button> '+

@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>GeomeTree &mdash; Grow Geometry, from a Line to a Dodecahedron</title>
-  <meta name="description" content="GeomeTree is a learning game about geometry as evolution. Trace each form's edges — from a single line up through the polygons and all five Platonic solids to the dodecahedron — then watch it unroll into 2D and score your path. A synesthetic, audio-reactive build.">
+  <title>GeomeTree &middot; Grow Geometry, from a Line to a Dodecahedron</title>
+  <meta name="description" content="GeomeTree is a learning game about geometry as evolution. Trace each form's edges, from a single line up through the polygons and all five Platonic solids to the dodecahedron, then watch it unroll into 2D and score your path. A synesthetic, audio-reactive build.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Hanken+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -407,7 +407,7 @@
     <header class="mast">
       <p class="eyebrow">&#9652; Aileron Games &middot; A Flatland RPG</p>
       <h1><span class="g">Geome</span>Tree</h1>
-      <p class="tagline">Save the dying World-Tree &mdash; build shapes, climb dimensions</p>
+      <p class="tagline">Save the dying World-Tree, build shapes, climb dimensions</p>
     </header>
 
     <div class="game">
@@ -443,8 +443,8 @@
 
         <div class="skillbar" id="skillbar" style="display:none;">
           <span class="sb-label">&#9201; Time</span>
-          <button class="skillbtn" id="skRewind" title="Rewind — restore the edges the Rot corrupted (8s cooldown)">&#8630; Rewind</button>
-          <button class="skillbtn" id="skFreeze" title="Freeze — halt the Rot for 5 seconds (12s cooldown)">&#10711; Freeze</button>
+          <button class="skillbtn" id="skRewind" title="Rewind, restore the edges the Rot corrupted (8s cooldown)">&#8630; Rewind</button>
+          <button class="skillbtn" id="skFreeze" title="Freeze, halt the Rot for 5 seconds (12s cooldown)">&#10711; Freeze</button>
         </div>
 
         <div class="story">
@@ -460,14 +460,14 @@
         <p class="howto">
           <b>How to play:</b> tap a glowing vertex, then a neighbour to draw the edge between them.
           Trace every edge to complete the form and grow your tree. On 3D solids, <b>drag</b> to rotate.
-          Each form scores up to <b>1000</b> &mdash; trace faster to score higher; repeating an edge costs points.
+          Each form scores up to <b>1000</b>, trace faster to score higher; repeating an edge costs points.
         </p>
 
         <div class="victory" id="victory">
           <h3>&#127793; The seed is replanted</h3>
           <p class="vic-score" id="vicScore"></p>
           <p>Ten branches restored, the rot broken, the World-Tree whole. You carried the seed down into
-             fresh dark &mdash; and let go. The cycle begins again.</p>
+             fresh dark, and let go. The cycle begins again.</p>
           <button class="btn btn-cyan" id="replayBtn">Replant the seed &#8635;</button>
         </div>
       </div>
@@ -591,69 +591,69 @@
   const LEVELS = [
     { name:'Line', dim:'1D', d3:false, seed:'&#9679;', chapter:'I &middot; Awakening',
       verts:[[-1,0,0],[1,0,0]], edges:[[0,1]],
-      story:'Two points wait in the dark &mdash; the Tree&rsquo;s sleeping seed, and its echo. Reach across and join them: the first edge, the first dimension, and with it, <b>you</b>, waking.',
-      fact:'One dimension. The <b>shortest path between two points</b> &mdash; no width, no area, pure direction. Every shape that follows is made of lines like this one.' },
+      story:'Two points wait in the dark, the Tree&rsquo;s sleeping seed, and its echo. Reach across and join them: the first edge, the first dimension, and with it, <b>you</b>, waking.',
+      fact:'One dimension. The <b>shortest path between two points</b>, no width, no area, pure direction. Every shape that follows is made of lines like this one.' },
     { name:'Triangle', dim:'2D', d3:false, chapter:'II &middot; Flatland',
       verts:regPoly(3), edges:ringEdges(3),
-      story:'Three edges close and the plane snaps into being &mdash; length and width, your whole world made solid. You stand in the Flat once more &mdash; but the Flat is sick with rot. Mend it.',
-      fact:'The first polygon &mdash; and the <b>only rigid one</b>. Push a triangle and it holds its shape, which is why bridges, roof trusses and cranes are built from them.' },
+      story:'Three edges close and the plane snaps into being, length and width, your whole world made solid. You stand in the Flat once more, but the Flat is sick with rot. Mend it.',
+      fact:'The first polygon, and the <b>only rigid one</b>. Push a triangle and it holds its shape, which is why bridges, roof trusses and cranes are built from them.' },
     { name:'Square', dim:'2D', d3:false, chapter:'II &middot; Flatland',
       verts:regPoly(4), edges:ringEdges(4),
       story:'A branch lists sideways, its right angles gone slack. Lay four true edges and the corners lock; the branch remembers how to stand.',
-      fact:'Four equal sides, four right angles. Squares <b>tile the plane</b> with no gaps &mdash; the reason floors, pixels and graph paper are built on them.' },
+      fact:'Four equal sides, four right angles. Squares <b>tile the plane</b> with no gaps, the reason floors, pixels and graph paper are built on them.' },
     { name:'Pentagon', dim:'2D', d3:false, chapter:'II &middot; Flatland',
       verts:regPoly(5), edges:ringEdges(5),
-      story:'A branch grown by a stranger law &mdash; the golden ratio hides along its diagonals. Trace the five, and hold this face in memory. You will need it near the crown.',
-      fact:'Five sides, with the <b>golden ratio &phi;</b> hidden in its diagonals. Remember this face &mdash; twelve pentagons build the finale of your tree.' },
+      story:'A branch grown by a stranger law, the golden ratio hides along its diagonals. Trace the five, and hold this face in memory. You will need it near the crown.',
+      fact:'Five sides, with the <b>golden ratio &phi;</b> hidden in its diagonals. Remember this face, twelve pentagons build the finale of your tree.' },
     { name:'Hexagon', dim:'2D', d3:false, chapter:'II &middot; Flatland',
       verts:regPoly(6), edges:ringEdges(6),
       story:'Here the Tree once fed its swarm in sixfold cells that tile without waste. Re-weave the comb, and the dead leaves stir, faintly green.',
       fact:'Nature&rsquo;s favourite shape. <b>Bees build honeycomb in hexagons</b> because they tile a surface using the least wall for the most space.' },
     { name:'Irregular Pentagon', dim:'2D', d3:false, chapter:'II &middot; The Crooked',
       verts:irregularV, edges:ringEdges(5),
-      story:'Not every branch grows true. The rot has bent this one crooked &mdash; no two sides alike, every angle its own. Yet five edges still close it: a shape need not be perfect to hold.',
-      fact:'An <b>irregular polygon</b>: same rules, no symmetry. Sides and angles all differ, yet it is still vertices joined into a closed loop &mdash; most real shapes are irregular like this.' },
+      story:'Not every branch grows true. The rot has bent this one crooked, no two sides alike, every angle its own. Yet five edges still close it: a shape need not be perfect to hold.',
+      fact:'An <b>irregular polygon</b>: same rules, no symmetry. Sides and angles all differ, yet it is still vertices joined into a closed loop, most real shapes are irregular like this.' },
     { name:'Concave Dart', dim:'2D', d3:false, chapter:'II &middot; The Crooked',
       verts:concaveV, edges:ringEdges(4),
-      story:'This branch caved inward &mdash; an angle turned back on its own body. <b>Concave</b>, and unsettling to the eye, but the rot fears it no less. Close the dart, and leave the Flat behind.',
-      fact:'A <b>concave polygon</b> has a reflex angle (&gt; 180&deg;) that dents inward. Convex shapes never do &mdash; and every solid ahead is built only from convex faces.' },
+      story:'This branch caved inward, an angle turned back on its own body. <b>Concave</b>, and unsettling to the eye, but the rot fears it no less. Close the dart, and leave the Flat behind.',
+      fact:'A <b>concave polygon</b> has a reflex angle (&gt; 180&deg;) that dents inward. Convex shapes never do, and every solid ahead is built only from convex faces.' },
     { name:'Tetrahedron', dim:'3D', d3:true, chapter:'III &middot; The Ascent',
       verts:tetraV, edges:autoEdges(tetraV),
-      story:'You fold a point <i>up</i>, out of the plane, along a direction you have no word for &mdash; and the world gains depth. The pyramid: the first solid, and you, for the first time, three-dimensional.',
-      fact:'Your first <b>solid</b>: 4 triangular faces, 4 corners, 6 edges. It is the simplest of the five <b>Platonic solids</b> &mdash; geometry leaving the flat page.' },
+      story:'You fold a point <i>up</i>, out of the plane, along a direction you have no word for, and the world gains depth. The pyramid: the first solid, and you, for the first time, three-dimensional.',
+      fact:'Your first <b>solid</b>: 4 triangular faces, 4 corners, 6 edges. It is the simplest of the five <b>Platonic solids</b>, geometry leaving the flat page.' },
     { name:'Cube', dim:'3D', d3:true, chapter:'III &middot; The Ascent',
       verts:cubeV, edges:autoEdges(cubeV),
       story:'Six walls, eight corners, twelve edges, bound by a hidden law (V &minus; E + F = 2). Raise the Keep and let its faces shelter the branch from the creeping rot.',
       fact:'6 square faces, 8 corners, 12 edges. Notice <b>V &minus; E + F = 2</b> (8 &minus; 12 + 6): Euler&rsquo;s formula holds for every solid you build here.' },
     { name:'Octahedron', dim:'3D', d3:true, chapter:'III &middot; The Ascent',
       verts:octaV, edges:autoEdges(octaV),
-      story:'Where the Keep had faces, set corners; where corners, faces &mdash; and its mirror-twin rises. The Tree loves symmetry, and symmetry is the one thing the rot cannot abide.',
-      fact:'8 triangular faces meeting at 6 points &mdash; the cube&rsquo;s <b>dual twin</b>. Swap every face of a cube for a corner and this is what you get.' },
+      story:'Where the Keep had faces, set corners; where corners, faces, and its mirror-twin rises. The Tree loves symmetry, and symmetry is the one thing the rot cannot abide.',
+      fact:'8 triangular faces meeting at 6 points, the cube&rsquo;s <b>dual twin</b>. Swap every face of a cube for a corner and this is what you get.' },
     { name:'Icosahedron', dim:'3D', d3:true, chapter:'IV &middot; The Rot', rot:{interval:4000,count:1}, skills:true,
       verts:icosaV, edges:autoEdges(icosaV),
-      story:'You find them at last: <b>imaginary planes</b> &mdash; surfaces that should not be, standing square to reason itself. They lash out and <b>rot the edges you have drawn</b>. Out-build them: raise all twenty faces at once, and the planes are banished.',
-      fact:'20 triangular faces, 12 corners, 30 edges &mdash; the <b>most faces of any Platonic solid</b>, and the <b>dual of the dodecahedron</b> you build next. Many virus shells take exactly this shape.' },
+      story:'You find them at last: <b>imaginary planes</b>, surfaces that should not be, standing square to reason itself. They lash out and <b>rot the edges you have drawn</b>. Out-build them: raise all twenty faces at once, and the planes are banished.',
+      fact:'20 triangular faces, 12 corners, 30 edges, the <b>most faces of any Platonic solid</b>, and the <b>dual of the dodecahedron</b> you build next. Many virus shells take exactly this shape.' },
     { name:'Dodecahedron', dim:'3D', d3:true, chapter:'V &middot; The Crown', rot:{interval:3600,count:1}, skills:true,
       verts:dodecaV, edges:autoEdges(dodecaV),
-      story:'The crown, and the last perfect solid &mdash; twelve pentagons, the shape Plato gave the cosmos. The rot claws harder here. Hold the crown against it &mdash; and feel, just past depth, a door begin to open.',
-      fact:'The crown, and the <b>last of the five Platonic solids</b>: 12 pentagons, 20 corners, 30 edges. Plato tied it to the cosmos itself &mdash; the whole tree grows toward this single form.' },
+      story:'The crown, and the last perfect solid, twelve pentagons, the shape Plato gave the cosmos. The rot claws harder here. Hold the crown against it, and feel, just past depth, a door begin to open.',
+      fact:'The crown, and the <b>last of the five Platonic solids</b>: 12 pentagons, 20 corners, 30 edges. Plato tied it to the cosmos itself, the whole tree grows toward this single form.' },
     { name:'Tesseract', dim:'4D', d3:true, d4:true, chapter:'VI &middot; The Fourth Dimension', rot:{interval:3200,count:1}, skills:true,
       verts:tesseractV, edges:hypercubeEdges(tesseractV),
-      story:'A cube of cubes, its shadow folding through itself along a direction beyond depth. Here, at the source of the rot, you build the impossible &mdash; and reach the seed the Tree has hidden inside four dimensions.',
-      fact:'The <b>tesseract</b> (4-cube): 16 corners, <b>32 edges</b>, 8 cubic cells. You see only its shadow &mdash; a cube nested in a cube, turning inside-out as it rotates through the fourth dimension.' },
+      story:'A cube of cubes, its shadow folding through itself along a direction beyond depth. Here, at the source of the rot, you build the impossible, and reach the seed the Tree has hidden inside four dimensions.',
+      fact:'The <b>tesseract</b> (4-cube): 16 corners, <b>32 edges</b>, 8 cubic cells. You see only its shadow, a cube nested in a cube, turning inside-out as it rotates through the fourth dimension.' },
   ];
 
   // story beats shown as full-screen narration at act transitions
   const PROLOGUE = { act:'The World-Tree is dying',
-    text:'You are a mote of the Flat &mdash; a creature of length and width, and nothing more. You dwell in the World-Tree, whose branches thread every dimension and whose leaves are all that lives.\n\nThe Tree is dying. Rot spreads branch to branch, dimension to dimension, and reality frays where it passes. Only <b>form</b> has ever healed it. Build the shapes that hold each dimension together, and climb to the crown before the rot reaches the seed.' };
+    text:'You are a mote of the Flat, a creature of length and width, and nothing more. You dwell in the World-Tree, whose branches thread every dimension and whose leaves are all that lives.\n\nThe Tree is dying. Rot spreads branch to branch, dimension to dimension, and reality frays where it passes. Only <b>form</b> has ever healed it. Build the shapes that hold each dimension together, and climb to the crown before the rot reaches the seed.' };
   const BEATS = {
-    1: { act:'II &middot; Flatland', text:'The third edge closes and the plane unfurls around you. You are two-dimensional again &mdash; home &mdash; but home is rotting. Every shape you raise here is a branch pulled back from the dark.' },
-    5: { act:'II &middot; The Crooked', text:'The rot does not only kill &mdash; it <b>warps</b>. Ahead the branches grow crooked: irregular, lopsided, one caving inward on itself. They are still yours to close. Straightness was never the point &mdash; the <b>closed loop</b> is.' },
-    7: { act:'III &middot; The Ascent', text:'The plane is not enough. You reach along a direction that did not exist a breath ago and pull a point up into it. <b>Depth.</b> You are three-dimensional now, and the high branches &mdash; and what nests in them &mdash; open above you.' },
-    10:{ act:'IV &middot; The Rot', text:'You feel them before you see them: <b>imaginary planes</b>, angled off every real direction at once. They <b>strike the edges you draw and rot them away</b>, and you cannot kill what is imaginary. But this high in the Tree, <b>time itself thins</b> &mdash; and the Tree grants you power over it. <b>Rewind</b> the rot&rsquo;s decay, or <b>freeze</b> it where it stands, and out-build the planes.' },
-    12:{ act:'VI &middot; The Fourth Dimension', text:'Depth is not the end. A direction beyond it opens &mdash; you cannot point at it, only turn through it. The <b>tesseract</b>: a cube of cubes, its shadow folding through itself. Here, at the source, the rot is strongest. Build the impossible, and reach the seed.' }
+    1: { act:'II &middot; Flatland', text:'The third edge closes and the plane unfurls around you. You are two-dimensional again, home, but home is rotting. Every shape you raise here is a branch pulled back from the dark.' },
+    5: { act:'II &middot; The Crooked', text:'The rot does not only kill, it <b>warps</b>. Ahead the branches grow crooked: irregular, lopsided, one caving inward on itself. They are still yours to close. Straightness was never the point, the <b>closed loop</b> is.' },
+    7: { act:'III &middot; The Ascent', text:'The plane is not enough. You reach along a direction that did not exist a breath ago and pull a point up into it. <b>Depth.</b> You are three-dimensional now, and the high branches, and what nests in them, open above you.' },
+    10:{ act:'IV &middot; The Rot', text:'You feel them before you see them: <b>imaginary planes</b>, angled off every real direction at once. They <b>strike the edges you draw and rot them away</b>, and you cannot kill what is imaginary. But this high in the Tree, <b>time itself thins</b>, and the Tree grants you power over it. <b>Rewind</b> the rot&rsquo;s decay, or <b>freeze</b> it where it stands, and out-build the planes.' },
+    12:{ act:'VI &middot; The Fourth Dimension', text:'Depth is not the end. A direction beyond it opens, you cannot point at it, only turn through it. The <b>tesseract</b>: a cube of cubes, its shadow folding through itself. Here, at the source, the rot is strongest. Build the impossible, and reach the seed.' }
   };
-  const EPILOGUE = 'The rot recoils. Light climbs the branches, dimension by dimension, and the World-Tree stands whole. But every tree is mortal &mdash; even this one. So you carry down the one thing worth saving: the <b>seed</b>, a single point with every dimension folded inside it. You press it into fresh dark and let go. Length, then width, then depth &mdash; a new edge, waking in the black. Begin again.';
+  const EPILOGUE = 'The rot recoils. Light climbs the branches, dimension by dimension, and the World-Tree stands whole. But every tree is mortal, even this one. So you carry down the one thing worth saving: the <b>seed</b>, a single point with every dimension folded inside it. You press it into fresh dark and let go. Length, then width, then depth, a new edge, waking in the black. Begin again.';
 
   // hue journey: cyan → violet as the tree evolves (Tetris-Effect "zones")
   function hueFor(i){ return 187 + (300-187)*(i/(LEVELS.length-1)); }
