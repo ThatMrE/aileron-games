@@ -132,11 +132,12 @@
     .cf-sym { font-family:'Orbitron',monospace; font-weight:700; color:#e8f0ff; text-shadow:0 0 6px #000; line-height:1; }
     .cf-chg { font-family:'Space Mono',monospace; color:var(--gold); text-shadow:0 0 4px #000; }
     .cf-dot { width:7px; height:7px; border-radius:50%; display:inline-block; margin-left:4px; vertical-align:middle; }
-    .cf-bot { position:absolute; bottom:0; left:0; right:0; padding:2px 5px 3px;
-      background:linear-gradient(rgba(5,8,18,0), rgba(5,8,18,0.92));
-      font-family:'Space Mono',monospace; color:rgba(232,240,255,0.92);
-      display:flex; justify-content:space-between; align-items:flex-end; gap:4px; }
+    .cf-bot { position:absolute; bottom:0; left:0; right:0; padding:6px 5px 3px;
+      background:linear-gradient(rgba(5,8,18,0), rgba(5,8,18,0.92) 45%);
+      font-family:'Space Mono',monospace; color:rgba(232,240,255,0.92); line-height:1.25; }
     .cf-bot .nm { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .cf-bot .l2 { display:flex; justify-content:space-between; align-items:baseline; gap:4px;
+      color:rgba(232,240,255,0.7); white-space:nowrap; }
     .cf-bot .pips { color:rgba(0,229,255,0.7); flex:none; }
 
     /* ── CHAMBER / OUTCOME SHEET ── */
@@ -859,8 +860,8 @@ function cardSVG(c, small){  // name kept for call-site stability; now renders a
     '<div class="cf-top"><span class="cf-sym" style="font-size:'+(small?13:17)+'px">'+esc(p.sym)+dot+'</span>'+
     '<span class="cf-chg" style="font-size:'+(small?7:8.5)+'px">'+chg+'e</span></div>'+
     '<div class="cf-bot" style="font-size:'+(small?6.5:8)+'px">'+
-    '<span class="nm">'+esc(p.nm)+(small?'':' · '+esc(p.mass))+'</span>'+
-    '<span class="pips">'+pips+'</span></div>'+
+    '<div class="nm">'+esc(p.nm)+'</div>'+
+    '<div class="l2"><span>'+(small?'':esc(p.mass))+'</span><span class="pips">'+pips+'</span></div></div>'+
     '</div>';
 }
 /* Shared card back: a circle-limit tessellation of dice and atoms converging on
