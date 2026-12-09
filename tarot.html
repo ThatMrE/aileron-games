@@ -329,7 +329,10 @@
     font-size:clamp(1.5rem,3.4vw,2.1rem);line-height:1.1;margin:0 0 .7rem;text-wrap:balance}
   .press-lede{font-family:'EB Garamond',Georgia,serif;font-size:1.06rem;line-height:1.65;
     margin:0 0 1.4rem;color:var(--text)}
-  .press-lede strong{color:var(--cyan);font-weight:600}
+  /* Oxblood, not gold: DESIGN.md assigns the bolded clause in a lede to
+     oxblood, and .lede strong already does this. Struck gold measured 4.29:1
+     here, under AA for text this size. */
+  .press-lede strong{color:var(--oxblood);font-weight:600}
   .press-spec{display:grid;gap:.9rem 2.2rem;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
     margin:0 0 1.3rem;padding:1.1rem 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
   .press-spec div{display:flex;flex-direction:column;gap:.15rem;min-width:0}
@@ -366,16 +369,16 @@
     scroll-margin-top:4.5rem}
   .cx-head{display:flex;align-items:baseline;gap:.55rem;flex-wrap:wrap}
   .cx-rn{font-family:'EB Garamond',Georgia,serif;font-size:.74rem;letter-spacing:.1em;
-    color:var(--cyan);font-variant-numeric:tabular-nums;min-width:2.4em}
+    color:var(--muted);font-variant-numeric:tabular-nums;min-width:2.4em}
   .cx-head h4{font-family:'Bodoni Moda',Georgia,serif;font-weight:500;font-size:1.12rem;margin:0}
   .cx-trad{margin-left:auto;font-family:'EB Garamond',Georgia,serif;font-size:.78rem;
     color:var(--muted);font-style:italic}
   .cx-keys{font-family:'EB Garamond',Georgia,serif;font-size:.92rem;font-style:italic;
     color:var(--purple);margin:.4rem 0 .7rem}
-  .cx-sep{font-style:normal;color:var(--gold)}
+  .cx-sep{font-style:normal;color:var(--muted)}
   .cx-def{margin:0;display:grid;gap:.1rem}
   .cx-def dt{font-family:'Bodoni Moda',Georgia,serif;font-size:.72rem;letter-spacing:.15em;
-    text-transform:uppercase;color:var(--cyan);margin-top:.6rem}
+    text-transform:uppercase;color:var(--pink);margin-top:.6rem}
   .cx-def dt:first-child{margin-top:0}
   .cx-def dd{margin:0;font-size:.97rem;line-height:1.55}
   .cx-def dd:last-of-type{color:var(--muted)}
