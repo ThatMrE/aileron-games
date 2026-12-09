@@ -1,0 +1,223 @@
+/* ============================================================
+   Aileron Games — Shared components
+   Depends on tokens.css. Reused across every page of the site.
+   ============================================================ */
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+body {
+  background: var(--bg-canvas);
+  color: var(--ink);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+a { color: var(--sky-ink); text-decoration: none; }
+p { text-wrap: pretty; }
+img, svg { display: block; max-width: 100%; }
+
+/* Custom scrollbar — chrome-on-daylight, not a browser default */
+* { scrollbar-width: thin; scrollbar-color: #B6C4D6 transparent; }
+*::-webkit-scrollbar { width: 11px; height: 11px; }
+*::-webkit-scrollbar-thumb { background: #B6C4D6; border: 3px solid var(--bg-canvas); border-radius: 999px; }
+*::-webkit-scrollbar-thumb:hover { background: #93A6BD; }
+
+/* ---------- Typography primitives ---------- */
+.display {
+  font-family: var(--font-display);
+  font-weight: 900;
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+}
+.mono-label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+/* ---------- 3D gel button ---------- */
+.gel {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 48px;
+  padding: 0.85rem 1.7rem;
+  border: none;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink);                 /* dark ink reads AA on every bright gel; white does not */
+  cursor: pointer;
+  overflow: hidden;
+  isolation: isolate;
+  box-shadow: var(--shadow-md), inset 0 1px 0 rgba(255,255,255,0.45), inset 0 -3px 8px rgba(0,0,0,0.18);
+  transition: transform var(--dur-snap) var(--ease-blade), box-shadow var(--dur-snap) var(--ease-blade), filter var(--dur-snap);
+}
+.gel::before {   /* top gloss */
+  content: "";
+  position: absolute; inset: 0 0 auto 0; height: 52%;
+  background: var(--gel-gloss);
+  border-radius: inherit;
+  pointer-events: none;
+}
+.gel::after {    /* specular sweep on hover */
+  content: "";
+  position: absolute; top: 0; bottom: 0; left: -60%; width: 40%;
+  background: linear-gradient(100deg, transparent, rgba(255,255,255,0.65), transparent);
+  transform: skewX(-18deg);
+  opacity: 0;
+  pointer-events: none;
+}
+.gel:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg), inset 0 1px 0 rgba(255,255,255,0.5), inset 0 -3px 8px rgba(0,0,0,0.18); }
+.gel:hover::after { animation: gel-sweep 0.6s var(--ease-blade); }
+.gel:active { transform: translateY(0); filter: brightness(0.97); }
+@keyframes gel-sweep { from { left: -60%; opacity: 1; } to { left: 120%; opacity: 0; } }
+
+/* Bottom stops stay bright enough that dark-ink labels clear AA (4.5:1). */
+.gel--orange { background: linear-gradient(170deg, #FFA061 0%, #FF7A3A 52%, #F2560D 100%); }
+.gel--pink   { background: linear-gradient(170deg, #FF8CBE 0%, #FF4F9B 52%, #FF2A85 100%); }
+.gel--sky    { background: linear-gradient(170deg, #A6EEFF 0%, #6FD0FF 52%, #3BAEF0 100%); }
+.gel--lime   { background: linear-gradient(170deg, #B6F885 0%, #86E750 52%, #6BCB36 100%); }
+.gel::after { background: linear-gradient(100deg, transparent, rgba(255,255,255,0.8), transparent); }
+
+/* Chrome-rim ghost button — frosted glass with a brushed-metal edge */
+.gel--ghost {
+  background: var(--glass-bg-strong);
+  color: var(--ink);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--shadow-sm), inset 0 0 0 1.5px rgba(255,255,255,0.9);
+  border: 1.5px solid transparent;
+  background-image: linear-gradient(var(--glass-bg-strong), var(--glass-bg-strong)), var(--chrome-bezel);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+}
+.gel--ghost::before { opacity: 0.5; }
+
+/* ---------- Chrome rim / frosted glass utilities ---------- */
+.chrome-rim {
+  border: 2px solid transparent;
+  background-image: linear-gradient(var(--bg-surface), var(--bg-surface)), var(--chrome-bezel);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+}
+.aero-glass {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+}
+
+/* ---------- DORFic chamfered card ---------- */
+.dorfic {
+  position: relative;
+  background: var(--bg-surface);
+  border: 2px solid transparent;
+  background-image: linear-gradient(var(--bg-surface), var(--bg-surface)), var(--chrome-bezel);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  clip-path: polygon(
+    var(--chamfer) 0, calc(100% - var(--chamfer)) 0, 100% var(--chamfer),
+    100% calc(100% - var(--chamfer)), calc(100% - var(--chamfer)) 100%, var(--chamfer) 100%,
+    0 calc(100% - var(--chamfer)), 0 var(--chamfer)
+  );
+  box-shadow: var(--shadow-md);
+  transition: transform var(--dur-snap) var(--ease-blade), box-shadow var(--dur-snap) var(--ease-blade);
+}
+.dorfic:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+
+/* ---------- Floating navbar ---------- */
+.nav {
+  position: fixed; inset: 14px var(--gutter) auto; z-index: 300;
+  max-width: var(--maxw); margin-inline: auto;
+  height: 62px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 0.7rem 0 1.3rem;
+  border-radius: var(--radius-pill);
+  background: var(--glass-bg-strong);
+  backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur);
+  box-shadow: var(--shadow-md), inset 0 0 0 1.5px rgba(255,255,255,0.75);
+}
+.nav::after {   /* orange underglow line, centre-weighted */
+  content: ""; position: absolute; left: 12%; right: 12%; bottom: -1px; height: 2px;
+  border-radius: 999px;
+  background: radial-gradient(60% 100% at 50% 0%, var(--orange) 0%, rgba(255,94,20,0.3) 45%, transparent 75%);
+  pointer-events: none;
+}
+.nav__brand { display: inline-flex; align-items: center; gap: 0.55rem; }
+.nav__wing { width: 24px; height: 24px; flex: 0 0 auto; }
+.nav__word {
+  font-family: var(--font-display); font-weight: 800; font-size: 1rem;
+  letter-spacing: 0.06em; font-style: italic; color: var(--ink);
+}
+.nav__links { display: flex; align-items: center; gap: 1.6rem; list-style: none; }
+.nav__links a {
+  font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink-2); transition: color 0.18s;
+}
+.nav__links a:hover { color: var(--orange-ink); }
+
+/* ---------- Footer ---------- */
+.footer {
+  position: relative; z-index: 1;
+  margin-top: 2rem;
+  padding: 3rem var(--gutter) 2.4rem;
+  background: linear-gradient(180deg, #F6F9FC 0%, #D9F4FF 55%, #A6E4FF 100%);
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 1.2rem;
+}
+.footer__brand { display: inline-flex; align-items: center; gap: 0.5rem; font-family: var(--font-display); font-weight: 800; font-style: italic; letter-spacing: 0.05em; color: var(--ink); }
+.footer__links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.6rem; list-style: none; }
+.footer__links a { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink); transition: color 0.18s; }
+.footer__links a:hover { color: var(--orange-ink); }
+.footer__legal { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.04em; color: var(--ink-2); }
+
+/* ---------- Contact modal ---------- */
+.modal { position: fixed; inset: 0; z-index: 400; display: grid; place-items: center; padding: 1.5rem; }
+.modal[hidden] { display: none; }
+.modal__scrim { position: absolute; inset: 0; background: rgba(12,42,80,0.42); backdrop-filter: blur(6px); }
+.modal__card {
+  position: relative; width: min(420px, 100%); padding: 2.2rem 2rem 2rem; text-align: center;
+  border-radius: var(--radius-panel); background: var(--bg-surface);
+  box-shadow: var(--shadow-lg), inset 0 0 0 2px rgba(255,255,255,0.9);
+}
+.modal__close { position: absolute; top: 12px; right: 12px; width: 34px; height: 34px; display: grid; place-items: center; border: none; border-radius: 50%; background: var(--bg-recessed); color: var(--ink-2); cursor: pointer; }
+.modal__close:hover { background: #DCE6F1; color: var(--ink); }
+.modal__title { font-family: var(--font-display); font-weight: 800; font-size: 1.3rem; color: var(--ink); margin-bottom: 0.5rem; }
+.modal__addr { display: inline-flex; align-items: center; gap: 0.6rem; margin: 1.1rem 0 0.4rem; padding: 0.7rem 1rem; border-radius: var(--radius-pill); background: var(--bg-recessed); font-family: var(--font-mono); font-size: 0.9rem; color: var(--ink); }
+
+/* ---------- Floating Aero spheres (decorative, bounded) ---------- */
+.spheres { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+.sphere {
+  position: absolute; border-radius: 50%;
+  background:
+    radial-gradient(38% 34% at 32% 26%, rgba(255,255,255,0.92), rgba(255,255,255,0) 60%),
+    radial-gradient(120% 120% at 70% 78%, rgba(12,113,198,0.22), transparent 70%),
+    var(--tint, rgba(116,228,255,0.5));
+  box-shadow: inset 0 -8px 20px rgba(12,60,110,0.25), var(--shadow-md);
+  animation: drift 18s ease-in-out infinite alternate;
+}
+@keyframes drift { from { transform: translateY(0) translateX(0); } to { transform: translateY(-26px) translateX(14px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .sphere { animation: none; }
+  .gel:hover::after { animation: none; }
+  html { scroll-behavior: auto; }
+}
+
+@media (max-width: 860px) {
+  .nav { inset: 10px 12px auto; height: 56px; }
+  .nav__links { gap: 0.9rem; }
+  .nav__links li.nav__hide { display: none; }
+  .footer { flex-direction: column; align-items: flex-start; }
+}
