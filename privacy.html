@@ -5,222 +5,156 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Privacy Policy &middot; Aileron Games</title>
   <meta name="description" content="Aileron Games collects almost nothing: no accounts, no analytics, no ads, no trackers. Game state stays on your device. The one exception is the optional Weji launch list, an email you give us only to be notified when the Weji Kickstarter opens.">
-  <meta name="theme-color" content="#050812">
+  <meta name="theme-color" content="#74E4FF">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Hanken+Grotesk:wght@300;400;500;600;700&family=Space+Mono&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800;900&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/components.css">
   <style>
-    :root {
-      --cyan: #00e5ff;
-      --cyan-dim: #0099cc;
-      --purple: #7c3aed;
-      --pink: #f0abfc;
-      --dark: #050812;
-      --dark2: #090d1f;
-      --dark3: #0d1230;
-      --text: #e8f0ff;
-      --muted: rgba(232,240,255,0.55);
-      --faint: rgba(232,240,255,0.32);
-      --border: rgba(0,229,255,0.15);
-      --card-bg: rgba(0,229,255,0.03);
-    }
-
-    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
-
-    body {
-      background: var(--dark);
-      color: var(--text);
-      font-family: 'Hanken Grotesk', sans-serif;
-      overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
-      line-height: 1.65;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
-    a { color: inherit; text-decoration: none; }
-
-    /* star field (matches homepage) */
-    body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      background-image:
-        radial-gradient(1px 1px at 5% 10%, rgba(0,229,255,0.5) 0%, transparent 100%),
-        radial-gradient(1px 1px at 20% 30%, rgba(255,255,255,0.4) 0%, transparent 100%),
-        radial-gradient(1px 1px at 40% 5%,  rgba(0,229,255,0.4) 0%, transparent 100%),
-        radial-gradient(1px 1px at 60% 20%, rgba(255,255,255,0.3) 0%, transparent 100%),
-        radial-gradient(1px 1px at 75% 60%, rgba(0,229,255,0.5) 0%, transparent 100%),
-        radial-gradient(1px 1px at 90% 8%,  rgba(255,255,255,0.4) 0%, transparent 100%),
-        radial-gradient(1px 1px at 15% 75%, rgba(240,171,252,0.3) 0%, transparent 100%),
-        radial-gradient(1px 1px at 50% 85%, rgba(0,229,255,0.3) 0%, transparent 100%);
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    /* ── NAV ── */
-    nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 1.1rem 3rem;
-      border-bottom: 1px solid var(--border);
-      background: rgba(5,8,18,0.85);
-      backdrop-filter: blur(8px);
-      position: sticky;
-      top: 0;
-      z-index: 10;
-    }
-    .brand {
-      font-family: 'Orbitron', monospace;
-      font-weight: 700;
-      font-size: 0.95rem;
-      color: var(--cyan);
-      letter-spacing: 0.08em;
-    }
-    .back {
-      font-family: 'Space Mono', monospace;
-      font-size: 0.75rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--muted);
-      transition: color 0.2s;
-    }
-    .back:hover { color: var(--cyan); }
-
-    /* ── DOC ── */
-    main {
-      flex: 1;
+    /* ---- Privacy (Read mode): calm daylight document on the shared system ---- */
+    .doc-top {
       position: relative;
-      z-index: 1;
-      width: 100%;
-      max-width: 760px;
-      margin: 0 auto;
-      padding: 4rem 1.75rem 5rem;
+      padding: 7.5rem var(--gutter) 2.5rem;
+      background: linear-gradient(180deg, #CFF1FF 0%, #E6F6FF 46%, var(--bg-canvas) 100%);
+      overflow: hidden;
     }
-    .eyebrow {
-      font-family: 'Space Mono', monospace;
-      font-size: 0.66rem;
-      letter-spacing: 0.28em;
-      text-transform: uppercase;
-      color: var(--cyan);
-      margin-bottom: 0.9rem;
-    }
-    h1 {
-      font-family: 'Orbitron', monospace;
-      font-size: clamp(1.9rem, 6vw, 2.8rem);
+    .doc-top__inner { position: relative; z-index: 1; max-width: 760px; margin: 0 auto; }
+    .doc-top .spheres { z-index: 0; }
+    .doc-top .sphere.s1 { width: 150px; height: 150px; top: -34px; right: 6%; --tint: rgba(116,228,255,0.55); }
+    .doc-top .sphere.s2 { width: 84px; height: 84px; top: 64px; right: 24%; --tint: rgba(134,231,80,0.42); animation-delay: -6s; }
+
+    h1.doc-title {
+      font-family: var(--font-display);
       font-weight: 900;
-      letter-spacing: -0.01em;
-      line-height: 1.05;
+      font-size: clamp(2.1rem, 6vw, 3.1rem);
+      line-height: 1.04;
+      letter-spacing: -0.015em;
+      color: var(--ink);
       text-wrap: balance;
     }
-    .updated {
-      font-family: 'Space Mono', monospace;
-      font-size: 0.8rem;
-      letter-spacing: 0.03em;
-      color: var(--muted);
-      margin-top: 1rem;
+    .doc-meta {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      margin-top: 1rem; padding: 0.4rem 0.9rem;
+      border-radius: var(--radius-pill);
+      background: var(--glass-bg-strong);
+      backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur);
+      box-shadow: var(--shadow-sm), inset 0 0 0 1.5px rgba(255,255,255,0.8);
+      font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.01em;
+      color: var(--ink-2);
     }
+    .doc-meta::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 3px rgba(134,231,80,0.28); }
+
+    main.doc { position: relative; z-index: 1; max-width: 760px; margin: 0 auto; padding: 0 var(--gutter) 4rem; }
 
     .lede {
-      font-size: 1.12rem;
-      color: var(--text);
-      margin-top: 2rem;
-      padding: 1.4rem 1.6rem;
-      border: 1px solid rgba(0,229,255,0.35);
-      background: var(--card-bg);
-      border-radius: 4px;
+      margin: 0.5rem 0 2.5rem;
+      padding: 1.6rem 1.7rem;
+      border-radius: var(--radius-panel);
+      background: linear-gradient(180deg, #EAF8FF 0%, #DCF2FF 100%);
+      box-shadow: var(--shadow-md), inset 0 0 0 1.5px rgba(255,255,255,0.85);
+      font-size: 1.1rem; line-height: 1.6; color: var(--ink);
     }
-    .lede b { color: var(--cyan); font-weight: 600; }
+    .lede b { font-weight: 700; color: var(--sky-ink); }
 
     h2 {
-      font-family: 'Orbitron', monospace;
-      font-size: 1.05rem;
+      font-family: var(--font-display);
       font-weight: 700;
-      letter-spacing: 0.02em;
-      color: var(--text);
-      margin-top: 2.75rem;
-      margin-bottom: 0.75rem;
-      padding-bottom: 0.5rem;
-      border-bottom: 1px solid var(--border);
+      font-size: 1.12rem;
+      letter-spacing: 0.01em;
+      color: var(--ink);
+      margin-top: 2.6rem; margin-bottom: 0.7rem;
+      padding-bottom: 0.55rem;
+      border-bottom: 1.5px solid #D2DEEC;
+      display: flex; align-items: center; gap: 0.6rem;
     }
-    p { color: var(--muted); margin-top: 0.85rem; }
-    p strong { color: var(--text); font-weight: 600; }
+    h2::before {
+      content: ""; width: 10px; height: 10px; flex: 0 0 auto;
+      clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+      background: var(--orange);
+    }
+    p { color: var(--ink-2); margin-top: 0.85rem; font-size: 1rem; line-height: 1.68; }
+    p strong { color: var(--ink); font-weight: 600; }
+    code {
+      font-family: var(--font-mono); font-size: 0.86em;
+      background: var(--bg-recessed); color: var(--sky-ink);
+      padding: 0.1em 0.42em; border-radius: 5px;
+    }
 
-    ul { list-style: none; margin-top: 1rem; display: flex; flex-direction: column; gap: 0.7rem; }
-    li {
-      position: relative;
-      padding-left: 1.5rem;
-      color: var(--muted);
+    ul.doc-list { list-style: none; margin-top: 1rem; display: flex; flex-direction: column; gap: 0.6rem; }
+    ul.doc-list li { position: relative; padding-left: 1.6rem; color: var(--ink-2); line-height: 1.6; }
+    ul.doc-list li::before {
+      content: ""; position: absolute; left: 0; top: 0.5em; width: 8px; height: 8px;
+      border-radius: 2px; background: var(--lime); transform: rotate(45deg);
     }
-    li::before {
-      content: '\25B8';
-      position: absolute;
-      left: 0;
-      top: 0;
-      color: var(--cyan);
-      font-size: 0.85em;
-    }
-    li strong { color: var(--text); font-weight: 600; }
+    ul.doc-list li strong { color: var(--ink); font-weight: 600; }
 
-    a.link { color: var(--cyan); text-decoration: underline; text-underline-offset: 3px; }
-    a.link:hover { color: var(--pink); }
+    a.link { color: var(--sky-ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
+    a.link:hover { color: var(--orange-ink); }
 
-    .contact {
-      margin-top: 2.75rem;
-      padding: 1.4rem 1.6rem;
-      border: 1px solid var(--border);
-      background: var(--card-bg);
-      border-radius: 4px;
+    /* Weji section echoes the game's sky signature colour */
+    .panel-weji {
+      margin-top: 1.2rem; padding: 1.4rem 1.5rem;
+      border-radius: var(--radius-panel);
+      background: linear-gradient(180deg, #ECFAFF 0%, #DCF4FF 100%);
+      box-shadow: var(--shadow-sm), inset 0 0 0 1.5px rgba(255,255,255,0.8);
     }
-    .contact h2 { border: 0; margin: 0 0 0.4rem; padding: 0; }
+    .panel-weji p:first-child { margin-top: 0; }
 
-    /* ── FOOTER ── */
-    footer {
-      background: rgba(5,8,18,0.95);
-      border-top: 1px solid var(--border);
-      padding: 2rem 3rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 1rem;
-      position: relative;
-      z-index: 1;
+    .contact-card {
+      margin-top: 2.6rem; padding: 1.6rem 1.6rem 1.7rem;
+      border-radius: var(--radius-panel);
+      background: var(--bg-surface);
+      box-shadow: var(--shadow-md);
+      text-align: center;
     }
-    .footer-logo {
-      font-family: 'Orbitron', monospace;
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: var(--cyan);
-      letter-spacing: 0.08em;
-    }
-    .footer-copy {
-      font-family: 'Space Mono', monospace;
-      font-size: 0.72rem;
-      color: var(--muted);
-      letter-spacing: 0.04em;
-    }
+    .contact-card h2 { border: 0; padding: 0; margin: 0 0 0.3rem; justify-content: center; }
+    .contact-card p { margin-top: 0.3rem; }
+    .contact-actions { display: flex; gap: 0.6rem; justify-content: center; flex-wrap: wrap; margin-top: 1.2rem; }
 
     @media (max-width: 640px) {
-      nav { padding: 0.9rem 1.25rem; }
-      main { padding: 2.75rem 1.25rem 3.5rem; }
-      footer { flex-direction: column; align-items: flex-start; padding: 1.5rem 1.25rem; }
+      .doc-top { padding-top: 6.4rem; }
+      .doc-top .sphere.s2 { display: none; }
     }
   </style>
 </head>
-<body>
-  <nav>
-    <a href="index.html" class="brand">&#9652; AILERON GAMES</a>
-    <a href="index.html" class="back">&larr; Home</a>
+<body id="top">
+
+  <!-- NAV (shared system) -->
+  <nav class="nav" aria-label="Primary">
+    <a class="nav__brand" href="index.html" aria-label="Aileron Games home">
+      <svg class="nav__wing" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <defs><linearGradient id="wg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#EDF3FA"/><stop offset=".5" stop-color="#9AA9BD"/><stop offset="1" stop-color="#E6EDF5"/>
+        </linearGradient></defs>
+        <path d="M2 20 L13 3 L16 3 L8 20 Z" fill="url(#wg)" stroke="#8595AB" stroke-width="0.6"/>
+        <path d="M11 20 L19 7 L22 11 L17 20 Z" fill="#FF5E14" opacity="0.92"/>
+      </svg>
+      <span class="nav__word">AILERON</span>
+    </a>
+    <ul class="nav__links">
+      <li class="nav__hide"><a href="index.html#games">Games</a></li>
+      <li class="nav__hide"><a href="index.html#updates">Updates</a></li>
+      <li class="nav__hide"><a href="dice.html">Play Dice</a></li>
+      <li class="nav__hide"><a href="dna-chess.html">DNA Chess</a></li>
+      <li class="nav__hide"><a href="index.html#about">About</a></li>
+      <li><button type="button" class="gel gel--orange" id="contactOpen" style="min-height:40px;padding:0.5rem 1.2rem;font-size:0.72rem;">Contact</button></li>
+    </ul>
   </nav>
 
-  <main>
-    <h1>Privacy Policy</h1>
-    <p class="updated">Last updated: 9 December 2026</p>
+  <!-- HEADER -->
+  <header class="doc-top">
+    <div class="spheres" aria-hidden="true">
+      <span class="sphere s1"></span>
+      <span class="sphere s2"></span>
+    </div>
+    <div class="doc-top__inner">
+      <h1 class="doc-title">Privacy Policy</h1>
+      <span class="doc-meta">Last updated: 9 December 2026</span>
+    </div>
+  </header>
 
+  <main class="doc">
     <p class="lede">
       Aileron Games collects <b>almost nothing</b> about you. Our games have no
       accounts, no analytics, no advertising, and no third-party trackers, and
@@ -250,28 +184,30 @@
     </p>
 
     <h2>The Weji launch list</h2>
-    <p>
-      The <a class="link" href="weji.html">Weji</a> page has an optional
-      &ldquo;notify me&rdquo; form. If you submit it, we store the
-      <strong>email address</strong> you enter, and nothing else, for a
-      single purpose: to email you when the Weji Kickstarter campaign opens. We
-      don&rsquo;t sell or share it, we don&rsquo;t add you to any other list, and
-      we won&rsquo;t keep emailing you beyond the launch unless you ask us to.
-    </p>
-    <p>
-      The form is handled by <strong>Netlify Forms</strong> (our hosting
-      provider), which stores the submission on our behalf. Want off the list or
-      your address deleted? Email
-      <a class="link" href="mailto:hello@aileron.games">hello@aileron.games</a>
-      and we&rsquo;ll remove it.
-    </p>
+    <div class="panel-weji">
+      <p>
+        The <a class="link" href="weji.html">Weji</a> page has an optional
+        &ldquo;notify me&rdquo; form. If you submit it, we store the
+        <strong>email address</strong> you enter, and nothing else, for a
+        single purpose: to email you when the Weji Kickstarter campaign opens. We
+        don&rsquo;t sell or share it, we don&rsquo;t add you to any other list, and
+        we won&rsquo;t keep emailing you beyond the launch unless you ask us to.
+      </p>
+      <p>
+        The form is handled by <strong>Netlify Forms</strong> (our hosting
+        provider), which stores the submission on our behalf. Want off the list or
+        your address deleted? Email
+        <a class="link" href="mailto:hello@aileron.games">hello@aileron.games</a>
+        and we&rsquo;ll remove it.
+      </p>
+    </div>
 
     <h2>What stays on your device</h2>
     <p>
       To make the games playable, they save a small amount of state locally,
       using your browser&rsquo;s own storage (<code>localStorage</code>), such as:
     </p>
-    <ul>
+    <ul class="doc-list">
       <li><strong>Preferences</strong>: game mode, difficulty, and sound settings.</li>
       <li><strong>Your score tally</strong>: wins and losses recorded on this device.</li>
       <li><strong>Progress flags</strong>: whether you&rsquo;ve already seen a how-to overlay.</li>
@@ -314,18 +250,73 @@
       than new data practices.
     </p>
 
-    <div class="contact">
+    <div class="contact-card">
       <h2>Contact</h2>
-      <p>
-        Questions about privacy? Email
-        <a class="link" href="mailto:hello@aileron.games">hello@aileron.games</a>.
-      </p>
+      <p>Questions about privacy? We&rsquo;re a quick email away.</p>
+      <div class="contact-actions">
+        <button type="button" class="gel gel--sky" id="contactOpen2" style="min-height:44px;">Contact us</button>
+        <a href="index.html" class="gel gel--ghost" style="min-height:44px;">Back to games</a>
+      </div>
     </div>
   </main>
 
-  <footer>
-    <span class="footer-logo">&#9652; AILERON GAMES</span>
-    <span class="footer-copy">&copy; 2026 Aileron Studios</span>
+  <!-- FOOTER (shared system) -->
+  <footer class="footer">
+    <span class="footer__brand">
+      <svg class="nav__wing" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M2 20 L13 3 L16 3 L8 20 Z" fill="#9AA9BD" stroke="#8595AB" stroke-width="0.6"/>
+        <path d="M11 20 L19 7 L22 11 L17 20 Z" fill="#FF5E14" opacity="0.92"/>
+      </svg>
+      AILERON GAMES
+    </span>
+    <ul class="footer__links">
+      <li><a href="index.html#games">Games</a></li>
+      <li><a href="index.html#updates">Updates</a></li>
+      <li><a href="dice.html">Play Dice</a></li>
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="godsplice.html">Godsplice</a></li>
+      <li><a href="tarot.html">Wetware Arcana</a></li>
+      <li><a href="polygenik.html">Polygenik</a></li>
+      <li><a href="privacy.html">Privacy</a></li>
+      <li><button type="button" class="footer__links-contact" id="contactOpen3" style="background:none;border:none;cursor:pointer;font-family:var(--font-mono);font-size:0.72rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--ink-2);padding:0;">Contact</button></li>
+    </ul>
+    <span class="footer__legal">&copy; 2026 Aileron Studios</span>
   </footer>
+
+  <!-- CONTACT MODAL (shared system) -->
+  <div class="modal" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="contactTitle" hidden>
+    <div class="modal__scrim" data-close></div>
+    <div class="modal__card">
+      <button type="button" class="modal__close" data-close aria-label="Close contact dialog">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <div class="modal__title" id="contactTitle">Say hello</div>
+      <p style="color:var(--ink-2);font-size:0.95rem;line-height:1.6;">Questions, collaborations, or a note about privacy? Drop us a line.</p>
+      <span class="modal__addr"><span id="contactAddr">hello@aileron.games</span></span>
+      <div style="display:flex;gap:0.6rem;justify-content:center;margin-top:1.1rem;flex-wrap:wrap;">
+        <button type="button" class="gel gel--sky" id="copyAddr" style="min-height:42px;">Copy address</button>
+        <a href="mailto:hello@aileron.games" class="gel gel--ghost" style="min-height:42px;">Open mail app</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function(){
+      var modal = document.getElementById('contactModal');
+      var lastFocus = null;
+      function open(){ lastFocus = document.activeElement; modal.hidden = false; modal.querySelector('.modal__close').focus(); document.addEventListener('keydown', onKey); }
+      function close(){ modal.hidden = true; document.removeEventListener('keydown', onKey); if(lastFocus) lastFocus.focus(); }
+      function onKey(e){ if(e.key === 'Escape') close(); }
+      ['contactOpen','contactOpen2','contactOpen3'].forEach(function(id){ var b = document.getElementById(id); if(b) b.addEventListener('click', open); });
+      modal.querySelectorAll('[data-close]').forEach(function(el){ el.addEventListener('click', close); });
+      var copyBtn = document.getElementById('copyAddr');
+      copyBtn.addEventListener('click', function(){
+        var addr = 'hello@aileron.games';
+        var done = function(){ var t = copyBtn.textContent; copyBtn.textContent = 'Copied ✓'; setTimeout(function(){ copyBtn.textContent = t; }, 1600); };
+        if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(addr).then(done, done); }
+        else { var r = document.createRange(); r.selectNode(document.getElementById('contactAddr')); var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r); try { document.execCommand('copy'); } catch(e){} sel.removeAllRanges(); done(); }
+      });
+    })();
+  </script>
 </body>
 </html>

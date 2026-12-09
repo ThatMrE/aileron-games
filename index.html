@@ -5,937 +5,579 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Aileron Games &middot; Science. Play. Discovery.</title>
   <meta name="description" content="Aileron Games is a nerdy studio making scientific games and novel interfaces: real particle physics, molecular biology, geometry, generative decks, and the machinery of drug approval, all learned by playing. Where curiosity meets competition.">
+  <meta property="og:title" content="Aileron Games &middot; Science. Play. Discovery.">
+  <meta property="og:description" content="Nine playable science games. Real particle physics, molecular biology, geometry and more, each turned into a game you learn by playing.">
+  <meta name="theme-color" content="#74E4FF">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Hanken+Grotesk:wght@300;400;500;600;700&family=Space+Mono&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800;900&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/components.css">
   <style>
-    :root {
-      --cyan: #00e5ff;
-      --cyan-dim: #0099cc;
-      --purple: #7c3aed;
-      --pink: #f0abfc;
-      --dark: #050812;
-      --dark2: #090d1f;
-      --dark3: #0d1230;
-      --text: #e8f0ff;
-      --muted: rgba(232,240,255,0.68);
-      --border: rgba(0,229,255,0.15);
-      --card-bg: rgba(0,229,255,0.03);
-    }
+    /* ---------- Homepage layout ---------- */
+    .wrap { max-width: var(--maxw); margin-inline: auto; padding-inline: var(--gutter); }
 
-    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-
-    body {
-      background: var(--dark);
-      color: var(--text);
-      font-family: 'Hanken Grotesk', sans-serif;
-      overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
+    /* HERO */
+    .hero { position: relative; overflow: hidden; padding: 6.8rem 0 3rem; isolation: isolate; }
+    .hero::before {
+      content: ""; position: absolute; inset: 0 0 auto 0; height: 118%; z-index: -1;
+      background: var(--bg-aero-sky);
+      -webkit-mask-image: linear-gradient(180deg, #000 60%, transparent 100%);
+              mask-image: linear-gradient(180deg, #000 60%, transparent 100%);
     }
-
-    a { color: inherit; text-decoration: none; }
-    p { text-wrap: pretty; }
-
-    /* star field */
-    body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      background-image:
-        radial-gradient(1px 1px at 5% 10%, rgba(0,229,255,0.5) 0%, transparent 100%),
-        radial-gradient(1px 1px at 20% 30%, rgba(255,255,255,0.4) 0%, transparent 100%),
-        radial-gradient(1px 1px at 40% 5%,  rgba(0,229,255,0.4) 0%, transparent 100%),
-        radial-gradient(1px 1px at 60% 20%, rgba(255,255,255,0.3) 0%, transparent 100%),
-        radial-gradient(1px 1px at 75% 60%, rgba(0,229,255,0.5) 0%, transparent 100%),
-        radial-gradient(1px 1px at 90% 8%,  rgba(255,255,255,0.4) 0%, transparent 100%),
-        radial-gradient(1px 1px at 15% 75%, rgba(240,171,252,0.3) 0%, transparent 100%),
-        radial-gradient(1px 1px at 50% 85%, rgba(0,229,255,0.3) 0%, transparent 100%),
-        radial-gradient(2px 2px at 30% 55%, rgba(0,229,255,0.2) 0%, transparent 100%),
-        radial-gradient(2px 2px at 85% 45%, rgba(240,171,252,0.2) 0%, transparent 100%);
-      pointer-events: none;
-      z-index: 0;
+    .hero__inner { position: relative; z-index: 2; text-align: center; }
+    h1.hero__title {
+      font-family: var(--font-display); font-weight: 900;
+      font-size: clamp(2.6rem, 8.5vw, 6rem); line-height: 0.98; letter-spacing: -0.015em;
+      margin: 0 auto 0.7rem; max-width: 12ch;
+      color: #2a3a52;
+      background: linear-gradient(176deg, #ffffff 4%, #cfe6ff 24%, #7ba6cc 50%, #e9f3ff 62%, #5b7fa6 100%);
+      -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+      text-shadow: 0 2px 1px rgba(255,255,255,0.6), 0 -1px 1px rgba(20,40,70,0.25);
+      filter: drop-shadow(0 10px 18px rgba(12,80,150,0.28));
     }
+    /* Authored icon sizing — the sprite replaces every OS emoji */
+    .slide__orb, .gc__orb { color: #15233b; }
+    .slide__orb .ico-orb { width: 46px; height: 46px; }
+    .gc__orb .ico-orb { width: 38px; height: 38px; }
+    .ico-inst { width: 15px; height: 15px; vertical-align: -3px; }
+    .hero__tagline { font-family: var(--font-display); font-weight: 500; font-size: clamp(1rem, 2.4vw, 1.4rem); letter-spacing: 0.02em; color: var(--aqua-deep); margin-bottom: 1.1rem; }
+    .hero__desc { font-size: clamp(1rem, 1.3vw, 1.1rem); color: var(--ink); line-height: 1.65; max-width: 58ch; margin: 0 auto 1.8rem; }
+    .hero__desc strong { color: var(--pink-ink); font-weight: 700; }
+    .hero__actions { display: flex; gap: 0.9rem; justify-content: center; flex-wrap: wrap; margin-top: 1.7rem; }
 
-    /* ── NAV ── */
-    nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 200;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 1.1rem 3rem;
-      background: rgba(5,8,18,0.88);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-    }
+    .sphere.s1 { width: 120px; height: 120px; top: 14%; left: 7%; --tint: rgba(134,231,80,0.5); animation-duration: 20s; }
+    .sphere.s2 { width: 76px;  height: 76px;  top: 30%; right: 10%; --tint: rgba(255,42,133,0.42); animation-duration: 16s; }
+    .sphere.s3 { width: 168px; height: 168px; top: 5%;  right: 20%; --tint: rgba(116,228,255,0.5); animation-duration: 24s; }
+    .sphere.s4 { width: 54px;  height: 54px;  top: 44%; left: 18%; --tint: rgba(255,94,20,0.4); animation-duration: 14s; }
 
-    .nav-logo {
-      font-family: 'Orbitron', monospace;
-      font-size: 1.1rem;
-      font-weight: 700;
-      color: var(--cyan);
-      letter-spacing: 0.08em;
+    /* HERO CAROUSEL */
+    .carousel { position: relative; max-width: 880px; margin: 0 auto; }
+    .carousel__stage {
+      position: relative; overflow: hidden; border-radius: var(--radius-panel);
+      background: var(--glass-bg-strong); backdrop-filter: var(--glass-blur);
+      box-shadow: var(--shadow-lg), inset 0 0 0 2px rgba(255,255,255,0.85);
     }
+    .carousel__stage::after {   /* Y2K iridescent chrome glint along the top edge */
+      content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2px; z-index: 4;
+      background: var(--iridescent); opacity: 0.75; pointer-events: none;
+    }
+    .carousel__track { display: flex; transition: transform 0.6s var(--ease-blade); will-change: transform; }
+    .slide { flex: 0 0 100%; display: flex; gap: 1.5rem; align-items: center; text-align: left; padding: 1.7rem 2.2rem; min-height: 186px; color: var(--ink); }
+    .slide__orb { flex: 0 0 auto; width: 92px; height: 92px; border-radius: 50%; display: grid; place-items: center; font-size: 2.6rem;
+      background: radial-gradient(40% 36% at 34% 26%, rgba(255,255,255,0.95), transparent 60%), radial-gradient(120% 120% at 72% 80%, var(--orb,#74E4FF), rgba(255,255,255,0.4) 78%);
+      box-shadow: inset 0 -6px 16px rgba(12,60,110,0.22), var(--shadow-sm); }
+    .slide > span:last-child { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+    .slide__tag { display: inline-flex; align-items: center; gap: 0.4rem; margin-bottom: 0.6rem; padding: 0.28rem 0.7rem; border-radius: var(--radius-pill);
+      background: var(--bg-recessed); font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); }
+    .slide__title, .slide__desc, .slide__cta { display: block; }
+    .slide__tag i { width: 7px; height: 7px; border-radius: 50%; background: var(--orb,#74E4FF); box-shadow: 0 0 0 2px rgba(255,255,255,0.7); }
+    .slide__title { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.15rem, 2.8vw, 1.6rem); line-height: 1.15; margin-bottom: 0.5rem; color: var(--ink); }
+    .slide__desc { font-size: 0.93rem; color: var(--ink-2); line-height: 1.6; margin-bottom: 0.9rem; max-width: 52ch; }
+    .slide__cta { font-family: var(--font-mono); font-size: 0.76rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--orange-ink); display: inline-flex; align-items: center; gap: 0.4rem; }
+    a.slide:hover .slide__title { color: var(--sky-ink); }
+    a.slide:focus-visible { outline-offset: -5px; }
+    .slide__install { display: inline-flex; align-items: center; margin-left: 0.7rem; padding: 3px 11px; border-radius: var(--radius-pill); font-size: 0.75rem; letter-spacing: 0.05em; color: var(--sky-ink); background: rgba(116,228,255,0.18); box-shadow: inset 0 0 0 1px rgba(13,147,222,0.4); cursor: pointer; }
+    .slide__install:hover { background: rgba(116,228,255,0.34); }
 
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 2.5rem;
-      list-style: none;
-    }
+    .carousel__arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 42px; height: 42px; border-radius: 50%;
+      display: grid; place-items: center; cursor: pointer; z-index: 3; color: var(--sky-ink);
+      background: var(--bg-surface); box-shadow: var(--shadow-md), inset 0 0 0 1.5px rgba(255,255,255,0.9); border: 1.5px solid #c7d4e3; transition: 0.18s; }
+    .carousel__arrow:hover { color: var(--orange-ink); transform: translateY(-50%) scale(1.06); border-color: var(--orange); }
+    .carousel__arrow.prev { left: -21px; } .carousel__arrow.next { right: -21px; }
+    .carousel__arrow svg { width: 18px; height: 18px; }
+    .carousel__bar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(12,113,198,0.12); overflow: hidden; }
+    .carousel__bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--lime), var(--orange), var(--pink)); }
+    .carousel__bar i.run { animation: cbar linear forwards; animation-duration: var(--int, 6s); }
+    .carousel__bar i.paused { animation-play-state: paused; }
+    @keyframes cbar { from { width: 0; } to { width: 100%; } }
+    .carousel__dots { display: flex; gap: 0.5rem; justify-content: center; margin-top: 1.1rem; }
+    .carousel__dots button { width: 10px; height: 10px; padding: 0; border-radius: 50%; cursor: pointer; border: 1.5px solid #9fb6cc; background: transparent; transition: 0.2s; }
+    .carousel__dots button[aria-current="true"] { background: var(--orange); border-color: var(--orange); transform: scale(1.3); }
 
-    .nav-links a {
-      font-size: 0.78rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--muted);
-      font-family: 'Space Mono', monospace;
-      transition: color 0.2s;
-    }
-    .nav-links a:hover { color: var(--cyan); }
+    /* SECTION SCAFFOLD */
+    .section { position: relative; z-index: 1; padding: 5rem 0; }
+    .section__head { max-width: 62ch; margin-bottom: 2.6rem; }
+    .section__title { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.7rem, 4vw, 2.7rem); line-height: 1.1; letter-spacing: -0.01em; color: var(--ink); }
+    .section__title .accent { color: var(--pink-ink); }
+    .section__lead { font-size: 1.05rem; color: var(--ink-2); line-height: 1.7; margin-top: 0.9rem; }
 
-    /* ── HERO ── */
-    .hero {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 9rem 2rem 6rem;
-      position: relative;
-      z-index: 1;
-    }
+    .band { background: linear-gradient(180deg, #FFFFFF 0%, #EEF5FC 100%); border-top: 1px solid #DCE7F2; border-bottom: 1px solid #DCE7F2; }
 
-    .hero h1 {
-      font-family: 'Orbitron', monospace;
-      font-size: clamp(2.5rem, 7vw, 6rem);
-      font-weight: 900;
-      line-height: 1.05;
-      letter-spacing: 0.04em;
-      color: var(--text);
-      margin-bottom: 0.5rem;
-    }
+    /* LIBRARY GRID */
+    .library { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }
+    .gc { position: relative; display: flex; }
+    .gc > a { display: flex; flex-direction: column; flex: 1; padding: 1.4rem 1.4rem 1.6rem; color: var(--ink); --chamfer: 14px; }
+    .gc__hud { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
+    .gc__idx { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.1em; color: var(--ink-3); }
+    .gc__status { font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 0.26rem 0.62rem; border-radius: var(--radius-pill); color: var(--ink); background: color-mix(in srgb, var(--accent) 22%, white); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 45%, white); }
+    .gc__orb { width: 68px; height: 68px; border-radius: var(--radius-well); display: grid; place-items: center; font-size: 2rem; margin-bottom: 0.9rem;
+      background: radial-gradient(42% 38% at 32% 24%, rgba(255,255,255,0.95), transparent 58%), radial-gradient(120% 120% at 72% 82%, var(--accent), rgba(255,255,255,0.55) 82%);
+      box-shadow: inset 0 -5px 14px rgba(12,60,110,0.2), var(--shadow-sm); }
+    .gc h3 { font-family: var(--font-display); font-weight: 800; font-size: 1.14rem; line-height: 1.2; letter-spacing: 0.01em; color: var(--ink); margin-bottom: 0.45rem; }
+    .gc__cat { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 0.7rem; }
+    .gc p { font-size: 0.88rem; color: var(--ink-2); line-height: 1.6; }
+    .gc p .go { color: var(--orange-ink); font-weight: 600; font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.04em; white-space: nowrap; }
+    .gc > a:hover .gc__orb { transform: translateY(-2px); }
 
-    .hero h1 span { color: var(--cyan); }
+    /* chips on game cards */
+    .chip { position: absolute; z-index: 4; display: inline-flex; align-items: center; min-height: 34px; padding: 0.4rem 0.8rem; border: none; border-radius: var(--radius-pill);
+      font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; cursor: pointer; box-shadow: var(--shadow-sm); transition: transform 0.15s, filter 0.15s; }
+    .chip:hover { transform: translateY(-1px); filter: brightness(1.05); }
+    .chip--install { top: 14px; right: 14px; color: var(--ink); background: linear-gradient(170deg, #FFA061, #FF7A3A); }
+    .chip--install-lime { color: var(--ink-on-lime); background: linear-gradient(170deg, #A6F56F, #86E750); }
+    .chip--plates { bottom: 14px; right: 14px; color: var(--sky-ink); background: var(--bg-surface); box-shadow: var(--shadow-sm), inset 0 0 0 1.5px #bcd3e6; }
+    .chip--press { bottom: 14px; left: 14px; color: var(--ink); background: color-mix(in srgb, var(--orange) 16%, white); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--orange) 40%, white); pointer-events: none; }
+    .mini-install { display: inline-flex; align-items: center; margin-top: 0.1rem; padding: 3px 11px; border-radius: var(--radius-pill); font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.05em; color: var(--sky-ink); background: rgba(116,228,255,0.18); box-shadow: inset 0 0 0 1px rgba(13,147,222,0.4); cursor: pointer; text-decoration: none; }
+    .mini-install:hover, .mini-install:focus-visible { background: rgba(116,228,255,0.34); outline: none; }
 
-    .hero-tagline {
-      font-family: 'Orbitron', monospace;
-      font-size: clamp(1rem, 2.5vw, 1.5rem);
-      font-weight: 400;
-      letter-spacing: 0.04em;
-      color: var(--muted);
-      margin-bottom: 1.5rem;
-    }
+    /* UPDATES */
+    .update { position: relative; max-width: 780px; padding: 2.1rem 2.3rem; --chamfer: 14px; }
+    .update__date { display: inline-flex; align-items: center; gap: 0.5rem; font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--pink-ink); margin-bottom: 0.5rem; }
+    .update__date::before { content: ""; width: 9px; height: 9px; flex: 0 0 auto; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); background: var(--pink); }
+    .update h3 { font-family: var(--font-display); font-weight: 800; font-size: 1.4rem; line-height: 1.2; color: var(--ink); margin-bottom: 1rem; }
+    .update p { color: var(--ink-2); line-height: 1.75; margin-bottom: 1rem; max-width: 64ch; }
+    .update p strong, .update p em { color: var(--ink); }
+    .update__links { display: flex; gap: 0.8rem; flex-wrap: wrap; margin-top: 1.4rem; }
 
-    .hero-desc {
-      font-size: 1.05rem;
-      color: var(--muted);
-      line-height: 1.75;
-      max-width: 600px;
-      margin-bottom: 3rem;
-    }
-    .hero-desc strong { color: var(--text); font-weight: 600; }
+    /* ABOUT */
+    .about { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 3.5rem; align-items: start; }
+    .about p { font-size: 1rem; color: var(--ink-2); line-height: 1.8; margin-bottom: 1rem; }
+    .about p strong { color: var(--ink); }
+    .about p em { color: var(--sky-ink); font-style: normal; font-weight: 600; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1.8rem; }
+    .stat { padding: 1.3rem 0.8rem; text-align: center; --chamfer: 10px; }
+    .stat__num { font-family: var(--font-display); font-weight: 800; font-size: 2.1rem; line-height: 1; color: var(--accent, var(--sky-ink)); }
+    .stat__label { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2); margin-top: 0.4rem; }
+    .index-card { padding: 1.8rem; --chamfer: 14px; }
+    .index-card h3 { font-family: var(--font-display); font-weight: 700; font-size: 0.9rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--sky-ink); margin-bottom: 1rem; }
+    .index-row { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.65rem 0; border-bottom: 1px solid #E4EDF5; font-size: 0.92rem; }
+    .index-row:last-of-type { border-bottom: none; }
+    .index-row .name { color: var(--ink); font-weight: 600; }
+    .index-row .name.on { color: var(--sky-ink); }
+    .index-row .what { color: var(--ink-3); font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.03em; text-align: right; }
+    .index-card__foot { margin-top: 1.2rem; padding-top: 1rem; border-top: 1px solid #E4EDF5; font-size: 0.82rem; color: var(--ink-2); line-height: 1.6; }
 
-    .hero-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    /* MANIFESTO */
+    .manifesto { position: relative; padding: 5rem var(--gutter); text-align: center; overflow: hidden;
+      background: radial-gradient(130% 160% at 50% 0%, #0A5EA8 0%, #064F8E 58%, #06345C 100%); }
+    .manifesto blockquote { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.3rem, 3.4vw, 2.1rem); line-height: 1.35; letter-spacing: -0.005em; color: #fff; max-width: 820px; margin: 0 auto 1rem; text-shadow: 0 2px 10px rgba(0,0,0,0.3); }
+    .manifesto blockquote .accent { color: #C7FF9E; }
+    .manifesto__sig { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.9); }
 
-    /* ── hero game slider ───────────────────────────────────────────── */
-    .hero-slider { width: 100%; max-width: 820px; position: relative; margin: 0.5rem 0 2.4rem; }
-    .slider-viewport {
-      overflow: hidden; border: 1px solid var(--border); border-radius: 14px;
-      background: linear-gradient(135deg, rgba(0,229,255,0.045), rgba(124,58,237,0.035));
-      position: relative;
-    }
-    .slider-track { display: flex; transition: transform 0.6s cubic-bezier(0.4,0,0.2,1); will-change: transform; }
-    .hslide {
-      flex: 0 0 100%; display: flex; gap: 1.5rem; align-items: center; text-align: left;
-      padding: 1.9rem 2rem 2.1rem; min-height: 196px; color: inherit;
-    }
-    .hslide-icon { font-size: 3rem; line-height: 1; flex-shrink: 0; }
-    .hslide-body, .hslide-kicker, .hslide-title, .hslide-desc, .hslide-cta { display: block; }
-    .hslide-kicker {
-      font-family: 'Space Mono', monospace; font-size: 0.72rem; letter-spacing: 0.14em;
-      text-transform: uppercase; color: var(--cyan); margin-bottom: 0.45rem;
-    }
-    .hslide-title {
-      font-family: 'Orbitron', monospace; font-size: clamp(1.05rem, 2.6vw, 1.55rem);
-      font-weight: 700; line-height: 1.2; margin-bottom: 0.5rem; transition: color 0.2s;
-    }
-    .hslide:hover .hslide-title, .hslide:focus-visible .hslide-title { color: var(--cyan); }
-    .hslide-desc { font-size: 0.92rem; color: var(--muted); line-height: 1.65; margin-bottom: 0.85rem; }
-    .hslide-cta {
-      font-family: 'Space Mono', monospace; font-size: 0.75rem; font-weight: 700;
-      letter-spacing: 0.1em; text-transform: uppercase; color: var(--cyan);
-    }
-    .hslide:focus-visible { outline: 2px solid var(--cyan); outline-offset: -4px; }
+    /* CTA */
+    .cta { text-align: center; padding: 5.5rem 0; }
+    .cta h2 { font-family: var(--font-display); font-weight: 900; font-size: clamp(2rem, 5.5vw, 3.6rem); line-height: 1.05; letter-spacing: -0.01em; color: var(--ink); margin-bottom: 0.9rem; }
+    .cta h2 .accent { color: var(--orange-ink); }
+    .cta p { color: var(--ink-2); font-size: 1.05rem; margin-bottom: 2rem; }
+    .cta__actions { display: flex; gap: 0.9rem; justify-content: center; flex-wrap: wrap; }
 
-    .slider-progress { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: rgba(0,229,255,0.1); }
-    .slider-progress i { display: block; height: 100%; width: 0; background: var(--cyan); }
-    .slider-progress i.run { animation: sliderbar linear forwards; animation-duration: var(--int, 6s); }
-    .slider-progress i.paused { animation-play-state: paused; }
-    @keyframes sliderbar { from { width: 0; } to { width: 100%; } }
-
-    .slider-arrow {
-      position: absolute; top: 50%; transform: translateY(-50%); width: 38px; height: 38px;
-      border-radius: 50%; border: 1px solid var(--border); background: rgba(5,8,18,0.85);
-      color: var(--cyan); font-size: 1.15rem; line-height: 1; cursor: pointer;
-      display: grid; place-items: center; z-index: 3; transition: 0.18s;
+    @media (max-width: 860px) {
+      .library { grid-template-columns: 1fr 1fr; }
+      .about { grid-template-columns: 1fr; gap: 2.4rem; }
     }
-    .slider-arrow:hover { border-color: var(--cyan); background: rgba(0,229,255,0.14); }
-    .slider-arrow.prev { left: -19px; } .slider-arrow.next { right: -19px; }
-    .slider-dots { display: flex; gap: 0.55rem; justify-content: center; margin-top: 1rem; }
-    .slider-dots button {
-      width: 9px; height: 9px; padding: 0; border-radius: 50%; cursor: pointer;
-      border: 1px solid rgba(0,229,255,0.45); background: transparent; transition: 0.2s;
-    }
-    .slider-dots button[aria-current="true"] { background: var(--cyan); border-color: var(--cyan); transform: scale(1.3); }
-
-    @media (max-width: 700px) {
-      /* arrows move inside the card on narrow screens, so the slide needs
-         horizontal clearance or the description runs underneath them */
-      .hslide { flex-direction: column; text-align: center; align-items: center; padding: 1.6rem 3.4rem 1.9rem; }
-      .slider-arrow.prev { left: 6px; } .slider-arrow.next { right: 6px; }
+    @media (max-width: 620px) {
+      .hero { padding: 6.4rem 0 2.5rem; }
+      .hero__desc { margin-bottom: 1.8rem; }
+      .library { grid-template-columns: 1fr; }
+      .slide { flex-direction: column; text-align: center; padding: 1.6rem 2.6rem; min-height: 0; }
+      .slide > span:last-child { align-items: center; }
+      .carousel__arrow.prev { left: 8px; } .carousel__arrow.next { right: 8px; }
+      .slide__desc { max-width: none; }
+      .hero__actions { margin-top: 1.6rem; }
+      .stats { gap: 0.55rem; }
+      .stat { padding: 1rem 0.4rem; }
+      .section { padding: 3.6rem 0; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .slider-track { transition: none; }
-      .slider-progress { display: none; }
-    }
-
-    .btn {
-      display: inline-block;
-      padding: 0.9rem 2.25rem;
-      font-family: 'Space Mono', monospace;
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      transition: all 0.2s;
-    }
-
-    .btn-cyan {
-      background: var(--cyan);
-      color: var(--dark);
-    }
-    .btn-cyan:hover { background: #5cefff; transform: translateY(-1px); }
-
-    .btn-outline {
-      background: transparent;
-      color: var(--cyan);
-      border: 1px solid rgba(0,229,255,0.4);
-    }
-    .btn-outline:hover { border-color: var(--cyan); background: rgba(0,229,255,0.06); }
-
-    /* ── SECTION ── */
-    .section {
-      position: relative;
-      z-index: 1;
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 6rem 2rem;
-    }
-
-    .section-eyebrow {
-      font-family: 'Space Mono', monospace;
-      font-size: 0.72rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--cyan);
-      margin-bottom: 0.75rem;
-    }
-
-    .section-title {
-      font-family: 'Orbitron', monospace;
-      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
-      font-weight: 700;
-      color: var(--text);
-      margin-bottom: 1rem;
-      letter-spacing: 0.04em;
-      line-height: 1.15;
-    }
-
-    .section-title span { color: var(--cyan); }
-
-    .section-body {
-      font-size: 1rem;
-      color: var(--muted);
-      line-height: 1.8;
-      max-width: 560px;
-      margin-bottom: 3rem;
-    }
-
-    /* ── GAMES GRID ── */
-    .games-band {
-      background: var(--dark2);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      position: relative;
-      z-index: 1;
-    }
-
-    .games-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.5rem;
-    }
-
-    .game-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      padding: 2rem;
-      transition: border-color 0.3s, background 0.3s, transform 0.2s;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .game-card::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 2px;
-      background: linear-gradient(90deg, transparent, var(--cyan), transparent);
-      opacity: 0;
-      transition: opacity 0.3s;
-    }
-
-    .game-card:hover {
-      border-color: rgba(0,229,255,0.4);
-      background: rgba(0,229,255,0.06);
-      transform: translateY(-3px);
-    }
-    .game-card:hover::before { opacity: 1; }
-
-    /* Pun Bearable install chip (sibling overlay so the card stays a link) */
-    .game-card-wrap { position: relative; display: flex; }
-    .game-card-wrap .game-card { flex: 1; }
-    .install-chip {
-      position: absolute;
-      top: 14px; right: 14px;
-      z-index: 3;
-      font-family: 'Space Mono', monospace;
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: #1a1204;
-      background: #ffb454;
-      border: none;
-      padding: 0.4rem 0.8rem;
-      border-radius: 100px;
-      cursor: pointer;
-      transition: transform 0.15s, filter 0.15s;
-    }
-    .install-chip:hover { transform: translateY(-1px); filter: brightness(1.08); }
-    /* Wetware Arcana's chip wears the deck's cyan rather than Pun Bearable's amber */
-    .install-chip-cyan { color: #04140a; background: #9dff6b; }
-    .install-chip:active { transform: translateY(0); }
-    /* The tarot card carries a second chip, under the install one, linking to
-       the plate book. Same pill, bottom-right so the two never overlap. */
-    .plates-chip {
-      position: absolute;
-      bottom: 14px; right: 14px;
-      z-index: 3;
-      font-family: 'Space Mono', monospace;
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      text-decoration: none;
-      color: var(--cyan);
-      background: rgba(4, 20, 10, 0.72);
-      border: 1px solid rgba(0, 229, 255, 0.45);
-      padding: 0.4rem 0.8rem;
-      border-radius: 100px;
-      transition: transform 0.15s, border-color 0.15s, background 0.15s;
-    }
-    .plates-chip:hover, .plates-chip:focus-visible {
-      transform: translateY(-1px);
-      background: rgba(4, 20, 10, 0.9);
-      border-color: var(--cyan);
-    }
-    .plates-chip:active { transform: translateY(0); }
-    /* States the deck is becoming an object, without pretending to be a link
-       to a Kickstarter page that does not exist yet. */
-    .press-flag {
-      position: absolute;
-      bottom: 14px; left: 14px;
-      z-index: 3;
-      font-family: 'Space Mono', monospace;
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: #ffc06e;
-      border: 1px solid rgba(255,180,84,0.42);
-      background: rgba(20,12,4,0.55);
-      padding: 0.4rem 0.75rem;
-      border-radius: 100px;
-    }
-    a.install-chip { text-decoration: none; }
-
-    /* small inline "Install" pill (DNA Chess card + hero slide) */
-    .mini-install { display: inline-block; text-decoration: none; cursor: pointer; transition: background 0.15s, border-color 0.15s, color 0.15s; }
-    .mini-install:hover, .mini-install:focus-visible { background: rgba(0,229,255,0.18) !important; border-color: var(--cyan) !important; color: #fff !important; outline: none; }
-
-    .game-icon { font-size: 2.2rem; margin-bottom: 1rem; }
-
-    .game-card h3 {
-      font-family: 'Orbitron', monospace;
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: var(--text);
-      letter-spacing: 0.05em;
-      margin-bottom: 0.5rem;
-    }
-
-    .game-status {
-      font-family: 'Space Mono', monospace;
-      font-size: 0.72rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      padding: 0.25rem 0.65rem;
-      border-radius: 2px;
-      margin-bottom: 0.75rem;
-      display: inline-block;
-    }
-
-    .status-active { background: rgba(0,229,255,0.15); color: var(--cyan); }
-
-    .game-card p {
-      font-size: 0.85rem;
-      color: var(--muted);
-      line-height: 1.65;
-    }
-
-    /* ── ABOUT ── */
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4rem;
-      align-items: center;
-    }
-
-    .stat-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.5rem;
-      margin-top: 2rem;
-    }
-
-    .stat-box {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      padding: 1.5rem;
-      text-align: center;
-    }
-
-    .stat-num {
-      font-family: 'Orbitron', monospace;
-      font-size: 2rem;
-      font-weight: 700;
-      color: var(--cyan);
-      line-height: 1;
-      margin-bottom: 0.3rem;
-    }
-
-    .stat-label {
-      font-family: 'Space Mono', monospace;
-      font-size: 0.72rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-
-    /* ── MANIFESTO ── */
-    .manifesto-band {
-      background: var(--dark2);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      padding: 6rem 3rem;
-      text-align: center;
-      position: relative;
-      z-index: 1;
-    }
-
-    .manifesto-band blockquote {
-      font-family: 'Orbitron', monospace;
-      font-size: clamp(1.2rem, 3vw, 2rem);
-      font-weight: 700;
-      color: var(--text);
-      max-width: 800px;
-      margin: 0 auto 1rem;
-      line-height: 1.4;
-      letter-spacing: 0.04em;
-    }
-
-    .manifesto-band blockquote span { color: var(--cyan); }
-
-    /* ── CTA ── */
-    .cta-section {
-      text-align: center;
-      padding: 7rem 2rem;
-      position: relative;
-      z-index: 1;
-    }
-
-    .cta-section h2 {
-      font-family: 'Orbitron', monospace;
-      font-size: clamp(2rem, 5vw, 4rem);
-      font-weight: 900;
-      color: var(--text);
-      margin-bottom: 1rem;
-      letter-spacing: 0.05em;
-    }
-    .cta-section h2 span { color: var(--cyan); }
-
-    .cta-section p {
-      color: var(--muted);
-      font-size: 1rem;
-      margin-bottom: 2.5rem;
-    }
-
-    /* ── FOOTER ── */
-    footer {
-      background: rgba(5,8,18,0.95);
-      border-top: 1px solid var(--border);
-      padding: 2.5rem 3rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 1rem;
-      position: relative;
-      z-index: 1;
-    }
-
-    .footer-logo {
-      font-family: 'Orbitron', monospace;
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: var(--cyan);
-      letter-spacing: 0.08em;
-    }
-
-    .footer-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem 2rem;
-      list-style: none;
-      padding: 0;
-      margin: 0;
-    }
-
-    .footer-links a {
-      font-family: 'Space Mono', monospace;
-      font-size: 0.72rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: rgba(232,240,255,0.55);
-      transition: color 0.2s;
-    }
-    .footer-links a:hover { color: var(--cyan); }
-
-    /* ── RESPONSIVE ── */
-    @media (max-width: 900px) {
-      nav { padding: 0.9rem 1.25rem; }
-      .nav-links { gap: 1.25rem; }
-      .nav-links li:not(:last-child) { display: none; }
-      .games-grid { grid-template-columns: 1fr; }
-      .spotlight-grid, .about-grid { grid-template-columns: minmax(0,1fr); gap: 3rem; }
-      .about-grid > div { min-width: 0; }
-      .cast-grid { grid-template-columns: 1fr 1fr; }
-      .section { padding: 4rem 1.5rem; }
-      .manifesto-band { padding: 4rem 1.5rem; }
-      footer { flex-direction: column; align-items: flex-start; padding: 1.5rem; }
-    }
-    .update-post { max-width: 760px; margin-top: 1.5rem; padding: 2rem 2.25rem; background: var(--card-bg); border: 1px solid var(--border); border-left: 3px solid var(--cyan); }
-    .update-post h3 { font-size: 1.35rem; margin: 0.35rem 0 1rem; line-height: 1.25; }
-    .update-post p { color: var(--muted); line-height: 1.8; margin-bottom: 1rem; max-width: 62ch; }
-    .update-post p strong, .update-post p em { color: var(--text); }
-    .update-date { font-family: 'Space Mono', monospace; font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cyan) !important; margin-bottom: 0 !important; }
-    .update-links { margin: 1.5rem 0 0 !important; }
-    @media (max-width: 600px) { .update-post { padding: 1.5rem 1.25rem; } }
-
-    /* ── phones: give every control a thumb-sized target ───────────────── */
-    @media (max-width: 700px) {
-      /* The pill chips keep their size; the padding grows the hit area. */
-      .install-chip, .plates-chip, .press-flag {
-        min-height: 44px;
-        display: inline-flex;
-        align-items: center;
-        padding: 0.55rem 0.95rem;
-        font-size: 0.72rem;
-      }
-      .slider-arrow { width: 44px; height: 44px; font-size: 1.3rem; }
-      .slider-dots { gap: 0.1rem; margin-top: 1.1rem; }
-      /* The dot itself stays 9px; the button around it becomes tappable. */
-      .slider-dots button {
-        flex: 0 0 36px; width: 36px; height: 44px; border: 0; background: transparent;
-        display: grid; place-items: center; border-radius: 0;
-      }
-      .slider-dots button::before {
-        content: ""; width: 9px; height: 9px; border-radius: 50%;
-        border: 1px solid rgba(0,229,255,0.45); transition: 0.2s;
-      }
-      .slider-dots button[aria-current="true"] { background: transparent; box-shadow: none; transform: none; }
-      .slider-dots button[aria-current="true"]::before {
-        background: var(--cyan); border-color: var(--cyan); transform: scale(1.3);
-      }
-      nav .btn { min-height: 44px; display: inline-flex; align-items: center; }
-      /* 3 stat boxes must fit a phone: let the columns shrink and trim padding */
-      .stat-row { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; }
-      .stat-box { padding: 1.1rem 0.5rem; }
-      .footer-links { gap: 0.25rem 1.5rem; }
-      .footer-links a { display: inline-flex; align-items: center; min-height: 44px; font-size: 0.72rem; }
+      .carousel__track { transition: none; }
+      .carousel__bar { display: none; }
     }
   </style>
 </head>
 <body>
 
   <!-- NAV -->
-  <nav>
-    <span class="nav-logo">&#9652; AILERON</span>
-    <ul class="nav-links">
-      <li><a href="#games">Games</a></li>
-      <li><a href="#updates">Updates</a></li>
-      <li><a href="dice.html">Play Dice</a></li>
-      <li><a href="dna-chess.html">Play DNA Chess</a></li>
-      <li><a href="tarot.html">Tarot</a></li>
-      <li><a href="#about">About</a></li>
-      <li><a href="mailto:hello@aileron.games" class="btn btn-cyan" style="padding:0.45rem 1.25rem; font-size:0.72rem; color:#050812;">Contact</a></li>
+  <nav class="nav" aria-label="Primary">
+    <a class="nav__brand" href="#top" aria-label="Aileron Games home">
+      <svg class="nav__wing" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <defs><linearGradient id="wg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#EDF3FA"/><stop offset=".5" stop-color="#9AA9BD"/><stop offset="1" stop-color="#E6EDF5"/>
+        </linearGradient></defs>
+        <path d="M2 20 L13 3 L16 3 L8 20 Z" fill="url(#wg)" stroke="#8595AB" stroke-width="0.6"/>
+        <path d="M11 20 L19 7 L22 11 L17 20 Z" fill="#FF5E14" opacity="0.92"/>
+      </svg>
+      <span class="nav__word">AILERON</span>
+    </a>
+    <ul class="nav__links">
+      <li class="nav__hide"><a href="#games">Games</a></li>
+      <li class="nav__hide"><a href="#updates">Updates</a></li>
+      <li class="nav__hide"><a href="dice.html">Play Dice</a></li>
+      <li class="nav__hide"><a href="dna-chess.html">DNA Chess</a></li>
+      <li class="nav__hide"><a href="tarot.html">Tarot</a></li>
+      <li class="nav__hide"><a href="#about">About</a></li>
+      <li><button type="button" class="gel gel--orange" id="contactOpen" style="min-height:40px;padding:0.5rem 1.2rem;font-size:0.72rem;">Contact</button></li>
     </ul>
   </nav>
 
+  <span id="top"></span>
+
+  <!-- Authored icon sprite (replaces OS emoji; one consistent 1.8px line set) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="ic-godsplice" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="20.4" r="1.5"/>
+        <path d="M12 18.9v-4.4M12 14.5C12 10.8 6 10 5.2 6.6M12 14.5c0-3.4 0-6.1 0-8.1M12 14.5C12 10.8 18 10 18.8 6.6"/>
+        <circle cx="5" cy="5.4" r="1.5"/><circle cx="12" cy="4.6" r="1.5"/><circle cx="19" cy="5.4" r="1.5"/>
+      </symbol>
+      <symbol id="ic-dice" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+        <rect x="4" y="4" width="16" height="16" rx="3.4"/>
+        <g fill="currentColor" stroke="none"><circle cx="8.6" cy="8.6" r="1.15"/><circle cx="15.4" cy="8.6" r="1.15"/><circle cx="12" cy="12" r="1.15"/><circle cx="8.6" cy="15.4" r="1.15"/><circle cx="15.4" cy="15.4" r="1.15"/></g>
+      </symbol>
+      <symbol id="ic-tarot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+        <rect x="6" y="3" width="12" height="18" rx="2.2"/>
+        <path d="M12 7.5l1.15 2.6 2.6 1.15-2.6 1.15L12 15l-1.15-2.6L8.25 11.25l2.6-1.15z" fill="currentColor" stroke="none"/>
+      </symbol>
+      <symbol id="ic-dna" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M8 3c0 4 8 5 8 9s-8 5-8 9"/><path d="M16 3c0 4-8 5-8 9s8 5 8 9"/>
+        <path d="M9.2 6.5h5.6M9.3 12h5.4M9.2 17.5h5.6"/>
+      </symbol>
+      <symbol id="ic-geometree" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+        <path d="M12 3 8 9h8z"/><path d="M12 8 6.5 16h11z"/><path d="M10.7 16h2.6v4.4h-2.6z"/>
+      </symbol>
+      <symbol id="ic-fda" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+        <rect x="3.5" y="9" width="17" height="6" rx="3"/><path d="M12 9v6"/>
+      </symbol>
+      <symbol id="ic-weji" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+        <path d="M12 4c3.9 0 6.8 2.5 6.8 6 0 4-4.2 6.2-6.8 9.6C9.4 16.2 5.2 14 5.2 10 5.2 6.5 8.1 4 12 4Z"/>
+        <circle cx="12" cy="10" r="2.1"/>
+      </symbol>
+      <symbol id="ic-bear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+        <circle cx="6.8" cy="7.8" r="2.3"/><circle cx="17.2" cy="7.8" r="2.3"/><circle cx="12" cy="13.2" r="6"/>
+        <g fill="currentColor" stroke="none"><circle cx="10" cy="12" r="0.95"/><circle cx="14" cy="12" r="0.95"/></g>
+        <path d="M12 14.4v1.1M10.5 16.4c.9.7 2.1.7 3 0"/>
+      </symbol>
+      <symbol id="ic-social" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="6" cy="8" r="2.3"/><circle cx="18" cy="8" r="2.3"/><circle cx="12" cy="17.6" r="2.3"/>
+        <path d="M8.1 8.6h7.8M7.6 9.9l3 5.6M16.4 9.9l-3 5.6"/>
+      </symbol>
+      <symbol id="ic-install" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="7" y="3" width="10" height="18" rx="2.3"/><path d="M12 7.5v5.5M9.6 10.6 12 13l2.4-2.4"/><path d="M10.6 18h2.8"/>
+      </symbol>
+    </defs>
+  </svg>
+
   <!-- HERO -->
-  <section class="hero">
-    <h1><span>Science.</span><br>Play.<br>Discovery.</h1>
-    <p class="hero-tagline">Where Curiosity Meets Competition</p>
-    <p class="hero-desc">Aileron is a nerdy studio making <strong>scientific games and novel interfaces</strong>. Real particle physics, molecular biology, geometry and the machinery of drug approval, each turned into a game you learn by playing.</p>
+  <header class="hero">
+    <div class="spheres" aria-hidden="true">
+      <span class="sphere s1"></span><span class="sphere s2"></span>
+      <span class="sphere s3"></span><span class="sphere s4"></span>
+    </div>
+    <div class="wrap hero__inner">
+      <h1 class="hero__title">Science. Play. Discovery.</h1>
+      <p class="hero__tagline">Where curiosity meets competition &middot; nine playable science games, free in your browser.</p>
+      <p class="hero__desc">Aileron is a nerdy studio making <strong>scientific games and novel interfaces</strong>. Real particle physics, molecular biology, geometry and the machinery of drug approval, each turned into a game you learn by playing.</p>
 
-    <!-- auto-rotating featured-game slider -->
-    <div class="hero-slider" id="heroSlider" role="group" aria-roledescription="carousel" aria-label="Featured games">
-      <div class="slider-viewport">
-        <div class="slider-track" id="sliderTrack">
+      <!-- Featured-game carousel -->
+      <div class="carousel" id="carousel" role="group" aria-roledescription="carousel" aria-label="Featured games">
+        <div class="carousel__stage">
+          <div class="carousel__track" id="track">
 
-          <a class="hslide" href="godsplice.html" role="group" aria-roledescription="slide" aria-label="1 of 9: Godsplice">
-            <span class="hslide-icon" aria-hidden="true">&#x1F9EC;</span>
-            <span class="hslide-body">
-              <span class="hslide-kicker">8-bit narrative RPG &middot; New playable wireframe</span>
-              <span class="hslide-title">Godsplice</span>
-              <span class="hslide-desc">San Francisco, Christmas week 2049. Two gods want you as their saint: an AI that lives in the fog, and a cult that splices a god-gene into people. You have six nights and six columns to decide what to print.</span>
-              <span class="hslide-cta">Walk the City &rarr;</span>
-            </span>
-          </a>
+            <a class="slide" href="godsplice.html" role="group" aria-roledescription="slide" aria-label="1 of 9: Godsplice">
+              <span class="slide__orb" style="--orb:#FF2A85" aria-hidden="true"><svg class="ico-orb" aria-hidden="true"><use href="#ic-godsplice"/></svg></span>
+              <span>
+                <span class="slide__tag"><i style="--orb:#FF2A85"></i>8-bit narrative RPG &middot; New playable wireframe</span>
+                <span class="slide__title">Godsplice</span>
+                <span class="slide__desc">San Francisco, Christmas week 2049. Two gods want you as their saint: an AI that lives in the fog, and a cult that splices a god-gene into people. You have six nights and six columns to decide what to print.</span>
+                <span class="slide__cta">Walk the City &rarr;</span>
+              </span>
+            </a>
 
-          <a class="hslide" href="dice.html" role="group" aria-roledescription="slide" aria-label="2 of 9: God Does Not Play Dice">
-            <span class="hslide-icon" aria-hidden="true">&#x2684;</span>
-            <span class="hslide-body">
-              <span class="hslide-kicker">Particle physics &middot; Playable now</span>
-              <span class="hslide-title">God Does Not Play Dice</span>
-              <span class="hslide-desc">Einstein vs. quantum mechanics as a card duel. Collide quarks at real Feynman vertices, harvest gauge bosons, and spend hidden variables to overrule probability itself.</span>
-              <span class="hslide-cta">Play the duel &rarr;</span>
-            </span>
-          </a>
+            <a class="slide" href="dice.html" role="group" aria-roledescription="slide" aria-label="2 of 9: God Does Not Play Dice">
+              <span class="slide__orb" style="--orb:#74E4FF" aria-hidden="true"><svg class="ico-orb" aria-hidden="true"><use href="#ic-dice"/></svg></span>
+              <span>
+                <span class="slide__tag"><i style="--orb:#74E4FF"></i>Particle physics &middot; Playable now</span>
+                <span class="slide__title">God Does Not Play Dice</span>
+                <span class="slide__desc">Einstein vs. quantum mechanics as a card duel. Collide quarks at real Feynman vertices, harvest gauge bosons, and spend hidden variables to overrule probability itself.</span>
+                <span class="slide__cta">Play the duel &rarr;</span>
+              </span>
+            </a>
 
-          <a class="hslide" href="tarot.html" role="group" aria-roledescription="slide" aria-label="3 of 9: Wetware Arcana">
-            <span class="hslide-icon" aria-hidden="true">&#x1F0CF;</span>
-            <span class="hslide-body">
-              <span class="hslide-kicker">Generative art &middot; New</span>
-              <span class="hslide-title">Wetware Arcana</span>
-              <span class="hslide-desc">A biopunk tarot deck. All 78 cards re-cultured in a wet lab, every one of them painted. The Magician is a Splicer, Death is Apoptosis. Free to read in your browser, and heading to Kickstarter as a printed deck in April 2027.</span>
-              <span class="hslide-cta">Draw a card &rarr;</span>
-            </span>
-          </a>
+            <a class="slide" href="tarot.html" role="group" aria-roledescription="slide" aria-label="3 of 9: Wetware Arcana">
+              <span class="slide__orb" style="--orb:#FF2A85" aria-hidden="true"><svg class="ico-orb" aria-hidden="true"><use href="#ic-tarot"/></svg></span>
+              <span>
+                <span class="slide__tag"><i style="--orb:#FF2A85"></i>Generative art &middot; New</span>
+                <span class="slide__title">Wetware Arcana</span>
+                <span class="slide__desc">A biopunk tarot deck. All 78 cards re-cultured in a wet lab, every one of them painted. The Magician is a Splicer, Death is Apoptosis. Free to read in your browser, and heading to Kickstarter as a printed deck in April 2027.</span>
+                <span class="slide__cta">Draw a card &rarr;</span>
+              </span>
+            </a>
 
-          <a class="hslide" href="dna-chess.html" role="group" aria-roledescription="slide" aria-label="4 of 9: DNA Chess">
-            <span class="hslide-icon" aria-hidden="true">&#x1F9EC;</span>
-            <span class="hslide-body">
-              <span class="hslide-kicker">Molecular biology &middot; Playable prototype</span>
-              <span class="hslide-title">DNA Chess</span>
-              <span class="hslide-desc">Run the Central Dogma as a war machine: transcribe RNA, translate protein enzymes, and mutate your opponent&rsquo;s genome until they get cancer. Hot-seat or vs AI.</span>
-              <span class="hslide-cta">Play the prototype &rarr;<span class="mini-install" data-install="dna-chess.html?install=1" role="button" tabindex="0" aria-label="Install DNA Chess on Android" style="margin-left:0.7rem; font-size:0.72rem; letter-spacing:0.06em; color:var(--cyan); border:1px solid rgba(0,229,255,0.45); border-radius:20px; padding:4px 11px; background:rgba(0,229,255,0.07);">&#128241; Install</span></span>
-            </span>
-          </a>
+            <a class="slide" href="dna-chess.html" role="group" aria-roledescription="slide" aria-label="4 of 9: DNA Chess">
+              <span class="slide__orb" style="--orb:#86E750" aria-hidden="true"><svg class="ico-orb" aria-hidden="true"><use href="#ic-dna"/></svg></span>
+              <span>
+                <span class="slide__tag"><i style="--orb:#86E750"></i>Molecular biology &middot; Playable prototype</span>
+                <span class="slide__title">DNA Chess</span>
+                <span class="slide__desc">Run the Central Dogma as a war machine: transcribe RNA, translate protein enzymes, and mutate your opponent&rsquo;s genome until they get cancer. Hot-seat or vs AI.</span>
+                <span class="slide__cta">Play the prototype &rarr;<span class="slide__install" data-install="dna-chess.html?install=1" role="button" tabindex="0" aria-label="Install DNA Chess on Android"><svg class="ico-inst" aria-hidden="true"><use href="#ic-install"/></svg>Install</span></span>
+              </span>
+            </a>
 
-          <a class="hslide" href="geometree.html" role="group" aria-roledescription="slide" aria-label="5 of 9: GeomeTree">
-            <span class="hslide-icon" aria-hidden="true">&#x1F333;</span>
-            <span class="hslide-body">
-              <span class="hslide-kicker">Geometry &amp; solids &middot; Playable now</span>
-              <span class="hslide-title">GeomeTree</span>
-              <span class="hslide-desc">Geometry as evolution: trace each form from a single line up through the polygons and Platonic solids to the dodecahedron. Stack shapes to grow your tree.</span>
-              <span class="hslide-cta">Grow a tree &rarr;</span>
-            </span>
-          </a>
+            <a class="slide" href="geometree.html" role="group" aria-roledescription="slide" aria-label="5 of 9: GeomeTree">
+              <span class="slide__orb" style="--orb:#FF5E14" aria-hidden="true"><svg class="ico-orb" aria-hidden="true"><use href="#ic-geometree"/></svg></span>
+              <span>
+                <span class="slide__tag"><i style="--orb:#FF5E14"></i>Geometry &amp; solids &middot; Playable now</span>
+                <span class="slide__title">GeomeTree</span>
+                <span class="slide__desc">Geometry as evolution: trace each form from a single line up through the polygons and Platonic solids to the dodecahedron. Stack shapes to grow your tree.</span>
+                <span class="slide__cta">Grow a tree &rarr;</span>
+              </span>
+            </a>
 
-          <a class="hslide" href="fda.html" role="group" aria-roledescription="slide" aria-label="6 of 9: FDA: Forever Doesn&rsquo;t Allow">
-            <span class="hslide-icon" aria-hidden="true">&#x1F48A;</span>
-            <span class="hslide-body">
-              <span class="hslide-kicker">Drug regulation &middot; Playable now</span>
-              <span class="hslide-title">FDA: Forever Doesn&rsquo;t Allow</span>
-              <span class="hslide-desc">An 8-bit <em>Oregon Trail</em> for the drug approval process, except you&rsquo;re the patient. Every catch-22 is a cited federal regulation, and the ending is a real person&rsquo;s real timeline.</span>
-              <span class="hslide-cta">Walk the trail &rarr;</span>
-            </span>
-          </a>
+            <a class="slide" href="fda.html" role="group" aria-roledescription="slide" aria-label="6 of 9: FDA: Forever Doesn&rsquo;t Allow">
+              <span class="slide__orb" style="--orb:#86E750" aria-hidden="true"><svg class="ico-orb" aria-hidden="true"><use href="#ic-fda"/></svg></span>
+              <span>
+                <span class="slide__tag"><i style="--orb:#86E750"></i>Drug regulation &middot; Playable now</span>
+                <span class="slide__title">FDA: Forever Doesn&rsquo;t Allow</span>
+                <span class="slide__desc">An 8-bit <em>Oregon Trail</em> for the drug approval process, except you&rsquo;re the patient. Every catch-22 is a cited federal regulation, and the ending is a real person&rsquo;s real timeline.</span>
+                <span class="slide__cta">Walk the trail &rarr;</span>
+              </span>
+            </a>
 
-          <a class="hslide" href="weji.html" role="group" aria-roledescription="slide" aria-label="7 of 9: Weji">
-            <span class="hslide-icon" aria-hidden="true">&#x1F52E;</span>
-            <span class="hslide-body">
-              <span class="hslide-kicker">Novel interface &middot; Playable now</span>
-              <span class="hslide-title">Weji</span>
-              <span class="hslide-desc">An emoji Ouija board. Ask a question and the spirits guide the planchette across the board to spell your answer out in three emoji.</span>
-              <span class="hslide-cta">Ask the board &rarr;</span>
-            </span>
-          </a>
+            <a class="slide" href="weji.html" role="group" aria-roledescription="slide" aria-label="7 of 9: Weji">
+              <span class="slide__orb" style="--orb:#74E4FF" aria-hidden="true"><svg class="ico-orb" aria-hidden="true"><use href="#ic-weji"/></svg></span>
+              <span>
+                <span class="slide__tag"><i style="--orb:#74E4FF"></i>Novel interface &middot; Playable now</span>
+                <span class="slide__title">Weji</span>
+                <span class="slide__desc">An emoji spirit board. Ask a question and the planchette drifts across the board to spell your answer out in three emoji.</span>
+                <span class="slide__cta">Ask the board &rarr;</span>
+              </span>
+            </a>
 
-          <a class="hslide" href="punbearable.html" role="group" aria-roledescription="slide" aria-label="8 of 9: Pun Bearable">
-            <span class="hslide-icon" aria-hidden="true">&#x1F43B;</span>
-            <span class="hslide-body">
-              <span class="hslide-kicker">Wordplay &middot; Playable now</span>
-              <span class="hslide-title">Pun Bearable</span>
-              <span class="hslide-desc">A pun-fuelled card game where your wits are the only weapon. Think you can bear the wordplay? Prepare to suffer, brilliantly.</span>
-              <span class="hslide-cta">Play a round &rarr;</span>
-            </span>
-          </a>
+            <a class="slide" href="punbearable.html" role="group" aria-roledescription="slide" aria-label="8 of 9: Pun Bearable">
+              <span class="slide__orb" style="--orb:#FF5E14" aria-hidden="true"><svg class="ico-orb" aria-hidden="true"><use href="#ic-bear"/></svg></span>
+              <span>
+                <span class="slide__tag"><i style="--orb:#FF5E14"></i>Wordplay &middot; Playable now</span>
+                <span class="slide__title">Pun Bearable</span>
+                <span class="slide__desc">A pun-fuelled card game where your wits are the only weapon. Think you can bear the wordplay? Prepare to suffer, brilliantly.</span>
+                <span class="slide__cta">Play a round &rarr;</span>
+              </span>
+            </a>
 
-          <a class="hslide" href="https://sociovia.netlify.app/" rel="noreferrer" role="group" aria-roledescription="slide" aria-label="9 of 9: Sociovia">
-            <span class="hslide-icon" aria-hidden="true">&#x1FAA9;</span>
-            <span class="hslide-body">
-              <span class="hslide-kicker">Party games &middot; Playable now</span>
-              <span class="hslide-title">Sociovia</span>
-              <span class="hslide-desc">Bar games for people who have not met yet. Join the bar WiFi, tap a table, and play something daft with the group two tables over. Everybody picks a colour and a symbol, so you can find each other across a dark room.</span>
-              <span class="hslide-cta">Find a table &rarr;</span>
-            </span>
-          </a>
+            <a class="slide" href="https://sociovia.netlify.app/" rel="noreferrer" role="group" aria-roledescription="slide" aria-label="9 of 9: Sociovia">
+              <span class="slide__orb" style="--orb:#74E4FF" aria-hidden="true"><svg class="ico-orb" aria-hidden="true"><use href="#ic-social"/></svg></span>
+              <span>
+                <span class="slide__tag"><i style="--orb:#74E4FF"></i>Party games &middot; Playable now</span>
+                <span class="slide__title">Sociovia</span>
+                <span class="slide__desc">Bar games for people who have not met yet. Join the bar WiFi, tap a table, and play something daft with the group two tables over. Everybody picks a colour and a symbol, so you can find each other across a dark room.</span>
+                <span class="slide__cta">Find a table &rarr;</span>
+              </span>
+            </a>
 
+          </div>
+          <div class="carousel__bar" aria-hidden="true"><i id="cbar"></i></div>
         </div>
-        <div class="slider-progress" aria-hidden="true"><i id="sliderBar"></i></div>
+        <button type="button" class="carousel__arrow prev" id="cPrev" aria-label="Previous game">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button type="button" class="carousel__arrow next" id="cNext" aria-label="Next game">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="carousel__dots" id="cDots" aria-label="Choose a featured game"></div>
       </div>
-      <button type="button" class="slider-arrow prev" id="sliderPrev" aria-label="Previous game">&#8249;</button>
-      <button type="button" class="slider-arrow next" id="sliderNext" aria-label="Next game">&#8250;</button>
-      <div class="slider-dots" id="sliderDots" aria-label="Choose a featured game"></div>
+
+      <div class="hero__actions">
+        <a href="#games" class="gel gel--orange">Explore All Nine Games</a>
+        <a href="#about" class="gel gel--ghost">About the Studio</a>
+      </div>
     </div>
+  </header>
 
-    <div class="hero-actions">
-      <a href="#games" class="btn btn-cyan">Explore All Nine Games</a>
-      <a href="#about" class="btn btn-outline">About the Studio</a>
-    </div>
-  </section>
+  <!-- LIBRARY -->
+  <div id="games" class="band">
+    <section class="wrap section">
+      <div class="section__head">
+        <h2 class="section__title">The <span class="accent">Aileron</span> Library</h2>
+        <p class="section__lead">Each game is a collision between scientific curiosity and game-design obsession. Every one is playable in your browser right now.</p>
+      </div>
 
-  <!-- GAMES GRID -->
-  <div id="games" class="games-band">
-    <div class="section">
-      <h2 class="section-title">The <span>Aileron</span> Library</h2>
-      <p class="section-body">Each game is a collision between scientific curiosity and game-design obsession. Every one is playable in your browser right now.</p>
+      <div class="library">
 
-      <div class="games-grid">
+        <div class="gc dorfic" style="--accent:#FF2A85">
+          <a href="godsplice.html">
+            <span class="gc__hud"><span class="gc__idx">001</span><span class="gc__status">New &middot; Wireframe</span></span>
+            <span class="gc__orb" aria-hidden="true"><svg class="ico-orb" aria-hidden="true"><use href="#ic-godsplice"/></svg></span>
+            <h3>Godsplice</h3>
+            <div class="gc__cat">8-bit narrative RPG</div>
+            <p>You are Hell Rot, a gonzo columnist and PhD dropout, five years clean. Two gods want you as their saint. Walk the City with WASD, talk, argue, and file your column before the 6&nbsp;a.m. press. <span class="go">Walk the City &rarr;</span></p>
+          </a>
+        </div>
 
-        <a href="godsplice.html" class="game-card" style="display:block;">
-          <div class="game-icon">&#x1F9EC;</div>
-          <h3>Godsplice</h3>
-          <span class="game-status status-active">New &middot; Playable Wireframe</span>
-          <p>An 8-bit narrative RPG. You are Hell Rot, a gonzo columnist and PhD dropout, five years clean. Two gods want you as their saint. Walk the City with WASD, talk, argue, and file your column before the 6&nbsp;a.m. press. <span style="color:var(--cyan);">Walk the City &rarr;</span></p>
-        </a>
-
-        <div class="game-card-wrap">
-          <a href="tarot.html" class="game-card">
-            <div class="game-icon">&#x1F0CF;</div>
+        <div class="gc dorfic" style="--accent:#FF2A85">
+          <a href="tarot.html">
+            <span class="gc__hud"><span class="gc__idx">002</span><span class="gc__status">New &middot; Play now</span></span>
+            <span class="gc__orb" aria-hidden="true"><svg class="ico-orb" aria-hidden="true"><use href="#ic-tarot"/></svg></span>
             <h3>Wetware Arcana</h3>
-            <span class="game-status status-active">New &middot; Play Now</span>
-            <p>A biopunk tarot deck. All 78 cards re-cultured in a wet lab and painted. Death is Apoptosis, and the suits are Plasmids, Flasks, Pipettes and Colonies. The printed deck goes to Kickstarter in April 2027. <span style="color:var(--cyan);">Draw a card &rarr;</span></p>
+            <div class="gc__cat">Generative art &middot; Tarot</div>
+            <p>A biopunk tarot deck. All 78 cards re-cultured in a wet lab and painted. Death is Apoptosis, and the suits are Plasmids, Flasks, Pipettes and Colonies. <span class="go">Draw a card &rarr;</span></p>
           </a>
-          <button type="button" id="installTarotBtn" class="install-chip install-chip-cyan">&#x1F4F2; Install app</button>
-          <a href="tarot-plates.html" class="plates-chip">All 78 cards &rarr;</a>
-          <span class="press-flag">In print &middot; Apr 2027</span>
+          <button type="button" id="installTarotBtn" class="chip chip--install-lime"><svg class="ico-inst" aria-hidden="true"><use href="#ic-install"/></svg>Install</button>
+          <a href="tarot-plates.html" class="chip chip--plates">All 78 cards &rarr;</a>
+          <span class="chip chip--press">In print &middot; Apr 2027</span>
         </div>
 
-        <a href="dice.html" class="game-card" style="display:block;">
-          <div class="game-icon">&#x2684;</div>
-          <h3>God Does Not Play Dice</h3>
-          <span class="game-status status-active">Playable Now</span>
-          <p>Einstein vs. quantum mechanics as a card duel. Collide quarks at real Feynman vertices, harvest gauge bosons, assemble hadrons, and spend hidden variables to overrule probability itself. Formerly HIGGS. <strong style="color:var(--cyan)">Play in your browser &rarr;</strong></p>
-        </a>
-
-        <a href="weji.html" class="game-card" style="display:block;">
-          <div class="game-icon">&#x1F52E;</div>
-          <h3>Weji</h3>
-          <span class="game-status status-active">Play Now</span>
-          <p>An emoji Ouija board. Ask a question and the spirits guide the planchette to spell your answer in three emoji. Playable online.</p>
-        </a>
-
-        <div class="game-card-wrap">
-          <a href="punbearable.html" class="game-card">
-            <div class="game-icon">&#x1F43B;</div>
-            <h3>Pun Bearable</h3>
-            <span class="game-status status-active">Play Now</span>
-            <p>A pun-fueled card game where your wits are the only weapon. Think you can bear the wordplay? Prepare to suffer, brilliantly. <span style="color:var(--cyan);">Play a round &rarr;</span></p>
+        <div class="gc dorfic" style="--accent:#74E4FF">
+          <a href="dice.html">
+            <span class="gc__hud"><span class="gc__idx">003</span><span class="gc__status">Playable now</span></span>
+            <span class="gc__orb" aria-hidden="true"><svg class="ico-orb" aria-hidden="true"><use href="#ic-dice"/></svg></span>
+            <h3>God Does Not Play Dice</h3>
+            <div class="gc__cat">Particle physics</div>
+            <p>Einstein vs. quantum mechanics as a card duel. Collide quarks at real Feynman vertices, harvest gauge bosons, assemble hadrons, and spend hidden variables to overrule probability itself. <span class="go">Play in your browser &rarr;</span></p>
           </a>
-          <button type="button" id="installBtn" class="install-chip">&#x1F4F2; Install app</button>
         </div>
 
-        <a class="game-card" href="dna-chess.html" style="display:block">
-          <div class="game-icon">&#x1F9EC;</div>
-          <h3>DNA Chess</h3>
-          <span class="game-status status-active">&#9654; Playable Prototype</span>
-          <p>Run the Central Dogma as a war machine: transcribe RNA, translate protein enzymes, and mutate your opponent&rsquo;s genome until they get cancer. Now playable in the browser, hot-seat or vs AI.</p>
-          <p style="margin-top:0.75rem; display:flex; gap:0.7rem; align-items:center; flex-wrap:wrap;">
-            <span style="color:var(--cyan); font-family:'Space Mono',monospace; font-size:0.75rem; letter-spacing:0.08em;">&#9654; PLAY THE PROTOTYPE &rarr;</span>
-            <span class="mini-install" data-install="dna-chess.html?install=1" role="button" tabindex="0" aria-label="Install DNA Chess on Android" style="font-family:'Space Mono',monospace; font-size:0.72rem; letter-spacing:0.06em; color:var(--cyan); border:1px solid rgba(0,229,255,0.45); border-radius:20px; padding:4px 11px; background:rgba(0,229,255,0.07);">&#128241; INSTALL</span>
-          </p>
-        </a>
+        <div class="gc dorfic" style="--accent:#86E750">
+          <a href="dna-chess.html">
+            <span class="gc__hud"><span class="gc__idx">004</span><span class="gc__status">Playable prototype</span></span>
+            <span class="gc__orb" aria-hidden="true"><svg class="ico-orb" aria-hidden="true"><use href="#ic-dna"/></svg></span>
+            <h3>DNA Chess</h3>
+            <div class="gc__cat">Molecular biology</div>
+            <p>Run the Central Dogma as a war machine: transcribe RNA, translate protein enzymes, and mutate your opponent&rsquo;s genome until they get cancer. Hot-seat or vs AI.</p>
+            <p style="margin-top:0.7rem;"><span class="mini-install" data-install="dna-chess.html?install=1" role="button" tabindex="0" aria-label="Install DNA Chess on Android"><svg class="ico-inst" aria-hidden="true"><use href="#ic-install"/></svg>Install app</span></p>
+          </a>
+        </div>
 
-        <a href="geometree.html" class="game-card" style="display:block;">
-          <div class="game-icon">&#x1F333;</div>
-          <h3>GeomeTree</h3>
-          <span class="game-status status-active">Play Now</span>
-          <p>Geometry as evolution: trace each form from a single line up through the polygons and Platonic solids to the dodecahedron. Stack shapes to grow your tree. <span style="color:var(--cyan);">Play now &rarr;</span></p>
-        </a>
+        <div class="gc dorfic" style="--accent:#FF5E14">
+          <a href="geometree.html">
+            <span class="gc__hud"><span class="gc__idx">005</span><span class="gc__status">Playable now</span></span>
+            <span class="gc__orb" aria-hidden="true"><svg class="ico-orb" aria-hidden="true"><use href="#ic-geometree"/></svg></span>
+            <h3>GeomeTree</h3>
+            <div class="gc__cat">Geometry &amp; solids</div>
+            <p>Geometry as evolution: trace each form from a single line up through the polygons and Platonic solids to the dodecahedron. Stack shapes to grow your tree. <span class="go">Play now &rarr;</span></p>
+          </a>
+        </div>
 
-        <div class="game-card-wrap">
-          <a href="fda.html" class="game-card">
-            <div class="game-icon">&#x1F48A;</div>
+        <div class="gc dorfic" style="--accent:#86E750">
+          <a href="fda.html">
+            <span class="gc__hud"><span class="gc__idx">006</span><span class="gc__status">Playable now</span></span>
+            <span class="gc__orb" aria-hidden="true"><svg class="ico-orb" aria-hidden="true"><use href="#ic-fda"/></svg></span>
             <h3>FDA: Forever Doesn&rsquo;t Allow</h3>
-            <span class="game-status status-active">Play Now</span>
-            <p>An 8-bit <em>Oregon Trail</em> for the drug approval process, except you&rsquo;re the patient, not the company. Your health bar is the real ECOG performance scale, where grade 5 means dead. Your starting hand is dealt from real distributions and every fork is a roll against a published probability. About one run in twenty reaches treatment, and not by playing well. <span style="color:var(--cyan);">Walk the trail &rarr;</span></p>
+            <div class="gc__cat">Drug regulation</div>
+            <p>An 8-bit <em>Oregon Trail</em> for the drug approval process, except you&rsquo;re the patient. Your health bar is the real ECOG scale, your hand is dealt from real distributions, and about one run in twenty reaches treatment. <span class="go">Walk the trail &rarr;</span></p>
           </a>
-          <button type="button" id="installFdaBtn" class="install-chip">&#x1F4F2; Install app</button>
+          <button type="button" id="installFdaBtn" class="chip chip--install"><svg class="ico-inst" aria-hidden="true"><use href="#ic-install"/></svg>Install</button>
         </div>
 
-        <div class="game-card-wrap">
-          <a href="https://sociovia.netlify.app/" rel="noreferrer" class="game-card">
-            <div class="game-icon">&#x1FAA9;</div>
-            <h3>Sociovia</h3>
-            <span class="game-status status-active">Play Now</span>
-            <p>Bar games for people who have not met yet. Join the bar WiFi, tap a table, and shout at the group two tables over. A colour and a symbol help you find each other across a loud room. Four games so far, and a fifth one runs underneath the rest of the evening. <span style="color:var(--cyan);">Find a table &rarr;</span></p>
+        <div class="gc dorfic" style="--accent:#74E4FF">
+          <a href="weji.html">
+            <span class="gc__hud"><span class="gc__idx">007</span><span class="gc__status">Playable now</span></span>
+            <span class="gc__orb" aria-hidden="true"><svg class="ico-orb" aria-hidden="true"><use href="#ic-weji"/></svg></span>
+            <h3>Weji</h3>
+            <div class="gc__cat">Novel interface</div>
+            <p>An emoji spirit board. Ask a question and the planchette drifts across the board to spell your answer in three emoji. Playable online. <span class="go">Ask the board &rarr;</span></p>
           </a>
-          <!-- Not a web install like the others: this one downloads the APK, so
-               it is a plain link rather than a button the install script wires. -->
-          <a class="install-chip" href="https://github.com/ThatMrE/Spoon-Knife/releases/latest/download/sociovia.apk"
-             rel="noreferrer" aria-label="Download Sociovia for Android">&#x1F4F2; Android APK</a>
+        </div>
+
+        <div class="gc dorfic" style="--accent:#FF5E14">
+          <a href="punbearable.html">
+            <span class="gc__hud"><span class="gc__idx">008</span><span class="gc__status">Playable now</span></span>
+            <span class="gc__orb" aria-hidden="true"><svg class="ico-orb" aria-hidden="true"><use href="#ic-bear"/></svg></span>
+            <h3>Pun Bearable</h3>
+            <div class="gc__cat">Wordplay</div>
+            <p>A pun-fuelled card game where your wits are the only weapon. Think you can bear the wordplay? Prepare to suffer, brilliantly. <span class="go">Play a round &rarr;</span></p>
+          </a>
+          <button type="button" id="installBtn" class="chip chip--install"><svg class="ico-inst" aria-hidden="true"><use href="#ic-install"/></svg>Install</button>
+        </div>
+
+        <div class="gc dorfic" style="--accent:#74E4FF">
+          <a href="https://sociovia.netlify.app/" rel="noreferrer">
+            <span class="gc__hud"><span class="gc__idx">009</span><span class="gc__status">Playable now</span></span>
+            <span class="gc__orb" aria-hidden="true"><svg class="ico-orb" aria-hidden="true"><use href="#ic-social"/></svg></span>
+            <h3>Sociovia</h3>
+            <div class="gc__cat">Party games</div>
+            <p>Bar games for people who have not met yet. Join the bar WiFi, tap a table, and shout at the group two tables over. A colour and a symbol help you find each other across a loud room. <span class="go">Find a table &rarr;</span></p>
+          </a>
+          <a class="chip chip--install" href="https://github.com/ThatMrE/Spoon-Knife/releases/latest/download/sociovia.apk" rel="noreferrer" aria-label="Download Sociovia for Android"><svg class="ico-inst" aria-hidden="true"><use href="#ic-install"/></svg>APK</a>
         </div>
 
       </div>
-    </div>
+    </section>
   </div>
 
   <!-- UPDATES -->
-  <section id="updates" class="section">
-    <h2 class="section-title">From the <span>Studio</span></h2>
-    <article class="update-post">
-      <p class="update-date"><time datetime="2026-10-16">16 October 2026</time> &middot; New game</p>
+  <section id="updates" class="wrap section">
+    <div class="section__head">
+      <h2 class="section__title">From the <span class="accent">Studio</span></h2>
+    </div>
+    <article class="update dorfic">
+      <p class="update__date"><time datetime="2026-10-16">16 October 2026</time> &middot; New game</p>
       <h3>Godsplice: a first playable wireframe</h3>
       <p>Our next game has a name, and you can play a test build of it now. <strong>Godsplice</strong> is an 8-bit narrative RPG. It is San Francisco, the week between Christmas and New Year&rsquo;s Eve, 2049. You are Hell Rot: a gonzo columnist for the magazine <em>Mondo 3000</em>, a PhD dropout and five years clean. Two gods want you as their saint. One is an AI that lives in the fog. The other is a cult that splices a god-gene into people, and the gene came from your old research.</p>
       <p>You have six nights and six columns. Each night you leave the house, ride across a map of the City, and walk into each place to talk, argue and collect evidence. Inside a place the clock stops. Only travel costs time. You must file before the 6&nbsp;a.m. press, and if you stay awake for 48 hours you get delirium. The test build has 32 places to walk, an 8-bit sprite for each character, and 17 endings.</p>
       <p>This is a wireframe. The rules are real, but the art and the writing are placeholders. Play it with WASD or the arrow keys, or tap on a phone. Your progress saves in your browser.</p>
-      <p class="update-links"><a href="godsplice.html" class="btn btn-cyan">Play the Wireframe</a> <a href="godsplice-comic.pdf" class="btn btn-cyan">Read the Comic (PDF)</a></p>
+      <p class="update__links"><a href="godsplice.html" class="gel gel--pink">Play the Wireframe</a> <a href="godsplice-comic.pdf" class="gel gel--ghost">Read the Comic (PDF)</a></p>
     </article>
   </section>
 
   <!-- ABOUT -->
-  <section id="about" class="section">
-    <div class="about-grid">
+  <section id="about" class="wrap section">
+    <div class="about">
       <div>
-        <h2 class="section-title">Do a<br><span>Barrel Roll</span></h2>
-        <p style="font-size:1rem; color:var(--muted); line-height:1.8; margin-bottom:1rem;">
-          An <strong style="color:var(--text)">aileron</strong> is the flap on an aircraft wing that makes it roll: the real aerodynamics behind &ldquo;<em>do a barrel roll</em>.&rdquo; We named the studio after it because that&rsquo;s exactly what our games do: hide real, working science inside something you just want to play.
-        </p>
-        <p style="font-size:1rem; color:var(--muted); line-height:1.8; margin-bottom:1rem;">
-          We&rsquo;re a small, unapologetically nerdy studio making <strong style="color:var(--text)">scientific games and novel interfaces</strong>. Every game turns a scientific concept into a <em>mechanic</em>, so you learn it by playing rather than studying. God Does Not Play Dice is genuine particle physics as a card duel. DNA Chess runs the Central Dogma of molecular biology. GeomeTree grows from a single line up to the Platonic solids. Wetware Arcana grows a whole 78-card tarot deck out of a single seed. Weji and Pun Bearable are playful experiments in what a game interface can even be. Sociovia is the odd one out: no science, just a way to get talking to the strangers at the next table.
-        </p>
-        <p style="font-size:1rem; color:var(--muted); line-height:1.8;">
-          Powered by curiosity. Every game is playable in your browser, right now, free.
-        </p>
+        <h2 class="section__title">Do a <span class="accent">Barrel Roll</span></h2>
+        <p style="margin-top:1rem;">An <strong>aileron</strong> is the flap on an aircraft wing that makes it roll: the real aerodynamics behind &ldquo;<em>do a barrel roll</em>.&rdquo; We named the studio after it because that&rsquo;s exactly what our games do: hide real, working science inside something you just want to play.</p>
+        <p>We&rsquo;re a small, unapologetically nerdy studio making <strong>scientific games and novel interfaces</strong>. Every game turns a scientific concept into a <em>mechanic</em>, so you learn it by playing rather than studying. God Does Not Play Dice is genuine particle physics as a card duel. DNA Chess runs the Central Dogma of molecular biology. GeomeTree grows from a single line up to the Platonic solids. Wetware Arcana grows a whole 78-card tarot deck out of a single seed. Weji and Pun Bearable are playful experiments in what a game interface can even be. Sociovia is the odd one out: no science, just a way to get talking to the strangers at the next table.</p>
+        <p>Powered by curiosity. Every game is playable in your browser, right now, free.</p>
 
-        <div class="stat-row">
-          <div class="stat-box">
-            <div class="stat-num">8</div>
-            <div class="stat-label">Games You Can Play</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-num">4</div>
-            <div class="stat-label">Sciences You&rsquo;ll Learn</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-num">&#x221E;</div>
-            <div class="stat-label">Curiosity</div>
-          </div>
+        <div class="stats">
+          <div class="stat dorfic" style="--accent:var(--lime-ink)"><div class="stat__num">9</div><div class="stat__label">Games you can play</div></div>
+          <div class="stat dorfic" style="--accent:var(--sky-ink)"><div class="stat__num">4</div><div class="stat__label">Sciences you&rsquo;ll learn</div></div>
+          <div class="stat dorfic" style="--accent:var(--pink-ink)"><div class="stat__num">&#x221E;</div><div class="stat__label">Curiosity</div></div>
         </div>
       </div>
       <div>
-        <div style="background:var(--card-bg); border:1px solid var(--border); padding:2.5rem;">
-          <p class="section-eyebrow" style="margin-bottom:1.5rem;">Learn Through Play</p>
-          <div style="display:flex; flex-direction:column; gap:0.4rem;">
-            <a href="godsplice.html" style="display:flex; justify-content:space-between; align-items:baseline; gap:1rem; padding:0.7rem 0; border-bottom:1px solid rgba(0,229,255,0.07); font-size:0.9rem;">
-              <span style="color:var(--text); font-weight:600;">Godsplice</span>
-              <span style="color:var(--muted); font-family:'Space Mono',monospace; font-size:0.74rem; letter-spacing:0.04em; text-align:right;">Gene editing &amp; AI gods</span>
-            </a>
-            <a href="dice.html" style="display:flex; justify-content:space-between; align-items:baseline; gap:1rem; padding:0.7rem 0; border-bottom:1px solid rgba(0,229,255,0.07); font-size:0.9rem;">
-              <span style="color:var(--cyan); font-weight:600;">God Does Not Play Dice</span>
-              <span style="color:var(--muted); font-family:'Space Mono',monospace; font-size:0.74rem; letter-spacing:0.04em; text-align:right;">Particle physics</span>
-            </a>
-            <a href="dna-chess.html" style="display:flex; justify-content:space-between; align-items:baseline; gap:1rem; padding:0.7rem 0; border-bottom:1px solid rgba(0,229,255,0.07); font-size:0.9rem;">
-              <span style="color:var(--text); font-weight:600;">DNA Chess</span>
-              <span style="color:var(--muted); font-family:'Space Mono',monospace; font-size:0.74rem; letter-spacing:0.04em; text-align:right;">Molecular biology</span>
-            </a>
-            <a href="geometree.html" style="display:flex; justify-content:space-between; align-items:baseline; gap:1rem; padding:0.7rem 0; border-bottom:1px solid rgba(0,229,255,0.07); font-size:0.9rem;">
-              <span style="color:var(--text); font-weight:600;">GeomeTree</span>
-              <span style="color:var(--muted); font-family:'Space Mono',monospace; font-size:0.74rem; letter-spacing:0.04em; text-align:right;">Geometry &amp; solids</span>
-            </a>
-            <a href="weji.html" style="display:flex; justify-content:space-between; align-items:baseline; gap:1rem; padding:0.7rem 0; border-bottom:1px solid rgba(0,229,255,0.07); font-size:0.9rem;">
-              <span style="color:var(--text); font-weight:600;">Weji</span>
-              <span style="color:var(--muted); font-family:'Space Mono',monospace; font-size:0.74rem; letter-spacing:0.04em; text-align:right;">Novel interface</span>
-            </a>
-            <a href="punbearable.html" style="display:flex; justify-content:space-between; align-items:baseline; gap:1rem; padding:0.7rem 0; border-bottom:1px solid rgba(0,229,255,0.07); font-size:0.9rem;">
-              <span style="color:var(--text); font-weight:600;">Pun Bearable</span>
-              <span style="color:var(--muted); font-family:'Space Mono',monospace; font-size:0.74rem; letter-spacing:0.04em; text-align:right;">Wordplay</span>
-            </a>
-            <a href="fda.html" style="display:flex; justify-content:space-between; align-items:baseline; gap:1rem; padding:0.7rem 0; border-bottom:1px solid rgba(0,229,255,0.07); font-size:0.9rem;">
-              <span style="color:var(--text); font-weight:600;">FDA: Forever Doesn&rsquo;t Allow</span>
-              <span style="color:var(--muted); font-family:'Space Mono',monospace; font-size:0.74rem; letter-spacing:0.04em; text-align:right;">Drug regulation</span>
-            </a>
-            <a href="tarot.html" style="display:flex; justify-content:space-between; align-items:baseline; gap:1rem; padding:0.7rem 0; border-bottom:1px solid rgba(0,229,255,0.07); font-size:0.9rem;">
-              <span style="color:var(--text); font-weight:600;">Wetware Arcana</span>
-              <span style="color:var(--muted); font-family:'Space Mono',monospace; font-size:0.74rem; letter-spacing:0.04em; text-align:right;">Generative art</span>
-            </a>
-            <a href="tarot-plates.html" style="display:flex; justify-content:space-between; align-items:baseline; gap:1rem; padding:0.7rem 0; border-bottom:1px solid rgba(0,229,255,0.07); font-size:0.9rem;">
-              <span style="color:var(--text); font-weight:600;">&nbsp;&nbsp;&#8627; Plate Book</span>
-              <span style="color:var(--muted); font-family:'Space Mono',monospace; font-size:0.74rem; letter-spacing:0.04em; text-align:right;">All 78 cards</span>
-            </a>
-            <a href="https://sociovia.netlify.app/" rel="noreferrer" style="display:flex; justify-content:space-between; align-items:baseline; gap:1rem; padding:0.7rem 0; font-size:0.9rem;">
-              <span style="color:var(--text); font-weight:600;">Sociovia</span>
-              <span style="color:var(--muted); font-family:'Space Mono',monospace; font-size:0.74rem; letter-spacing:0.04em; text-align:right;">Party games</span>
-            </a>
-          </div>
-          <p style="margin-top:1.5rem; padding-top:1.25rem; border-top:1px solid rgba(0,229,255,0.08); font-size:0.82rem; color:var(--muted); line-height:1.6;">
-            Real science, turned into a game you actually want to win. Pick one and press play.
-          </p>
+        <div class="index-card dorfic">
+          <h3>Learn Through Play</h3>
+          <a class="index-row" href="godsplice.html"><span class="name">Godsplice</span><span class="what">Gene editing &amp; AI gods</span></a>
+          <a class="index-row" href="dice.html"><span class="name on">God Does Not Play Dice</span><span class="what">Particle physics</span></a>
+          <a class="index-row" href="dna-chess.html"><span class="name">DNA Chess</span><span class="what">Molecular biology</span></a>
+          <a class="index-row" href="geometree.html"><span class="name">GeomeTree</span><span class="what">Geometry &amp; solids</span></a>
+          <a class="index-row" href="weji.html"><span class="name">Weji</span><span class="what">Novel interface</span></a>
+          <a class="index-row" href="punbearable.html"><span class="name">Pun Bearable</span><span class="what">Wordplay</span></a>
+          <a class="index-row" href="fda.html"><span class="name">FDA: Forever Doesn&rsquo;t Allow</span><span class="what">Drug regulation</span></a>
+          <a class="index-row" href="tarot.html"><span class="name">Wetware Arcana</span><span class="what">Generative art</span></a>
+          <a class="index-row" href="tarot-plates.html"><span class="name">&#8627; Plate Book</span><span class="what">All 78 cards</span></a>
+          <a class="index-row" href="https://sociovia.netlify.app/" rel="noreferrer"><span class="name">Sociovia</span><span class="what">Party games</span></a>
+          <p class="index-card__foot">Real science, turned into a game you actually want to win. Pick one and press play.</p>
         </div>
       </div>
     </div>
   </section>
 
   <!-- MANIFESTO -->
-  <div class="manifesto-band">
-    <blockquote>
-      &ldquo;Science isn&rsquo;t boring. <span>Bad games are boring.</span> We fix that.&rdquo;
-    </blockquote>
-    <p style="font-family:'Space Mono',monospace; font-size:0.72rem; letter-spacing:0.15em; color:var(--muted); text-transform:uppercase;">Aileron Studios &middot; Science. Play. Discovery.</p>
+  <div class="manifesto">
+    <blockquote>&ldquo;Science isn&rsquo;t boring. <span class="accent">Bad games are boring.</span> We fix that.&rdquo;</blockquote>
+    <p class="manifesto__sig">Aileron Studios &middot; Science. Play. Discovery.</p>
   </div>
 
   <!-- CTA -->
-  <section class="cta-section">
-    <h2>Want to <span>Play</span>?</h2>
+  <section class="wrap cta">
+    <h2>Want to <span class="accent">Play</span>?</h2>
     <p>Follow development, get early access, or reach out to collaborate.</p>
-    <div style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;">
-      <a href="mailto:hello@aileron.games" class="btn btn-cyan">Get In Touch</a>
-      <a href="#games" class="btn btn-outline">Browse All Games</a>
+    <div class="cta__actions">
+      <button type="button" class="gel gel--orange" id="contactOpen2">Get in Touch</button>
+      <a href="#games" class="gel gel--ghost">Browse All Games</a>
     </div>
   </section>
 
   <!-- FOOTER -->
-  <footer>
-    <span class="footer-logo">&#9652; AILERON GAMES</span>
-    <ul class="footer-links">
+  <footer class="footer">
+    <span class="footer__brand">
+      <svg class="nav__wing" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M2 20 L13 3 L16 3 L8 20 Z" fill="#9AA9BD" stroke="#8595AB" stroke-width="0.6"/>
+        <path d="M11 20 L19 7 L22 11 L17 20 Z" fill="#FF5E14" opacity="0.92"/>
+      </svg>
+      AILERON GAMES
+    </span>
+    <ul class="footer__links">
       <li><a href="#games">Games</a></li>
       <li><a href="#updates">Updates</a></li>
       <li><a href="dice.html">Play Dice</a></li>
@@ -944,120 +586,91 @@
       <li><a href="tarot.html">Wetware Arcana</a></li>
       <li><a href="polygenik.html">Polygenik</a></li>
       <li><a href="privacy.html">Privacy</a></li>
-      <li><a href="mailto:hello@aileron.games">Contact</a></li>
+      <li><button type="button" class="footer__links-contact" id="contactOpen3" style="background:none;border:none;cursor:pointer;font-family:var(--font-mono);font-size:0.72rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--ink-2);padding:0;">Contact</button></li>
     </ul>
-    <span style="font-family:'Space Mono',monospace; font-size:0.65rem; color:rgba(232,240,255,0.5); letter-spacing:0.05em;">&copy; 2025 Aileron Studios</span>
+    <span class="footer__legal">&copy; 2026 Aileron Studios</span>
   </footer>
 
-  <script>
-    // ── hero game slider: auto-rotates, pauses on hover/focus/hidden tab ──
-    (function(){
-      var track = document.getElementById('sliderTrack');
-      if(!track) return;
-      var slides = Array.prototype.slice.call(track.querySelectorAll('.hslide'));
-      var dotsBox = document.getElementById('sliderDots');
-      var bar = document.getElementById('sliderBar');
-      var root = document.getElementById('heroSlider');
-      var n = slides.length, idx = 0, timer = null, paused = false;
-      var INTERVAL = 6000;
-      var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  <!-- CONTACT MODAL -->
+  <div class="modal" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="contactTitle" hidden>
+    <div class="modal__scrim" data-close></div>
+    <div class="modal__card">
+      <button type="button" class="modal__close" data-close aria-label="Close contact dialog">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <div class="modal__title" id="contactTitle">Say hello</div>
+      <p style="color:var(--ink-2);font-size:0.95rem;line-height:1.6;">Questions, collaborations, or just want to tell us which game you lost an evening to? Drop us a line.</p>
+      <span class="modal__addr"><span id="contactAddr">hello@aileron.games</span></span>
+      <div style="display:flex;gap:0.6rem;justify-content:center;margin-top:1.1rem;flex-wrap:wrap;">
+        <button type="button" class="gel gel--sky" id="copyAddr" style="min-height:42px;">Copy address</button>
+        <a href="mailto:hello@aileron.games" class="gel gel--ghost" style="min-height:42px;">Open mail app</a>
+      </div>
+    </div>
+  </div>
 
+  <script>
+    /* ---- Featured-game carousel ---- */
+    (function(){
+      var track = document.getElementById('track'); if(!track) return;
+      var slides = Array.prototype.slice.call(track.querySelectorAll('.slide'));
+      var dotsBox = document.getElementById('cDots'), bar = document.getElementById('cbar'), root = document.getElementById('carousel');
+      var n = slides.length, idx = 0, timer = null, paused = false, INTERVAL = 6000;
+      var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       var dots = slides.map(function(s, i){
-        var b = document.createElement('button');
-        b.type = 'button';
+        var b = document.createElement('button'); b.type = 'button';
         b.setAttribute('aria-label', s.getAttribute('aria-label'));
         b.addEventListener('click', function(){ go(i); restart(); });
-        dotsBox.appendChild(b);
-        return b;
+        dotsBox.appendChild(b); return b;
       });
-
       function go(k){
         idx = (k + n) % n;
         track.style.transform = 'translateX(-' + (idx * 100) + '%)';
-        slides.forEach(function(s, j){
-          s.setAttribute('aria-hidden', j !== idx ? 'true' : 'false');
-          s.tabIndex = j === idx ? 0 : -1;
-        });
-        dots.forEach(function(d, j){
-          if(j === idx) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current');
-        });
+        slides.forEach(function(s, j){ s.setAttribute('aria-hidden', j !== idx ? 'true' : 'false'); s.tabIndex = j === idx ? 0 : -1; });
+        dots.forEach(function(d, j){ if(j === idx) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
         runBar();
       }
-      function runBar(){
-        if(reduced || !bar) return;
-        bar.className = '';
-        void bar.offsetWidth;               // restart the CSS animation
-        bar.style.setProperty('--int', (INTERVAL/1000) + 's');
-        bar.className = 'run' + (paused ? ' paused' : '');
-      }
+      function runBar(){ if(reduced || !bar) return; bar.className = ''; void bar.offsetWidth; bar.style.setProperty('--int', (INTERVAL/1000) + 's'); bar.className = 'run' + (paused ? ' paused' : ''); }
       function start(){ if(reduced) return; stop(); timer = setInterval(function(){ go(idx + 1); }, INTERVAL); }
       function stop(){ if(timer){ clearInterval(timer); timer = null; } }
       function restart(){ if(!paused) start(); }
       function pause(){ paused = true; stop(); if(bar) bar.classList.add('paused'); }
       function resume(){ paused = false; if(bar) bar.classList.remove('paused'); start(); }
-
-      document.getElementById('sliderPrev').addEventListener('click', function(){ go(idx - 1); restart(); });
-      document.getElementById('sliderNext').addEventListener('click', function(){ go(idx + 1); restart(); });
-
-      root.addEventListener('mouseenter', pause);
-      root.addEventListener('mouseleave', resume);
+      document.getElementById('cPrev').addEventListener('click', function(){ go(idx - 1); restart(); });
+      document.getElementById('cNext').addEventListener('click', function(){ go(idx + 1); restart(); });
+      root.addEventListener('mouseenter', pause); root.addEventListener('mouseleave', resume);
       root.addEventListener('focusin', pause);
       root.addEventListener('focusout', function(e){ if(!root.contains(e.relatedTarget)) resume(); });
       document.addEventListener('visibilitychange', function(){ document.hidden ? stop() : restart(); });
-
       root.addEventListener('keydown', function(e){
         if(e.key === 'ArrowLeft'){ e.preventDefault(); go(idx - 1); restart(); }
         if(e.key === 'ArrowRight'){ e.preventDefault(); go(idx + 1); restart(); }
       });
-
-      // touch swipe
       var x0 = null;
       track.addEventListener('touchstart', function(e){ x0 = e.touches[0].clientX; pause(); }, {passive:true});
-      track.addEventListener('touchend', function(e){
-        if(x0 === null) return;
-        var dx = e.changedTouches[0].clientX - x0;
-        if(Math.abs(dx) > 45) go(idx + (dx < 0 ? 1 : -1));
-        x0 = null; resume();
-      }, {passive:true});
-
-      go(0);
-      start();
+      track.addEventListener('touchend', function(e){ if(x0 === null) return; var dx = e.changedTouches[0].clientX - x0; if(Math.abs(dx) > 45) go(idx + (dx < 0 ? 1 : -1)); x0 = null; resume(); }, {passive:true});
+      go(0); start();
     })();
 
-    // "Install app" chips: fire the native install prompt when the browser
-    // offers it here, otherwise open that app's install destination — the
-    // dedicated install page for Pun Bearable, the game page itself for
-    // Wetware Arcana. The homepage carries no manifest of its own, so in
-    // practice most browsers take the fallback path; the chip's real job is
-    // to route to the right place.
+    /* ---- Install chips: native prompt when offered, else route to install destination ---- */
     (function(){
-      function isStandalone(){
-        return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-      }
-      function wireInstallChip(id, href){
-        var btn = document.getElementById(id);
-        if(!btn){ return; }
+      function isStandalone(){ return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true; }
+      function wire(id, href){
+        var btn = document.getElementById(id); if(!btn) return;
         if(isStandalone()){ btn.style.display = 'none'; return; }
         var deferred = null;
         window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); deferred = e; });
         window.addEventListener('appinstalled', function(){ btn.style.display = 'none'; });
         btn.addEventListener('click', function(){
-          if(deferred){
-            deferred.prompt();
-            deferred.userChoice.then(function(){ deferred = null; });
-          } else {
-            window.location.href = href;
-          }
+          if(deferred){ deferred.prompt(); deferred.userChoice.then(function(){ deferred = null; }); }
+          else { window.location.href = href; }
         });
       }
-      wireInstallChip('installBtn', 'install.html');
-      wireInstallChip('installTarotBtn', 'tarot.html?install=1');
-      wireInstallChip('installFdaBtn', 'fda.html?install=1');
+      wire('installBtn', 'install.html');
+      wire('installTarotBtn', 'tarot.html?install=1');
+      wire('installFdaBtn', 'fda.html?install=1');
     })();
-  </script>
-  <script>
-    // "Install" pill on the DNA Chess card → go straight to the game's install flow,
-    // without triggering the card's play link. Capture phase so it runs first.
+
+    /* ---- DNA Chess inline "Install" pill → install flow, not the play link ---- */
     document.addEventListener('click', function(e){
       var t = e.target.closest && e.target.closest('[data-install]');
       if(t){ e.preventDefault(); e.stopPropagation(); window.location.href = t.getAttribute('data-install'); }
@@ -1067,6 +680,24 @@
         e.preventDefault(); window.location.href = e.target.getAttribute('data-install');
       }
     }, true);
+
+    /* ---- Contact modal (replaces the blocked mailto nav link) ---- */
+    (function(){
+      var modal = document.getElementById('contactModal');
+      var lastFocus = null;
+      function open(){ lastFocus = document.activeElement; modal.hidden = false; modal.querySelector('.modal__close').focus(); document.addEventListener('keydown', onKey); }
+      function close(){ modal.hidden = true; document.removeEventListener('keydown', onKey); if(lastFocus) lastFocus.focus(); }
+      function onKey(e){ if(e.key === 'Escape') close(); }
+      ['contactOpen','contactOpen2','contactOpen3'].forEach(function(id){ var b = document.getElementById(id); if(b) b.addEventListener('click', open); });
+      modal.querySelectorAll('[data-close]').forEach(function(el){ el.addEventListener('click', close); });
+      var copyBtn = document.getElementById('copyAddr');
+      copyBtn.addEventListener('click', function(){
+        var addr = 'hello@aileron.games';
+        var done = function(){ var t = copyBtn.textContent; copyBtn.textContent = 'Copied ✓'; setTimeout(function(){ copyBtn.textContent = t; }, 1600); };
+        if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(addr).then(done, done); }
+        else { var r = document.createRange(); r.selectNode(document.getElementById('contactAddr')); var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r); try { document.execCommand('copy'); } catch(e){} sel.removeAllRanges(); done(); }
+      });
+    })();
   </script>
 </body>
 </html>
