@@ -1701,6 +1701,7 @@
     document.getElementById('banner').classList.remove('show');
     document.getElementById('bannerScore').innerHTML = '';
     const L = LEVELS[i];
+    PTS = screenPoints(L);   // keep hit-test points in sync with the loaded form from frame zero (draw() refreshes them)
     rotActive = !!L.rot; rotTimer = 0; rotCount = 0; rotFlash = 0;
     rotEnemies.length = 0; if(L.rot) initRotEnemies();
     corrupted.clear(); rewindReadyAt = 0; freezeReadyAt = 0; rotFrozenUntil = 0; timeFx = 0;
