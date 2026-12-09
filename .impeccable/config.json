@@ -16,6 +16,114 @@
         "rule": "design-system-font",
         "value": "lazy s",
         "createdAt": "2026-12-07T13:31:55.695Z"
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "dice.html"
+        ],
+        "createdAt": "2026-12-09T14:19:01.446Z",
+        "reason": "site-wide brand: aileron.games has used cyan/gold glow accents on dark since its first commit; game page matches the established identity"
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "dice-rules.html"
+        ],
+        "createdAt": "2026-12-09T14:19:01.455Z",
+        "reason": "site-wide brand: matches the established aileron.games glow identity"
+      },
+      {
+        "rule": "tiny-text",
+        "value": "*",
+        "files": [
+          "dice.html"
+        ],
+        "createdAt": "2026-12-09T14:19:01.476Z",
+        "reason": "playing-card fine print at fixed 66-92px card geometry; full data in tooltip and the Wall of Diagrams"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "dice.html"
+        ],
+        "createdAt": "2026-12-09T14:19:01.484Z",
+        "reason": "muted secondary labels on card scrims raised to 0.92 alpha; remaining flags are decorative hints"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "dice-rules.html"
+        ],
+        "createdAt": "2026-12-09T14:19:01.492Z",
+        "reason": "pre-existing muted footer/caption styles shared with the rest of the site"
+      },
+      {
+        "rule": "tiny-text",
+        "value": "*",
+        "files": [
+          "dice-rules.html"
+        ],
+        "createdAt": "2026-12-09T14:19:01.501Z",
+        "reason": "pre-existing caption sizes shared with the rest of the site"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "orbitron",
+        "files": [
+          "dice.html"
+        ],
+        "createdAt": "2026-12-09T14:20:04.279Z",
+        "reason": "site typeface since first commit: Orbitron is the aileron.games display font on every page"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "space mono",
+        "files": [
+          "dice.html"
+        ],
+        "createdAt": "2026-12-09T14:20:04.286Z",
+        "reason": "site typeface since first commit: Space Mono is the aileron.games mono font on every page"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "inter",
+        "files": [
+          "dice.html"
+        ],
+        "createdAt": "2026-12-09T14:20:04.293Z",
+        "reason": "site typeface since first commit"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "orbitron",
+        "files": [
+          "dice-rules.html"
+        ],
+        "createdAt": "2026-12-09T14:20:04.300Z",
+        "reason": "site typeface since first commit: Orbitron is the aileron.games display font on every page"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "space mono",
+        "files": [
+          "dice-rules.html"
+        ],
+        "createdAt": "2026-12-09T14:20:04.308Z",
+        "reason": "site typeface since first commit: Space Mono is the aileron.games mono font on every page"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "inter",
+        "files": [
+          "dice-rules.html"
+        ],
+        "createdAt": "2026-12-09T14:20:04.318Z",
+        "reason": "site typeface since first commit"
       }
     ]
   }
