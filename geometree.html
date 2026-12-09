@@ -703,6 +703,7 @@
   let totalScore = 0;           // running total across stages
   let reveal = null;            // active score-reveal animation
   let overworld = null;         // active World-Tree interstitial between levels
+  let liftout = null;           // active lift-out sequence (the 2D → 3D threshold)
   let owJustPlayed = false;     // suppress the act-beat modal right after an interstitial
   let booting = true;           // suppress story beats during the initial restore
   const beatsShown = new Set();  // act-transition beats already played this journey
@@ -1042,6 +1043,106 @@
     if(t>=1) endOverworld();
   }
 
+  /* ---------- the lift-out: the 2D → 3D threshold (the Sphere's visit) ---------- */
+  const sstep = (t,a,b)=>{ const u=Math.max(0,Math.min(1,(t-a)/(b-a))); return u*u*(3-2*u); };
+  function enterLiftout(){
+    liftout = { t0: performance.now(), dur: 6400,
+      // your finished 2D forms, laid flat on the Flat below you (triangle … concave dart)
+      forms: [1,2,3,4,5,6].map((idx,k)=>{ const ang=k*1.24, rad=1.5+k*0.26;
+        return { hue: hueFor(idx), cx: Math.cos(ang)*rad, cz: Math.sin(ang)*rad, s: 0.34, thumb: TREE_NODES[idx].thumb }; }) };
+    playWhoosh();
+  }
+  function endLiftout(){
+    if(!liftout) return; liftout = null;
+    owJustPlayed = true; loadLevel(7); owJustPlayed = false;   // the lift-out carried the narrative
+  }
+  function drawLiftout(now, dt){
+    const lo = liftout;
+    const t = Math.min(1, (now - lo.t0)/lo.dur);
+    const SC   = Math.min(W,H)*0.15;
+    const pitch = 0.035 + sstep(t,0.36,0.92)*0.95;      // edge-on in the plane → a receding floor
+    const camY  = sstep(t,0.42,1.0)*1.4;                // you rise; the Flat falls away below
+    const yaw   = 0.22*Math.sin(t*1.15);                // a little sway — the new freedom to turn
+    const moteY = sstep(t,0.42,0.95)*1.3;               // the "you" mote lifts off the plane
+    const d=4.6;
+    const pr = (x,y,z)=>{
+      const cyw=Math.cos(yaw), syw=Math.sin(yaw); let x1=x*cyw+z*syw, z1=-x*syw+z*cyw;
+      const cp=Math.cos(pitch), sp=Math.sin(pitch); const yy=y-camY;
+      const y1=yy*cp - z1*sp, z2=yy*sp + z1*cp;
+      const f=d/(d+z2+2.3);
+      return { sx: W/2 + x1*f*SC, sy: H/2 - y1*f*SC + H*0.10, z:z2, f };
+    };
+
+    // the void
+    ctx.fillStyle='#03050c'; ctx.fillRect(0,0,W,H);
+    // faint stars
+    ctx.globalCompositeOperation='lighter';
+    for(let k=0;k<70;k++){ const sx=(k*149.3)%W, sy=(k*83.7)%(H*0.7);
+      ctx.fillStyle='rgba(180,210,255,'+(0.04+0.05*Math.sin(now/900+k))+')'; ctx.fillRect(sx,sy,1,1); }
+    ctx.globalCompositeOperation='source-over';
+
+    // the Flat — a grid on y=0, fading as you rise out of it
+    const gridA = 0.5*(1-sstep(t,0.74,1.0));
+    ctx.lineWidth=1;
+    for(let g=-4; g<=4; g++){
+      ctx.strokeStyle='hsla(190,72%,70%,'+(gridA*0.4)+')';
+      let a=pr(g,0,-4), b=pr(g,0,4);
+      ctx.beginPath(); ctx.moveTo(a.sx,a.sy); ctx.lineTo(b.sx,b.sy); ctx.stroke();
+      a=pr(-4,0,g); b=pr(4,0,g);
+      ctx.beginPath(); ctx.moveTo(a.sx,a.sy); ctx.lineTo(b.sx,b.sy); ctx.stroke();
+    }
+    // your finished 2D forms lying flat on the Flat below
+    for(const pf of lo.forms){
+      ctx.strokeStyle='hsla('+pf.hue+',80%,66%,'+(gridA*0.9+0.07)+')'; ctx.lineWidth=1.4;
+      for(const [i,j] of pf.thumb.edges){
+        const pa=pf.thumb.pts[i], pb=pf.thumb.pts[j];
+        const A=pr(pf.cx+pa[0]*pf.s, 0, pf.cz+pa[1]*pf.s), B=pr(pf.cx+pb[0]*pf.s, 0, pf.cz+pb[1]*pf.s);
+        ctx.beginPath(); ctx.moveTo(A.sx,A.sy); ctx.lineTo(B.sx,B.sy); ctx.stroke();
+      }
+    }
+
+    // the Sphere's cross-section: a circle out of nothing, swelling then gone
+    if(t>0.14 && t<0.5){
+      const u=(t-0.14)/0.36, env=Math.sin(u*Math.PI), rad=env*Math.min(W,H)*0.17;
+      const c=pr(0,0,0.6);
+      ctx.globalCompositeOperation='lighter';
+      for(let k=0;k<3;k++){ ctx.beginPath();
+        ctx.strokeStyle='hsla(290,100%,'+(74-k*8)+'%,'+(0.55*env*(1-k*0.26))+')'; ctx.lineWidth=2-k*0.5;
+        ctx.arc(c.sx,c.sy, rad*(1-k*0.14), 0, Math.PI*2); ctx.stroke(); }
+      ctx.beginPath(); ctx.fillStyle='rgba(242,205,255,'+(0.6*env)+')'; ctx.arc(c.sx,c.sy,3,0,Math.PI*2); ctx.fill();
+      ctx.globalCompositeOperation='source-over';
+    }
+
+    // the "you" mote — lifted up off the plane, a thread back to where you stood
+    { const s=pr(0,moteY,0), base=pr(0,0,0);
+      ctx.strokeStyle='rgba(220,250,255,0.28)'; ctx.lineWidth=1.4;
+      ctx.beginPath(); ctx.moveTo(base.sx,base.sy); ctx.lineTo(s.sx,s.sy); ctx.stroke();
+      ctx.globalCompositeOperation='lighter';
+      for(let k=0;k<4;k++){ ctx.beginPath(); ctx.fillStyle='rgba(220,250,255,'+(0.55-0.12*k)+')';
+        ctx.arc(s.sx,s.sy,(6-k*1.3)+1.5*Math.sin(now/140),0,Math.PI*2); ctx.fill(); }
+      ctx.globalCompositeOperation='source-over';
+    }
+
+    // caption
+    ctx.save(); ctx.textAlign='center';
+    ctx.fillStyle='rgba(232,240,255,0.5)'; ctx.font="700 11px 'Space Mono', monospace";
+    ctx.fillText('THE THRESHOLD', W/2, 26);
+    let cap, violet=false, bold=false;
+    if(t<0.14){ cap='The Flat. Length and width, and nothing else.'; }
+    else if(t<0.5){ cap='A circle — out of nowhere, impossible.'; violet=true; }
+    else if(t<0.82){ cap='It lifts you out of the plane.'; bold=true; }
+    else { cap='You see the Flat from above. Now you can turn.'; bold=true; }
+    ctx.globalAlpha=0.95;
+    ctx.fillStyle = violet ? 'hsl(290,100%,82%)' : 'rgba(232,240,255,0.94)';
+    ctx.font=(bold?'700 ':'400 ')+Math.round(Math.min(W,H)*0.037)+"px 'Inter', sans-serif";
+    wrapText(cap, W/2, H-50, W*0.82, Math.round(Math.min(W,H)*0.052));
+    ctx.globalAlpha=1; ctx.fillStyle='rgba(232,240,255,0.3)'; ctx.font="700 10px 'Space Mono', monospace";
+    ctx.fillText('click to continue', W/2, H-16);
+    ctx.restore();
+
+    if(t>=1) endLiftout();
+  }
+
   /* ---------- rendering ---------- */
   function draw(now){
     const L = LEVELS[cur];
@@ -1074,6 +1175,7 @@
     ctx.globalCompositeOperation = 'source-over';
 
     // ── World-Tree interstitial takes over between levels ──
+    if(liftout){ drawLiftout(now, dt); requestAnimationFrame(draw); return; }
     if(overworld){ drawOverworld(now, dt); requestAnimationFrame(draw); return; }
 
     // ── score reveal takes over once a form is complete ──
@@ -1391,6 +1493,7 @@
   canvas.addEventListener('pointerdown', ev=>{
     ev.preventDefault();
     resumeAudio();
+    if(liftout){ endLiftout(); return; }                           // click to skip the lift-out
     if(overworld){ endOverworld(); return; }                       // click to skip the interstitial
     if(reveal && !reveal.finalized){ finalizeReveal(); return; }   // click to skip the reveal
     canvas.setPointerCapture(ev.pointerId);
@@ -1481,6 +1584,7 @@
   document.getElementById('growBtn').addEventListener('click', ()=>{
     document.getElementById('banner').classList.remove('show');
     if(cur === LEVELS.length-1){ showVictory(); return; }
+    if(cur === 6){ enterLiftout(); return; }   // the 2D → 3D threshold: the lift-out
     enterOverworld(cur, cur+1);   // climb the World-Tree between levels
   });
 
@@ -1581,6 +1685,7 @@
       if(e.key==='Enter'||e.key===' '||e.key==='Escape'){ e.preventDefault(); tapBeat(); }
       return;
     }
+    if(liftout && (e.key==='Enter'||e.key===' '||e.key==='Escape')){ e.preventDefault(); endLiftout(); return; }
     if(overworld && (e.key==='Enter'||e.key===' '||e.key==='Escape')){ e.preventDefault(); endOverworld(); return; }
     if(e.key==='h'||e.key==='H') document.getElementById('hintBtn').click();
     if(e.key==='r'||e.key==='R') document.getElementById('resetBtn').click();
