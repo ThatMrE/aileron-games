@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Install Pun Bearable — the app</title>
+  <title>Install Pun Bearable &middot; the app</title>
   <meta name="description" content="Install Pun Bearable on your phone in one tap. Free, works offline, no app store needed.">
   <link rel="manifest" href="/pun-bearable.webmanifest">
   <meta name="theme-color" content="#000000">
@@ -14,7 +14,7 @@
   <link rel="apple-touch-icon" href="/assets/app-icons/apple-touch-icon-180.png">
   <style>
     :root{
-      --bg:#000; --fg:#fff; --muted:rgba(255,255,255,.62); --faint:rgba(255,255,255,.4);
+      --bg:#000; --fg:#fff; --muted:rgba(255,255,255,.62); --faint:rgba(255,255,255,.58);
       --line:rgba(255,255,255,.2); --line2:rgba(255,255,255,.32);
       --sans:'Helvetica Neue',Helvetica,Arial,'Roboto',sans-serif;
     }
@@ -25,7 +25,7 @@
     a{color:inherit;text-decoration:none}
     .top{display:flex;align-items:center;justify-content:space-between;padding:1.1rem 1.5rem;border-bottom:1px solid var(--line)}
     .logo{font-weight:800;font-size:1rem;letter-spacing:-.02em}
-    .logo small{display:block;font-size:.5rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--faint);margin-top:1px}
+    .logo small{display:block;font-size:.75rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-top:2px}
     .back{font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
     .back:hover{color:#fff}
 
@@ -60,7 +60,7 @@
     .feats{margin-top:2.5rem;display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);width:100%;max-width:460px}
     .feat{background:#000;padding:1rem .75rem}
     .feat .fi{font-size:1.4rem}
-    .feat .ft{font-size:.62rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:.4rem;line-height:1.3}
+    .feat .ft{font-size:.75rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-top:.4rem;line-height:1.3}
 
     .success{display:none;margin-top:1.5rem;border:2px solid #fff;padding:1rem 1.25rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
     .success.show{display:block}
@@ -89,7 +89,7 @@
       <p class="hint" id="hint">Preparing&hellip;</p>
     </div>
 
-    <div class="success" id="success">&#x2713; Installed — check your home screen.</div>
+    <div class="success" id="success">&#x2713; Installed, check your home screen.</div>
 
     <section class="steps" id="steps" aria-live="polite">
       <h2 id="stepsTitle">How to install</h2>
@@ -102,7 +102,7 @@
       <div class="feat"><div class="fi">&#x26F6;</div><div class="ft">Full-screen<br>no browser bar</div></div>
     </div>
 
-    <p class="alt">Prefer the Play Store version? It&rsquo;s on the way &mdash; <a href="punbearable.html">play instantly in your browser</a> meanwhile.</p>
+    <p class="alt">Prefer the Play Store version? It&rsquo;s on the way, <a href="punbearable.html">play instantly in your browser</a> meanwhile.</p>
   </main>
 
   <footer><p>&#9650; Aileron Games &middot; Pun Bearable</p></footer>
@@ -157,7 +157,7 @@
         e.preventDefault();
         deferred = e;
         setLabel(isAndroid ? 'Install on Android' : 'Install app');
-        setHint('Ready &mdash; tap to install.');
+        setHint('Ready, tap to install.');
         steps.classList.remove('show');
       });
 
@@ -166,12 +166,12 @@
       var ANDROID_STEPS = [
         'Tap the <b>&#8942; menu</b> (top-right of Chrome).',
         'Choose <b>Add to Home screen</b> (or <b>Install app</b>).',
-        'Tap <b>Install</b> &mdash; Pun Bearable appears on your home screen.'
+        'Tap <b>Install</b>, Pun Bearable appears on your home screen.'
       ];
       var IOS_STEPS = [
         'Tap the <b>Share</b> button (the box with an up-arrow).',
         'Scroll down and tap <b>Add to Home Screen</b>.',
-        'Tap <b>Add</b> &mdash; the bear icon appears on your home screen.'
+        'Tap <b>Add</b>, the bear icon appears on your home screen.'
       ];
       var DESKTOP_STEPS = [
         'Open <b>aileron.games/install</b> on your <b>Android phone</b> in Chrome.',
@@ -185,14 +185,14 @@
           deferred.prompt();
           deferred.userChoice.then(function (choice) {
             if (choice && choice.outcome === 'accepted') { done(); }
-            else { setHint('No problem &mdash; tap Install whenever you&rsquo;re ready.'); }
+            else { setHint('No problem, tap Install whenever you&rsquo;re ready.'); }
             deferred = null;
           });
           return;
         }
         // No native prompt available yet — show exact manual steps for the platform.
         if (isIOS) { showSteps('Add to your iPhone', IOS_STEPS); setHint('Two taps in Safari&rsquo;s Share menu.'); }
-        else if (isChromiumAndroid) { showSteps('Add to your Android home screen', ANDROID_STEPS); setHint('Your browser will offer a one-tap install shortly &mdash; or use these steps now.'); }
+        else if (isChromiumAndroid) { showSteps('Add to your Android home screen', ANDROID_STEPS); setHint('Your browser will offer a one-tap install shortly, or use these steps now.'); }
         else if (isAndroid) { showSteps('Open in Chrome to install', ANDROID_STEPS); setHint('Install works best in Chrome for Android.'); }
         else { showSteps('Install on your phone', DESKTOP_STEPS); setHint('The one-tap install lives on your phone.'); }
       });

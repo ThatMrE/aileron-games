@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>DNA Chess &mdash; Aileron Games</title>
+<title>DNA Chess &middot; Aileron Games</title>
 <meta name="description" content="DNA Chess: run the Central Dogma as a war machine and give your opponent cancer. Interactive board and pieces in the style of David Goodsell's Machinery of Life.">
 <!-- PWA: installable Android/iOS app (namespaced so it coexists with the site's other apps) -->
 <link rel="manifest" href="/dna-chess.webmanifest">
@@ -253,7 +253,7 @@
       <span class="sub">Run the Central Dogma as a war machine. Give your opponent cancer.</span>
     </h1>
     <p class="lede">
-      Your back rank is your <b>genome</b> &mdash; ten genes, ten lives. Switch them on to
+      Your back rank is your <b>genome</b>: ten genes, ten lives. Switch them on to
       transcribe <b>RNA</b>, translate RNA into <b>protein enzymes</b>, and march those enzymes
       across the cell to <b>edit the enemy's DNA</b>. Mutate more than half of their genome and
       their cell loses control: <b>cancer</b>, and the game.
@@ -272,7 +272,7 @@
   <h2><span class="n">01</span>Play the board <span style="font-size:.55em;color:var(--accent);font-family:'Trebuchet MS',sans-serif;letter-spacing:.1em">v0.3 · PLAYABLE</span></h2>
   <p class="section-note">
     A 10&times;10 cell interior dotted with <b>organelles</b>, drawn after David Goodsell's
-    <em>Machinery of Life</em>. Fully playable &mdash; go hot-seat, or tap <em>New&nbsp;·&nbsp;AI</em> for the bot.<br>
+    <em>Machinery of Life</em>. Fully playable, go hot-seat, or tap <em>New&nbsp;·&nbsp;AI</em> for the bot.<br>
     <b>How to play:</b> <b>two actions per turn</b>. Each action: tap a <b>gene</b> to express an RNA, or
     tap a <b>molecule</b> then a highlighted square to move or act. Build a Nuclease and mutate
     <b>6 of the opponent's 10 genes</b> to give them cancer. Both sides open with <b>6 RNA + 3 proteins</b>.
@@ -280,8 +280,7 @@
   <p class="section-note" style="margin-top:-10px;font-size:.9rem">
     <b>Organelles</b> (coloured tiles): a <b style="color:#6e5a34">Ribosome</b> makes translating an RNA
     cluster there cost 1 less; <b style="color:#3f5a6e">ER</b> lets a molecule that starts on it move
-    farther; a <b style="color:#6e3f48">Golgi</b> traps any piece that lands on it for a turn &mdash;
-    shove enemies in with a Helicase. <b>v0.3</b> folds in the
+    farther; a <b style="color:#6e3f48">Golgi</b> traps any piece that lands on it for a turn, shove enemies in with a Helicase. <b>v0.3</b> folds in the
     <a class="inline" href="docs/dna-chess-playtest-01.md">break-analysis</a> fixes plus a faster economy.
   </p>
 
@@ -314,14 +313,14 @@
   <h2><span class="n">02</span>The molecules</h2>
   <p class="section-note">
     Movement follows a chess analogy so it's fast to learn. The <em>action</em> is where the
-    biology lives. You build proteins by translating RNA &mdash; there is no fixed army, you
+    biology lives. You build proteins by translating RNA, there is no fixed army, you
     express the one the position needs.
   </p>
   <div class="roster" id="roster"></div>
 
   <!-- ================= TURN ================= -->
   <h2><span class="n">03</span>How a turn runs <span style="font-size:.55em;color:var(--accent);font-family:'Trebuchet MS',sans-serif;letter-spacing:.1em">v0.3</span></h2>
-  <p class="section-note">Each turn you take <b>two actions</b> (a main + a bonus). The board doesn't fill on its own &mdash; you decide how to spend each one. Those choices are the whole game.</p>
+  <p class="section-note">Each turn you take <b>two actions</b> (a main + a bonus). The board doesn't fill on its own, you decide how to spend each one. Those choices are the whole game.</p>
   <div class="cols">
     <div class="panel">
       <h3><span class="ico">&#10112;</span> Express <span style="font-size:.7rem;color:var(--ink-soft)">(an action)</span></h3>
@@ -332,24 +331,24 @@
       <p style="font-size:.95rem;color:var(--ink-soft)">Or spend an action to:</p>
       <ul>
         <li><b>Move</b> a molecule (start on an <b style="color:#3f5a6e">ER</b> tile to go farther), or</li>
-        <li><b>Mutate</b> with a Nuclease adjacent to an enemy gene &mdash; move <em>or</em> mutate, and</li>
+        <li><b>Mutate</b> with a Nuclease adjacent to an enemy gene, move <em>or</em> mutate, and</li>
         <li><b>Translate</b> an RNA cluster into a protein, <b>Repair</b> an unguarded lesion with a Ligase, or <b>shove</b> with a Helicase (into a <b style="color:#6e3f48">Golgi</b> to trap them).</li>
       </ul>
     </div>
     <div class="panel">
       <h3><span class="ico">&#10114;</span> Combo &amp; cap <span style="font-size:.7rem;color:var(--ink-soft)">(no timers)</span></h3>
-      <p style="font-size:.95rem;color:var(--ink-soft)">A <b>Kinase</b> spends an action to grant <b>+1 action</b> this turn &mdash; so a set-up Nuclease can mutate twice (the sudden-death swing to watch). RNA is simply <b>capped at 10 per side</b>: no decay counters. Then it's the opponent's turn.</p>
+      <p style="font-size:.95rem;color:var(--ink-soft)">A <b>Kinase</b> spends an action to grant <b>+1 action</b> this turn, so a set-up Nuclease can mutate twice (the sudden-death swing to watch). RNA is simply <b>capped at 10 per side</b>: no decay counters. Then it's the opponent's turn.</p>
     </div>
   </div>
 
   <!-- ================= WIN ================= -->
   <h2><span class="n">04</span>Winning: cancer</h2>
   <div class="win">
-    <p class="big">You lose the moment <b>6 of your 10 genes are mutated</b> &mdash; strictly more than
+    <p class="big">You lose the moment <b>6 of your 10 genes are mutated</b>, strictly more than
     half. Regulation collapses, the cell goes cancerous. So: <b>race to mutate six of your
     opponent's genes before they mutate six of yours.</b></p>
     <div class="meter" id="winmeter"></div>
-    <p class="caption">Opponent's genome &mdash; 6 of 10 mutated tips them into cancer. Silenced genes (switched off) do <em>not</em> count. Only permanent mutations do. Only a Ligase, reaching a fresh lesion in time, can pull a gene back.</p>
+    <p class="caption">Opponent's genome, 6 of 10 mutated tips them into cancer. Silenced genes (switched off) do <em>not</em> count. Only permanent mutations do. Only a Ligase, reaching a fresh lesion in time, can pull a gene back.</p>
   </div>
 
   <!-- ================= DESIGN NOTES ================= -->
@@ -358,17 +357,17 @@
     <div class="panel">
       <h3>The core tension</h3>
       <ul>
-        <li><b>Two actions, many wants:</b> express RNA, march a piece, translate at a ribosome, defend a gene &mdash; you get two of those per turn and always want three. That squeeze is the game.</li>
+        <li><b>Two actions, many wants:</b> express RNA, march a piece, translate at a ribosome, defend a gene, you get two of those per turn and always want three. That squeeze is the game.</li>
         <li><b>RNA is dual-use:</b> spend it to <b>build</b> a protein, or move it to <b>degrade</b> enemy RNA and <b>silence</b> a gene by sitting beside it.</li>
-        <li><b>Mutations are permanent</b> unless a slow, short-range Ligase reaches an <em>unguarded</em> lesion &mdash; so you can't just turtle.</li>
+        <li><b>Mutations are permanent</b> unless a slow, short-range Ligase reaches an <em>unguarded</em> lesion, so you can't just turtle.</li>
         <li><b>Tempo is king:</b> a Kinase grants a bonus action, so a double-mutate can swing the count by two in one turn.</li>
       </ul>
     </div>
     <div class="panel">
       <h3>Open questions for playtest</h3>
       <ul>
-        <li>With expression regulated, is RNA now <em>too</em> scarce &mdash; does the opening drag?</li>
-        <li>First-player advantage &mdash; use a pie rule, or give player&nbsp;2 a free starting RNA?</li>
+        <li>With expression regulated, is RNA now <em>too</em> scarce, does the opening drag?</li>
+        <li>First-player advantage: use a pie rule, or give player&nbsp;2 a free starting RNA?</li>
         <li>Is the Kinase bonus-action combo too swingy? (test barring a <em>mutate</em> as the bonus action)</li>
         <li>Does the wider board make the middle a stall? Repair rule &amp; Nuclease cost are the balance dials.</li>
       </ul>
@@ -382,7 +381,7 @@
   </p>
 
   <footer>
-    <span>&#9652; Aileron Games &mdash; Science. Play. Discovery.</span>
+    <span>&#9652; Aileron Games &middot; Science. Play. Discovery.</span>
     <span>DNA Chess &middot; playable v0.3 &middot; art after D. Goodsell</span>
   </footer>
 </div>
@@ -652,8 +651,8 @@ function doTranslate(rna,type){if(isCore()&&!CORE_PROTEINS.includes(type))return
   logMove(`${G.turn}: translate ${need} RNA → ${LABEL[type]}${ter(rna.r,rna.c)==='ribosome'?' (ribosome −1)':''}`);G.sel=null;endAction();}
 
 function checkWin(){if(mutCount('A')>=WIN)return 'A';if(mutCount('B')>=WIN)return 'B';return null;}
-function defaultPrompt(){return G.turn==='A'?`Your turn (A) — ${G.actions} actions. Express a gene or move a molecule.`:'Opponent (B) to move.';}
-function actionPrompt(){return G.turn==='A'?`Your turn (A) — ${G.actions} action${G.actions===1?'':'s'} left.`:'Opponent (B) acting…';}
+function defaultPrompt(){return G.turn==='A'?`Your turn (A), ${G.actions} actions. Express a gene or move a molecule.`:'Opponent (B) to move.';}
+function actionPrompt(){return G.turn==='A'?`Your turn (A), ${G.actions} action${G.actions===1?'':'s'} left.`:'Opponent (B) acting…';}
 
 function finishAction(){
   recomputeSilence();
@@ -846,7 +845,7 @@ function recapHTML(){
   if(G.fulllog.some(l=>l.includes('into Golgi')))notes.push('sprang a Golgi trap');
   return `<div style="background:${SIDE[w]};color:#f4e9c9;padding:12px 13px;border-radius:8px;font-family:'Trebuchet MS',sans-serif">
       <div style="font-weight:700;font-size:1.05rem">🎉 ${wn} win${w==='A'?'':'s'}</div>
-      <div style="font-size:.82rem;margin-top:3px">${ln} developed cancer — ${WIN}/${N} genes mutated.</div></div>
+      <div style="font-size:.82rem;margin-top:3px">${ln} developed cancer, ${WIN}/${N} genes mutated.</div></div>
     <div class="row" style="font-size:.84rem;margin-top:8px"><b>How it was won</b><br>
       Over ${G.turnCount} turns, ${wn} landed <b>${st.mut[w]} mutation${st.mut[w]===1?'':'s'}</b>, built ${st.build[w]} protein${st.build[w]===1?'':'s'}, and expressed ${st.express[w]} RNA${st.repair[G.over]?`; the defender managed ${st.repair[G.over]} repair${st.repair[G.over]===1?'':'s'} but couldn't keep up`:''}.${notes.length?` ${wn} ${notes.join(', ')}.`:''}</div>
     <details style="margin-top:8px"><summary style="cursor:pointer;font-family:'Trebuchet MS',sans-serif;font-size:.75rem">Full move log (${G.fulllog.length})</summary>
@@ -865,13 +864,13 @@ function renderPanel(sel){
       <div class="row" style="min-height:30px;font-style:italic">${G.prompt||''}</div>`;
     if(sel&&sel.type==='rna'&&sel.side===G.turn){
       const size=connectedRNA(sel).length,onR=ter(sel.r,sel.c)==='ribosome';
-      head+=`<div class="row" style="margin-top:2px"><b>Translate</b> — cluster ${size}${onR?' · <span style="color:#6e5a34">on RIBOSOME (−1)</span>':''}</div><div style="display:flex;flex-wrap:wrap;gap:6px">`+
+      head+=`<div class="row" style="margin-top:2px"><b>Translate</b>, cluster ${size}${onR?' · <span style="color:#6e5a34">on RIBOSOME (−1)</span>':''}</div><div style="display:flex;flex-wrap:wrap;gap:6px">`+
         PROTEINS.filter(([tp])=>!isCore()||CORE_PROTEINS.includes(tp)).map(([tp])=>{const cost=transCost(sel,tp);const ok=size>=cost;return `<button data-tp="${tp}" ${ok?'':'disabled'} style="font-family:'Trebuchet MS',sans-serif;font-size:.72rem;padding:5px 8px;border-radius:6px;border:1px solid var(--line);cursor:${ok?'pointer':'not-allowed'};background:${ok?'#e8dcbb':'#d8c9a0'};opacity:${ok?1:.55}">${LABEL[tp]} (${cost})</button>`;}).join('')+`</div>`;
     }
   }
   if(!G.over){
-    if(mutCount('A')===WIN-1) head=`<div class="danger-strip">⚠ CANCER IMMINENT — one more mutated gene and you lose. Repair or defend!</div>`+head;
-    else if(mutCount('B')===WIN-1) head=`<div class="op-strip">⚡ Match point — B is one gene from cancer. Land the last mutation!</div>`+head;
+    if(mutCount('A')===WIN-1) head=`<div class="danger-strip">⚠ CANCER IMMINENT, one more mutated gene and you lose. Repair or defend!</div>`+head;
+    else if(mutCount('B')===WIN-1) head=`<div class="op-strip">⚡ Match point, B is one gene from cancer. Land the last mutation!</div>`+head;
   }
   const R=getRecord();
   if(R.w||R.l) head+=`<div style="font-size:.72rem;color:var(--ink-soft);margin-top:8px;font-family:'Trebuchet MS',sans-serif">vs&nbsp;AI record: <b>${R.w}W–${R.l}L</b> · <a href="#" id="resetrec" style="color:var(--sideA)">reset</a></div>`;
@@ -882,8 +881,8 @@ function renderPanel(sel){
     <div style="display:flex;gap:6px;margin-top:6px;align-items:center">
       <span style="font-family:'Trebuchet MS',sans-serif;font-size:.64rem;letter-spacing:.08em;color:var(--ink-soft)">MODE</span>
       <select id="mode" title="Ruleset" style="${BTN};flex:1;background:#efe6cf;font-size:.68rem">
-        <option value="core">Core — simple (1 action · 3 enzymes · flat)</option>
-        <option value="advanced">Advanced — full (2 actions · organelles · combos)</option></select></div>
+        <option value="core">Core, simple (1 action · 3 enzymes · flat)</option>
+        <option value="advanced">Advanced, full (2 actions · organelles · combos)</option></select></div>
     <div style="display:flex;gap:6px;margin-top:6px;align-items:stretch">
       <button id="newh" style="flex:1;${BTN};font-size:.68rem">New · 2P</button>
       <button id="newai" style="flex:1;${BTN};font-size:.68rem">New · vs AI</button>
@@ -892,11 +891,11 @@ function renderPanel(sel){
       <button id="snd" title="Sound on/off" style="${BTN};flex:0 0 auto;font-size:.9rem;padding:5px 8px">${soundOff()?'🔇':'🔊'}</button></div>
     <div style="margin-top:6px"><button id="help2" style="${BTN};width:100%;font-size:.68rem;background:#e5d8b8">? How to play</button></div>`;
   const legend=G.mode==='core'
-    ? `<div class="hint" style="font-size:.72rem;margin-top:10px"><b>Core rules</b> — 1 action/turn · build <b>Nuclease</b> (attack), <b>Ligase</b> (repair), <b>Helicase</b> (defend) · flat board, no organelles or silencing. Switch to <b>Advanced</b> above for the full game.</div>`
+    ? `<div class="hint" style="font-size:.72rem;margin-top:10px"><b>Core rules</b>, 1 action/turn · build <b>Nuclease</b> (attack), <b>Ligase</b> (repair), <b>Helicase</b> (defend) · flat board, no organelles or silencing. Switch to <b>Advanced</b> above for the full game.</div>`
     : `<div class="hint" style="font-size:.72rem;margin-top:10px"><b>Organelles</b><br>
-    <span style="display:inline-block;width:11px;height:11px;background:#b89a5f;border:1px solid #6e5a34;vertical-align:middle"></span> Ribosome — translate costs −1 RNA &nbsp;
-    <span style="display:inline-block;width:11px;height:11px;background:#7f97a8;border:1px solid #3f5a6e;vertical-align:middle"></span> ER — start here, move farther<br>
-    <span style="display:inline-block;width:11px;height:11px;background:#b07f88;border:1px solid #6e3f48;vertical-align:middle"></span> Golgi — landing traps a piece for one turn</div>`;
+    <span style="display:inline-block;width:11px;height:11px;background:#b89a5f;border:1px solid #6e5a34;vertical-align:middle"></span> Ribosome, translate costs −1 RNA &nbsp;
+    <span style="display:inline-block;width:11px;height:11px;background:#7f97a8;border:1px solid #3f5a6e;vertical-align:middle"></span> ER, start here, move farther<br>
+    <span style="display:inline-block;width:11px;height:11px;background:#b07f88;border:1px solid #6e3f48;vertical-align:middle"></span> Golgi, landing traps a piece for one turn</div>`;
   const log=G.over?'':`<div class="hint" style="max-height:120px;overflow:auto"><b style="display:block;margin-bottom:3px">Log</b>${G.log.map(l=>`<div>${l}</div>`).join('')||'—'}</div>`;
   el.innerHTML=`<div id="insp-body">${head}${controls}${legend}${log}</div>`;
   const q=s=>el.querySelector(s);
@@ -928,21 +927,21 @@ function resetRecord(){setRecord({w:0,l:0});render();}
 
 function howtoHTML(){const core=(GAME_MODE==='core');
   return `<div class="modal">
-  <div class="eyebrow">DNA Chess — how to play${core?' · Core':''}</div>
+  <div class="eyebrow">DNA Chess · how to play${core?' · Core':''}</div>
   <h3>Give your opponent cancer</h3>
-  <p style="color:var(--ink-soft);font-size:.95rem">Your back rank is your genome — <b>ten genes</b>. Mutate <b>six of your opponent's</b> and their cell loses control: cancer, and the game.</p>
+  <p style="color:var(--ink-soft);font-size:.95rem">Your back rank is your genome, <b>ten genes</b>. Mutate <b>six of your opponent's</b> and their cell loses control: cancer, and the game.</p>
   <ol>
     <li><b>${core?'One action':'Two actions'} per turn.</b> Each action: click one of your <b>genes</b> to express an <b>RNA</b>, or click a <b>molecule</b> then a highlighted square to move or act.</li>
-    <li><b>Build a Nuclease.</b> Select an RNA in a cluster of your RNA and hit <b>Translate → Nuclease</b> (3 RNA) — your win weapon.</li>
-    <li><b>Mutate.</b> Move the Nuclease next to an enemy gene, then click that gene (red ring) to edit it. Move <em>or</em> mutate — one per action.</li>
+    <li><b>Build a Nuclease.</b> Select an RNA in a cluster of your RNA and hit <b>Translate → Nuclease</b> (3 RNA), your win weapon.</li>
+    <li><b>Mutate.</b> Move the Nuclease next to an enemy gene, then click that gene (red ring) to edit it. Move <em>or</em> mutate, one per action.</li>
     <li><b>Defend.</b> A <b>Ligase</b> repairs a mutated gene; a <b>Helicase</b> shoves attackers off your genes.</li>
   </ol>
   ${core?'<p style="color:var(--ink-soft);font-size:.86rem"><b>Core</b> is the quick game: three enzymes (Nuclease/Ligase/Helicase), a flat board, one action a turn. Switch to <b>Advanced</b> in the panel for organelles, extra enzymes, and 2-action turns.</p>'
-        :`<div class="orow"><span class="sw" style="background:#b89a5f"></span><span><b>Ribosome</b> — translate a cluster here for 1 less RNA.</span></div>
-  <div class="orow"><span class="sw" style="background:#7f97a8"></span><span><b>ER</b> — a molecule that starts here moves farther.</span></div>
-  <div class="orow"><span class="sw" style="background:#b07f88"></span><span><b>Golgi</b> — landing here traps a piece for a turn (shove enemies in!).</span></div>`}
+        :`<div class="orow"><span class="sw" style="background:#b89a5f"></span><span><b>Ribosome</b>, translate a cluster here for 1 less RNA.</span></div>
+  <div class="orow"><span class="sw" style="background:#7f97a8"></span><span><b>ER</b>, a molecule that starts here moves farther.</span></div>
+  <div class="orow"><span class="sw" style="background:#b07f88"></span><span><b>Golgi</b>, landing here traps a piece for a turn (shove enemies in!).</span></div>`}
   <p style="color:var(--ink-soft);font-size:.84rem;margin-top:10px;border-top:1px dashed var(--line);padding-top:9px">Board cues (like an online chess board): a <b>dot</b> = you can move there · a <b>ring</b> around a molecule = you can act on it (mutate / degrade / repair / shove) · a <b>red glow</b> on a gene = a Nuclease is poised to mutate it (in "check"). Your last move and selected square stay highlighted.</p>
-  <button class="btn-go" id="howto-close">Got it — let's play</button></div>`;}
+  <button class="btn-go" id="howto-close">Got it, let's play</button></div>`;}
 function showHowto(){if(document.getElementById('howto-modal'))return;
   const d=document.createElement('div');d.className='modal-backdrop';d.id='howto-modal';d.innerHTML=howtoHTML();
   document.body.appendChild(d);
@@ -970,12 +969,12 @@ if(window.__IFRAME_EMBED__){
 const ROSTER=[
   {type:'dna',title:'DNA',mol:'Genome',move:'Immobile · back rank',cost:'—',desc:'Your ten genes and ten lives. Transcribes RNA each turn. Mutate six of the enemy’s and they get cancer.'},
   {type:'rna',title:'RNA',mol:'mRNA / miRNA',move:'Up to 3 · orthogonal',cost:'made by DNA',desc:'Blocker and builder. Silences genes, degrades enemy RNA, or translates into any protein.'},
-  {type:'nuclease',title:'Nuclease',mol:'CRISPR-Cas9',move:'Diagonal · any dist.',cost:'3 RNA',desc:'The win condition. v0.3: mutates ANY adjacent enemy gene (move OR mutate each turn). Expensive — earn it.'},
-  {type:'polymerase',title:'Polymerase',mol:'DNA polymerase',move:'Straight · any dist.',cost:'2 RNA',desc:'v0.3: pure transport — the fastest way across the cell; can degrade enemy RNA it runs into. No mutate.'},
-  {type:'methyltransferase',title:'Methyltransferase',mol:'Epigenetic writer',move:'1 · any direction',cost:'—',desc:'Silences an enemy gene (reversible). Parked for the v0.3 test — silencing now comes from RNA adjacency instead.'},
-  {type:'kinase',title:'Kinase',mol:'Signaling kinase',move:'Knight’s L · jumps',cost:'2 RNA',desc:'Grants a friendly piece a second action this turn — the combo engine (and the sudden-death risk to watch).'},
+  {type:'nuclease',title:'Nuclease',mol:'CRISPR-Cas9',move:'Diagonal · any dist.',cost:'3 RNA',desc:'The win condition. v0.3: mutates ANY adjacent enemy gene (move OR mutate each turn). Expensive, earn it.'},
+  {type:'polymerase',title:'Polymerase',mol:'DNA polymerase',move:'Straight · any dist.',cost:'2 RNA',desc:'v0.3: pure transport, the fastest way across the cell; can degrade enemy RNA it runs into. No mutate.'},
+  {type:'methyltransferase',title:'Methyltransferase',mol:'Epigenetic writer',move:'1 · any direction',cost:'—',desc:'Silences an enemy gene (reversible). Parked for the v0.3 test, silencing now comes from RNA adjacency instead.'},
+  {type:'kinase',title:'Kinase',mol:'Signaling kinase',move:'Knight’s L · jumps',cost:'2 RNA',desc:'Grants a friendly piece a second action this turn, the combo engine (and the sudden-death risk to watch).'},
   {type:'helicase',title:'Helicase',mol:'Helicase',move:'Up to 3 · can push',cost:'2 RNA',desc:'Shoves an enemy piece one square back: breaks silencing locks and bodyguards your genome across the middle.'},
-  {type:'ligase',title:'Ligase',mol:'DNA ligase',move:'1 · any direction',cost:'1 RNA',desc:'Repairs a mutated gene back to healthy — v0.3: only while no enemy touches the lesion. Your anti-cancer lifeline.'}
+  {type:'ligase',title:'Ligase',mol:'DNA ligase',move:'1 · any direction',cost:'1 RNA',desc:'Repairs a mutated gene back to healthy, v0.3: only while no enemy touches the lesion. Your anti-cancer lifeline.'}
 ];
 const rosterEl=document.getElementById('roster');
 ROSTER.forEach((p,i)=>{
