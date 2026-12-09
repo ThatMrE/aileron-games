@@ -19,6 +19,16 @@ and `index.html` (the Wetware Arcana card and the carousel slide).
 | With | Guidebook and tuck box |
 | Decks ship | From August 2027 |
 
+The launch plan's public page draft gives estimated delivery as August 2027.
+The pipeline schedules shipping as Jul 29 – Aug 14 (Option A) or Jul 6 – 16
+(Option B, ordered May 24), so "from August" is the later and safer of the
+two, and matches what the campaign page would say.
+
+The two documents disagree on the funding goal, and on which printer it
+assumes. Neither figure is published, so nothing on the site is wrong, but
+they need reconciling before the page goes up. The numbers stay in the
+external launch plan.
+
 Deliberately not published yet, because the launch plan still marks them
 provisional: the funding goal, the pledge tiers and their prices, the printer,
 and the stock and finish. The site says specification is settled against a
@@ -42,6 +52,33 @@ That is not only a Wetware problem. `weji.html` already carries such a form
 `kickstarter/campaign-plan.md` calls it the campaign's top-of-funnel feeding
 the launch-day audience. With no form registered, those submissions are not
 reaching Netlify. Worth checking before relying on either list.
+
+## The art is neither of the two planned paths — check this first
+
+Both planning documents assume the card art is **procedural SVG drawn by
+code**. The crowdfunding pipeline lists Wetware's rules as "Procedural art, so
+no illustrator rights issue, but state how the art is made." The launch plan
+offers exactly two options: procedural SVG ("No generative image model is used
+for the card art"), or a hybrid where an image model explores composition and
+**a human illustrator redraws or paints over every card**, at a five-figure
+illustration budget.
+
+The deck shipped down neither. All 78 plates in `assets/tarot/` are
+model-generated images with no illustrator pass. By the launch plan's own
+reading of the rules, that matters twice:
+
+- "Kickstarter does not allow AI to be the main source of creative work."
+  Right now it is the only source of the card art.
+- "Purely AI-generated art is also not copyrightable in the US (Thaler v.
+  Perlmutter)."
+
+Nothing on aileron.games currently says how the art is made, and the plan says
+to state it. Resolving this is a decision about the campaign, not a code
+change: either commission the human finish the hybrid path assumes, fall back
+to the procedural art that is still in `tarot.html` and renders whenever a
+card has no painted plate, or go ahead with a disclosure written for what the
+art actually is. It should be settled before the Feb 2, 2027 review date, not
+after.
 
 ## Where the source plan has gone stale
 
