@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>God Does Not Play Dice &mdash; Rules, Cards &amp; Design Notes | Aileron Games</title>
+  <title>God Does Not Play Dice &middot; Rules, Cards &amp; Design Notes | Aileron Games</title>
   <meta name="description" content="Complete rulebook and design document for God Does Not Play Dice: the Standard-Model card duel. Card list, collision table, hidden-variable mechanic, and the design critique that shaped the rules.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600&family=Space+Mono&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Hanken+Grotesk:wght@300;400;500;600;700&family=Space+Mono&display=swap" rel="stylesheet">
   <style>
     :root{
       --cyan:#00e5ff; --pink:#f0abfc; --gold:#ffd166; --violet:#a78bfa; --green:#4ade80; --red:#ff6b6b;
@@ -16,7 +16,7 @@
     }
     *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
     html{scroll-behavior:smooth;}
-    body{background:var(--dark);color:var(--text);font-family:'Inter',sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased;line-height:1.7;}
+    body{background:var(--dark);color:var(--text);font-family:'Hanken Grotesk',sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased;line-height:1.7;}
     a{color:var(--cyan);text-decoration:none;-webkit-tap-highlight-color:transparent;} a:hover{text-decoration:underline;}
     body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background-image:
       radial-gradient(1px 1px at 5% 10%,rgba(0,229,255,0.5) 0%,transparent 100%),
@@ -26,13 +26,13 @@
       radial-gradient(2px 2px at 30% 55%,rgba(0,229,255,0.2) 0%,transparent 100%);}
     nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;
       padding:1.1rem 3rem;background:rgba(5,8,18,0.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);}
-    .nav-logo{font-family:'Orbitron',monospace;font-size:1.1rem;font-weight:700;color:var(--cyan);letter-spacing:0.08em;text-shadow:0 0 20px rgba(0,229,255,0.5);}
+    .nav-logo{font-family:'Orbitron',monospace;font-size:1.1rem;font-weight:700;color:var(--cyan);letter-spacing:0.08em;}
     .nav-links{display:flex;gap:2rem;list-style:none;}
     .nav-links a{font-size:0.78rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);font-family:'Space Mono',monospace;}
     .nav-links a:hover{color:var(--cyan);text-decoration:none;}
     .wrap{position:relative;z-index:1;max-width:960px;margin:0 auto;padding:8rem 1.5rem 5rem;}
-    .eyebrow{font-family:'Space Mono',monospace;font-size:0.7rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--cyan);margin-bottom:1rem;}
-    h1{font-family:'Orbitron',monospace;font-size:clamp(1.7rem,4.5vw,2.8rem);font-weight:900;letter-spacing:0.05em;margin-bottom:0.5rem;text-shadow:0 0 50px rgba(0,229,255,0.25);}
+    .eyebrow{font-family:'Space Mono',monospace;font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--cyan);margin-bottom:1rem;}
+    h1{font-family:'Orbitron',monospace;font-size:clamp(1.7rem,4.5vw,2.8rem);font-weight:900;letter-spacing:0.05em;margin-bottom:0.5rem;}
     h1 span{color:var(--cyan);}
     .subtitle{font-family:'Orbitron',monospace;color:var(--muted);letter-spacing:0.1em;margin-bottom:2.5rem;font-size:0.9rem;}
     h2{font-family:'Orbitron',monospace;font-size:1.4rem;color:var(--cyan);letter-spacing:0.04em;margin:3rem 0 1rem;padding-top:1rem;border-top:1px solid var(--border);}
@@ -50,16 +50,16 @@
     .fix{color:var(--green);font-weight:600;}
     table{width:100%;border-collapse:collapse;margin:1rem 0 1.5rem;font-size:0.85rem;}
     th,td{text-align:left;padding:0.5rem 0.7rem;border-bottom:1px solid rgba(0,229,255,0.1);}
-    th{font-family:'Space Mono',monospace;font-size:0.62rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--cyan);}
+    th{font-family:'Space Mono',monospace;font-size:0.7rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--cyan);}
     td{color:var(--muted);}
     td .sym{font-family:'Orbitron',monospace;font-weight:700;color:var(--text);}
     .table-wrap{overflow-x:auto;}
-    .cta{display:inline-block;margin-top:0.5rem;padding:0.8rem 2rem;background:var(--cyan);color:var(--dark);font-family:'Space Mono',monospace;font-weight:700;font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;box-shadow:0 0 24px rgba(0,229,255,0.35);}
-    .cta:hover{text-decoration:none;box-shadow:0 0 40px rgba(0,229,255,0.6);}
+    .cta{display:inline-block;margin-top:0.5rem;padding:0.8rem 2rem;background:var(--cyan);color:var(--dark);font-family:'Space Mono',monospace;font-weight:700;font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;transition:background 0.15s,transform 0.15s;}
+    .cta:hover{text-decoration:none;background:#5cefff;transform:translateY(-1px);}
     .toc{background:var(--card-bg);border:1px solid var(--border);border-radius:6px;padding:1.25rem 1.5rem;margin-bottom:2rem;}
     .toc ul{list-style:none;margin:0;columns:2;}
     .toc a{font-family:'Space Mono',monospace;font-size:0.78rem;}
-    .footer-mini{text-align:center;padding:2rem 1rem;position:relative;z-index:1;font-family:'Space Mono',monospace;font-size:0.65rem;color:rgba(232,240,255,0.3);letter-spacing:0.06em;}
+    .footer-mini{text-align:center;padding:2rem 1rem;position:relative;z-index:1;font-family:'Space Mono',monospace;font-size:0.72rem;color:rgba(232,240,255,0.5);letter-spacing:0.05em;}
     @media(max-width:820px){nav{padding:0.9rem 1.1rem;}.nav-links{gap:1rem;}.nav-links li:not(:last-child){display:none;}.toc ul{columns:1;}}
     @media(max-width:600px){
       body{line-height:1.75;}
@@ -98,11 +98,11 @@
   </nav>
 
   <div class="wrap">
-    <p class="eyebrow">&#9652; Aileron Games &mdash; Rulebook &amp; Design Document &middot; formerly HIGGS</p>
+    <p class="eyebrow">&#9652; Aileron Games &middot; Rulebook &amp; Design Document &middot; formerly HIGGS</p>
     <h1>GOD DOES NOT <span>PLAY DICE</span></h1>
     <p class="subtitle">A Standard-Model card duel &middot; 2 players &middot; ~15&ndash;25 min</p>
 
-    <p class="lead">Einstein insisted that <em>God does not play dice</em>. Quantum mechanics disagreed &mdash; and won. In this game every collision of quarks and leptons rolls dice over real Feynman-vertex outcomes&hellip; unless you spend <b>hidden variables</b> to overrule probability and choose. The title is the mechanic: you are Einstein, clawing determinism back from the quantum, one collision at a time.</p>
+    <p class="lead">Einstein insisted that <em>God does not play dice</em>. Quantum mechanics disagreed, and won. In this game every collision of quarks and leptons rolls dice over real Feynman-vertex outcomes&hellip; unless you spend <b>hidden variables</b> to overrule probability and choose. The title is the mechanic: you are Einstein, clawing determinism back from the quantum, one collision at a time.</p>
 
     <p style="text-align:center;margin-bottom:2rem;"><a href="dice.html" class="cta">&#x2684; Play now &rarr;</a></p>
 
