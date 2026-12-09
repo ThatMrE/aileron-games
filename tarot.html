@@ -318,6 +318,35 @@
   .slot .slotctl button:hover,.slot .slotctl button:focus-visible{color:var(--text);border-color:var(--cyan);outline:none}
   .building .cardbox{cursor:pointer}
 
+  /* ── the printed deck ───────────────────────────────────────────────
+     A printer's imprint rather than a card: two hairline rules and the plate
+     ground between them, per the Rule-Not-Box Rule. No eyebrow above the
+     heading; the heading carries it. */
+  .press{margin:2.6rem 0 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+    background:linear-gradient(180deg,rgba(51,36,26,.05),rgba(51,36,26,.02))}
+  .press-body{max-width:68ch;margin:0 auto;padding:2.2rem 0 2.4rem}
+  .press h2{font-family:'Bodoni Moda',Georgia,serif;font-weight:500;
+    font-size:clamp(1.5rem,3.4vw,2.1rem);line-height:1.1;margin:0 0 .7rem;text-wrap:balance}
+  .press-lede{font-family:'EB Garamond',Georgia,serif;font-size:1.06rem;line-height:1.65;
+    margin:0 0 1.4rem;color:var(--text)}
+  .press-lede strong{color:var(--cyan);font-weight:600}
+  .press-spec{display:grid;gap:.9rem 2.2rem;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
+    margin:0 0 1.3rem;padding:1.1rem 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+  .press-spec div{display:flex;flex-direction:column;gap:.15rem;min-width:0}
+  .press-spec dt{font-family:'Bodoni Moda',Georgia,serif;font-size:.72rem;letter-spacing:.15em;
+    text-transform:uppercase;color:var(--muted)}
+  .press-spec dd{margin:0;font-family:'EB Garamond',Georgia,serif;font-size:1.02rem;
+    color:var(--text);font-variant-numeric:tabular-nums}
+  .press-note{font-family:'EB Garamond',Georgia,serif;font-size:.95rem;line-height:1.6;
+    color:var(--muted);margin:0 0 1.5rem}
+  .press .btnrow{margin:0}
+  @media(max-width:600px){
+    .press-body{padding:1.8rem 0 2rem}
+    .press-lede{font-size:1.05rem}
+    .press-note{font-size:1rem}
+    .press-spec{gap:.8rem 1.4rem;grid-template-columns:1fr 1fr}
+  }
+
   /* ── codex: every card and both meanings ────────────────────────── */
   .cx-h3{font-family:'Bodoni Moda',Georgia,serif;font-weight:500;font-size:1.35rem;margin:2.6rem 0 .5rem}
   .cx-jump{display:flex;flex-wrap:wrap;gap:.4rem;margin:1.1rem 0 .4rem}
@@ -559,8 +588,8 @@
       Seventy-eight cards of the old arcana, re-cultured in a wet lab. The Magician is a
       <strong>Splicer</strong>; Death is <strong>Apoptosis</strong>;
       the four suits are Plasmids, Flasks, Pipettes and Colonies. Every seed grows a different
-      <em>strain</em> of the deck &mdash; its own lot, its own passage number, its own faults in
-      the print run. Nothing here is loaded from a server. The whole deck is engraved
+      <em>strain</em> of the deck &mdash; its own lot, its own passage number, its own
+      press. Nothing here is loaded from a server. The whole deck is engraved
       in your browser.
     </p>
 
@@ -579,6 +608,33 @@
    </div>
    </div>
   </header>
+
+  <section class="press" id="press" aria-labelledby="press-h">
+    <div class="press-body">
+      <h2 id="press-h">The printed deck</h2>
+      <p class="press-lede">
+        This deck was drawn to be printed, not to be looked at on a screen: one ink on one
+        paper, every colour CMYK-safe, nothing anywhere that depends on a backlight. All
+        seventy-eight plates are painted and the press geometry is settled, so the next step
+        is a real object &mdash; <strong>on Kickstarter in April 2027</strong>.
+      </p>
+      <dl class="press-spec">
+        <div><dt>Campaign</dt><dd>20 April &ndash; 20 May 2027</dd></div>
+        <div><dt>Deck</dt><dd>78 cards, 70 &times; 120&nbsp;mm</dd></div>
+        <div><dt>With</dt><dd>Guidebook and tuck box</dd></div>
+        <div><dt>Decks ship</dt><dd>From August 2027</dd></div>
+      </dl>
+      <p class="press-note">
+        The guidebook carries every upright and reversed reading and all fourteen spreads.
+        Stock, finish and box are settled against a printed proof before anything is promised,
+        and the deck here stays free to read either way.
+      </p>
+      <div class="btnrow">
+        <a class="btn btn-cyan" href="mailto:hello@aileron.games?subject=Wetware%20Arcana%20%E2%80%94%20tell%20me%20when%20the%20deck%20launches">Tell me when it launches</a>
+        <a class="btn" href="tarot-plates.html">See all 78 plates</a>
+      </div>
+    </div>
+  </section>
 
   <div class="tabs" role="tablist">
     <button class="tab" role="tab" id="tab-read" aria-controls="panel-read" aria-selected="true">Reading</button>

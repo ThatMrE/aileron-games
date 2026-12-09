@@ -367,6 +367,23 @@
       box-shadow: 0 0 22px rgba(0, 229, 255, 0.4);
     }
     .plates-chip:active { transform: translateY(0); }
+    /* States the deck is becoming an object, without pretending to be a link
+       to a Kickstarter page that does not exist yet. */
+    .press-flag {
+      position: absolute;
+      bottom: 14px; left: 14px;
+      z-index: 3;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #ffb454;
+      border: 1px solid rgba(255,180,84,0.42);
+      background: rgba(20,12,4,0.55);
+      padding: 0.4rem 0.75rem;
+      border-radius: 100px;
+    }
     a.install-chip { text-decoration: none; }
 
     /* small inline "Install" pill (DNA Chess card + hero slide) */
@@ -644,7 +661,7 @@
     /* ── phones: give every control a thumb-sized target ───────────────── */
     @media (max-width: 700px) {
       /* The pill chips keep their size; the padding grows the hit area. */
-      .install-chip, .plates-chip {
+      .install-chip, .plates-chip, .press-flag {
         min-height: 44px;
         display: inline-flex;
         align-items: center;
@@ -724,7 +741,7 @@
             <span class="hslide-body">
               <span class="hslide-kicker">Generative art &middot; New</span>
               <span class="hslide-title">Wetware Arcana</span>
-              <span class="hslide-desc">A biopunk tarot deck generator. All 78 cards re-cultured in a wet lab, and every seed grows a different strain &mdash; new palette, new procedurally drawn art, new mutations in the print run.</span>
+              <span class="hslide-desc">A biopunk tarot deck. All 78 cards re-cultured in a wet lab, every one of them painted &mdash; the Magician is a Splicer, Death is Apoptosis. Free to read in your browser, and heading to Kickstarter as a printed deck in April 2027.</span>
               <span class="hslide-cta">Draw a card &rarr;</span>
             </span>
           </a>
@@ -824,10 +841,11 @@
             <div class="game-icon">&#x1F0CF;</div>
             <h3>Wetware Arcana</h3>
             <span class="game-status status-active">New &middot; Play Now</span>
-            <p>A biopunk tarot deck generator. All 78 cards re-cultured in a wet lab &mdash; Death is Apoptosis, the suits are Plasmids, Flasks, Pipettes and Colonies. Every seed grows a different deck. <span style="color:var(--cyan);">Draw a card &rarr;</span></p>
+            <p>A biopunk tarot deck. All 78 cards re-cultured in a wet lab and painted &mdash; Death is Apoptosis, the suits are Plasmids, Flasks, Pipettes and Colonies. The printed deck goes to Kickstarter in April 2027. <span style="color:var(--cyan);">Draw a card &rarr;</span></p>
           </a>
           <button type="button" id="installTarotBtn" class="install-chip install-chip-cyan">&#x1F4F2; Install app</button>
           <a href="tarot-plates.html" class="plates-chip">All 78 cards &rarr;</a>
+          <span class="press-flag">In print &middot; Apr 2027</span>
         </div>
 
         <a href="dice.html" class="game-card" style="display:block;">
