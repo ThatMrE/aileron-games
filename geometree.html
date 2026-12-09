@@ -458,8 +458,9 @@
         </div>
 
         <p class="howto">
-          <b>How to play:</b> tap a glowing vertex, then a neighbour to draw the edge between them.
-          Trace every edge to complete the form and grow your tree. On 3D solids, <b>drag</b> to rotate.
+          <b>How to play:</b> tap a glowing vertex, then keep tapping neighbours to trace one continuous
+          path from point to point &mdash; the pen stays down until you click empty space to lift it.
+          Trace every edge to complete the form and grow your tree. On 3D solids, <b>drag</b> to rotate. They spin gently on their own.
           Each form scores up to <b>1000</b>, trace faster to score higher; repeating an edge costs points.
         </p>
 
@@ -1409,7 +1410,7 @@
         drawRot.y = rot.y - (1-e)*Math.PI*2;        // one full reveal turn, easing to rest
         if(L.d4) drawRot4 = rot4 - (1-e)*Math.PI*2; // and one turn through the 4th dimension
       } else if(autoSpin && !pointer.active && !completed){
-        rot.y += L.d4 ? 0.004 : 0.006;
+        rot.y += 0.004;   // a gentle, uniform ambient spin once you reach the third dimension
         drawRot.x = rot.x; drawRot.y = rot.y;
         if(L.d4){ rot4 += 0.006; drawRot4 = rot4; } // gentle 4D drift = the tesseract folds through itself
       } else {
@@ -1770,7 +1771,7 @@
       edgeSeq.push([selected, v]);                     // record trace order for the reveal
       playEdgeNote(placed.size-1);                     // rising pentatonic as you trace
       if(a && b){ spawnBurst((a.sx+b.sx)/2,(a.sy+b.sy)/2, curHue, 14, 1.2); }
-      selected = -1;                // one edge at a time — clear so no vertex auto-repeats
+      selected = v;                 // keep the pen down: the path continues from here until you click off
       hintEdge = null;
       updateEdgeCount();
       if(placed.size === LEVELS[cur].edges.length) onComplete();
