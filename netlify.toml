@@ -32,3 +32,11 @@
   from = "/godsplice/"
   to = "/godsplice.html"
   status = 200
+
+# Internal planning docs live in /planning/ for version history but must NOT be
+# served on the public site. Force a 404 on the whole path.
+[[redirects]]
+  from = "/planning/*"
+  to = "/index.html"
+  status = 404
+  force = true
