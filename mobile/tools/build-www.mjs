@@ -178,6 +178,16 @@ sub('title',
   /<title>[\s\S]*?<\/title>/,
   '<title>FDA: Forever Doesn’t Allow</title>');
 
+/* 7 ─ the boot/title screen draws one image: the molten-chrome handheld bezel.
+      www/ ships only index.html + fonts, so a relative asset path would 404 in
+      the offline WebView. Inline it as a data URI; the app stays self-contained
+      while the web page keeps the lean, cacheable relative reference. */
+const bezelPath = join(root, 'assets', 'frames', 'frame-godsplice-handheld.webp');
+const bezelB64 = (await readFile(bezelPath)).toString('base64');
+sub('boot bezel',
+  'src="assets/frames/frame-godsplice-handheld.webp"',
+  `src="data:image/webp;base64,${bezelB64}"`);
+
 await mkdir(wwwDir, { recursive: true });
 await writeFile(join(wwwDir, 'index.html'), html);
 

@@ -28,7 +28,7 @@
   /* === Ink & contrast === */
   --ink: #141E2B;                       /* body copy — 14:1 on white */
   --ink-2: #41526A;                     /* metadata / subtitles — 7.4:1 */
-  --ink-3: #64748B;                     /* faint captions — 4.6:1 (large/label only) */
+  --ink-3: #505E70;                     /* faint captions — 6.6:1 on white */
   --ink-on-neon: #FFFFFF;               /* white on saturated gel */
   --ink-on-lime: #09200A;               /* dark ink on lime gel (lime is too light for white) */
 
