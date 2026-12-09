@@ -121,6 +121,9 @@
     .cardface.aq   { border-style:dashed; border-color:rgba(0,229,255,0.4); }
     .cardface.lep  { border-color:rgba(240,171,252,0.6); }
     .cardface.alep { border-style:dashed; border-color:rgba(240,171,252,0.45); }
+    .cardface.back { border-color:rgba(240,171,252,0.35); }
+    .cardface.back .back-q { position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+      font-family:'Orbitron',monospace; font-size:18px; color:rgba(240,171,252,0.4); }
     .cardface img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; }
     .cardface.anti img { filter:invert(1); }  /* matter is the night print, antimatter the day print */
     .cf-top { position:absolute; top:0; left:0; right:0; padding:3px 5px; display:flex;
@@ -860,6 +863,15 @@ function cardSVG(c, small){  // name kept for call-site stability; now renders a
     '<span class="pips">'+pips+'</span></div>'+
     '</div>';
 }
+/* Shared card back: a circle-limit tessellation of dice and atoms converging on
+   one die with a single pip — the one die that cannot play dice. */
+function cardBackHTML(small){
+  const w=small?66:92, h=small?92:128;
+  return '<div class="cardface back" style="width:'+w+'px;height:'+h+'px" title="face-down card">'+
+    '<span class="back-q">?</span>'+
+    '<img src="cards/back.jpg" alt="" loading="lazy" onerror="this.style.display=\'none\'">'+
+    '</div>';
+}
 function fract(v){
   const a=Math.abs(v);
   if(Math.abs(a-2/3)<0.01) return (v<0?"-":"")+"⅔";
@@ -896,7 +908,7 @@ function render(){
   document.getElementById("colInfo").textContent = G.stacks.length+" object"+(G.stacks.length===1?"":"s");
   document.getElementById("aiHand").innerHTML = a.hand.map(c=>
     G.peek ? '<div class="pcard">'+cardSVG(c,true)+'</div>'
-           : '<svg width="66" height="92" viewBox="0 0 66 92"><rect x="1.5" y="1.5" width="63" height="89" rx="7" fill="rgba(13,18,48,0.9)" stroke="rgba(240,171,252,0.3)" stroke-width="1.5"/><text x="33" y="52" text-anchor="middle" font-family="Orbitron,monospace" font-size="18" fill="rgba(240,171,252,0.4)">?</text></svg>'
+           : cardBackHTML(true)
   ).join("") || '<span class="empty-hint">empty</span>';
   G.peek=false;
   document.getElementById("collider").innerHTML = G.stacks.map((s,i)=>stackHTML(s,i)).join("") || '<span class="empty-hint">awaiting beam…</span>';
