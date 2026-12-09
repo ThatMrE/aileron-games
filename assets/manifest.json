@@ -1,0 +1,107 @@
+[
+  {
+    "id": "logo-wing",
+    "web_path": "assets/brand/logo-wing.webp",
+    "full_res_path": "assets/brand/logo-wing-full.jpg",
+    "web_dimensions": "512x512",
+    "usage": "Navbar logo mark, favicon source, footer emblem"
+  },
+  {
+    "id": "hero-aero-sky",
+    "web_path": "assets/brand/hero-aero-sky.webp",
+    "full_res_path": "assets/brand/hero-aero-sky-full.jpg",
+    "web_dimensions": "1920x1080",
+    "usage": "Homepage & subpage daylight Frutiger Aero hero backdrop"
+  },
+  {
+    "id": "og-aileron-games",
+    "web_path": "assets/brand/og-aileron-games.jpg",
+    "full_res_path": "assets/brand/og-aileron-games-full.jpg",
+    "web_dimensions": "1200x630",
+    "usage": "Open Graph / Twitter social share banner (1200x630)"
+  },
+  {
+    "id": "icon-dna-chess",
+    "web_path": "assets/icons/icon-dna-chess.webp",
+    "full_res_path": "assets/icons/icon-dna-chess-full.jpg",
+    "web_dimensions": "512x512",
+    "usage": "DNA Chess (/dna-chess) \u2014 Electric Lime card & PWA icon"
+  },
+  {
+    "id": "icon-godsplice",
+    "web_path": "assets/icons/icon-godsplice.webp",
+    "full_res_path": "assets/icons/icon-godsplice-full.jpg",
+    "web_dimensions": "512x512",
+    "usage": "Godsplice (/godsplice) \u2014 Hot Pink card & PWA icon"
+  },
+  {
+    "id": "icon-dice",
+    "web_path": "assets/icons/icon-dice.webp",
+    "full_res_path": "assets/icons/icon-dice-full.jpg",
+    "web_dimensions": "512x512",
+    "usage": "God Does Not Play Dice (/dice) \u2014 Sky Blue card & PWA icon"
+  },
+  {
+    "id": "icon-weji",
+    "web_path": "assets/icons/icon-weji.webp",
+    "full_res_path": "assets/icons/icon-weji-full.jpg",
+    "web_dimensions": "512x512",
+    "usage": "Weji (/weji) \u2014 Sky Blue / Orange-Pink card & PWA icon"
+  },
+  {
+    "id": "icon-tarot",
+    "web_path": "assets/icons/icon-tarot.webp",
+    "full_res_path": "assets/icons/icon-tarot-full.jpg",
+    "web_dimensions": "512x512",
+    "usage": "Wetware Arcana (/tarot) \u2014 Hot Pink card & PWA icon"
+  },
+  {
+    "id": "icon-geometree",
+    "web_path": "assets/icons/icon-geometree.webp",
+    "full_res_path": "assets/icons/icon-geometree-full.jpg",
+    "web_dimensions": "512x512",
+    "usage": "GeomeTree (/geometree) \u2014 Neon Orange card & PWA icon"
+  },
+  {
+    "id": "icon-punbearable",
+    "web_path": "assets/icons/icon-punbearable.webp",
+    "full_res_path": "assets/icons/icon-punbearable-full.jpg",
+    "web_dimensions": "512x512",
+    "usage": "Pun Bearable (/punbearable) \u2014 Neon Orange card & PWA icon"
+  },
+  {
+    "id": "icon-fda",
+    "web_path": "assets/icons/icon-fda.webp",
+    "full_res_path": "assets/icons/icon-fda-full.jpg",
+    "web_dimensions": "512x512",
+    "usage": "FDA: Forever Doesn't Allow (/fda) \u2014 Electric Lime card & PWA icon"
+  },
+  {
+    "id": "icon-sociovia",
+    "web_path": "assets/icons/icon-sociovia.webp",
+    "full_res_path": "assets/icons/icon-sociovia-full.jpg",
+    "web_dimensions": "512x512",
+    "usage": "Sociovia (sociovia.netlify.app) \u2014 Sky Blue card & PWA icon"
+  },
+  {
+    "id": "frame-godsplice-handheld",
+    "web_path": "assets/frames/frame-godsplice-handheld.webp",
+    "full_res_path": "assets/frames/frame-godsplice-handheld-full.jpg",
+    "web_dimensions": "1920x1080",
+    "usage": "Godsplice (/godsplice) molten liquid-chrome handheld bezel"
+  },
+  {
+    "id": "frame-fda-handheld",
+    "web_path": "assets/frames/frame-fda-handheld.webp",
+    "full_res_path": "assets/frames/frame-fda-handheld-full.jpg",
+    "web_dimensions": "1600x1200",
+    "usage": "FDA (/fda) translucent electric-lime Y2K handheld bezel"
+  },
+  {
+    "id": "ui-aero-elements-sheet",
+    "web_path": "assets/ui/ui-aero-elements-sheet.webp",
+    "full_res_path": "assets/ui/ui-aero-elements-sheet-full.jpg",
+    "web_dimensions": "1920x1080",
+    "usage": "Isolated UI decorative elements sheet (bubbles, CD, stars, audio pill, planchette)"
+  }
+]
