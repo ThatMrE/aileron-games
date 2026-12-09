@@ -156,7 +156,7 @@ img, svg { display: block; max-width: 100%; }
   pointer-events: none;
 }
 .nav__brand { display: inline-flex; align-items: center; gap: 0.55rem; }
-.nav__wing { width: 24px; height: 24px; flex: 0 0 auto; }
+.nav__wing { height: 26px; width: auto; flex: 0 0 auto; display: block; }
 .nav__word {
   font-family: var(--font-display); font-weight: 800; font-size: 1rem;
   letter-spacing: 0.06em; font-style: italic; color: var(--ink);

@@ -9,6 +9,7 @@
 <meta property="og:description" content="An 8-bit narrative RPG. San Francisco, Christmas week 2049. Two gods want you as their saint. Six nights, six columns.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230d0a14'/%3E%3Crect x='4' y='3' width='8' height='6' fill='%23f6cfae'/%3E%3Crect x='3' y='9' width='10' height='5' fill='%23e8e4dc'/%3E%3Crect x='6' y='5' width='1' height='1' fill='%230d0a14'/%3E%3Crect x='9' y='5' width='1' height='1' fill='%23d32f3f'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="/icons/godsplice-apple-touch.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap">
@@ -347,6 +348,59 @@ body.booting .grid { grid-template-columns: minmax(0, 1fr); }
 </style>
 </head>
 <body>
+
+<!-- Boot frame: Godsplice powers on inside the handheld; any input lifts it away -->
+<style>
+  .agbf{position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.1rem;
+    background:radial-gradient(120% 120% at 50% 38%, rgba(12,10,24,0.88), rgba(4,3,8,0.98));
+    -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:1;transition:opacity .55s ease;}
+  .agbf.is-off{opacity:0;pointer-events:none;}
+  .agbf__device{position:relative;width:min(94vw,720px);aspect-ratio:1920/1080;filter:drop-shadow(0 28px 48px rgba(0,0,0,0.6));}
+  .agbf__bezel{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;}
+  .agbf__screen{position:absolute;left:30.17%;top:29.97%;width:39.5%;height:39.76%;border-radius:4px;overflow:hidden;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7%;padding:4%;text-align:center;
+    background:radial-gradient(130% 130% at 50% 26%, #1b2a46, #0b1020 72%, #070a14);
+    box-shadow:inset 0 0 20px rgba(0,0,0,0.72), inset 0 0 0 1px rgba(120,170,255,0.22);}
+  .agbf__screen::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,0.05) 0 1px,transparent 1px 3px);}
+  .agbf__title{font-family:'Press Start 2P',monospace;color:#eaf2ff;font-size:clamp(0.6rem,2.7vw,1.3rem);line-height:1.3;letter-spacing:0.02em;text-shadow:0 0 10px rgba(120,180,255,0.6);}
+  .agbf__sub{font-family:'VT323',monospace;color:#9ec3f0;font-size:clamp(0.75rem,2vw,1.1rem);letter-spacing:0.08em;}
+  .agbf__start{font-family:'Press Start 2P',monospace;cursor:pointer;border:0;color:#0a1120;
+    background:linear-gradient(180deg,#9fe0ff,#4db8ff);padding:0.7em 1em;border-radius:4px;
+    font-size:clamp(0.45rem,1.5vw,0.72rem);line-height:1.4;box-shadow:0 4px 0 rgba(10,40,80,0.55),0 8px 16px rgba(0,0,0,0.45);animation:agbfPulse 1.3s ease-in-out infinite;}
+  .agbf__start:hover{filter:brightness(1.07);}
+  .agbf__start:focus-visible{outline:3px solid #fff;outline-offset:2px;}
+  .agbf__hint{color:rgba(255,255,255,0.62);font-family:'VT323',monospace;font-size:1.05rem;letter-spacing:0.08em;}
+  @keyframes agbfPulse{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+  @media (prefers-reduced-motion:reduce){.agbf{transition:none}.agbf__start{animation:none}}
+</style>
+<div id="agbf" class="agbf" role="dialog" aria-modal="true" aria-label="Godsplice — press start to play">
+  <div class="agbf__device">
+    <img class="agbf__bezel" src="assets/frames/frame-godsplice-handheld.webp" alt="" decoding="async">
+    <div class="agbf__screen">
+      <div class="agbf__title">GODSPLICE</div>
+      <div class="agbf__sub">San Francisco &middot; 2049</div>
+      <button type="button" class="agbf__start" id="agbfStart">PRESS START</button>
+    </div>
+  </div>
+  <p class="agbf__hint">Press Start, click, or any key</p>
+</div>
+<script>
+(function(){
+  var o=document.getElementById('agbf'); if(!o) return;
+  var gone=false;
+  function off(){ if(gone) return; gone=true; o.classList.add('is-off');
+    document.removeEventListener('keydown',onKey,true);
+    var rm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+    var done=function(){ if(o&&o.parentNode) o.parentNode.removeChild(o); };
+    rm?done():setTimeout(done,620);
+  }
+  function onKey(e){ var k=e.key; if(k==='Shift'||k==='Control'||k==='Alt'||k==='Meta'||k==='Tab') return; e.preventDefault(); e.stopImmediatePropagation(); off(); }
+  document.addEventListener('keydown',onKey,true);
+  o.addEventListener('click',off);
+  var b=document.getElementById('agbfStart');
+  if(b){ b.addEventListener('click',function(e){e.stopPropagation();off();}); setTimeout(function(){try{b.focus();}catch(_){}} ,80); }
+})();
+</script>
 
 <div id="toasts" aria-live="polite"></div>
 <a class="homelink" href="/">◂ AILERON GAMES</a>
