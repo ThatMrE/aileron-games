@@ -771,7 +771,8 @@
   }
   function rootFor(i){ return 196 * Math.pow(2, i/(LEVELS.length-1)); }   // G3 → G4 across the journey
   const PENTA = [0,2,4,7,9];                                              // major pentatonic — never dissonant
-  function scaleFreq(i, k){ const semis = PENTA[k % PENTA.length] + 12*Math.floor(k/PENTA.length); return rootFor(i) * Math.pow(2, semis/12); }
+  const MELODY_OCTAVES = 4;                                               // the rising trace melody climbs this far, then rolls back a phrase — keeps 30+ edge forms musical and under the audible ceiling
+  function scaleFreq(i, k){ const semis = PENTA[k % PENTA.length] + 12*(Math.floor(k/PENTA.length) % MELODY_OCTAVES); return rootFor(i) * Math.pow(2, semis/12); }
   function playEdgeNote(k){
     const f = scaleFreq(cur, k);
     tone(f, 0.30, 'triangle', 0.07);
