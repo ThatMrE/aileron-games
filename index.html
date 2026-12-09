@@ -36,10 +36,11 @@
       text-shadow: 0 2px 1px rgba(255,255,255,0.6), 0 -1px 1px rgba(20,40,70,0.25);
       filter: drop-shadow(0 10px 18px rgba(12,80,150,0.28));
     }
-    .hero__title .accent {
-      background: linear-gradient(176deg, #FFC9E2 2%, #FF6AA8 38%, #D80E67 72%, #FF9CC5 100%);
-      -webkit-background-clip: text; background-clip: text;
-    }
+    /* Authored icon sizing — the sprite replaces every OS emoji */
+    .slide__orb, .gc__orb { color: #15233b; }
+    .slide__orb .ico-orb { width: 46px; height: 46px; }
+    .gc__orb .ico-orb { width: 38px; height: 38px; }
+    .ico-inst { width: 15px; height: 15px; vertical-align: -3px; }
     .hero__tagline { font-family: var(--font-display); font-weight: 500; font-size: clamp(1rem, 2.4vw, 1.4rem); letter-spacing: 0.02em; color: var(--aqua-deep); margin-bottom: 1.1rem; }
     .hero__desc { font-size: clamp(1rem, 1.3vw, 1.1rem); color: var(--ink); line-height: 1.65; max-width: 58ch; margin: 0 auto 1.8rem; }
     .hero__desc strong { color: var(--pink-ink); font-weight: 700; }
@@ -56,6 +57,10 @@
       position: relative; overflow: hidden; border-radius: var(--radius-panel);
       background: var(--glass-bg-strong); backdrop-filter: var(--glass-blur);
       box-shadow: var(--shadow-lg), inset 0 0 0 2px rgba(255,255,255,0.85);
+    }
+    .carousel__stage::after {   /* Y2K iridescent chrome glint along the top edge */
+      content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2px; z-index: 4;
+      background: var(--iridescent); opacity: 0.75; pointer-events: none;
     }
     .carousel__track { display: flex; transition: transform 0.6s var(--ease-blade); will-change: transform; }
     .slide { flex: 0 0 100%; display: flex; gap: 1.5rem; align-items: center; text-align: left; padding: 1.7rem 2.2rem; min-height: 186px; color: var(--ink); }
@@ -113,7 +118,6 @@
     .gc__cat { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 0.7rem; }
     .gc p { font-size: 0.88rem; color: var(--ink-2); line-height: 1.6; }
     .gc p .go { color: var(--orange-ink); font-weight: 600; font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.04em; white-space: nowrap; }
-    .gc__slot { position: absolute; left: 0; top: 24px; width: 4px; height: 30px; border-radius: 0 3px 3px 0; background: var(--accent); }
     .gc > a:hover .gc__orb { transform: translateY(-2px); }
 
     /* chips on game cards */
@@ -129,8 +133,8 @@
 
     /* UPDATES */
     .update { position: relative; max-width: 780px; padding: 2.1rem 2.3rem; --chamfer: 14px; }
-    .update::before { content: ""; position: absolute; left: 0; top: 18px; bottom: 18px; width: 4px; border-radius: 0 3px 3px 0; background: var(--pink); }
-    .update__date { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--pink-ink); margin-bottom: 0.5rem; }
+    .update__date { display: inline-flex; align-items: center; gap: 0.5rem; font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--pink-ink); margin-bottom: 0.5rem; }
+    .update__date::before { content: ""; width: 9px; height: 9px; flex: 0 0 auto; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); background: var(--pink); }
     .update h3 { font-family: var(--font-display); font-weight: 800; font-size: 1.4rem; line-height: 1.2; color: var(--ink); margin-bottom: 1rem; }
     .update p { color: var(--ink-2); line-height: 1.75; margin-bottom: 1rem; max-width: 64ch; }
     .update p strong, .update p em { color: var(--ink); }
@@ -174,7 +178,6 @@
     }
     @media (max-width: 620px) {
       .hero { padding: 6.4rem 0 2.5rem; }
-      .hero__eyebrow { margin-bottom: 1rem; }
       .hero__desc { margin-bottom: 1.8rem; }
       .library { grid-template-columns: 1fr; }
       .slide { flex-direction: column; text-align: center; padding: 1.6rem 2.6rem; min-height: 0; }
@@ -219,6 +222,51 @@
 
   <span id="top"></span>
 
+  <!-- Authored icon sprite (replaces OS emoji; one consistent 1.8px line set) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="ic-godsplice" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="20.4" r="1.5"/>
+        <path d="M12 18.9v-4.4M12 14.5C12 10.8 6 10 5.2 6.6M12 14.5c0-3.4 0-6.1 0-8.1M12 14.5C12 10.8 18 10 18.8 6.6"/>
+        <circle cx="5" cy="5.4" r="1.5"/><circle cx="12" cy="4.6" r="1.5"/><circle cx="19" cy="5.4" r="1.5"/>
+      </symbol>
+      <symbol id="ic-dice" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+        <rect x="4" y="4" width="16" height="16" rx="3.4"/>
+        <g fill="currentColor" stroke="none"><circle cx="8.6" cy="8.6" r="1.15"/><circle cx="15.4" cy="8.6" r="1.15"/><circle cx="12" cy="12" r="1.15"/><circle cx="8.6" cy="15.4" r="1.15"/><circle cx="15.4" cy="15.4" r="1.15"/></g>
+      </symbol>
+      <symbol id="ic-tarot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+        <rect x="6" y="3" width="12" height="18" rx="2.2"/>
+        <path d="M12 7.5l1.15 2.6 2.6 1.15-2.6 1.15L12 15l-1.15-2.6L8.25 11.25l2.6-1.15z" fill="currentColor" stroke="none"/>
+      </symbol>
+      <symbol id="ic-dna" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M8 3c0 4 8 5 8 9s-8 5-8 9"/><path d="M16 3c0 4-8 5-8 9s8 5 8 9"/>
+        <path d="M9.2 6.5h5.6M9.3 12h5.4M9.2 17.5h5.6"/>
+      </symbol>
+      <symbol id="ic-geometree" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+        <path d="M12 3 8 9h8z"/><path d="M12 8 6.5 16h11z"/><path d="M10.7 16h2.6v4.4h-2.6z"/>
+      </symbol>
+      <symbol id="ic-fda" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+        <rect x="3.5" y="9" width="17" height="6" rx="3"/><path d="M12 9v6"/>
+      </symbol>
+      <symbol id="ic-weji" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+        <path d="M12 4c3.9 0 6.8 2.5 6.8 6 0 4-4.2 6.2-6.8 9.6C9.4 16.2 5.2 14 5.2 10 5.2 6.5 8.1 4 12 4Z"/>
+        <circle cx="12" cy="10" r="2.1"/>
+      </symbol>
+      <symbol id="ic-bear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+        <circle cx="6.8" cy="7.8" r="2.3"/><circle cx="17.2" cy="7.8" r="2.3"/><circle cx="12" cy="13.2" r="6"/>
+        <g fill="currentColor" stroke="none"><circle cx="10" cy="12" r="0.95"/><circle cx="14" cy="12" r="0.95"/></g>
+        <path d="M12 14.4v1.1M10.5 16.4c.9.7 2.1.7 3 0"/>
+      </symbol>
+      <symbol id="ic-social" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="6" cy="8" r="2.3"/><circle cx="18" cy="8" r="2.3"/><circle cx="12" cy="17.6" r="2.3"/>
+        <path d="M8.1 8.6h7.8M7.6 9.9l3 5.6M16.4 9.9l-3 5.6"/>
+      </symbol>
+      <symbol id="ic-install" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="7" y="3" width="10" height="18" rx="2.3"/><path d="M12 7.5v5.5M9.6 10.6 12 13l2.4-2.4"/><path d="M10.6 18h2.8"/>
+      </symbol>
+    </defs>
+  </svg>
+
   <!-- HERO -->
   <header class="hero">
     <div class="spheres" aria-hidden="true">
@@ -226,7 +274,7 @@
       <span class="sphere s3"></span><span class="sphere s4"></span>
     </div>
     <div class="wrap hero__inner">
-      <h1 class="hero__title"><span class="accent">Science.</span> Play. Discovery.</h1>
+      <h1 class="hero__title">Science. Play. Discovery.</h1>
       <p class="hero__tagline">Where curiosity meets competition &middot; nine playable science games, free in your browser.</p>
       <p class="hero__desc">Aileron is a nerdy studio making <strong>scientific games and novel interfaces</strong>. Real particle physics, molecular biology, geometry and the machinery of drug approval, each turned into a game you learn by playing.</p>
 
@@ -236,7 +284,7 @@
           <div class="carousel__track" id="track">
 
             <a class="slide" href="godsplice.html" role="group" aria-roledescription="slide" aria-label="1 of 9: Godsplice">
-              <span class="slide__orb" style="--orb:#FF2A85" aria-hidden="true">&#x1F9EC;</span>
+              <span class="slide__orb" style="--orb:#FF2A85" aria-hidden="true"><svg class="ico-orb" aria-hidden="true"><use href="#ic-godsplice"/></svg></span>
               <span>
                 <span class="slide__tag"><i style="--orb:#FF2A85"></i>8-bit narrative RPG &middot; New playable wireframe</span>
                 <span class="slide__title">Godsplice</span>
@@ -246,7 +294,7 @@
             </a>
 
             <a class="slide" href="dice.html" role="group" aria-roledescription="slide" aria-label="2 of 9: God Does Not Play Dice">
-              <span class="slide__orb" style="--orb:#74E4FF" aria-hidden="true">&#x2684;</span>
+              <span class="slide__orb" style="--orb:#74E4FF" aria-hidden="true"><svg class="ico-orb" aria-hidden="true"><use href="#ic-dice"/></svg></span>
               <span>
                 <span class="slide__tag"><i style="--orb:#74E4FF"></i>Particle physics &middot; Playable now</span>
                 <span class="slide__title">God Does Not Play Dice</span>
@@ -256,7 +304,7 @@
             </a>
 
             <a class="slide" href="tarot.html" role="group" aria-roledescription="slide" aria-label="3 of 9: Wetware Arcana">
-              <span class="slide__orb" style="--orb:#FF2A85" aria-hidden="true">&#x1F0CF;</span>
+              <span class="slide__orb" style="--orb:#FF2A85" aria-hidden="true"><svg class="ico-orb" aria-hidden="true"><use href="#ic-tarot"/></svg></span>
               <span>
                 <span class="slide__tag"><i style="--orb:#FF2A85"></i>Generative art &middot; New</span>
                 <span class="slide__title">Wetware Arcana</span>
@@ -266,17 +314,17 @@
             </a>
 
             <a class="slide" href="dna-chess.html" role="group" aria-roledescription="slide" aria-label="4 of 9: DNA Chess">
-              <span class="slide__orb" style="--orb:#86E750" aria-hidden="true">&#x1F9EC;</span>
+              <span class="slide__orb" style="--orb:#86E750" aria-hidden="true"><svg class="ico-orb" aria-hidden="true"><use href="#ic-dna"/></svg></span>
               <span>
                 <span class="slide__tag"><i style="--orb:#86E750"></i>Molecular biology &middot; Playable prototype</span>
                 <span class="slide__title">DNA Chess</span>
                 <span class="slide__desc">Run the Central Dogma as a war machine: transcribe RNA, translate protein enzymes, and mutate your opponent&rsquo;s genome until they get cancer. Hot-seat or vs AI.</span>
-                <span class="slide__cta">Play the prototype &rarr;<span class="slide__install" data-install="dna-chess.html?install=1" role="button" tabindex="0" aria-label="Install DNA Chess on Android">&#128241; Install</span></span>
+                <span class="slide__cta">Play the prototype &rarr;<span class="slide__install" data-install="dna-chess.html?install=1" role="button" tabindex="0" aria-label="Install DNA Chess on Android"><svg class="ico-inst" aria-hidden="true"><use href="#ic-install"/></svg>Install</span></span>
               </span>
             </a>
 
             <a class="slide" href="geometree.html" role="group" aria-roledescription="slide" aria-label="5 of 9: GeomeTree">
-              <span class="slide__orb" style="--orb:#FF5E14" aria-hidden="true">&#x1F333;</span>
+              <span class="slide__orb" style="--orb:#FF5E14" aria-hidden="true"><svg class="ico-orb" aria-hidden="true"><use href="#ic-geometree"/></svg></span>
               <span>
                 <span class="slide__tag"><i style="--orb:#FF5E14"></i>Geometry &amp; solids &middot; Playable now</span>
                 <span class="slide__title">GeomeTree</span>
@@ -286,7 +334,7 @@
             </a>
 
             <a class="slide" href="fda.html" role="group" aria-roledescription="slide" aria-label="6 of 9: FDA: Forever Doesn&rsquo;t Allow">
-              <span class="slide__orb" style="--orb:#86E750" aria-hidden="true">&#x1F48A;</span>
+              <span class="slide__orb" style="--orb:#86E750" aria-hidden="true"><svg class="ico-orb" aria-hidden="true"><use href="#ic-fda"/></svg></span>
               <span>
                 <span class="slide__tag"><i style="--orb:#86E750"></i>Drug regulation &middot; Playable now</span>
                 <span class="slide__title">FDA: Forever Doesn&rsquo;t Allow</span>
@@ -296,7 +344,7 @@
             </a>
 
             <a class="slide" href="weji.html" role="group" aria-roledescription="slide" aria-label="7 of 9: Weji">
-              <span class="slide__orb" style="--orb:#74E4FF" aria-hidden="true">&#x1F52E;</span>
+              <span class="slide__orb" style="--orb:#74E4FF" aria-hidden="true"><svg class="ico-orb" aria-hidden="true"><use href="#ic-weji"/></svg></span>
               <span>
                 <span class="slide__tag"><i style="--orb:#74E4FF"></i>Novel interface &middot; Playable now</span>
                 <span class="slide__title">Weji</span>
@@ -306,7 +354,7 @@
             </a>
 
             <a class="slide" href="punbearable.html" role="group" aria-roledescription="slide" aria-label="8 of 9: Pun Bearable">
-              <span class="slide__orb" style="--orb:#FF5E14" aria-hidden="true">&#x1F43B;</span>
+              <span class="slide__orb" style="--orb:#FF5E14" aria-hidden="true"><svg class="ico-orb" aria-hidden="true"><use href="#ic-bear"/></svg></span>
               <span>
                 <span class="slide__tag"><i style="--orb:#FF5E14"></i>Wordplay &middot; Playable now</span>
                 <span class="slide__title">Pun Bearable</span>
@@ -316,7 +364,7 @@
             </a>
 
             <a class="slide" href="https://sociovia.netlify.app/" rel="noreferrer" role="group" aria-roledescription="slide" aria-label="9 of 9: Sociovia">
-              <span class="slide__orb" style="--orb:#74E4FF" aria-hidden="true">&#x1FAA9;</span>
+              <span class="slide__orb" style="--orb:#74E4FF" aria-hidden="true"><svg class="ico-orb" aria-hidden="true"><use href="#ic-social"/></svg></span>
               <span>
                 <span class="slide__tag"><i style="--orb:#74E4FF"></i>Party games &middot; Playable now</span>
                 <span class="slide__title">Sociovia</span>
@@ -356,9 +404,8 @@
 
         <div class="gc dorfic" style="--accent:#FF2A85">
           <a href="godsplice.html">
-            <span class="gc__slot"></span>
             <span class="gc__hud"><span class="gc__idx">001</span><span class="gc__status">New &middot; Wireframe</span></span>
-            <span class="gc__orb" aria-hidden="true">&#x1F9EC;</span>
+            <span class="gc__orb" aria-hidden="true"><svg class="ico-orb" aria-hidden="true"><use href="#ic-godsplice"/></svg></span>
             <h3>Godsplice</h3>
             <div class="gc__cat">8-bit narrative RPG</div>
             <p>You are Hell Rot, a gonzo columnist and PhD dropout, five years clean. Two gods want you as their saint. Walk the City with WASD, talk, argue, and file your column before the 6&nbsp;a.m. press. <span class="go">Walk the City &rarr;</span></p>
@@ -367,23 +414,21 @@
 
         <div class="gc dorfic" style="--accent:#FF2A85">
           <a href="tarot.html">
-            <span class="gc__slot"></span>
             <span class="gc__hud"><span class="gc__idx">002</span><span class="gc__status">New &middot; Play now</span></span>
-            <span class="gc__orb" aria-hidden="true">&#x1F0CF;</span>
+            <span class="gc__orb" aria-hidden="true"><svg class="ico-orb" aria-hidden="true"><use href="#ic-tarot"/></svg></span>
             <h3>Wetware Arcana</h3>
             <div class="gc__cat">Generative art &middot; Tarot</div>
             <p>A biopunk tarot deck. All 78 cards re-cultured in a wet lab and painted. Death is Apoptosis, and the suits are Plasmids, Flasks, Pipettes and Colonies. <span class="go">Draw a card &rarr;</span></p>
           </a>
-          <button type="button" id="installTarotBtn" class="chip chip--install-lime">&#x1F4F2; Install</button>
+          <button type="button" id="installTarotBtn" class="chip chip--install-lime"><svg class="ico-inst" aria-hidden="true"><use href="#ic-install"/></svg>Install</button>
           <a href="tarot-plates.html" class="chip chip--plates">All 78 cards &rarr;</a>
           <span class="chip chip--press">In print &middot; Apr 2027</span>
         </div>
 
         <div class="gc dorfic" style="--accent:#74E4FF">
           <a href="dice.html">
-            <span class="gc__slot"></span>
             <span class="gc__hud"><span class="gc__idx">003</span><span class="gc__status">Playable now</span></span>
-            <span class="gc__orb" aria-hidden="true">&#x2684;</span>
+            <span class="gc__orb" aria-hidden="true"><svg class="ico-orb" aria-hidden="true"><use href="#ic-dice"/></svg></span>
             <h3>God Does Not Play Dice</h3>
             <div class="gc__cat">Particle physics</div>
             <p>Einstein vs. quantum mechanics as a card duel. Collide quarks at real Feynman vertices, harvest gauge bosons, assemble hadrons, and spend hidden variables to overrule probability itself. <span class="go">Play in your browser &rarr;</span></p>
@@ -392,21 +437,19 @@
 
         <div class="gc dorfic" style="--accent:#86E750">
           <a href="dna-chess.html">
-            <span class="gc__slot"></span>
             <span class="gc__hud"><span class="gc__idx">004</span><span class="gc__status">Playable prototype</span></span>
-            <span class="gc__orb" aria-hidden="true">&#x1F9EC;</span>
+            <span class="gc__orb" aria-hidden="true"><svg class="ico-orb" aria-hidden="true"><use href="#ic-dna"/></svg></span>
             <h3>DNA Chess</h3>
             <div class="gc__cat">Molecular biology</div>
             <p>Run the Central Dogma as a war machine: transcribe RNA, translate protein enzymes, and mutate your opponent&rsquo;s genome until they get cancer. Hot-seat or vs AI.</p>
-            <p style="margin-top:0.7rem;"><span class="mini-install" data-install="dna-chess.html?install=1" role="button" tabindex="0" aria-label="Install DNA Chess on Android">&#128241; Install app</span></p>
+            <p style="margin-top:0.7rem;"><span class="mini-install" data-install="dna-chess.html?install=1" role="button" tabindex="0" aria-label="Install DNA Chess on Android"><svg class="ico-inst" aria-hidden="true"><use href="#ic-install"/></svg>Install app</span></p>
           </a>
         </div>
 
         <div class="gc dorfic" style="--accent:#FF5E14">
           <a href="geometree.html">
-            <span class="gc__slot"></span>
             <span class="gc__hud"><span class="gc__idx">005</span><span class="gc__status">Playable now</span></span>
-            <span class="gc__orb" aria-hidden="true">&#x1F333;</span>
+            <span class="gc__orb" aria-hidden="true"><svg class="ico-orb" aria-hidden="true"><use href="#ic-geometree"/></svg></span>
             <h3>GeomeTree</h3>
             <div class="gc__cat">Geometry &amp; solids</div>
             <p>Geometry as evolution: trace each form from a single line up through the polygons and Platonic solids to the dodecahedron. Stack shapes to grow your tree. <span class="go">Play now &rarr;</span></p>
@@ -415,21 +458,19 @@
 
         <div class="gc dorfic" style="--accent:#86E750">
           <a href="fda.html">
-            <span class="gc__slot"></span>
             <span class="gc__hud"><span class="gc__idx">006</span><span class="gc__status">Playable now</span></span>
-            <span class="gc__orb" aria-hidden="true">&#x1F48A;</span>
+            <span class="gc__orb" aria-hidden="true"><svg class="ico-orb" aria-hidden="true"><use href="#ic-fda"/></svg></span>
             <h3>FDA: Forever Doesn&rsquo;t Allow</h3>
             <div class="gc__cat">Drug regulation</div>
             <p>An 8-bit <em>Oregon Trail</em> for the drug approval process, except you&rsquo;re the patient. Your health bar is the real ECOG scale, your hand is dealt from real distributions, and about one run in twenty reaches treatment. <span class="go">Walk the trail &rarr;</span></p>
           </a>
-          <button type="button" id="installFdaBtn" class="chip chip--install">&#x1F4F2; Install</button>
+          <button type="button" id="installFdaBtn" class="chip chip--install"><svg class="ico-inst" aria-hidden="true"><use href="#ic-install"/></svg>Install</button>
         </div>
 
         <div class="gc dorfic" style="--accent:#74E4FF">
           <a href="weji.html">
-            <span class="gc__slot"></span>
             <span class="gc__hud"><span class="gc__idx">007</span><span class="gc__status">Playable now</span></span>
-            <span class="gc__orb" aria-hidden="true">&#x1F52E;</span>
+            <span class="gc__orb" aria-hidden="true"><svg class="ico-orb" aria-hidden="true"><use href="#ic-weji"/></svg></span>
             <h3>Weji</h3>
             <div class="gc__cat">Novel interface</div>
             <p>An emoji spirit board. Ask a question and the planchette drifts across the board to spell your answer in three emoji. Playable online. <span class="go">Ask the board &rarr;</span></p>
@@ -438,26 +479,24 @@
 
         <div class="gc dorfic" style="--accent:#FF5E14">
           <a href="punbearable.html">
-            <span class="gc__slot"></span>
             <span class="gc__hud"><span class="gc__idx">008</span><span class="gc__status">Playable now</span></span>
-            <span class="gc__orb" aria-hidden="true">&#x1F43B;</span>
+            <span class="gc__orb" aria-hidden="true"><svg class="ico-orb" aria-hidden="true"><use href="#ic-bear"/></svg></span>
             <h3>Pun Bearable</h3>
             <div class="gc__cat">Wordplay</div>
             <p>A pun-fuelled card game where your wits are the only weapon. Think you can bear the wordplay? Prepare to suffer, brilliantly. <span class="go">Play a round &rarr;</span></p>
           </a>
-          <button type="button" id="installBtn" class="chip chip--install">&#x1F4F2; Install</button>
+          <button type="button" id="installBtn" class="chip chip--install"><svg class="ico-inst" aria-hidden="true"><use href="#ic-install"/></svg>Install</button>
         </div>
 
         <div class="gc dorfic" style="--accent:#74E4FF">
           <a href="https://sociovia.netlify.app/" rel="noreferrer">
-            <span class="gc__slot"></span>
             <span class="gc__hud"><span class="gc__idx">009</span><span class="gc__status">Playable now</span></span>
-            <span class="gc__orb" aria-hidden="true">&#x1FAA9;</span>
+            <span class="gc__orb" aria-hidden="true"><svg class="ico-orb" aria-hidden="true"><use href="#ic-social"/></svg></span>
             <h3>Sociovia</h3>
             <div class="gc__cat">Party games</div>
             <p>Bar games for people who have not met yet. Join the bar WiFi, tap a table, and shout at the group two tables over. A colour and a symbol help you find each other across a loud room. <span class="go">Find a table &rarr;</span></p>
           </a>
-          <a class="chip chip--install" href="https://github.com/ThatMrE/Spoon-Knife/releases/latest/download/sociovia.apk" rel="noreferrer" aria-label="Download Sociovia for Android">&#x1F4F2; APK</a>
+          <a class="chip chip--install" href="https://github.com/ThatMrE/Spoon-Knife/releases/latest/download/sociovia.apk" rel="noreferrer" aria-label="Download Sociovia for Android"><svg class="ico-inst" aria-hidden="true"><use href="#ic-install"/></svg>APK</a>
         </div>
 
       </div>
