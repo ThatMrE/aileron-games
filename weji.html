@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Weji &mdash; The Emoji Ouija Board</title>
-  <meta name="description" content="Weji is an emoji Ouija board. Ask a question and the spirits spell out an answer in three emoji, guided by the planchette. Made in RVA.">
+  <title>Weji &mdash; The Emoji Spirit Board</title>
+  <meta name="description" content="Weji is a laser-cut wooden spirit board where the ghosts answer in emoji. Try the free digital board, then back the real one on Kickstarter — coming late summer 2027, in time for Halloween. Made in RVA.">
 
   <!-- PWA: installable Android/iOS app (namespaced so it coexists with the site's other apps) -->
   <link rel="manifest" href="/weji.webmanifest">
@@ -701,6 +701,43 @@
       /* Panel action buttons comfortably tappable */
       .cta-btn { min-height: 48px; }
     }
+
+    /* ── Campaign details ── */
+    .campaign { max-width: 840px; margin: 0 auto; text-align: center; }
+    .campaign .cta-eyebrow { margin-bottom: 0.4rem; }
+    .campaign > h2 { font-family: 'Grenze Gotisch', serif; font-weight: 900; color: var(--gold);
+      font-size: clamp(1.5rem, 4.5vw, 2.3rem); text-shadow: 0 0 28px rgba(201,151,79,0.25); line-height: 1.1; }
+    .campaign > p.lede { color: var(--muted); font-size: 1rem; line-height: 1.65; max-width: 54ch; margin: 0.7rem auto 0; }
+
+    .facts { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; margin: 1.6rem auto 0; }
+    .fact { flex: 1 1 120px; min-width: 110px; max-width: 180px; padding: 0.8rem 0.6rem; border-radius: 10px;
+      background: rgba(12,7,5,0.6); border: 1px solid rgba(230,184,119,0.26); box-shadow: inset 0 0 18px rgba(0,0,0,0.4); }
+    .fact b { display: block; font-family: 'Grenze Gotisch', serif; font-weight: 900; color: var(--gold);
+      font-size: clamp(1.2rem, 4vw, 1.7rem); line-height: 1; text-shadow: 0 0 16px rgba(201,151,79,0.35); }
+    .fact span { display: block; margin-top: 0.3rem; font-family: 'Space Mono', monospace; font-size: 0.55rem;
+      letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+
+    .tiers { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 0.7rem;
+      margin: 1.9rem auto 0; text-align: left; }
+    .tier { position: relative; background: rgba(20,12,8,0.6); border: 1px solid rgba(201,151,79,0.26);
+      border-radius: 12px; padding: 1rem 1.05rem; transition: border-color 0.2s, transform 0.2s; }
+    .tier:hover { border-color: rgba(230,184,119,0.5); transform: translateY(-2px); }
+    .tier-badge { position: absolute; top: -9px; right: 12px; font-family: 'Space Mono', monospace; font-size: 0.53rem;
+      letter-spacing: 0.1em; text-transform: uppercase; color: #1c1109; border-radius: 20px; padding: 0.2rem 0.55rem;
+      background: linear-gradient(180deg, var(--gold), #b9843f); box-shadow: 0 2px 8px rgba(0,0,0,0.4); }
+    .tier-price { font-family: 'Grenze Gotisch', serif; font-weight: 900; color: var(--gold); font-size: 1.55rem; line-height: 1; }
+    .tier-name { font-family: 'Grenze Gotisch', serif; font-weight: 700; color: var(--ink); font-size: 1.04rem; margin-top: 0.2rem; letter-spacing: 0.02em; }
+    .tier-desc { color: var(--muted); font-size: 0.82rem; line-height: 1.5; margin-top: 0.4rem; }
+
+    .timeline-note { max-width: 620px; margin: 1.9rem auto 0; text-align: left;
+      background: rgba(20,12,8,0.5); border: 1px solid rgba(201,151,79,0.2); border-radius: 12px; padding: 1.1rem 1.25rem; }
+    .timeline-note h3 { font-family: 'Grenze Gotisch', serif; font-weight: 700; color: var(--gold);
+      font-size: 1.05rem; letter-spacing: 0.03em; text-align: center; }
+    .timeline-note ul { list-style: none; margin: 0.7rem 0 0; }
+    .timeline-note li { display: flex; gap: 0.7rem; padding: 0.32rem 0; font-size: 0.86rem; color: rgba(239,224,200,0.82); line-height: 1.45; }
+    .timeline-note li b { color: var(--gold); font-family: 'Space Mono', monospace; font-size: 0.72rem;
+      letter-spacing: 0.03em; white-space: nowrap; min-width: 120px; }
+    .campaign .fine { font-size: 0.72rem; color: rgba(239,224,200,0.45); margin: 1.2rem auto 0; line-height: 1.55; max-width: 58ch; }
   </style>
 </head>
 <body>
@@ -813,7 +850,7 @@
 
     <header>
       <div class="brand">weji</div>
-      <div class="kicker">The Emoji Ouija Board</div>
+      <div class="kicker">The Emoji Spirit Board</div>
 
       <form class="ask" id="askForm" autocomplete="off">
         <input id="question" type="text" maxlength="140"
@@ -895,9 +932,9 @@
     <div class="divider"><span class="crest"><svg viewBox="0 0 60 60"><use href="#ic-crest"/></svg></span></div>
 
     <section class="cta launch">
-      <div class="cta-eyebrow">&#127875; Rising this Halloween on Kickstarter</div>
+      <div class="cta-eyebrow">&#127875; Coming late summer 2027 on Kickstarter</div>
       <h2>Summon the Weji Board</h2>
-      <p>The real laser-cut, stained-wood board &mdash; with its hand-painted planchette &mdash; claws its way onto Kickstarter this October. Join the s&eacute;ance early and be first through the veil.</p>
+      <p>The real laser-cut birch-plywood board &mdash; with its hand-finished dark-walnut planchette &mdash; comes to Kickstarter in <strong>late summer 2027</strong>, in time for Halloween. Leave your email and the spirits will call the moment the campaign opens.</p>
 
       <div class="countdown" id="countdown" role="timer" aria-label="Time until the Kickstarter launches">
         <div class="cd-unit"><span class="cd-num" id="cd-d">--</span><span class="cd-lbl">Days</span></div>
@@ -916,6 +953,67 @@
 
       <a class="cta-btn" id="kickstarterBtn" href="#" role="button" hidden>Back Weji on Kickstarter</a>
       <div class="cta-note" id="ctaNote">One message when the campaign wakes. No spam from beyond.</div>
+    </section>
+
+    <div class="divider"><span class="crest"><svg viewBox="0 0 60 60"><use href="#ic-crest"/></svg></span></div>
+
+    <section class="campaign">
+      <div class="cta-eyebrow">&#128367;&#65039; The campaign</div>
+      <h2>What you&rsquo;ll summon</h2>
+      <p class="lede">The ghosts finally answer in emoji. Ask the free digital board above &mdash; then own the real one: a laser-cut birch-plywood spirit board with a hand-finished dark-walnut planchette, born at Global Game Jam and made in Richmond, VA.</p>
+
+      <div class="facts">
+        <div class="fact"><b>$6,000</b><span>Funding goal</span></div>
+        <div class="fact"><b>Aug&nbsp;10</b><span>Launches 2027</span></div>
+        <div class="fact"><b>23 days</b><span>Ends Sep&nbsp;2</span></div>
+        <div class="fact"><b>Oct&nbsp;31</b><span>In time for Halloween</span></div>
+      </div>
+
+      <div class="tiers">
+        <div class="tier">
+          <div class="tier-price">$10</div><div class="tier-name">S&eacute;ance Supporter</div>
+          <div class="tier-desc">An emoji sticker sheet + your name in the credits. Summon from afar.</div>
+        </div>
+        <div class="tier">
+          <span class="tier-badge">Early bird &middot; first 150</span>
+          <div class="tier-price">$29</div><div class="tier-name">Early Bird Board</div>
+          <div class="tier-desc">One laser-cut board + dark-walnut planchette at the earliest price.</div>
+        </div>
+        <div class="tier">
+          <div class="tier-price">$35</div><div class="tier-name">Weji Board</div>
+          <div class="tier-desc">The real laser-cut birch-plywood board + hand-finished dark-walnut planchette.</div>
+        </div>
+        <div class="tier">
+          <span class="tier-badge">Limited &middot; 200</span>
+          <div class="tier-price">$55</div><div class="tier-name">Deluxe</div>
+          <div class="tier-desc">Stained board + hand-painted planchette, signed &amp; numbered.</div>
+        </div>
+        <div class="tier">
+          <div class="tier-price">$65</div><div class="tier-name">S&eacute;ance Duo</div>
+          <div class="tier-desc">Two boards &mdash; one to keep, one to haunt a friend with.</div>
+        </div>
+        <div class="tier">
+          <div class="tier-price">$120</div><div class="tier-name">Coven Pack</div>
+          <div class="tier-desc">Four boards for the whole coven, game night, or shop shelf.</div>
+        </div>
+        <div class="tier">
+          <span class="tier-badge">Ships Nov &middot; 40</span>
+          <div class="tier-price">$85</div><div class="tier-name">Custom Spirit Board</div>
+          <div class="tier-desc">Choose your own emoji grid. Ships November, after Halloween.</div>
+        </div>
+      </div>
+
+      <div class="timeline-note">
+        <h3>The s&eacute;ance schedule</h3>
+        <ul>
+          <li><b>Aug 10, 2027</b> Kickstarter launches (9&nbsp;AM ET).</li>
+          <li><b>Sep 2, 2027</b> Campaign closes; backer surveys go out.</li>
+          <li><b>Sep 27&ndash;Oct 15</b> US boards ship &mdash; in your hands before Halloween.</li>
+          <li><b>November 2027</b> International &amp; custom boards follow.</li>
+        </ul>
+      </div>
+
+      <p class="fine">Every dollar funds the first proper production run &mdash; wood, laser time, walnut, finishing, packaging and shipping. Shipping is added at the end of the campaign, and US backers ship first. Tiers &amp; prices are provisional and finalize at launch. We make no supernatural claims &mdash; Weji is a party game for curious people. Spirits not included.</p>
     </section>
 
     <div class="divider"><span class="crest"><svg viewBox="0 0 60 60"><use href="#ic-crest"/></svg></span></div>
@@ -1221,7 +1319,7 @@
                          reveals the "Back Weji" button.
        PRELAUNCH_URL   — optional Kickstarter "coming soon" page; if set
                          before launch, shows a "Follow on Kickstarter" link. */
-    const LAUNCH_DATE     = new Date('2026-10-01T13:00:00Z'); // ~9:00am ET, Oct 1
+    const LAUNCH_DATE     = new Date('2027-08-10T13:00:00Z'); // 9:00am ET, Tue Aug 10, 2027 (23-day run, closes Sep 2)
     const KICKSTARTER_URL = '';
     const PRELAUNCH_URL    = '';
 
@@ -1260,7 +1358,7 @@
         cdEls.d.textContent = dd; cdEls.h.textContent = pad(hh);
         cdEls.m.textContent = pad(mm); cdEls.s.textContent = pad(ss);
         if (LAUNCH_DATE.getTime() - Date.now() <= 0) {
-          cdWhen.textContent = 'The veil has lifted — the campaign is live!';
+          cdWhen.textContent = 'The hour is here — join the list and we will send the Kickstarter link.';
         }
       }
       tick();

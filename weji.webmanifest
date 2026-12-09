@@ -1,7 +1,7 @@
 {
-  "name": "Weji — Emoji Ouija Board",
+  "name": "Weji — Emoji Spirit Board",
   "short_name": "Weji",
-  "description": "Ask the board a question and the spirits spell out an answer in three emoji, guided by the planchette. Made in RVA.",
+  "description": "Ask the board a question and the spirits spell out an answer in three emoji, guided by the planchette. A laser-cut wooden spirit board, made in RVA.",
   "id": "/weji.html",
   "start_url": "/weji.html?source=pwa",
   "scope": "/weji.html",
