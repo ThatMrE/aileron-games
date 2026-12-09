@@ -49,7 +49,7 @@ markup that collects nothing.
 
 That is not only a Wetware problem. `weji.html` already carries such a form
 (`name="weji-launch"`, with the hidden `form-name` field and honeypot), and
-`kickstarter/campaign-plan.md` calls it the campaign's top-of-funnel feeding
+the Weji campaign plan treats it as that campaign's top-of-funnel, feeding
 the launch-day audience. With no form registered, those submissions are not
 reaching Netlify. Worth checking before relying on either list.
 
