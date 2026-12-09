@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-06T21:10:00.000Z",
+  "generatedAt": "2026-12-09T08:35:24.000Z",
   "title": "Design System: Wetware Arcana",
   "extensions": {
     "colorMeta": {
@@ -9,177 +9,430 @@
         "displayName": "Bistre Engraving Ink",
         "canonical": "#33241a",
         "note": "The only line colour and all body text. Declared as --text; every rule, hatch and plate mark resolves to this ink or a transparency of it.",
-        "tonalRamp": ["#140d08", "#231810", "#33241a", "#4d382a", "#6b5742", "#95836d", "#c0b3a1", "#ece5da"]
+        "tonalRamp": [
+          "#140d08",
+          "#231810",
+          "#33241a",
+          "#4d382a",
+          "#6b5742",
+          "#95836d",
+          "#c0b3a1",
+          "#ece5da"
+        ]
       },
       "bistre-light": {
         "role": "neutral",
         "displayName": "Printed Lighter",
         "canonical": "#6b5742",
         "note": "The same ink printed lighter. Secondary copy, captions, group labels, footer small print. Declared as --muted.",
-        "tonalRamp": ["#1d170f", "#2e2518", "#453524", "#5a4733", "#6b5742", "#8e7a62", "#bdab93", "#eae2d6"]
+        "tonalRamp": [
+          "#1d170f",
+          "#2e2518",
+          "#453524",
+          "#5a4733",
+          "#6b5742",
+          "#8e7a62",
+          "#bdab93",
+          "#eae2d6"
+        ]
       },
       "struck-gold": {
         "role": "primary",
         "displayName": "Struck Gold",
         "canonical": "#8c5a1f",
         "note": "Primary accent, dark enough to read as text on paper. Declared as --cyan: the name is inherited from the replaced terminal world and does not describe the value.",
-        "tonalRamp": ["#2a1a08", "#422a0e", "#5c3a14", "#74481a", "#8c5a1f", "#b3802f", "#d9b277", "#f3e5cb"]
+        "tonalRamp": [
+          "#2a1a08",
+          "#422a0e",
+          "#5c3a14",
+          "#74481a",
+          "#8c5a1f",
+          "#b3802f",
+          "#d9b277",
+          "#f3e5cb"
+        ]
       },
       "gold-ornament": {
         "role": "primary",
         "displayName": "Burnished Gold",
         "canonical": "#b08235",
         "note": "Ornament, rules, and the selection wash only. Never body text: it does not clear contrast at text sizes. Declared as --gold.",
-        "tonalRamp": ["#3a2a0d", "#543c14", "#70521d", "#8f6a28", "#b08235", "#cda55f", "#e4ca9c", "#f7eeda"]
+        "tonalRamp": [
+          "#3a2a0d",
+          "#543c14",
+          "#70521d",
+          "#8f6a28",
+          "#b08235",
+          "#cda55f",
+          "#e4ca9c",
+          "#f7eeda"
+        ]
       },
       "vermilion": {
         "role": "secondary",
         "displayName": "Key Vermilion",
         "canonical": "#a8321e",
         "note": "The colour of naming. Key letters A/B/C on the figure and their lines below, the reversal marker, upright/reversed headings. Declared as --pink.",
-        "tonalRamp": ["#330d06", "#4c140a", "#6b1d0f", "#8a2616", "#a8321e", "#c6573f", "#e0948a", "#f7e2dd"]
+        "tonalRamp": [
+          "#330d06",
+          "#4c140a",
+          "#6b1d0f",
+          "#8a2616",
+          "#a8321e",
+          "#c6573f",
+          "#e0948a",
+          "#f7e2dd"
+        ]
       },
       "oxblood": {
         "role": "secondary",
         "displayName": "Oxblood",
         "canonical": "#7a2222",
         "note": "Emphasis and consequence: caret, global focus ring, link underline, install control, off-register notice.",
-        "tonalRamp": ["#270a0a", "#3a1010", "#521717", "#681d1d", "#7a2222", "#a04040", "#c9827f", "#f2dedc"]
+        "tonalRamp": [
+          "#270a0a",
+          "#3a1010",
+          "#521717",
+          "#681d1d",
+          "#7a2222",
+          "#a04040",
+          "#c9827f",
+          "#f2dedc"
+        ]
       },
       "verdigris": {
         "role": "tertiary",
         "displayName": "Verdigris Wash",
         "canonical": "#4a6b5c",
         "note": "The only cool pigment. Translucent wash in motif art and the second wash in several print runs. Declared as --purple.",
-        "tonalRamp": ["#13211b", "#1f332a", "#2d4a3d", "#3b5a4b", "#4a6b5c", "#6f9183", "#a3bcb0", "#dfe9e3"]
+        "tonalRamp": [
+          "#13211b",
+          "#1f332a",
+          "#2d4a3d",
+          "#3b5a4b",
+          "#4a6b5c",
+          "#6f9183",
+          "#a3bcb0",
+          "#dfe9e3"
+        ]
       },
       "laid-sheet": {
         "role": "neutral",
         "displayName": "Laid Rag Sheet",
         "canonical": "#e6dcc8",
         "note": "The page ground, carrying the paper tooth and the 26px laid chainlines. Declared as --dark.",
-        "tonalRamp": ["#2e2719", "#463c27", "#605336", "#8a7a56", "#b4a483", "#d0c2a6", "#e6dcc8", "#f6f1e6"]
+        "tonalRamp": [
+          "#2e2719",
+          "#463c27",
+          "#605336",
+          "#8a7a56",
+          "#b4a483",
+          "#d0c2a6",
+          "#e6dcc8",
+          "#f6f1e6"
+        ]
       },
       "plate-ground": {
         "role": "neutral",
         "displayName": "Plate Ground",
         "canonical": "#ede4d3",
         "note": "The lit part of the sheet: nav bar, dialog, card body. Declared as both --dark2 and --plate, and as bg2 in every print run.",
-        "tonalRamp": ["#322b1d", "#4a402b", "#66583b", "#90805c", "#b9a988", "#d6c9ad", "#ede4d3", "#f9f5ec"]
+        "tonalRamp": [
+          "#322b1d",
+          "#4a402b",
+          "#66583b",
+          "#90805c",
+          "#b9a988",
+          "#d6c9ad",
+          "#ede4d3",
+          "#f9f5ec"
+        ]
       },
       "sheet-shadow": {
         "role": "neutral",
         "displayName": "Sheet in Shadow",
         "canonical": "#dccfb6",
         "note": "The sheet under a laid card: the scrollbar track and the card's outer edge stroke. Declared as --dark3.",
-        "tonalRamp": ["#2a2316", "#403522", "#594a30", "#7e6c47", "#a99470", "#c7b596", "#dccfb6", "#f2ebdd"]
+        "tonalRamp": [
+          "#2a2316",
+          "#403522",
+          "#594a30",
+          "#7e6c47",
+          "#a99470",
+          "#c7b596",
+          "#dccfb6",
+          "#f2ebdd"
+        ]
       },
       "field-paper": {
         "role": "neutral",
         "displayName": "Field Paper",
         "canonical": "#f4eee2",
         "note": "Input and select grounds; also the type colour reversed out of the oxblood install control.",
-        "tonalRamp": ["#36301f", "#4e472d", "#6b6040", "#948663", "#bcae8c", "#d9cfb4", "#ece5d6", "#f4eee2"]
+        "tonalRamp": [
+          "#36301f",
+          "#4e472d",
+          "#6b6040",
+          "#948663",
+          "#bcae8c",
+          "#d9cfb4",
+          "#ece5d6",
+          "#f4eee2"
+        ]
       },
       "ink-solid": {
         "role": "primary",
         "displayName": "Deep Ink Gold",
         "canonical": "#6b4415",
         "note": "The solid fill under committed controls: primary button and selected tab. Deep enough to carry reversed type.",
-        "tonalRamp": ["#1f1306", "#33200a", "#4a2f0f", "#53330f", "#6b4415", "#8f6025", "#c29b61", "#efe2c9"]
+        "tonalRamp": [
+          "#1f1306",
+          "#33200a",
+          "#4a2f0f",
+          "#53330f",
+          "#6b4415",
+          "#8f6025",
+          "#c29b61",
+          "#efe2c9"
+        ]
       },
       "ink-solid-deep": {
         "role": "primary",
         "displayName": "Deep Ink Gold, Pressed",
         "canonical": "#53330f",
         "note": "Hover state of the primary button and committed controls. The same gold bitten deeper.",
-        "tonalRamp": ["#1a0f05", "#2b1b08", "#3f270b", "#53330f", "#6b4415", "#8c5a1f", "#bf9557", "#eee0c3"]
+        "tonalRamp": [
+          "#1a0f05",
+          "#2b1b08",
+          "#3f270b",
+          "#53330f",
+          "#6b4415",
+          "#8c5a1f",
+          "#bf9557",
+          "#eee0c3"
+        ]
       },
       "paper-relief": {
         "role": "neutral",
         "displayName": "Paper Relief",
         "canonical": "#f6f1e6",
         "note": "The near-white used for type reversed out of solid ink on buttons and selected tabs.",
-        "tonalRamp": ["#38331f", "#504a2e", "#6e6542", "#978c65", "#bfb490", "#dcd3b7", "#eee9db", "#f6f1e6"]
+        "tonalRamp": [
+          "#38331f",
+          "#504a2e",
+          "#6e6542",
+          "#978c65",
+          "#bfb490",
+          "#dcd3b7",
+          "#eee9db",
+          "#f6f1e6"
+        ]
       },
       "rule-ink": {
         "role": "neutral",
         "displayName": "Rule Ink",
         "canonical": "rgba(51,36,26,0.30)",
         "note": "The engraving ink at 30% for every hairline rule and border in the surface. Declared as --border. A transparency of the ink, never a separate grey.",
-        "tonalRamp": ["rgba(51,36,26,0.08)", "rgba(51,36,26,0.12)", "rgba(51,36,26,0.16)", "rgba(51,36,26,0.25)", "rgba(51,36,26,0.30)", "rgba(51,36,26,0.40)", "rgba(51,36,26,0.55)", "rgba(51,36,26,0.80)"]
+        "tonalRamp": [
+          "rgba(51,36,26,0.08)",
+          "rgba(51,36,26,0.12)",
+          "rgba(51,36,26,0.16)",
+          "rgba(51,36,26,0.25)",
+          "rgba(51,36,26,0.30)",
+          "rgba(51,36,26,0.40)",
+          "rgba(51,36,26,0.55)",
+          "rgba(51,36,26,0.80)"
+        ]
       },
       "wash-ink": {
         "role": "neutral",
         "displayName": "Wash Ink",
         "canonical": "rgba(51,36,26,0.035)",
         "note": "The engraving ink at 3.5% as a panel ground. Declared as --card-bg. Panels are a wash of the ink, never a grey.",
-        "tonalRamp": ["rgba(51,36,26,0.015)", "rgba(51,36,26,0.035)", "rgba(51,36,26,0.06)", "rgba(51,36,26,0.08)", "rgba(51,36,26,0.12)", "rgba(51,36,26,0.16)", "rgba(51,36,26,0.25)", "rgba(51,36,26,0.38)"]
+        "tonalRamp": [
+          "rgba(51,36,26,0.015)",
+          "rgba(51,36,26,0.035)",
+          "rgba(51,36,26,0.06)",
+          "rgba(51,36,26,0.08)",
+          "rgba(51,36,26,0.12)",
+          "rgba(51,36,26,0.16)",
+          "rgba(51,36,26,0.25)",
+          "rgba(51,36,26,0.38)"
+        ]
       }
     },
     "typographyMeta": {
-      "display": { "displayName": "Display", "purpose": "The page's one title, set tight to the point of touching as a title page is set." },
-      "headline": { "displayName": "Headline", "purpose": "The card name in the Codex dialog." },
-      "title": { "displayName": "Title", "purpose": "Section headings and the report heading." },
-      "body": { "displayName": "Body", "purpose": "All running copy. Lede held to 62ch, section notes to 70ch; rises to 1rem/1.7 on phones so nothing flavour-bearing falls below 16px." },
-      "body-italic": { "displayName": "Body Italic", "purpose": "Traditional card names, figure captions, and the disclaimer." },
-      "label": { "displayName": "Label", "purpose": "Field labels, tabs, chips, buttons, group labels. Letter-spacing does the work a second weight would do elsewhere." },
-      "measure": { "displayName": "Measure", "purpose": "Lot numbers, passage codes, strain lines, gallery labels and report positions. Measurements, lined up with tabular numerals like an atlas." },
-      "plate-title": { "displayName": "Plate Title", "purpose": "The card name in letterpress caps below the plate, inside the SVG. 22 SVG units, dropping to 18 when the name wraps to two lines." },
-      "plate-key": { "displayName": "Plate Key", "purpose": "The lettered key below the plate, with the vermilion italic letter as a tspan. 11 SVG units." }
-    },
-    "printRuns": {
-      "note": "Eight seeded print runs of the same atlas, from the MEDIA array. A strain is an ink and a paper, the way a plate pulled in 1830 differs from the same plate pulled in 1854. Every run survives CMYK and every line colour clears 4.5:1 on its own sheet. Slots: bg = the sheet's shadowed edge, bg2 = the lit plate ground, ink = the engraved line, paper = the art window's own ground, a1 = struck gold / primary accent, a2 = the first wash, glow = the second wash. The slot named glow carries a wash pigment and nothing in it glows.",
-      "runs": [
-        { "id": "wildtype", "name": "Wild Type", "bg": "#DCCFB6", "bg2": "#EDE4D3", "ink": "#33241A", "a1": "#8C5A1F", "a2": "#7A2222", "glow": "#4A6B5C", "paper": "#EFE7D7" },
-        { "id": "hemorrhage", "name": "Hemorrhage", "bg": "#DFCCB2", "bg2": "#EADBC4", "ink": "#6E2318", "a1": "#9C3A22", "a2": "#7A2222", "glow": "#8C5A1F", "paper": "#ECDFCA" },
-        { "id": "chloroplast", "name": "Chloroplast", "bg": "#DCD8BA", "bg2": "#EDE8D0", "ink": "#2C4034", "a1": "#6E7A33", "a2": "#4A6B5C", "glow": "#8C5A1F", "paper": "#F0ECD8" },
-        { "id": "cryogen", "name": "Cryogen", "bg": "#D4D7D0", "bg2": "#E6E8E2", "ink": "#26323F", "a1": "#3C5366", "a2": "#2E4A5E", "glow": "#7E7C68", "paper": "#EBEDE8" },
-        { "id": "sepsis", "name": "Sepsis", "bg": "#D6C29C", "bg2": "#E3D4B4", "ink": "#4A3418", "a1": "#8C5A1F", "a2": "#6E4718", "glow": "#7A2222", "paper": "#E8DCC0" },
-        { "id": "anaerobe", "name": "Anaerobe", "bg": "#D2CBC4", "bg2": "#E2DCD6", "ink": "#342636", "a1": "#5B3A5C", "a2": "#4A2E3E", "glow": "#6B5742", "paper": "#E7E2DD" },
-        { "id": "halophile", "name": "Halophile", "bg": "#E2DACE", "bg2": "#EFE9DF", "ink": "#4A2026", "a1": "#8C3A3A", "a2": "#7A2222", "glow": "#4A6B5C", "paper": "#F2EDE5" },
-        { "id": "agar", "name": "Nutrient Agar", "bg": "#DCD2AC", "bg2": "#EAE2C0", "ink": "#3A3418", "a1": "#7A6A22", "a2": "#5E5420", "glow": "#7A2222", "paper": "#EEE7CA" }
-      ]
+      "display": {
+        "displayName": "Display",
+        "purpose": "The page's one title, set tight to the point of touching as a title page is set."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "The card name in the Codex dialog."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Section headings and the report heading."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "All running copy. Lede held to 62ch, section notes to 70ch; rises to 1rem/1.7 on phones so nothing flavour-bearing falls below 16px."
+      },
+      "body-italic": {
+        "displayName": "Body Italic",
+        "purpose": "Traditional card names, figure captions, and the disclaimer."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Field labels, tabs, chips, buttons, group labels. Letter-spacing does the work a second weight would do elsewhere."
+      },
+      "measure": {
+        "displayName": "Measure",
+        "purpose": "Lot numbers, passage codes, strain lines, gallery labels and report positions. Measurements, lined up with tabular numerals like an atlas."
+      },
+      "plate-title": {
+        "displayName": "Plate Title",
+        "purpose": "The card name in letterpress caps below the plate, inside the SVG. 22 SVG units, dropping to 18 when the name wraps to two lines."
+      },
+      "plate-key": {
+        "displayName": "Plate Key",
+        "purpose": "The lettered key below the plate, with the vermilion italic letter as a tspan. 11 SVG units."
+      }
     },
     "print": {
       "constraint": "A physical printed deck is the goal. Nothing structural may depend on emitted light, colour must survive CMYK, and a card must hold at roughly 70x120mm. This outranks every visual preference in the system.",
-      "cardViewBox": "0 0 320 520",
-      "artWindow": { "x": 24, "y": 56, "width": 272, "height": 320 },
+      "cardViewBox": "0 0 320 549",
+      "artWindow": {
+        "x": 22,
+        "y": 56,
+        "width": 276,
+        "height": 345,
+        "note": "Matches AX/AY and AW/AH in tarot.html. 276 x 345 units is 60.4 x 75.5mm at the 70mm trim; painted plates are stored at 1024 x 1280 for 431 DPI across that window."
+      },
       "unitAtCardWidth": "0.219mm at 70mm card width across 320 units",
       "typeFloorUnits": 10,
       "typeFloorReason": "10 SVG units is 2.19mm, the 6pt minimum a printed card needs.",
-      "engravedLineWeight": { "name": "INK", "value": 1.55, "purpose": "One constant multiplying every stroke width in every motif helper (S, S1, S2, line), so the whole deck keeps one hand. These motifs were drawn for thin neon on black, where a hairline reads because it emits; printed as ink on paper a hairline disappears." }
+      "engravedLineWeight": {
+        "name": "INK",
+        "value": 1.55,
+        "purpose": "One constant multiplying every stroke width in every motif helper (S, S1, S2, line), so the whole deck keeps one hand. These motifs were drawn for thin neon on black, where a hairline reads because it emits; printed as ink on paper a hairline disappears."
+      }
     },
     "shadows": [
-      { "name": "laid-card", "value": "0 14px 34px rgba(74,55,38,.30)", "purpose": "A card face in a spread: a sheet of paper lying on another sheet." },
-      { "name": "hero-plate", "value": "0 10px 26px rgba(74,55,38,.26), 0 2px 5px rgba(74,55,38,.16)", "purpose": "The lead plate in the first viewport, with a contact shadow under the diffuse one." },
-      { "name": "gallery-rest", "value": "0 10px 24px rgba(74,55,38,.26)", "purpose": "A Codex thumbnail at rest." },
-      { "name": "gallery-lift", "value": "0 18px 34px rgba(74,55,38,.38)", "purpose": "The same thumbnail on hover, paired with translateY(-5px)." },
-      { "name": "dialog-art", "value": "0 18px 40px rgba(74,55,38,.34)", "purpose": "The enlarged plate in the Codex dialog." },
-      { "name": "plate-mark", "value": "inset: two rectangles at 12 and 14.5 units, stroke-width 1.1 at 0.30 opacity and 0.5 at 0.15", "purpose": "Engraved depth inside a card: where the copper bit the paper. The system's only non-cast depth, and the one it prefers." }
+      {
+        "name": "laid-card",
+        "value": "0 14px 34px rgba(74,55,38,.30)",
+        "purpose": "A card face in a spread: a sheet of paper lying on another sheet."
+      },
+      {
+        "name": "hero-plate",
+        "value": "0 10px 26px rgba(74,55,38,.26), 0 2px 5px rgba(74,55,38,.16)",
+        "purpose": "The lead plate in the first viewport, with a contact shadow under the diffuse one."
+      },
+      {
+        "name": "gallery-rest",
+        "value": "0 10px 24px rgba(74,55,38,.26)",
+        "purpose": "A Codex thumbnail at rest."
+      },
+      {
+        "name": "gallery-lift",
+        "value": "0 18px 34px rgba(74,55,38,.38)",
+        "purpose": "The same thumbnail on hover, paired with translateY(-5px)."
+      },
+      {
+        "name": "dialog-art",
+        "value": "0 18px 40px rgba(74,55,38,.34)",
+        "purpose": "The enlarged plate in the Codex dialog."
+      },
+      {
+        "name": "plate-mark",
+        "value": "inset: two rectangles at 12 and 14.5 units, stroke-width 1.1 at 0.30 opacity and 0.5 at 0.15",
+        "purpose": "Engraved depth inside a card: where the copper bit the paper. The system's only non-cast depth, and the one it prefers."
+      }
     ],
     "motion": [
-      { "name": "deal-grow", "value": "culture-grow .74s cubic-bezier(.16,.9,.3,1.06) var(--d,0s) both", "purpose": "The card grows out of the bloom. --d staggers each slot across the spread, so the whole table runs on one clock." },
-      { "name": "deal-inoculate", "value": "inoculate .52s cubic-bezier(.6,0,.9,.5) var(--d,0s) both", "purpose": "A droplet falls into the empty slot: the card telegraphs its change before it commits." },
-      { "name": "deal-bloom", "value": "colony-bloom .8s cubic-bezier(.1,.7,.3,1) calc(var(--d,0s) + .4s) both", "purpose": "A colony blooms where the droplet lands." },
-      { "name": "flip", "value": "transform .7s cubic-bezier(.2,.8,.25,1)", "purpose": "The card turns through its own real depth, rotateY(180deg) under preserve-3d. Never a cross-fade in opacity." },
-      { "name": "gel-scan", "value": "gel-run .95s cubic-bezier(.42,0,.5,1) forwards", "purpose": "A gel-electrophoresis scan line runs down the revealed face." },
-      { "name": "lift", "value": "transform .2s, box-shadow .2s", "purpose": "Gallery thumbnail hover lift." },
-      { "name": "control", "value": ".18s", "purpose": "Button and control state change." },
-      { "name": "reduced-motion", "value": "flip transition removed; droplet, bloom and scan display:none; deal degrades to fade-in .3s", "purpose": "The whole motion grammar under prefers-reduced-motion: reduce." }
+      {
+        "name": "deal-grow",
+        "value": "culture-grow .74s cubic-bezier(.16,.9,.3,1.06) var(--d,0s) both",
+        "purpose": "The card grows out of the bloom. --d staggers each slot across the spread, so the whole table runs on one clock."
+      },
+      {
+        "name": "deal-inoculate",
+        "value": "inoculate .52s cubic-bezier(.6,0,.9,.5) var(--d,0s) both",
+        "purpose": "A droplet falls into the empty slot: the card telegraphs its change before it commits."
+      },
+      {
+        "name": "deal-bloom",
+        "value": "colony-bloom .8s cubic-bezier(.1,.7,.3,1) calc(var(--d,0s) + .4s) both",
+        "purpose": "A colony blooms where the droplet lands."
+      },
+      {
+        "name": "flip",
+        "value": "transform .7s cubic-bezier(.2,.8,.25,1)",
+        "purpose": "The card turns through its own real depth, rotateY(180deg) under preserve-3d. Never a cross-fade in opacity."
+      },
+      {
+        "name": "gel-scan",
+        "value": "gel-run .95s cubic-bezier(.42,0,.5,1) forwards",
+        "purpose": "A gel-electrophoresis scan line runs down the revealed face."
+      },
+      {
+        "name": "lift",
+        "value": "transform .2s, box-shadow .2s",
+        "purpose": "Gallery thumbnail hover lift."
+      },
+      {
+        "name": "control",
+        "value": ".18s",
+        "purpose": "Button and control state change."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "flip transition removed; droplet, bloom and scan display:none; deal degrades to fade-in .3s",
+        "purpose": "The whole motion grammar under prefers-reduced-motion: reduce."
+      }
     ],
     "breakpoints": [
-      { "name": "mobile", "value": "600px", "purpose": "Mobile type sizes, 44px tap targets, safe-area insets." },
-      { "name": "nav-dense", "value": "620px", "purpose": "Optional nav links drop out." },
-      { "name": "console", "value": "640px", "purpose": "Console goes to two columns with the button row spanning." },
-      { "name": "dialog", "value": "720px", "purpose": "Codex dialog goes to a 270px art column plus copy." },
-      { "name": "hero", "value": "860px", "purpose": "Hero collapses from plate-plus-copy to a single centred column." },
-      { "name": "laid-spread", "value": "900px", "purpose": "Spreads marked .laid take their real geometry; below this they fall back to the flowing grid." }
+      {
+        "name": "mobile",
+        "value": "600px",
+        "purpose": "Mobile type sizes, 44px tap targets, safe-area insets."
+      },
+      {
+        "name": "nav-dense",
+        "value": "620px",
+        "purpose": "Optional nav links drop out."
+      },
+      {
+        "name": "console",
+        "value": "640px",
+        "purpose": "Console goes to two columns with the button row spanning."
+      },
+      {
+        "name": "dialog",
+        "value": "720px",
+        "purpose": "Codex dialog goes to a 270px art column plus copy."
+      },
+      {
+        "name": "laid-spread",
+        "value": "900px",
+        "purpose": "Spreads marked .laid take their real geometry; below this they fall back to the flowing grid."
+      },
+      {
+        "name": "wide-bench",
+        "value": "1280px",
+        "purpose": "The spread bench alone widens past the prose column so a seven- or twelve-column spread gets readable cards."
+      }
     ],
     "substrate": {
       "tooth": "body::before — two turbulence plates (fractalNoise, baseFrequency 0.82, numOctaves 3, stitchTiles) desaturated and multiplied at 50% opacity, fixed, so the grain survives zoom.",
       "chainlines": "body::after — repeating-linear-gradient(90deg, rgba(51,36,26,.055) 0 1px, transparent 1px 26px) at 35% opacity: the evenly spaced mould wires of laid rag paper. A recorded detector exception scoped to tarot.html.",
       "hatchTone": "A 5x5 userSpaceOnUse pattern rotated 38 degrees, 0.4-unit ink lines at 0.13 opacity, filled over the whole art window. Tone by hatching, never by flat fill."
+    },
+    "palette": {
+      "note": "One palette, not eight. The deck prints #33241A bistre on #EFE7D7 laid rag (The One Palette Rule). The seeded MEDIA array that supplied eight ink/paper pairs has been removed from tarot.html: painted art is a raster and takes no palette, so seven of the eight framed artwork that disagreed with them.",
+      "ink": "#33241A",
+      "paper": "#EFE7D7"
     }
   },
   "components": [
@@ -235,8 +488,8 @@
       "name": "Card Plate",
       "kind": "custom",
       "refersTo": "card-plate",
-      "description": "The signature component: one card as one atlas plate. Plate mark, head with plate number and series, figure window on its own paper with the struck gold halo and the lettered vermilion key, then the letterpress caption block down to the 10-unit print floor.",
-      "html": "<div class=\"ds-plate\"><svg viewBox=\"0 0 320 520\" role=\"img\" aria-label=\"Apoptosis\"><defs><clipPath id=\"dspcl\"><rect x=\"24\" y=\"56\" width=\"272\" height=\"320\"/></clipPath><pattern id=\"dspht\" width=\"5\" height=\"5\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(38)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"5\" stroke=\"#33241A\" stroke-width=\"0.4\" opacity=\"0.13\"/></pattern><radialGradient id=\"dsphl\" cx=\"0.5\" cy=\"0.5\" r=\"0.5\"><stop offset=\"0.62\" stop-color=\"#8C5A1F\" stop-opacity=\"0\"/><stop offset=\"0.74\" stop-color=\"#8C5A1F\" stop-opacity=\"0.30\"/><stop offset=\"1\" stop-color=\"#8C5A1F\" stop-opacity=\"0\"/></radialGradient></defs><rect width=\"320\" height=\"520\" rx=\"3\" fill=\"#EDE4D3\"/><rect x=\"0.6\" y=\"0.6\" width=\"318.8\" height=\"518.8\" rx=\"3\" fill=\"none\" stroke=\"#DCCFB6\" stroke-width=\"1.2\"/><rect x=\"12\" y=\"12\" width=\"296\" height=\"496\" fill=\"none\" stroke=\"#33241A\" stroke-width=\"1.1\" opacity=\".30\"/><rect x=\"14.5\" y=\"14.5\" width=\"291\" height=\"491\" fill=\"none\" stroke=\"#33241A\" stroke-width=\"0.5\" opacity=\".15\"/><text x=\"26\" y=\"42\" font-family=\"Bodoni Moda, Georgia, serif\" font-size=\"17\" font-weight=\"700\" fill=\"#33241A\" letter-spacing=\"1.5\">XIII</text><text x=\"294\" y=\"42\" text-anchor=\"end\" font-family=\"EB Garamond, Georgia, serif\" font-size=\"11\" fill=\"#33241A\" opacity=\".72\" letter-spacing=\"2.6\">ARCANUM</text><line x1=\"26\" y1=\"50\" x2=\"294\" y2=\"50\" stroke=\"#33241A\" stroke-width=\"0.7\" opacity=\".45\"/><rect x=\"24\" y=\"56\" width=\"272\" height=\"320\" fill=\"#EFE7D7\"/><g clip-path=\"url(#dspcl)\"><circle cx=\"160\" cy=\"164.8\" r=\"78\" fill=\"url(#dsphl)\"/><circle cx=\"160\" cy=\"164.8\" r=\"57\" fill=\"none\" stroke=\"#8C5A1F\" stroke-width=\"1.1\" opacity=\".5\"/><circle cx=\"160\" cy=\"164.8\" r=\"61.5\" fill=\"none\" stroke=\"#8C5A1F\" stroke-width=\"0.5\" opacity=\".32\"/><path d=\"M160 96 C132 132 128 196 160 246 C192 196 188 132 160 96\" fill=\"none\" stroke=\"#33241A\" stroke-width=\"2.17\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M118 206 C140 232 180 232 202 206\" fill=\"none\" stroke=\"#4A6B5C\" stroke-width=\"1.86\" stroke-linecap=\"round\"/><path d=\"M160 246 L160 330\" fill=\"none\" stroke=\"#33241A\" stroke-width=\"2.17\" stroke-linecap=\"round\"/><rect x=\"24\" y=\"56\" width=\"272\" height=\"320\" fill=\"url(#dspht)\"/><circle cx=\"89\" cy=\"146\" r=\"9\" fill=\"#EFE7D7\" fill-opacity=\".86\" stroke=\"#7A2222\" stroke-width=\"0.7\"/><text x=\"89\" y=\"150\" text-anchor=\"middle\" font-family=\"Bodoni Moda, Georgia, serif\" font-size=\"12\" font-style=\"italic\" fill=\"#7A2222\">A</text><circle cx=\"233\" cy=\"200\" r=\"9\" fill=\"#EFE7D7\" fill-opacity=\".86\" stroke=\"#7A2222\" stroke-width=\"0.7\"/><text x=\"233\" y=\"204\" text-anchor=\"middle\" font-family=\"Bodoni Moda, Georgia, serif\" font-size=\"12\" font-style=\"italic\" fill=\"#7A2222\">B</text><circle cx=\"138\" cy=\"309\" r=\"9\" fill=\"#EFE7D7\" fill-opacity=\".86\" stroke=\"#7A2222\" stroke-width=\"0.7\"/><text x=\"138\" y=\"313\" text-anchor=\"middle\" font-family=\"Bodoni Moda, Georgia, serif\" font-size=\"12\" font-style=\"italic\" fill=\"#7A2222\">C</text></g><rect x=\"24\" y=\"56\" width=\"272\" height=\"320\" fill=\"none\" stroke=\"#33241A\" stroke-width=\"0.9\" opacity=\".55\"/><line x1=\"26\" y1=\"384\" x2=\"294\" y2=\"384\" stroke=\"#33241A\" stroke-width=\"0.7\" opacity=\".45\"/><text x=\"160\" y=\"410\" text-anchor=\"middle\" font-family=\"Bodoni Moda, Georgia, serif\" font-size=\"22\" font-weight=\"700\" fill=\"#33241A\" letter-spacing=\"1.1\">APOPTOSIS</text><text x=\"160\" y=\"430\" text-anchor=\"middle\" font-family=\"EB Garamond, Georgia, serif\" font-size=\"12\" font-style=\"italic\" fill=\"#33241A\" opacity=\".78\">Death</text><text x=\"26\" y=\"450\" font-family=\"EB Garamond, Georgia, serif\" font-size=\"11\" fill=\"#33241A\"><tspan font-style=\"italic\" fill=\"#7A2222\">A</tspan><tspan dx=\"6\">programmed ending</tspan></text><text x=\"26\" y=\"465\" font-family=\"EB Garamond, Georgia, serif\" font-size=\"11\" fill=\"#33241A\"><tspan font-style=\"italic\" fill=\"#7A2222\">B</tspan><tspan dx=\"6\">clean death</tspan></text><text x=\"26\" y=\"480\" font-family=\"EB Garamond, Georgia, serif\" font-size=\"11\" fill=\"#33241A\"><tspan font-style=\"italic\" fill=\"#7A2222\">C</tspan><tspan dx=\"6\">renewal</tspan></text><line x1=\"26\" y1=\"494\" x2=\"294\" y2=\"494\" stroke=\"#33241A\" stroke-width=\"0.5\" opacity=\".3\"/><text x=\"26\" y=\"507\" font-family=\"EB Garamond, Georgia, serif\" font-size=\"10\" fill=\"#33241A\" opacity=\".62\" letter-spacing=\"0.8\">LOT 0041</text><text x=\"294\" y=\"507\" text-anchor=\"end\" font-family=\"EB Garamond, Georgia, serif\" font-size=\"10\" fill=\"#33241A\" opacity=\".62\" letter-spacing=\"0.8\">Wild Type</text></svg></div>",
+      "description": "The signature component: one card as one atlas plate. Rendered by renderCard() itself at the live 320 x 549 geometry, with no painted plate so the procedural motif shows.",
+      "html": "<div class=\"ds-plate\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 549\" role=\"img\" aria-label=\"Apoptosis\"><defs><clipPath id=\"clw157\"><rect x=\"22\" y=\"56\" width=\"276\" height=\"345\"/></clipPath><pattern id=\"htw157\" width=\"6\" height=\"6\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(38)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"6\" stroke=\"#33241A\" stroke-width=\"0.75\" opacity=\"0.26\"/></pattern></defs><rect width=\"320\" height=\"549\" rx=\"3\" fill=\"#EDE4D3\"/><rect x=\"0.6\" y=\"0.6\" width=\"318.8\" height=\"547.8\" rx=\"3\" fill=\"none\" stroke=\"#DCCFB6\" stroke-width=\"1.2\"/><rect x=\"12\" y=\"12\" width=\"296\" height=\"525\" fill=\"none\" stroke=\"#33241A\" stroke-width=\"1.1\" opacity=\".30\"/><rect x=\"14.5\" y=\"14.5\" width=\"291\" height=\"520\" fill=\"none\" stroke=\"#33241A\" stroke-width=\"0.7\" opacity=\".26\"/><text x=\"26\" y=\"42\" font-family=\"Bodoni Moda, Georgia, serif\" font-size=\"17\" font-weight=\"700\" fill=\"#33241A\" letter-spacing=\"1.5\">XIII</text><text x=\"294\" y=\"42\" text-anchor=\"end\" font-family=\"EB Garamond, Georgia, serif\" font-size=\"11\" fill=\"#33241A\" opacity=\".72\" letter-spacing=\"2.6\">ARCANUM</text><line x1=\"26\" y1=\"50\" x2=\"294\" y2=\"50\" stroke=\"#33241A\" stroke-width=\"0.7\" opacity=\".45\"/><rect x=\"22\" y=\"56\" width=\"276\" height=\"345\" fill=\"#EFE7D7\"/><g clip-path=\"url(#clw157)\"><line x1=\"219\" y1=\"173.3\" x2=\"239\" y2=\"173.3\" stroke=\"#B08235\" stroke-width=\"1.2\" opacity=\"0.85\"/><line x1=\"218.5\" y1=\"181\" x2=\"229.4\" y2=\"182.44\" stroke=\"#B08235\" stroke-width=\"0.8\" opacity=\"0.62\"/><line x1=\"216.99\" y1=\"188.57\" x2=\"227.61\" y2=\"191.42\" stroke=\"#B08235\" stroke-width=\"0.8\" opacity=\"0.62\"/><line x1=\"214.51\" y1=\"195.88\" x2=\"224.67\" y2=\"200.09\" stroke=\"#B08235\" stroke-width=\"0.8\" opacity=\"0.62\"/><line x1=\"211.1\" y1=\"202.8\" x2=\"228.42\" y2=\"212.8\" stroke=\"#B08235\" stroke-width=\"1.2\" opacity=\"0.85\"/><line x1=\"206.81\" y1=\"209.22\" x2=\"215.53\" y2=\"215.91\" stroke=\"#B08235\" stroke-width=\"0.8\" opacity=\"0.62\"/><line x1=\"201.72\" y1=\"215.02\" x2=\"209.5\" y2=\"222.8\" stroke=\"#B08235\" stroke-width=\"0.8\" opacity=\"0.62\"/><line x1=\"195.92\" y1=\"220.11\" x2=\"202.61\" y2=\"228.83\" stroke=\"#B08235\" stroke-width=\"0.8\" opacity=\"0.62\"/><line x1=\"189.5\" y1=\"224.4\" x2=\"199.5\" y2=\"241.72\" stroke=\"#B08235\" stroke-width=\"1.2\" opacity=\"0.85\"/><line x1=\"182.58\" y1=\"227.81\" x2=\"186.79\" y2=\"237.97\" stroke=\"#B08235\" stroke-width=\"0.8\" opacity=\"0.62\"/><line x1=\"175.27\" y1=\"230.29\" x2=\"178.12\" y2=\"240.91\" stroke=\"#B08235\" stroke-width=\"0.8\" opacity=\"0.62\"/><line x1=\"167.7\" y1=\"231.8\" x2=\"169.14\" y2=\"242.7\" stroke=\"#B08235\" stroke-width=\"0.8\" opacity=\"0.62\"/><line x1=\"160\" y1=\"232.3\" x2=\"160\" y2=\"252.3\" stroke=\"#B08235\" stroke-width=\"1.2\" opacity=\"0.85\"/><line x1=\"152.3\" y1=\"231.8\" x2=\"150.86\" y2=\"242.7\" stroke=\"#B08235\" stroke-width=\"0.8\" opacity=\"0.62\"/><line x1=\"144.73\" y1=\"230.29\" x2=\"141.88\" y2=\"240.91\" stroke=\"#B08235\" stroke-width=\"0.8\" opacity=\"0.62\"/><line x1=\"137.42\" y1=\"227.81\" x2=\"133.21\" y2=\"237.97\" stroke=\"#B08235\" stroke-width=\"0.8\" opacity=\"0.62\"/><line x1=\"130.5\" y1=\"224.4\" x2=\"120.5\" y2=\"241.72\" stroke=\"#B08235\" stroke-width=\"1.2\" opacity=\"0.85\"/><line x1=\"124.08\" y1=\"220.11\" x2=\"117.39\" y2=\"228.83\" stroke=\"#B08235\" stroke-width=\"0.8\" opacity=\"0.62\"/><line x1=\"118.28\" y1=\"215.02\" x2=\"110.5\" y2=\"222.8\" stroke=\"#B08235\" stroke-width=\"0.8\" opacity=\"0.62\"/><line x1=\"113.19\" y1=\"209.22\" x2=\"104.47\" y2=\"215.91\" stroke=\"#B08235\" stroke-width=\"0.8\" opacity=\"0.62\"/><line x1=\"108.9\" y1=\"202.8\" x2=\"91.58\" y2=\"212.8\" stroke=\"#B08235\" stroke-width=\"1.2\" opacity=\"0.85\"/><line x1=\"105.49\" y1=\"195.88\" x2=\"95.33\" y2=\"200.09\" stroke=\"#B08235\" stroke-width=\"0.8\" opacity=\"0.62\"/><line x1=\"103.01\" y1=\"188.57\" x2=\"92.39\" y2=\"191.42\" stroke=\"#B08235\" stroke-width=\"0.8\" opacity=\"0.62\"/><line x1=\"101.5\" y1=\"181\" x2=\"90.6\" y2=\"182.44\" stroke=\"#B08235\" stroke-width=\"0.8\" opacity=\"0.62\"/><line x1=\"101\" y1=\"173.3\" x2=\"81\" y2=\"173.3\" stroke=\"#B08235\" stroke-width=\"1.2\" opacity=\"0.85\"/><line x1=\"101.5\" y1=\"165.6\" x2=\"90.6\" y2=\"164.16\" stroke=\"#B08235\" stroke-width=\"0.8\" opacity=\"0.62\"/><line x1=\"103.01\" y1=\"158.03\" x2=\"92.39\" y2=\"155.18\" stroke=\"#B08235\" stroke-width=\"0.8\" opacity=\"0.62\"/><line x1=\"105.49\" y1=\"150.72\" x2=\"95.33\" y2=\"146.51\" stroke=\"#B08235\" stroke-width=\"0.8\" opacity=\"0.62\"/><line x1=\"108.9\" y1=\"143.8\" x2=\"91.58\" y2=\"133.8\" stroke=\"#B08235\" stroke-width=\"1.2\" opacity=\"0.85\"/><line x1=\"113.19\" y1=\"137.38\" x2=\"104.47\" y2=\"130.69\" stroke=\"#B08235\" stroke-width=\"0.8\" opacity=\"0.62\"/><line x1=\"118.28\" y1=\"131.58\" x2=\"110.5\" y2=\"123.8\" stroke=\"#B08235\" stroke-width=\"0.8\" opacity=\"0.62\"/><line x1=\"124.08\" y1=\"126.49\" x2=\"117.39\" y2=\"117.77\" stroke=\"#B08235\" stroke-width=\"0.8\" opacity=\"0.62\"/><line x1=\"130.5\" y1=\"122.2\" x2=\"120.5\" y2=\"104.88\" stroke=\"#B08235\" stroke-width=\"1.2\" opacity=\"0.85\"/><line x1=\"137.42\" y1=\"118.79\" x2=\"133.21\" y2=\"108.63\" stroke=\"#B08235\" stroke-width=\"0.8\" opacity=\"0.62\"/><line x1=\"144.73\" y1=\"116.31\" x2=\"141.88\" y2=\"105.69\" stroke=\"#B08235\" stroke-width=\"0.8\" opacity=\"0.62\"/><line x1=\"152.3\" y1=\"114.8\" x2=\"150.86\" y2=\"103.9\" stroke=\"#B08235\" stroke-width=\"0.8\" opacity=\"0.62\"/><line x1=\"160\" y1=\"114.3\" x2=\"160\" y2=\"94.3\" stroke=\"#B08235\" stroke-width=\"1.2\" opacity=\"0.85\"/><line x1=\"167.7\" y1=\"114.8\" x2=\"169.14\" y2=\"103.9\" stroke=\"#B08235\" stroke-width=\"0.8\" opacity=\"0.62\"/><line x1=\"175.27\" y1=\"116.31\" x2=\"178.12\" y2=\"105.69\" stroke=\"#B08235\" stroke-width=\"0.8\" opacity=\"0.62\"/><line x1=\"182.58\" y1=\"118.79\" x2=\"186.79\" y2=\"108.63\" stroke=\"#B08235\" stroke-width=\"0.8\" opacity=\"0.62\"/><line x1=\"189.5\" y1=\"122.2\" x2=\"199.5\" y2=\"104.88\" stroke=\"#B08235\" stroke-width=\"1.2\" opacity=\"0.85\"/><line x1=\"195.92\" y1=\"126.49\" x2=\"202.61\" y2=\"117.77\" stroke=\"#B08235\" stroke-width=\"0.8\" opacity=\"0.62\"/><line x1=\"201.72\" y1=\"131.58\" x2=\"209.5\" y2=\"123.8\" stroke=\"#B08235\" stroke-width=\"0.8\" opacity=\"0.62\"/><line x1=\"206.81\" y1=\"137.38\" x2=\"215.53\" y2=\"130.69\" stroke=\"#B08235\" stroke-width=\"0.8\" opacity=\"0.62\"/><line x1=\"211.1\" y1=\"143.8\" x2=\"228.42\" y2=\"133.8\" stroke=\"#B08235\" stroke-width=\"1.2\" opacity=\"0.85\"/><line x1=\"214.51\" y1=\"150.72\" x2=\"224.67\" y2=\"146.51\" stroke=\"#B08235\" stroke-width=\"0.8\" opacity=\"0.62\"/><line x1=\"216.99\" y1=\"158.03\" x2=\"227.61\" y2=\"155.18\" stroke=\"#B08235\" stroke-width=\"0.8\" opacity=\"0.62\"/><line x1=\"218.5\" y1=\"165.6\" x2=\"229.4\" y2=\"164.16\" stroke=\"#B08235\" stroke-width=\"0.8\" opacity=\"0.62\"/><circle cx=\"160\" cy=\"173.3\" r=\"56\" fill=\"none\" stroke=\"#B08235\" stroke-width=\"1.3\" opacity=\".8\"/><circle cx=\"160\" cy=\"173.3\" r=\"52\" fill=\"none\" stroke=\"#B08235\" stroke-width=\"0.8\" opacity=\".5\"/><g transform=\"translate(22,56)\"><path d=\"M190.87,160.33 Q193.21,172.5 191.12,184.79 Q189.03,197.07 184.57,211.18 Q180.1,225.29 166.26,230.49 Q152.42,235.68 137.64,237.29 Q122.85,238.89 109.38,232.08 Q95.91,225.28 89.89,211.93 Q83.86,198.57 76.88,185.54 Q69.9,172.5 73.13,157.66 Q76.35,142.81 88.1,133.74 Q99.86,124.67 112.1,118.65 Q124.34,112.63 137.92,113.01 Q151.49,113.39 163.47,119.47 Q175.44,125.55 181.98,136.86 Q188.52,148.17 190.87,160.33 Z\" fill=\"#EDE4D3\" stroke=\"#33241A\" stroke-width=\"2\" stroke-dasharray=\"7 5\"/><path d=\"M163.34,164.87 Q167.68,172.5 162.42,179.46 Q157.15,186.42 151.26,190.8 Q145.36,195.17 138.13,194.78 Q130.89,194.39 123.62,191.31 Q116.35,188.23 114.75,180.37 Q113.14,172.5 114.58,164.52 Q116.02,156.53 123.57,153.95 Q131.13,151.36 139.23,147.57 Q147.33,143.77 153.17,150.51 Q159,157.24 163.34,164.87 Z\" fill=\"none\" stroke=\"#7A2222\" stroke-width=\"1.6\"/><path d=\"M241.1,180.8 Q242.85,184.03 241.87,187.92 Q240.89,191.8 237.42,194.46 Q233.94,197.11 229.76,195.82 Q225.58,194.52 223.75,191.04 Q221.92,187.56 221.95,184.04 Q221.97,180.51 223.69,176.89 Q225.41,173.26 229.53,172.93 Q233.65,172.59 236.5,175.08 Q239.34,177.56 241.1,180.8 Z\" fill=\"#EDE4D3\" stroke=\"#8C5A1F\" stroke-width=\"1.4\"/><line x1=\"203.51\" y1=\"180.57\" x2=\"213.77\" y2=\"181.83\" stroke=\"#8C5A1F\" stroke-width=\"1.24\" opacity=\".35\" stroke-dasharray=\"2 4\"/><path d=\"M178.69,289.26 Q182.14,292.58 179.55,296.63 Q176.96,300.67 173.46,304.08 Q169.95,307.49 164.89,306.52 Q159.83,305.56 157.9,301.14 Q155.97,296.71 154.89,292.19 Q153.8,287.66 157.55,284.9 Q161.3,282.15 165.24,282.12 Q169.17,282.09 172.21,284.01 Q175.24,285.93 178.69,289.26 Z\" fill=\"#EDE4D3\" stroke=\"#8C5A1F\" stroke-width=\"1.4\"/><line x1=\"153.65\" y1=\"236.62\" x2=\"163.05\" y2=\"275.09\" stroke=\"#8C5A1F\" stroke-width=\"1.24\" opacity=\".35\" stroke-dasharray=\"2 4\"/><path d=\"M69.2,264.77 Q70.04,267.22 70.14,270.46 Q70.23,273.7 67.09,274.51 Q63.94,275.32 60.72,275.61 Q57.5,275.89 55.49,273.2 Q53.47,270.51 54.25,267.51 Q55.03,264.5 56,261.07 Q56.97,257.63 60.51,258.06 Q64.05,258.48 66.21,260.4 Q68.36,262.31 69.2,264.77 Z\" fill=\"#EDE4D3\" stroke=\"#8C5A1F\" stroke-width=\"1.4\"/><line x1=\"96.86\" y1=\"224.11\" x2=\"73.73\" y2=\"253.14\" stroke=\"#8C5A1F\" stroke-width=\"1.24\" opacity=\".35\" stroke-dasharray=\"2 4\"/><path d=\"M43.57,166.52 Q45.29,168.85 44.36,171.85 Q43.43,174.85 40.66,176.41 Q37.89,177.96 34.82,177.33 Q31.75,176.7 29.77,174.32 Q27.78,171.94 27.47,168.74 Q27.15,165.53 29.62,163.56 Q32.09,161.59 34.92,161.04 Q37.76,160.48 39.8,162.33 Q41.84,164.19 43.57,166.52 Z\" fill=\"#EDE4D3\" stroke=\"#8C5A1F\" stroke-width=\"1.4\"/><line x1=\"72.04\" y1=\"170.13\" x2=\"54.27\" y2=\"169.49\" stroke=\"#8C5A1F\" stroke-width=\"1.24\" opacity=\".35\" stroke-dasharray=\"2 4\"/><path d=\"M68.33,113.12 Q71.73,118 67.56,122.24 Q63.39,126.47 59.65,129.64 Q55.9,132.81 51.22,131.26 Q46.54,129.7 43.75,126.1 Q40.96,122.49 41.01,118.02 Q41.06,113.55 43.85,110.02 Q46.64,106.48 51.36,104.32 Q56.08,102.16 60.5,105.2 Q64.92,108.24 68.33,113.12 Z\" fill=\"#EDE4D3\" stroke=\"#8C5A1F\" stroke-width=\"1.4\"/><line x1=\"82.49\" y1=\"136.79\" x2=\"68.43\" y2=\"127.74\" stroke=\"#8C5A1F\" stroke-width=\"1.24\" opacity=\".35\" stroke-dasharray=\"2 4\"/><path d=\"M161.07,59.11 Q163.68,62.33 162.85,67.04 Q162.01,71.74 157.54,73.49 Q153.07,75.24 149.18,73.54 Q145.29,71.85 142.1,69.25 Q138.91,66.65 139.54,62.56 Q140.16,58.46 142.32,54.94 Q144.49,51.42 148.65,51.15 Q152.81,50.88 155.63,53.39 Q158.45,55.9 161.07,59.11 Z\" fill=\"#EDE4D3\" stroke=\"#8C5A1F\" stroke-width=\"1.4\"/><line x1=\"145.61\" y1=\"106.94\" x2=\"148.72\" y2=\"80.21\" stroke=\"#8C5A1F\" stroke-width=\"1.24\" opacity=\".35\" stroke-dasharray=\"2 4\"/><path d=\"M237.48,122.93 Q239.36,127.22 237.82,131.8 Q236.27,136.38 232.34,140.44 Q228.41,144.5 223.08,142.44 Q217.76,140.38 212.58,137.07 Q207.41,133.75 208.7,127.69 Q209.98,121.62 213.12,116.53 Q216.25,111.44 222.3,110.88 Q228.34,110.31 231.97,114.47 Q235.59,118.63 237.48,122.93 Z\" fill=\"#EDE4D3\" stroke=\"#8C5A1F\" stroke-width=\"1.4\"/><line x1=\"196.6\" y1=\"142.13\" x2=\"209.38\" y2=\"135.5\" stroke=\"#8C5A1F\" stroke-width=\"1.24\" opacity=\".35\" stroke-dasharray=\"2 4\"/><line x1=\"139.96\" y1=\"180.26\" x2=\"143.89\" y2=\"195.77\" stroke=\"#7A2222\" stroke-width=\"1.86\"/><line x1=\"145.08\" y1=\"168.77\" x2=\"159.23\" y2=\"161.3\" stroke=\"#7A2222\" stroke-width=\"1.86\"/><line x1=\"131.52\" y1=\"177.2\" x2=\"118.57\" y2=\"186.59\" stroke=\"#7A2222\" stroke-width=\"1.86\"/><line x1=\"137.17\" y1=\"180.46\" x2=\"135.5\" y2=\"196.37\" stroke=\"#7A2222\" stroke-width=\"1.86\"/><line x1=\"134.11\" y1=\"165.51\" x2=\"126.33\" y2=\"151.53\" stroke=\"#7A2222\" stroke-width=\"1.86\"/><line x1=\"133.94\" y1=\"165.61\" x2=\"125.81\" y2=\"151.82\" stroke=\"#7A2222\" stroke-width=\"1.86\"/></g><rect x=\"22\" y=\"56\" width=\"276\" height=\"345\" fill=\"url(#htw157)\"/></g><rect x=\"22\" y=\"56\" width=\"276\" height=\"345\" fill=\"none\" stroke=\"#33241A\" stroke-width=\"0.9\" opacity=\".55\"/><line x1=\"26\" y1=\"409\" x2=\"294\" y2=\"409\" stroke=\"#33241A\" stroke-width=\"0.7\" opacity=\".45\"/><text x=\"160\" y=\"465\" text-anchor=\"middle\" font-family=\"Bodoni Moda, Georgia, serif\" font-size=\"22\" font-weight=\"700\" fill=\"#33241A\" letter-spacing=\"1.1\">APOPTOSIS</text><text x=\"160\" y=\"492\" text-anchor=\"middle\" font-family=\"EB Garamond, Georgia, serif\" font-size=\"11\" fill=\"#33241A\">ending<tspan font-family=\"Lazy S, Bodoni Moda, Georgia, serif\" font-size=\"7.5\" fill=\"#7A2222\" dy=\"-0.6\"> ∾ </tspan><tspan dy=\"0.6\"></tspan>release<tspan font-family=\"Lazy S, Bodoni Moda, Georgia, serif\" font-size=\"7.5\" fill=\"#7A2222\" dy=\"-0.6\"> ∾ </tspan><tspan dy=\"0.6\"></tspan>renewal</text></svg></div>",
       "css": ".ds-plate{width:100%;max-width:190px;aspect-ratio:320/520;border-radius:3px;overflow:hidden;box-shadow:0 14px 34px rgba(74,55,38,.30);transition:transform .2s,box-shadow .2s}.ds-plate svg{display:block;width:100%;height:100%}.ds-plate:hover{transform:translateY(-5px);box-shadow:0 18px 34px rgba(74,55,38,.38)}.ds-plate:focus-visible{outline:2px solid #8c5a1f;outline-offset:6px}"
     },
     {
@@ -244,7 +497,7 @@
       "kind": "custom",
       "refersTo": "card-plate",
       "description": "The back of an atlas sheet: laid lines, binder's rules, the series set in Bodoni caps, and an empty struck nimbus waiting for whoever is drawn into it.",
-      "html": "<div class=\"ds-verso\"><svg viewBox=\"0 0 320 520\" role=\"img\" aria-label=\"Card back\"><rect width=\"320\" height=\"520\" rx=\"3\" fill=\"#EDE4D3\"/><rect x=\"0.6\" y=\"0.6\" width=\"318.8\" height=\"518.8\" rx=\"3\" fill=\"none\" stroke=\"#DCCFB6\" stroke-width=\"1.2\"/><g><line x1=\"34\" y1=\"88\" x2=\"286\" y2=\"88\" stroke=\"#33241A\" stroke-width=\"0.4\" opacity=\".07\"/><line x1=\"34\" y1=\"124\" x2=\"286\" y2=\"124\" stroke=\"#33241A\" stroke-width=\"0.4\" opacity=\".09\"/><line x1=\"34\" y1=\"232\" x2=\"286\" y2=\"232\" stroke=\"#33241A\" stroke-width=\"0.4\" opacity=\".06\"/><line x1=\"34\" y1=\"286\" x2=\"286\" y2=\"286\" stroke=\"#33241A\" stroke-width=\"0.4\" opacity=\".08\"/><line x1=\"34\" y1=\"412\" x2=\"286\" y2=\"412\" stroke=\"#33241A\" stroke-width=\"0.4\" opacity=\".07\"/></g><rect x=\"12\" y=\"12\" width=\"296\" height=\"496\" fill=\"none\" stroke=\"#33241A\" stroke-width=\"1.1\" opacity=\".30\"/><rect x=\"20\" y=\"20\" width=\"280\" height=\"480\" fill=\"none\" stroke=\"#33241A\" stroke-width=\"0.5\" opacity=\".18\"/><circle cx=\"160\" cy=\"260\" r=\"40\" fill=\"none\" stroke=\"#8C5A1F\" stroke-width=\"1.3\" opacity=\".75\"/><circle cx=\"160\" cy=\"260\" r=\"34\" fill=\"none\" stroke=\"#33241A\" stroke-width=\"0.6\" opacity=\".4\"/><g stroke=\"#8C5A1F\" opacity=\".55\"><line x1=\"204\" y1=\"260\" x2=\"222\" y2=\"260\" stroke-width=\"1\"/><line x1=\"160\" y1=\"304\" x2=\"160\" y2=\"322\" stroke-width=\"1\"/><line x1=\"116\" y1=\"260\" x2=\"98\" y2=\"260\" stroke-width=\"1\"/><line x1=\"160\" y1=\"216\" x2=\"160\" y2=\"198\" stroke-width=\"1\"/><line x1=\"191\" y1=\"291\" x2=\"198\" y2=\"298\" stroke-width=\"0.6\"/><line x1=\"129\" y1=\"291\" x2=\"122\" y2=\"298\" stroke-width=\"0.6\"/><line x1=\"129\" y1=\"229\" x2=\"122\" y2=\"222\" stroke-width=\"0.6\"/><line x1=\"191\" y1=\"229\" x2=\"198\" y2=\"222\" stroke-width=\"0.6\"/></g><line x1=\"34\" y1=\"190\" x2=\"286\" y2=\"190\" stroke=\"#33241A\" stroke-width=\"0.6\" opacity=\".4\"/><line x1=\"34\" y1=\"332\" x2=\"286\" y2=\"332\" stroke=\"#33241A\" stroke-width=\"0.6\" opacity=\".4\"/><text x=\"160\" y=\"166\" text-anchor=\"middle\" font-family=\"Bodoni Moda, Georgia, serif\" font-size=\"17\" font-weight=\"700\" fill=\"#33241A\" letter-spacing=\"5\">WETWARE</text><text x=\"160\" y=\"366\" text-anchor=\"middle\" font-family=\"Bodoni Moda, Georgia, serif\" font-size=\"17\" font-weight=\"700\" fill=\"#33241A\" letter-spacing=\"5\">ARCANA</text><text x=\"160\" y=\"452\" text-anchor=\"middle\" font-family=\"EB Garamond, Georgia, serif\" font-size=\"11\" font-style=\"italic\" fill=\"#33241A\" opacity=\".7\">P7 &#183; Wild Type</text></svg></div>",
+      "html": "<div class=\"ds-verso\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 549\" role=\"img\" aria-label=\"Card back\"><defs><clipPath id=\"bcb158\"><rect x=\"0\" y=\"0\" width=\"320\" height=\"549\" rx=\"3\"/></clipPath></defs><rect x=\"0\" y=\"0\" width=\"320\" height=\"549\" rx=\"3\" fill=\"#EDE4D3\"/><g clip-path=\"url(#bcb158)\"><line x1=\"0\" y1=\"2\" x2=\"320\" y2=\"2\" stroke=\"#33241A\" stroke-width=\"0.7\" opacity=\"0.17\"/><line x1=\"0\" y1=\"11\" x2=\"320\" y2=\"11\" stroke=\"#33241A\" stroke-width=\"0.7\" opacity=\"0.15\"/><line x1=\"0\" y1=\"20\" x2=\"320\" y2=\"20\" stroke=\"#33241A\" stroke-width=\"0.7\" opacity=\"0.12\"/><line x1=\"0\" y1=\"29\" x2=\"320\" y2=\"29\" stroke=\"#33241A\" stroke-width=\"0.7\" opacity=\"0.19\"/><line x1=\"0\" y1=\"38\" x2=\"320\" y2=\"38\" stroke=\"#33241A\" stroke-width=\"0.7\" opacity=\"0.19\"/><line x1=\"0\" y1=\"47\" x2=\"320\" y2=\"47\" stroke=\"#33241A\" stroke-width=\"0.7\" opacity=\"0.16\"/><line x1=\"0\" y1=\"56\" x2=\"320\" y2=\"56\" stroke=\"#33241A\" stroke-width=\"0.7\" opacity=\"0.14\"/><line x1=\"0\" y1=\"65\" x2=\"320\" y2=\"65\" stroke=\"#33241A\" stroke-width=\"0.7\" opacity=\"0.14\"/><line x1=\"0\" y1=\"74\" x2=\"320\" y2=\"74\" stroke=\"#33241A\" stroke-width=\"0.7\" opacity=\"0.16\"/><line x1=\"0\" y1=\"83\" x2=\"320\" y2=\"83\" stroke=\"#33241A\" stroke-width=\"0.7\" opacity=\"0.14\"/><line x1=\"0\" y1=\"92\" x2=\"320\" y2=\"92\" stroke=\"#33241A\" stroke-width=\"0.7\" opacity=\"0.12\"/><line x1=\"0\" y1=\"101\" x2=\"320\" y2=\"101\" stroke=\"#33241A\" stroke-width=\"0.7\" opacity=\"0.13\"/><line x1=\"0\" y1=\"110\" x2=\"320\" y2=\"110\" stroke=\"#33241A\" stroke-width=\"0.7\" opacity=\"0.17\"/><line x1=\"0\" y1=\"119\" x2=\"320\" y2=\"119\" stroke=\"#33241A\" stroke-width=\"0.7\" opacity=\"0.15\"/><line x1=\"0\" y1=\"128\" x2=\"320\" y2=\"128\" stroke=\"#33241A\" stroke-width=\"0.7\" opacity=\"0.15\"/><line x1=\"0\" y1=\"137\" x2=\"320\" y2=\"137\" stroke=\"#33241A\" stroke-width=\"0.7\" opacity=\"0.19\"/><line x1=\"0\" y1=\"146\" x2=\"320\" y2=\"146\" stroke=\"#33241A\" stroke-width=\"0.7\" opacity=\"0.19\"/><line x1=\"0\" y1=\"155\" x2=\"320\" y2=\"155\" stroke=\"#33241A\" stroke-width=\"0.7\" opacity=\"0.18\"/><line x1=\"0\" y1=\"164\" x2=\"320\" y2=\"164\" stroke=\"#33241A\" stroke-width=\"0.7\" opacity=\"0.15\"/><line x1=\"0\" y1=\"173\" x2=\"320\" y2=\"173\" stroke=\"#33241A\" stroke-width=\"0.7\" opacity=\"0.15\"/><line x1=\"0\" y1=\"182\" x2=\"320\" y2=\"182\" stroke=\"#33241A\" stroke-width=\"0.7\" opacity=\"0.19\"/><line x1=\"0\" y1=\"191\" x2=\"320\" y2=\"191\" stroke=\"#33241A\" stroke-width=\"0.7\" opacity=\"0.14\"/><line x1=\"0\" y1=\"200\" x2=\"320\" y2=\"200\" stroke=\"#33241A\" stroke-width=\"0.7\" opacity=\"0.15\"/><line x1=\"0\" y1=\"209\" x2=\"320\" y2=\"209\" stroke=\"#33241A\" stroke-width=\"0.7\" opacity=\"0.16\"/><line x1=\"0\" y1=\"218\" x2=\"320\" y2=\"218\" stroke=\"#33241A\" stroke-width=\"0.7\" opacity=\"0.18\"/><line x1=\"0\" y1=\"227\" x2=\"320\" y2=\"227\" stroke=\"#33241A\" stroke-width=\"0.7\" opacity=\"0.15\"/><line x1=\"0\" y1=\"236\" x2=\"320\" y2=\"236\" stroke=\"#33241A\" stroke-width=\"0.7\" opacity=\"0.18\"/><line x1=\"0\" y1=\"245\" x2=\"320\" y2=\"245\" stroke=\"#33241A\" stroke-width=\"0.7\" opacity=\"0.16\"/><line x1=\"0\" y1=\"254\" x2=\"320\" y2=\"254\" stroke=\"#33241A\" stroke-width=\"0.7\" opacity=\"0.14\"/><line x1=\"0\" y1=\"263\" x2=\"320\" y2=\"263\" stroke=\"#33241A\" stroke-width=\"0.7\" opacity=\"0.2\"/><line x1=\"34\" y1=\"194.9\" x2=\"286\" y2=\"194.9\" stroke=\"#33241A\" stroke-width=\"0.6\" opacity=\".45\"/><g transform=\"rotate(180 160 274.5)\"><line x1=\"0\" y1=\"2\" x2=\"320\" y2=\"2\" stroke=\"#33241A\" stroke-width=\"0.7\" opacity=\"0.17\"/><line x1=\"0\" y1=\"11\" x2=\"320\" y2=\"11\" stroke=\"#33241A\" stroke-width=\"0.7\" opacity=\"0.15\"/><line x1=\"0\" y1=\"20\" x2=\"320\" y2=\"20\" stroke=\"#33241A\" stroke-width=\"0.7\" opacity=\"0.12\"/><line x1=\"0\" y1=\"29\" x2=\"320\" y2=\"29\" stroke=\"#33241A\" stroke-width=\"0.7\" opacity=\"0.19\"/><line x1=\"0\" y1=\"38\" x2=\"320\" y2=\"38\" stroke=\"#33241A\" stroke-width=\"0.7\" opacity=\"0.19\"/><line x1=\"0\" y1=\"47\" x2=\"320\" y2=\"47\" stroke=\"#33241A\" stroke-width=\"0.7\" opacity=\"0.16\"/><line x1=\"0\" y1=\"56\" x2=\"320\" y2=\"56\" stroke=\"#33241A\" stroke-width=\"0.7\" opacity=\"0.14\"/><line x1=\"0\" y1=\"65\" x2=\"320\" y2=\"65\" stroke=\"#33241A\" stroke-width=\"0.7\" opacity=\"0.14\"/><line x1=\"0\" y1=\"74\" x2=\"320\" y2=\"74\" stroke=\"#33241A\" stroke-width=\"0.7\" opacity=\"0.16\"/><line x1=\"0\" y1=\"83\" x2=\"320\" y2=\"83\" stroke=\"#33241A\" stroke-width=\"0.7\" opacity=\"0.14\"/><line x1=\"0\" y1=\"92\" x2=\"320\" y2=\"92\" stroke=\"#33241A\" stroke-width=\"0.7\" opacity=\"0.12\"/><line x1=\"0\" y1=\"101\" x2=\"320\" y2=\"101\" stroke=\"#33241A\" stroke-width=\"0.7\" opacity=\"0.13\"/><line x1=\"0\" y1=\"110\" x2=\"320\" y2=\"110\" stroke=\"#33241A\" stroke-width=\"0.7\" opacity=\"0.17\"/><line x1=\"0\" y1=\"119\" x2=\"320\" y2=\"119\" stroke=\"#33241A\" stroke-width=\"0.7\" opacity=\"0.15\"/><line x1=\"0\" y1=\"128\" x2=\"320\" y2=\"128\" stroke=\"#33241A\" stroke-width=\"0.7\" opacity=\"0.15\"/><line x1=\"0\" y1=\"137\" x2=\"320\" y2=\"137\" stroke=\"#33241A\" stroke-width=\"0.7\" opacity=\"0.19\"/><line x1=\"0\" y1=\"146\" x2=\"320\" y2=\"146\" stroke=\"#33241A\" stroke-width=\"0.7\" opacity=\"0.19\"/><line x1=\"0\" y1=\"155\" x2=\"320\" y2=\"155\" stroke=\"#33241A\" stroke-width=\"0.7\" opacity=\"0.18\"/><line x1=\"0\" y1=\"164\" x2=\"320\" y2=\"164\" stroke=\"#33241A\" stroke-width=\"0.7\" opacity=\"0.15\"/><line x1=\"0\" y1=\"173\" x2=\"320\" y2=\"173\" stroke=\"#33241A\" stroke-width=\"0.7\" opacity=\"0.15\"/><line x1=\"0\" y1=\"182\" x2=\"320\" y2=\"182\" stroke=\"#33241A\" stroke-width=\"0.7\" opacity=\"0.19\"/><line x1=\"0\" y1=\"191\" x2=\"320\" y2=\"191\" stroke=\"#33241A\" stroke-width=\"0.7\" opacity=\"0.14\"/><line x1=\"0\" y1=\"200\" x2=\"320\" y2=\"200\" stroke=\"#33241A\" stroke-width=\"0.7\" opacity=\"0.15\"/><line x1=\"0\" y1=\"209\" x2=\"320\" y2=\"209\" stroke=\"#33241A\" stroke-width=\"0.7\" opacity=\"0.16\"/><line x1=\"0\" y1=\"218\" x2=\"320\" y2=\"218\" stroke=\"#33241A\" stroke-width=\"0.7\" opacity=\"0.18\"/><line x1=\"0\" y1=\"227\" x2=\"320\" y2=\"227\" stroke=\"#33241A\" stroke-width=\"0.7\" opacity=\"0.15\"/><line x1=\"0\" y1=\"236\" x2=\"320\" y2=\"236\" stroke=\"#33241A\" stroke-width=\"0.7\" opacity=\"0.18\"/><line x1=\"0\" y1=\"245\" x2=\"320\" y2=\"245\" stroke=\"#33241A\" stroke-width=\"0.7\" opacity=\"0.16\"/><line x1=\"0\" y1=\"254\" x2=\"320\" y2=\"254\" stroke=\"#33241A\" stroke-width=\"0.7\" opacity=\"0.14\"/><line x1=\"0\" y1=\"263\" x2=\"320\" y2=\"263\" stroke=\"#33241A\" stroke-width=\"0.7\" opacity=\"0.2\"/><line x1=\"34\" y1=\"194.9\" x2=\"286\" y2=\"194.9\" stroke=\"#33241A\" stroke-width=\"0.6\" opacity=\".45\"/></g></g><line x1=\"219\" y1=\"274.5\" x2=\"239\" y2=\"274.5\" stroke=\"#B08235\" stroke-width=\"1.2\" opacity=\"0.85\"/><line x1=\"218.5\" y1=\"282.2\" x2=\"229.4\" y2=\"283.64\" stroke=\"#B08235\" stroke-width=\"0.8\" opacity=\"0.62\"/><line x1=\"216.99\" y1=\"289.77\" x2=\"227.61\" y2=\"292.62\" stroke=\"#B08235\" stroke-width=\"0.8\" opacity=\"0.62\"/><line x1=\"214.51\" y1=\"297.08\" x2=\"224.67\" y2=\"301.29\" stroke=\"#B08235\" stroke-width=\"0.8\" opacity=\"0.62\"/><line x1=\"211.1\" y1=\"304\" x2=\"228.42\" y2=\"314\" stroke=\"#B08235\" stroke-width=\"1.2\" opacity=\"0.85\"/><line x1=\"206.81\" y1=\"310.42\" x2=\"215.53\" y2=\"317.11\" stroke=\"#B08235\" stroke-width=\"0.8\" opacity=\"0.62\"/><line x1=\"201.72\" y1=\"316.22\" x2=\"209.5\" y2=\"324\" stroke=\"#B08235\" stroke-width=\"0.8\" opacity=\"0.62\"/><line x1=\"195.92\" y1=\"321.31\" x2=\"202.61\" y2=\"330.03\" stroke=\"#B08235\" stroke-width=\"0.8\" opacity=\"0.62\"/><line x1=\"189.5\" y1=\"325.6\" x2=\"199.5\" y2=\"342.92\" stroke=\"#B08235\" stroke-width=\"1.2\" opacity=\"0.85\"/><line x1=\"182.58\" y1=\"329.01\" x2=\"186.79\" y2=\"339.17\" stroke=\"#B08235\" stroke-width=\"0.8\" opacity=\"0.62\"/><line x1=\"175.27\" y1=\"331.49\" x2=\"178.12\" y2=\"342.11\" stroke=\"#B08235\" stroke-width=\"0.8\" opacity=\"0.62\"/><line x1=\"167.7\" y1=\"333\" x2=\"169.14\" y2=\"343.9\" stroke=\"#B08235\" stroke-width=\"0.8\" opacity=\"0.62\"/><line x1=\"160\" y1=\"333.5\" x2=\"160\" y2=\"353.5\" stroke=\"#B08235\" stroke-width=\"1.2\" opacity=\"0.85\"/><line x1=\"152.3\" y1=\"333\" x2=\"150.86\" y2=\"343.9\" stroke=\"#B08235\" stroke-width=\"0.8\" opacity=\"0.62\"/><line x1=\"144.73\" y1=\"331.49\" x2=\"141.88\" y2=\"342.11\" stroke=\"#B08235\" stroke-width=\"0.8\" opacity=\"0.62\"/><line x1=\"137.42\" y1=\"329.01\" x2=\"133.21\" y2=\"339.17\" stroke=\"#B08235\" stroke-width=\"0.8\" opacity=\"0.62\"/><line x1=\"130.5\" y1=\"325.6\" x2=\"120.5\" y2=\"342.92\" stroke=\"#B08235\" stroke-width=\"1.2\" opacity=\"0.85\"/><line x1=\"124.08\" y1=\"321.31\" x2=\"117.39\" y2=\"330.03\" stroke=\"#B08235\" stroke-width=\"0.8\" opacity=\"0.62\"/><line x1=\"118.28\" y1=\"316.22\" x2=\"110.5\" y2=\"324\" stroke=\"#B08235\" stroke-width=\"0.8\" opacity=\"0.62\"/><line x1=\"113.19\" y1=\"310.42\" x2=\"104.47\" y2=\"317.11\" stroke=\"#B08235\" stroke-width=\"0.8\" opacity=\"0.62\"/><line x1=\"108.9\" y1=\"304\" x2=\"91.58\" y2=\"314\" stroke=\"#B08235\" stroke-width=\"1.2\" opacity=\"0.85\"/><line x1=\"105.49\" y1=\"297.08\" x2=\"95.33\" y2=\"301.29\" stroke=\"#B08235\" stroke-width=\"0.8\" opacity=\"0.62\"/><line x1=\"103.01\" y1=\"289.77\" x2=\"92.39\" y2=\"292.62\" stroke=\"#B08235\" stroke-width=\"0.8\" opacity=\"0.62\"/><line x1=\"101.5\" y1=\"282.2\" x2=\"90.6\" y2=\"283.64\" stroke=\"#B08235\" stroke-width=\"0.8\" opacity=\"0.62\"/><line x1=\"101\" y1=\"274.5\" x2=\"81\" y2=\"274.5\" stroke=\"#B08235\" stroke-width=\"1.2\" opacity=\"0.85\"/><line x1=\"101.5\" y1=\"266.8\" x2=\"90.6\" y2=\"265.36\" stroke=\"#B08235\" stroke-width=\"0.8\" opacity=\"0.62\"/><line x1=\"103.01\" y1=\"259.23\" x2=\"92.39\" y2=\"256.38\" stroke=\"#B08235\" stroke-width=\"0.8\" opacity=\"0.62\"/><line x1=\"105.49\" y1=\"251.92\" x2=\"95.33\" y2=\"247.71\" stroke=\"#B08235\" stroke-width=\"0.8\" opacity=\"0.62\"/><line x1=\"108.9\" y1=\"245\" x2=\"91.58\" y2=\"235\" stroke=\"#B08235\" stroke-width=\"1.2\" opacity=\"0.85\"/><line x1=\"113.19\" y1=\"238.58\" x2=\"104.47\" y2=\"231.89\" stroke=\"#B08235\" stroke-width=\"0.8\" opacity=\"0.62\"/><line x1=\"118.28\" y1=\"232.78\" x2=\"110.5\" y2=\"225\" stroke=\"#B08235\" stroke-width=\"0.8\" opacity=\"0.62\"/><line x1=\"124.08\" y1=\"227.69\" x2=\"117.39\" y2=\"218.97\" stroke=\"#B08235\" stroke-width=\"0.8\" opacity=\"0.62\"/><line x1=\"130.5\" y1=\"223.4\" x2=\"120.5\" y2=\"206.08\" stroke=\"#B08235\" stroke-width=\"1.2\" opacity=\"0.85\"/><line x1=\"137.42\" y1=\"219.99\" x2=\"133.21\" y2=\"209.83\" stroke=\"#B08235\" stroke-width=\"0.8\" opacity=\"0.62\"/><line x1=\"144.73\" y1=\"217.51\" x2=\"141.88\" y2=\"206.89\" stroke=\"#B08235\" stroke-width=\"0.8\" opacity=\"0.62\"/><line x1=\"152.3\" y1=\"216\" x2=\"150.86\" y2=\"205.1\" stroke=\"#B08235\" stroke-width=\"0.8\" opacity=\"0.62\"/><line x1=\"160\" y1=\"215.5\" x2=\"160\" y2=\"195.5\" stroke=\"#B08235\" stroke-width=\"1.2\" opacity=\"0.85\"/><line x1=\"167.7\" y1=\"216\" x2=\"169.14\" y2=\"205.1\" stroke=\"#B08235\" stroke-width=\"0.8\" opacity=\"0.62\"/><line x1=\"175.27\" y1=\"217.51\" x2=\"178.12\" y2=\"206.89\" stroke=\"#B08235\" stroke-width=\"0.8\" opacity=\"0.62\"/><line x1=\"182.58\" y1=\"219.99\" x2=\"186.79\" y2=\"209.83\" stroke=\"#B08235\" stroke-width=\"0.8\" opacity=\"0.62\"/><line x1=\"189.5\" y1=\"223.4\" x2=\"199.5\" y2=\"206.08\" stroke=\"#B08235\" stroke-width=\"1.2\" opacity=\"0.85\"/><line x1=\"195.92\" y1=\"227.69\" x2=\"202.61\" y2=\"218.97\" stroke=\"#B08235\" stroke-width=\"0.8\" opacity=\"0.62\"/><line x1=\"201.72\" y1=\"232.78\" x2=\"209.5\" y2=\"225\" stroke=\"#B08235\" stroke-width=\"0.8\" opacity=\"0.62\"/><line x1=\"206.81\" y1=\"238.58\" x2=\"215.53\" y2=\"231.89\" stroke=\"#B08235\" stroke-width=\"0.8\" opacity=\"0.62\"/><line x1=\"211.1\" y1=\"245\" x2=\"228.42\" y2=\"235\" stroke=\"#B08235\" stroke-width=\"1.2\" opacity=\"0.85\"/><line x1=\"214.51\" y1=\"251.92\" x2=\"224.67\" y2=\"247.71\" stroke=\"#B08235\" stroke-width=\"0.8\" opacity=\"0.62\"/><line x1=\"216.99\" y1=\"259.23\" x2=\"227.61\" y2=\"256.38\" stroke=\"#B08235\" stroke-width=\"0.8\" opacity=\"0.62\"/><line x1=\"218.5\" y1=\"266.8\" x2=\"229.4\" y2=\"265.36\" stroke=\"#B08235\" stroke-width=\"0.8\" opacity=\"0.62\"/><circle cx=\"160\" cy=\"274.5\" r=\"56\" fill=\"none\" stroke=\"#B08235\" stroke-width=\"1.3\" opacity=\".8\"/><circle cx=\"160\" cy=\"274.5\" r=\"52\" fill=\"none\" stroke=\"#B08235\" stroke-width=\"0.8\" opacity=\".5\"/></svg></div>",
       "css": ".ds-verso{width:100%;max-width:190px;aspect-ratio:320/520;border-radius:3px;overflow:hidden;box-shadow:0 14px 34px rgba(74,55,38,.30)}.ds-verso svg{display:block;width:100%;height:100%}"
     },
     {
@@ -262,55 +515,155 @@
       "description": "The run's measurements, set like an atlas: uppercase, tracked, tabular numerals, struck gold for the values.",
       "html": "<div class=\"ds-strainline\"><span>Print run <b>Wild Type</b></span><span>Lot <b>0041</b></span><span>Passage <b>P7</b></span><span>Seed <b>93429084105bc02d</b></span></div>",
       "css": ".ds-strainline{font-family:'EB Garamond',Georgia,serif;font-size:.69rem;letter-spacing:.13em;color:#6b5742;display:flex;gap:1.1rem;flex-wrap:wrap;justify-content:center;text-transform:uppercase;font-variant-numeric:tabular-nums}.ds-strainline b{color:#8c5a1f;font-weight:700}"
+    },
+    {
+      "name": "Share Panel",
+      "kind": "custom",
+      "refersTo": null,
+      "description": "Opens on Share, after the link is already on the clipboard. Shows the bench in miniature — every position, its card, reversed cards turned over — then the link itself.",
+      "html": "<div class=\"ds-share\">\n  <div class=\"ds-share-head\">\n    <h2>Link copied</h2>\n    <p>Central dogma (3) &middot; 3 cards &middot; strain Haloplasma VJ-21</p>\n  </div>\n  <div class=\"ds-share-preview\">\n    <figure><span class=\"ds-share-plate\"></span><span>Genotype</span></figure>\n    <figure><span class=\"ds-share-plate rev\"></span><span>Phenotype</span></figure>\n    <figure><span class=\"ds-share-plate\"></span><span>Expression</span></figure>\n  </div>\n  <div class=\"ds-share-foot\">\n    <label for=\"ds-share-link\">The link</label>\n    <input id=\"ds-share-link\" type=\"text\" readonly value=\"aileron.games/tarot#seed=&hellip;&amp;cards=M1.M13r.M16\">\n  </div>\n</div>",
+      "css": ".ds-share{border:1px solid rgba(51,36,26,.30);background:#ede4d3;color:#33241a;border-radius:10px;max-width:720px;font-family:\"EB Garamond\",Georgia,serif}.ds-share-head{padding:1.25rem 1.35rem .2rem}.ds-share-head h2{font-family:\"Bodoni Moda\",Georgia,serif;font-weight:500;font-size:1.3rem;margin:0 0 .25rem}.ds-share-head p{color:#6b5742;margin:0;font-size:.92rem}.ds-share-preview{display:flex;flex-wrap:wrap;gap:.7rem;justify-content:center;padding:1.1rem 1.35rem;background:rgba(51,36,26,.035);margin-top:1rem;border-top:1px solid rgba(51,36,26,.30);border-bottom:1px solid rgba(51,36,26,.30)}.ds-share-preview figure{width:84px;margin:0;display:flex;flex-direction:column;gap:.3rem;align-items:center}.ds-share-plate{width:100%;aspect-ratio:320/549;border-radius:2px;background:#e6dcc8;box-shadow:0 6px 14px rgba(74,55,38,.24)}.ds-share-plate.rev{transform:rotate(180deg)}.ds-share-preview span:last-child{font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;color:#6b5742;text-align:center}.ds-share-foot{padding:1.1rem 1.35rem 1.4rem}.ds-share-foot label{display:block;font-family:\"Bodoni Moda\",Georgia,serif;font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;color:#6b5742;margin-bottom:.35rem}.ds-share-foot input{width:100%;font-family:inherit;font-size:16px;padding:.6rem .7rem;border:1px solid rgba(51,36,26,.30);border-radius:2px;background:rgba(255,255,255,.5);color:#33241a;min-height:44px}"
+    },
+    {
+      "name": "Card Picker",
+      "kind": "custom",
+      "refersTo": null,
+      "description": "Choosing a card for one position of a hand-built spread. Search plus arcana filters over all 78 plates; the header is sticky so the filters stay reachable.",
+      "html": "<div class=\"ds-picker\">\n  <div class=\"ds-picker-head\">\n    <h2>Choose a card for &ldquo;Genotype&rdquo;</h2>\n    <input type=\"search\" placeholder=\"Search name, suit or traditional name\">\n    <div class=\"ds-picker-filters\">\n      <button aria-pressed=\"true\">All 78</button><button aria-pressed=\"false\">Majors</button><button aria-pressed=\"false\">Plasmids</button>\n    </div>\n  </div>\n</div>",
+      "css": ".ds-picker{border:1px solid rgba(51,36,26,.30);background:#ede4d3;color:#33241a;border-radius:4px;max-width:980px;font-family:\"EB Garamond\",Georgia,serif}.ds-picker-head{padding:1.2rem 1.3rem .8rem;border-bottom:1px solid rgba(51,36,26,.30)}.ds-picker-head h2{font-family:\"Bodoni Moda\",Georgia,serif;font-weight:500;margin:0 0 .6rem;font-size:1.3rem}.ds-picker-head input[type=search]{width:100%;font-family:inherit;font-size:16px;padding:.6rem .7rem;border:1px solid rgba(51,36,26,.30);border-radius:2px;background:rgba(255,255,255,.5);color:#33241a;min-height:44px}.ds-picker-filters{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.8rem}.ds-picker-filters button{font-family:inherit;font-size:.69rem;letter-spacing:.1em;text-transform:uppercase;padding:.45rem .85rem;border:1px solid rgba(51,36,26,.30);color:#6b5742;background:transparent;border-radius:99px;cursor:pointer;min-height:44px}.ds-picker-filters button[aria-pressed=\"true\"]{background:rgba(51,36,26,.12);border-color:#8c5a1f;color:#8c5a1f}"
+    },
+    {
+      "name": "Codex Card Entry",
+      "kind": "card",
+      "refersTo": null,
+      "description": "One card in the Codex reference: plate number, name, traditional name, keywords, then both meanings. Read off the deck at render time, never retyped.",
+      "html": "<article class=\"ds-cx\">\n  <div class=\"ds-cx-head\"><span class=\"ds-cx-rn\">XIII</span><h4>Apoptosis</h4><span class=\"ds-cx-trad\">Death</span></div>\n  <p class=\"ds-cx-keys\">ending <span>&#8766;</span> release <span>&#8766;</span> renewal</p>\n  <dl><dt>Upright</dt><dd>A death the organism chose, executed neatly, packaged for recycling.</dd>\n  <dt>Reversed</dt><dd>Necrosis. It is ending anyway, messily, and taking the neighbours with it.</dd></dl>\n</article>",
+      "css": ".ds-cx{border:1px solid rgba(51,36,26,.30);background:rgba(51,36,26,.035);border-radius:4px;padding:1rem 1.1rem;font-family:\"EB Garamond\",Georgia,serif;color:#33241a;max-width:420px}.ds-cx-head{display:flex;align-items:baseline;gap:.55rem;flex-wrap:wrap}.ds-cx-rn{font-size:.74rem;letter-spacing:.1em;color:#8c5a1f;font-variant-numeric:tabular-nums;min-width:2.4em}.ds-cx-head h4{font-family:\"Bodoni Moda\",Georgia,serif;font-weight:500;font-size:1.12rem;margin:0}.ds-cx-trad{margin-left:auto;font-size:.78rem;color:#6b5742;font-style:italic}.ds-cx-keys{font-size:.92rem;font-style:italic;color:#4a6b5c;margin:.4rem 0 .7rem}.ds-cx-keys span{font-style:normal;color:#b08235}.ds-cx dl{margin:0;display:grid;gap:.1rem}.ds-cx dt{font-family:\"Bodoni Moda\",Georgia,serif;font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;color:#8c5a1f;margin-top:.6rem}.ds-cx dt:first-of-type{margin-top:0}.ds-cx dd{margin:0;font-size:.97rem;line-height:1.55}.ds-cx dd:last-of-type{color:#6b5742}"
+    },
+    {
+      "name": "Spread Slot Bed",
+      "kind": "custom",
+      "refersTo": null,
+      "description": "An unfilled position while a spread is built by hand. Keeps the card’s 320/549 proportion so the bench does not reflow when a card lands in it; the controls appear once it is filled.",
+      "html": "<div class=\"ds-bed-wrap\">\n  <div class=\"ds-bed-pos\">Expression</div>\n  <button class=\"ds-bed\"><span class=\"ds-bed-plus\">+</span><span>Choose a card</span></button>\n  <div class=\"ds-bed-ctl\"><button>Change</button><button>Reverse</button><button>Clear</button></div>\n</div>",
+      "css": ".ds-bed-wrap{display:flex;flex-direction:column;align-items:center;gap:.55rem;width:190px;font-family:\"EB Garamond\",Georgia,serif}.ds-bed-pos{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:#8c5a1f;text-align:center}.ds-bed{width:100%;aspect-ratio:320/549;border:1px dashed rgba(51,36,26,.30);border-radius:3px;background:rgba(51,36,26,.03);color:#6b5742;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.35rem;font-family:inherit;font-size:.8rem;padding:.6rem}.ds-bed:hover{border-color:#8c5a1f;color:#33241a;background:rgba(51,36,26,.06)}.ds-bed-plus{font-size:1.5rem;line-height:1}.ds-bed-ctl{display:flex;gap:.3rem;justify-content:center;flex-wrap:wrap}.ds-bed-ctl button{font-family:inherit;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:#6b5742;background:none;border:1px solid rgba(51,36,26,.30);border-radius:2px;padding:.22rem .45rem;cursor:pointer}"
     }
   ],
   "narrative": {
     "northStar": "The Anatomical Atlas Plate",
-    "overview": "Every card is one plate from a scientific atlas. The atlas tradition already does what this deck needs: it draws the opened body as revelation, stands it in a landscape like a saint, and letters a key beside it so each revealed structure is named. The halo is the atlas's own engraved burst marking the thing being revealed, not an ornament laid over a figure. The whole surface — not just the cards — is a sheet of warm laid rag paper that the press has bitten into.\n\nThe system is governed by one constraint that outranks every visual preference: a physical printed deck is the goal. Nothing structural may depend on emitted light, every colour must survive CMYK, and a card must hold at roughly 70x120mm. That is why there is no glow anywhere in the palette, why line weight is a single tuned constant rather than a hairline, and why no type on a card is set below 10 SVG units. At 320 units across a 70mm card, one unit is 0.219mm, so 10 units is the 6pt floor a printed card needs.\n\nThis world explicitly replaced a near-black lab terminal with a neon cyan accent, and it refuses the cream-parchment occult revival on the other side of it. The substrate is warm but not nostalgic; the ink is bistre, not black; the accents are a struck gold, a vermilion, an oxblood and a verdigris — all printable pigments, all sitting inside the lines.",
+    "overview": "**Creative North Star: \"The Anatomical Atlas Plate\"**\n\nEvery card is one plate from a scientific atlas. The atlas tradition already does\nwhat this deck needs: it draws the opened body as revelation, stands it in a\nlandscape like a saint, and letters a key beside it so each revealed structure is\nnamed. The halo is the atlas's own engraved burst marking the thing being\nrevealed, not an ornament laid over a figure. The whole surface — not just the\ncards — is a sheet of warm laid rag paper that the press has bitten into.\n\nThe system is governed by one constraint that outranks every visual preference:\n**a physical printed deck is the goal.** Nothing structural may depend on\nemitted light, every colour must survive CMYK, and a card must hold at roughly\n70×120mm. That is why there is no glow anywhere in the palette, why line weight\nis a single tuned constant rather than a hairline, and why no type on a card is\nset below 10 SVG units. At 320 units across a 70mm card, one unit is 0.219mm, so\n10 units is the 6pt floor a printed card needs.\n\nThis world explicitly replaced a near-black lab terminal with a neon cyan\naccent, and it refuses the cream-parchment occult revival on the other side of\nit. The substrate is warm but not nostalgic; the ink is bistre, not black; the\naccents are a struck gold, a vermilion, an oxblood and a verdigris — all\nprintable pigments, all sitting *inside* the lines.",
     "keyCharacteristics": [
       "Paper as a real substrate, not a background colour: visible tooth and laid chainlines",
       "Bistre engraving ink as the only line colour; strokes carry form",
-      "One engraved line weight (INK = 1.55) multiplying every stroke in every motif",
-      "Struck gold halo — a radial band, zero-opacity at both ends, never a glow",
+      "One engraved line weight (`INK = 1.55`) multiplying every stroke in every motif",
+      "Struck gold halo — a radial *band*, zero-opacity at both ends, never a glow",
       "Lettered vermilion key (A / B / C) struck onto the figure and read back below it",
       "Plate marks and letterpress rules instead of borders and boxes",
-      "Eight seeded print runs, each an ink/paper pair, all CMYK-safe",
-      "A mutation is a press fault (second strike off register), never a screen glitch"
+      "One print palette: #EFE7D7 laid paper, #33241A bistre ink, CMYK-safe"
     ],
     "rules": [
-      { "name": "The Ink-and-Paper Rule", "body": "Every colour in this system is either an ink or a paper. If a value cannot be mixed by a press and printed CMYK, it does not belong in the system — no glow, no luminosity, no screen blend, no neon. Audit test: name the pigment. If you cannot, it is not a token.", "section": "colors" },
-      { "name": "The Struck-Not-Lit Rule", "body": "The gold halo is a radial gradient that is zero-opacity at both its centre and its edge and only 0.30 opaque in a thin band at 0.74 of its radius. It reads as a burst bitten into the plate. A halo that is brightest at its centre is a light source, which this world does not have.", "section": "colors" },
-      { "name": "The Naming Hazard", "body": "The custom-property names were deliberately kept from the terminal world that this one replaced, so the whole 350-line sheet kept resolving during the swap. --cyan is now struck gold, --pink is vermilion, --purple is verdigris, --dark / --dark2 / --dark3 are three papers, and --text is bistre ink. Read the value, never the name. New work should add honestly-named properties rather than extend this set, and must never infer a colour from one of these names.", "section": "colors" },
-      { "name": "The Seeded Print Run Rule", "body": "The seed changes the print run, never the meaning. Each of the eight media (wildtype, hemorrhage, chloroplast, cryogen, sepsis, anaerobe, halophile, agar) supplies seven slots — bg (the sheet's shadowed edge), bg2 (the lit plate ground), ink (the engraved line), paper (the art window's own ground), a1 (struck gold / primary accent), a2 (the first wash), glow (the second wash). The slot named glow carries a wash pigment; the name is a second naming hazard and nothing in it glows. Every line colour in every run clears 4.5:1 on its own sheet.", "section": "colors" },
-      { "name": "The 6pt Floor Rule", "body": "Nothing below 10 SVG units is ever set as type on a card. At 70mm card width across a 320-unit viewBox, one unit is 0.219mm, so 10 units is 2.19mm — the 6pt minimum a printed card needs. The only values at the floor are the lot number and the print-run name.", "section": "typography" },
-      { "name": "The Two-Faces Rule", "body": "Bodoni Moda titles, EB Garamond everything else. There is no third family, no system display face, and no monospace. If something needs to look like data, it gets tabular numerals and letter-spacing, not a different family.", "section": "typography" },
-      { "name": "The Warm Shadow Rule", "body": "Every shadow in this system is rgba(74,55,38,…). A neutral or black shadow reads as a screen UI; a warm brown one reads as paper on paper. There is no rgba(0,0,0,…) shadow anywhere.", "section": "elevation" },
-      { "name": "The No-Emitted-Light Rule", "body": "No box-shadow is used as a glow, no filter: drop-shadow tints an element, no element is brighter than its substrate. If an effect would vanish in CMYK, it cannot carry structure or meaning. This rule outranks every visual preference in the system.", "section": "elevation" },
-      { "name": "The Single-Hand Rule", "body": "Line weight is set once. Change INK and the whole deck changes together; set a stroke width directly and that motif leaves the atlas.", "section": "shapes" },
-      { "name": "The Rule-Not-Box Rule", "body": "Prefer a hairline rule to a container. If a group needs separating, draw a line; reach for a bordered panel only when it holds a form.", "section": "shapes" }
+      {
+        "name": "The Ink-and-Paper Rule",
+        "body": "Every colour in this system is either an ink or a paper. If a value cannot be mixed by a press and printed CMYK, it does not belong in the system — no glow, no luminosity, no screen blend, no neon. Audit test: name the pigment. If you cannot, it is not a token.",
+        "section": "colors"
+      },
+      {
+        "name": "The Struck-Not-Lit Rule",
+        "body": "The gold halo is a radial gradient that is *zero-opacity at both its centre and its edge* and only 0.30 opaque in a thin band at 0.74 of its radius. It reads as a burst bitten into the plate. A halo that is brightest at its centre is a light source, which this world does not have.",
+        "section": "colors"
+      },
+      {
+        "name": "The Naming Hazard",
+        "body": "The custom-property *names* were deliberately kept from the terminal world that this one replaced, so the whole 350-line sheet kept resolving during the swap. `--cyan` is now struck gold, `--pink` is vermilion, `--purple` is verdigris, `--dark` / `--dark2` / `--dark3` are three papers, and `--text` is bistre ink. **Read the value, never the name.** New work should add honestly-named properties rather than extend this set, and must never infer a colour from one of these names.",
+        "section": "colors"
+      },
+      {
+        "name": "The Card Is 7:12 Rule",
+        "body": "The sheet is 320 × 549, which is a 70 × 120mm card at 0.219mm per unit. It was 320 × 520 for a long time — 1:1.625, and 6.3mm too short — so every proportion judgement made on screen was made in a shape the printed deck could not be. One term, *print run*, names the ink/paper pair everywhere: in the control, in the strain line, in the code and here.",
+        "section": "colors"
+      },
+      {
+        "name": "The Back Cannot Be Read Rule",
+        "body": "The verso is 180 degrees rotationally symmetric, because the deck deals about a third of its cards reversed and a back that is any other way up tells a reader which cards are reversed before one is turned. It is not eyeballed: every off-centre mark is built once and drawn twice, the second time rotated half a turn about the centre, so the two halves are the same marks by construction. Only marks that are already their own rotation sit outside that - the plate rule, and the nimbus, whose rays alternate every fourth of forty-eight, so half a turn lands them on themselves.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Palette Rule",
+        "body": "The deck prints in one ink on one paper: #33241A bistre on #EFE7D7 laid rag. There were eight seeded palettes, which worked while the deck drew itself and the seed reached every mark on a card. Painted art is a raster and takes no palette, so seven of the eight framed artwork that disagreed with them. A printed deck has one palette in any case.",
+        "section": "colors"
+      },
+      {
+        "name": "The Seeded Print Run Rule is withdrawn",
+        "body": "It described eight seeded media (`wildtype`, `hemorrhage`, `chloroplast`, and five more), each supplying seven colour slots. The `MEDIA` array is gone and so is the rule; the deck prints in one palette. Kept here as a note only because the rule outlived the code by long enough to be quoted at me.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Hand Rule",
+        "body": "A card's prompt is built in exactly one place: `scripts/lib/prompt.mjs`, from the contract in `scripts/lib/recraft-scenes.mjs`. Nothing else may define art direction. This repository once held five at once — the contract; hand-written Midjourney prompts in `docs/tarot-art-prompts.md` that `deck.mjs` loaded onto every record and `gen-art.mjs` generated from; a screenprint STYLE in `make-pack.mjs`; another in `make-grok-zip.mjs`; and a prose \"style contract\" inside the Gemini pack's template asking for *two inks and a paper tone, like a risograph print*, on a deck whose contract forbids emitted light. The deck had more than one hand because it had more than one script. If a new pack is wanted, it formats the contract; it does not restate it.",
+        "section": "colors"
+      },
+      {
+        "name": "The Seam Is Not A Violation Rule",
+        "body": "A palette violation is a *region* of the wrong colour, not a pixel of it. Where a flat ochre ground meets a flat green accent the rasteriser must put something between them, and halfway from 40deg to 140deg is 90deg: chartreuse, which both pigments forbid. Measured per pixel, every malachite card in the deck failed and the art was not the reason. So `check-art-style.mjs` counts only pixels sitting inside a region of their own hue, six of eight neighbours included. That splits the cases apart: the original M16, whose teal water is a real field, scores 4.4%, while the cards whose only fault was the seam drop to between 0.0% and 0.5%. Per pixel all five read 5-8% and look identical. A 5x5 median was tried first and is worthless here, because the median of ochre and green neighbours MANUFACTURES chartreuse",
+        "section": "colors"
+      },
+      {
+        "name": "The Closed Palette Rule",
+        "body": "A card may use its ground and exactly one accent pigment, and the prompt names every forbidden hue family out loud — a generator honours \"no teal, no cyan\" far more reliably than it honours \"only\". The clause this replaced ended *the only non-gold colour of its kind on the card*, and \"of its kind\" is a loophole: M16 came back with teal water and a blue robe on a card whose accent is cinnabar vermilion. Measured against M1, the two plates agreed on grain (0.0247 vs 0.0242), ink coverage (0.504 vs 0.517) and contour density to within a sixth. The only real difference was that one of them stayed inside its palette. `scripts/check-art-style.mjs` measures it: share of chroma-bearing pixels outside the card's own bands, tolerance 2%. Area is deliberately ignored, because 3.7% of teal is a rounding error by mass and a different deck by eye.",
+        "section": "colors"
+      },
+      {
+        "name": "The 6pt Floor Rule",
+        "body": "Nothing below **10 SVG units** is ever set as type on a card. At 70mm card width across a 320-unit viewBox, one unit is 0.219mm, so 10 units is 2.19mm — the 6pt minimum a printed card needs. Nothing on the card now sits at the floor: the lot number and print-run name, which did, have been taken off the face.",
+        "section": "typography"
+      },
+      {
+        "name": "The Two-Faces Rule",
+        "body": "Bodoni Moda titles, EB Garamond everything else. No system display face and no monospace. If something needs to look like data, it gets tabular numerals and letter-spacing, not a different family. The one file beyond the two faces, `Lazy S`, carries a single punctuation mark and no letters at all, so it does not break the rule — nothing in the deck is *set* in it.",
+        "section": "typography"
+      },
+      {
+        "name": "The Warm Shadow Rule",
+        "body": "Every shadow in this system is `rgba(74,55,38,…)`. A neutral or black shadow reads as a screen UI; a warm brown one reads as paper on paper. There is no `rgba(0,0,0,…)` shadow anywhere.",
+        "section": "elevation"
+      },
+      {
+        "name": "The No-Emitted-Light Rule",
+        "body": "No `box-shadow` is used as a glow, no `filter: drop-shadow` tints an element, no element is brighter than its substrate. If an effect would vanish in CMYK, it cannot carry structure or meaning. This rule outranks every visual preference in the system.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Single-Hand Rule",
+        "body": "Line weight is set once. Change `INK` and the whole deck changes together; set a stroke width directly and that motif leaves the atlas.",
+        "section": "shapes"
+      },
+      {
+        "name": "The Rule-Not-Box Rule",
+        "body": "Prefer a hairline rule to a container. If a group needs separating, draw a line; reach for a bordered panel only when it holds a form.",
+        "section": "shapes"
+      }
     ],
     "dos": [
-      "Do read the custom property's value, never its name. --cyan is struck gold, --pink is vermilion, --purple is verdigris, --dark* are papers.",
+      "Do read the custom property's *value*, never its name. `--cyan` is struck gold, `--pink` is vermilion, `--purple` is verdigris, `--dark*` are papers.",
       "Do name the pigment before adding a colour. If it cannot be mixed by a press and printed CMYK, it is not a token here.",
-      "Do change line weight through the single INK = 1.55 constant, so the whole deck keeps one hand.",
+      "Do change line weight through the single `INK = 1.55` constant, so the whole deck keeps one hand.",
       "Do keep every mark of type on a card at 10 SVG units or larger — the 6pt print floor at 70mm card width.",
       "Do carry tone with clipped hatch patterns and form with strokes. A flat fill under a thin outline is the failure state.",
       "Do use a hairline rule or a plate mark where another system would use a box or a border radius.",
-      "Do keep shadows warm (rgba(74,55,38,…)) and only where a physical card would cast one.",
+      "Do keep shadows warm (`rgba(74,55,38,…)`) and only where a physical card would cast one.",
       "Do build the halo as a band that is zero-opacity at its centre and its edge, so it reads as struck into the plate.",
-      "Do give every card box aspect-ratio: 320/520, the card's real proportion.",
+      "Do give every card box `aspect-ratio: 320/549`, the card's real proportion.",
       "Do theme the browser's own surfaces — selection, caret, accent, scrollbar, focus ring, underline offset, tabular numerals — in ink.",
-      "Do let a seed change palette, mutation and defect only. The archetypes and their meanings are fixed."
+      "Do let a seed change the palette and the strain's paperwork only. The archetypes and their meanings are fixed."
     ],
     "donts": [
       "Don't introduce anything that depends on emitted light: no glow, no luminosity, no screen or lighten blending, no neon. This outranks every other visual preference.",
-      "Don't use a neutral or black shadow. There is no rgba(0,0,0,…) shadow in this system.",
+      "Don't use a neutral or black shadow. There is no `rgba(0,0,0,…)` shadow in this system.",
       "Don't add a third type family, a monospace face, or a system display face. Bodoni Moda titles, EB Garamond everything else.",
-      "Don't load type over the network. Both faces are self-hosted in assets/fonts/ so a reading never waits and the installed app carries its own lettering.",
-      "Don't set a stroke width directly in a motif; multiply through INK.",
-      "Don't let card identity rest on colour alone — the same card appears across eight seeded print runs and will be printed. The plate number, the title, and the lettered key carry identity.",
-      "Don't add a new --prefixed colour under one of the inherited terminal names. Add an honestly-named property instead.",
-      "Don't render a defect as a digital artifact. A mutation is a second strike off register, with ghosting and a printed notice.",
+      "Don't load type over the network. Both faces are self-hosted in `assets/fonts/` so a reading never waits and the installed app carries its own lettering.",
+      "Don't set a stroke width directly in a motif; multiply through `INK`.",
+      "Don't let card identity rest on colour alone — the deck will be printed, and a reader may be colour-blind. The plate number, the title, and the lettered key carry identity.",
+      "Don't add a new `--`-prefixed colour under one of the inherited terminal names. Add an honestly-named property instead.",
       "Don't add a kicker, eyebrow, or small uppercase label above a heading as a system pattern. Two survive in the Codex dialog as a carried defect, not as house style.",
       "Don't reintroduce a glowing border, a neon accent, or a monospace barcode footer. The cyan-on-near-black terminal world was replaced wholesale."
     ]

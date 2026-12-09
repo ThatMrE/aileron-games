@@ -643,9 +643,9 @@ bloom and scan are set to `display: none`, and the deal degrades to a 0.3s fade.
   `assets/fonts/` so a reading never waits and the installed app carries its own
   lettering.
 - **Don't** set a stroke width directly in a motif; multiply through `INK`.
-- **Don't** let card identity rest on colour alone — the same card appears across
-  eight seeded print runs and will be printed. The plate number, the title, and
-  the lettered key carry identity.
+- **Don't** let card identity rest on colour alone — the deck will be printed,
+  and a reader may be colour-blind. The plate number, the title, and the
+  lettered key carry identity.
 - **Don't** add a new `--`-prefixed colour under one of the inherited terminal
   names. Add an honestly-named property instead.
 - **Don't** add a kicker, eyebrow, or small uppercase label above a heading as a
