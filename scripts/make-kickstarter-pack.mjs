@@ -109,6 +109,8 @@ const PRESS = [
   ['wetware-arcana-tuck-box-cmyk.pdf',    'box artwork, DeviceCMYK'],
   ['wetware-arcana-tuck-box-dieline.pdf', 'cut and crease over the art — proofing only'],
   ['wetware-arcana-tuck-box-foil.pdf',    'gold foil stamping die, vector, black on white'],
+  ['wetware-arcana-guidebook.pdf',        'booklet, 36 pages, reading order — the printer imposes it'],
+  ['wetware-arcana-guidebook-cmyk.pdf',   'booklet, DeviceCMYK'],
 ];
 let pressRows = '';
 let pressBytes = 0;

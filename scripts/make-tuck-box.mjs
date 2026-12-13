@@ -44,6 +44,11 @@ const arg = (n, d) => { const i = argv.indexOf(n); return i === -1 ? d : argv[i 
 const SEED    = arg('--seed', 'wetware-arcana-001');
 const CARDS   = +arg('--cards', 78);
 const CALIPER = +arg('--caliper', 0.31);      // mm per card, 300gsm board
+/* A booklet in the box is depth the cards do not account for. It is passed in
+   millimetres rather than assumed, because its thickness is half its page
+   count times its own paper, and only the guidebook build knows both. Zero
+   means no booklet ships and the box is the cards alone. */
+const BOOKLET = +arg('--booklet', 0);
 const OUT  = resolve(ROOT, arg('--out', 'dist/print-pack'));
 /* An optional painted plate for the front panel. With it the front stops being
    drawn and becomes a window onto the illustration, with the title set live in
@@ -66,7 +71,7 @@ const STACK  = CARDS * CALIPER;
 const CLEAR_W = 0.8, CLEAR_H = 0.8, CLEAR_D = 1.0;
 const W = +(CARD_W + CLEAR_W).toFixed(2);     // front / back panel width
 const H = +(CARD_H + CLEAR_H).toFixed(2);     // panel height
-const D = +(STACK  + CLEAR_D).toFixed(2);     // side panel width, the spine
+const D = +(STACK + BOOKLET + CLEAR_D).toFixed(2);  // spine: cards, booklet, clearance
 
 const GLUE  = 10;                              // glue flap, hidden inside the box
 const TUCK  = +Math.min(D - 2, 26).toFixed(2); // tuck flap, reaches down inside
@@ -499,7 +504,8 @@ try {
 } catch (e) { cmykNote = 'not built: ' + String(e.message).split('\n')[0]; }
 
 console.log(`${OUT}`);
-console.log(`  tuck box  ${W} x ${H} x ${D} mm  (${CARDS} cards @ ${CALIPER} mm = ${n(STACK)} mm block)`);
+console.log(`  tuck box  ${W} x ${H} x ${D} mm  (${CARDS} cards @ ${CALIPER} mm = ${n(STACK)} mm` +
+            `${BOOKLET ? `, booklet ${BOOKLET} mm` : ''}, clearance ${CLEAR_D} mm)`);
 console.log(`  dieline   ${n(SHEET_W)} x ${n(SHEET_H)} mm + ${BLEED} mm bleed`);
 console.log(`  strain    ${strain.name} · ${strain.lot}`);
 console.log(`  type      ${boxes.length} lines measured, all inside their panels, no substitutions`);

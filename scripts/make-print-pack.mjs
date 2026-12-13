@@ -55,9 +55,10 @@ const mm = i => +(i * 25.4).toFixed(2);
 const TRIM_W = mm(TRIM_IN_W), TRIM_H = mm(TRIM_IN_H), BLEED_MM = mm(BLEED_IN);
 const PAGE_W = mm(PAGE_IN_W), PAGE_H = mm(PAGE_IN_H);
 /* The box is built by scripts/make-tuck-box.mjs at the end of this run, and
-   these are only here so the README can state what it was built to. */
+   these are only here so the README can state what it was built to. The spine
+   itself is computed once the booklet has been measured, not here: there must
+   not be a second copy of that number for the two to disagree over. */
 const CALIPER = 0.31, CARD_COUNT = 78;
-const TUCK_D = +(CARD_COUNT * CALIPER + 1).toFixed(2);
 
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(join(OUT, 'cards'), { recursive: true });
@@ -223,6 +224,28 @@ const man = JSON.parse(readFileSync(join(ROOT, 'assets/tarot/art-manifest.json')
 const first = Object.values(man.cards)[0] || {};
 const artDpi = first.w ? Math.round(first.w / (276 * 0.219 / 25.4)) : null;
 
+/* The guidebook first, because the box has to be built around it: a booklet
+   in the box is depth the cards do not account for, and its thickness is half
+   its page count times its own paper. Guessing it means a box that either
+   will not close or rattles. */
+let bookNote = 'not built';
+let booklet = 0;
+try {
+  const out = execFileSync(process.execPath,
+    [join(ROOT, 'scripts/make-guidebook-print.mjs'), '--out', OUT], { encoding: 'utf8' });
+  bookNote = (out.split('\n').find(l => l.includes('guidebook')) || 'built').trim();
+  const t = join(OUT, '.guidebook-thickness');
+  if (existsSync(t)) { booklet = +readFileSync(t, 'utf8').trim() || 0; rmSync(t, { force: true }); }
+} catch (e) {
+  bookNote = 'FAILED — ' + String(e.stdout || e.message).split('\n').filter(Boolean).slice(-2).join(' ');
+}
+
+/* The spine the README quotes has to be the spine the dieline is cut to. It
+   was computed from the card count alone, before the booklet existed, so the
+   specification said 25.18 mm while the box was built at 27.16 — a number a
+   printer would have worked to. */
+const SPINE = +(CARD_COUNT * CALIPER + booklet + 1).toFixed(2);
+
 writeFileSync(join(OUT, 'README.txt'),
 `WETWARE ARCANA — print pack
 Built ${new Date().toISOString().slice(0, 10)} from the deck itself.
@@ -276,10 +299,23 @@ wetware-arcana-tuck-box.pdf, -cmyk, -dieline, and -foil
   edge of every letter the moment registration drifts. Without foil the box
   is complete as it stands and the title prints.
 
-  Built for a ${TUCK_D} mm spine, which is ${CARD_COUNT} cards at ${CALIPER} mm of board plus a
-  millimetre of clearance. That caliper is a guess at 300gsm stock and it is
-  the one number here the printer owns: when PrintNinja state theirs, rerun
-  with --caliper and the whole box regenerates around it.
+wetware-arcana-guidebook.pdf and -cmyk
+  The booklet that goes in the box: 67 x 117 mm trim with 3.17 mm bleed, set
+  from the same words the deck generates. Saddle-stitched, so its page count
+  is a multiple of four. Pages are supplied in READING ORDER, not imposed —
+  imposition is the printer's, because only they know their press and their
+  creep allowance, and a booklet imposed by the customer comes back with its
+  pages out of order.
+
+  It is smaller than a card on both axes so it sits inside the box rather than
+  fighting the cards for the same footprint, and the box depth below already
+  includes it.
+
+  Built for a ${SPINE} mm spine: ${CARD_COUNT} cards at ${CALIPER} mm of board${booklet ? `, the
+  ${booklet} mm booklet` : ''}, and a millimetre of clearance. That caliper is a guess at
+  300gsm stock and it is the one number here the printer owns: when PrintNinja
+  state theirs, rerun with --caliper and the whole box regenerates around it,
+  the booklet included.
 
 Resolution of the painted plates
   ${first.w || '?'} x ${first.h || '?'} px across a ${(276 * 0.219).toFixed(1)} mm art window${artDpi ? `, which is about ${artDpi} DPI` : ''}.
@@ -341,6 +377,7 @@ try {
   const out = execFileSync(process.execPath,
     [join(ROOT, 'scripts/make-tuck-box.mjs'), '--seed', SEED, '--out', OUT,
      '--cards', String(CARD_COUNT), '--caliper', String(CALIPER),
+     ...(booklet ? ['--booklet', String(booklet)] : []),
      ...(existsSync(plate) ? ['--plate', plate] : [])],
     { encoding: 'utf8' });
   boxNote = (out.split('\n').find(l => l.includes('tuck box')) || 'built').trim();
@@ -350,4 +387,5 @@ try {
 
 console.log(`${OUT}`);
 console.log(`  ${deck.cards.length} cards + back · strain ${deck.strain.name} · seed ${SEED}`);
+console.log(`  ${bookNote}`);
 console.log(`  ${boxNote}`);
