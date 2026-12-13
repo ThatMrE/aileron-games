@@ -257,11 +257,24 @@ cards/ and art/
   The same faces as SVG, each referencing its plate in art/ by relative path.
   Keep the two folders together. Edit these if anything needs moving.
 
-wetware-arcana-tuck-box.pdf, -cmyk, and -dieline
+wetware-arcana-tuck-box.pdf, -cmyk, -dieline, and -foil
   The box, as one flat dieline: glue flap, back, side, front, side, with a
   tuck and two dust flaps at each end. Send the artwork file; the -dieline one
   draws the cut in red and the creases in blue over the same art and is for
   proofing only, so do not send it to press.
+
+  The front is a painted illuminated plate — gold leaf, the four suits in
+  quatrefoil medallions, the nimbus empty at its centre — with the title set
+  live in vector over the cartouche the plate leaves blank, the way a card is
+  a painted plate inside a vector frame. Type is never rasterised.
+
+  -foil is a stamping die, not an ink: solid black on white, same page size,
+  in register with the printed sheet, carrying the title alone. Gold on the
+  plate is printed gold; the foil layer is what makes it actual leaf. If you
+  order it, rebuild with --foil-knockout so the title is dropped from the ink
+  as well — foil is opaque, and printing underneath it shows bistre at the
+  edge of every letter the moment registration drifts. Without foil the box
+  is complete as it stands and the title prints.
 
   Built for a ${TUCK_D} mm spine, which is ${CARD_COUNT} cards at ${CALIPER} mm of board plus a
   millimetre of clearance. That caliper is a guess at 300gsm stock and it is
@@ -320,9 +333,15 @@ Colour
    and that cannot happen. */
 let boxNote = 'not built';
 try {
+  /* The painted front plate, if one has been made. With it the box front is a
+     window onto the illustration with the title set live over it, exactly as a
+     card is a plate inside a vector frame. Without it the box draws its own
+     rosette and the pack is unchanged. */
+  const plate = join(ROOT, 'assets/box/front-plate.png');
   const out = execFileSync(process.execPath,
     [join(ROOT, 'scripts/make-tuck-box.mjs'), '--seed', SEED, '--out', OUT,
-     '--cards', String(CARD_COUNT), '--caliper', String(CALIPER)],
+     '--cards', String(CARD_COUNT), '--caliper', String(CALIPER),
+     ...(existsSync(plate) ? ['--plate', plate] : [])],
     { encoding: 'utf8' });
   boxNote = (out.split('\n').find(l => l.includes('tuck box')) || 'built').trim();
 } catch (e) {
