@@ -904,7 +904,7 @@ flasks:[
 pipettes:[
  ['A perfect guide RNA. Clarity sharp enough to cut exactly where you aim.','Off&#8209;target from the very first cut. A brilliant idea in the wrong locus.'],
  ['Two guides, one genome, no decision. A blindfolded stalemate.','Forced to cut with the blindfold still on. The standoff resolves badly.'],
- ['A triple&#8209;strand break straight through something you loved.','Repair beginning. The scar will hold, and it will always be visible.'],
+ ['A double&#8209;strand break straight through something you loved.','Repair beginning. The scar will hold, and it will always be visible.'],
  ['The genome resting between edits. Enforced quiet; annealing is work too.','Rushed back into the reaction before anything had time to anneal.'],
  ['Winning the argument by shredding the template. A hollow, total victory.','Counting the lesions and withdrawing with what dignity is left.'],
  ['Moving the whole construct to gentler conditions. Transit toward calm.','Carrying the same lesions into the new host and blaming the host.'],
@@ -927,7 +927,7 @@ colonies:[
  ['Six months on the pump and still no answer about whether it takes.','Pulling the graft early. Impatience with a tissue that keeps its own clock.'],
  ['The thousandth suture. Mastery assembled out of pure repetition.','Repetition without learning. A technician who stopped asking why.'],
  ['Your own body, tuned and self&#8209;owned. Comfort that you actually earned.','Luxury that turns out to be leased from somebody else.'],
- ['A lineage of healthy tissue. Inheritance, legacy, good family stock.','Inherited disease as inheritance. The family line arrives as a liability.'],
+ ['A lineage of healthy tissue. Inheritance, legacy, good family stock.','Genetic destiny as inheritance. The family line arrives as a liability.'],
  ['An apprentice at the bench, learning the body as a material.','Study with no practice. Theory that has never touched tissue.'],
  ['The courier with the cooler: dependable, relentless, entirely unglamorous.','Grinding out delivery targets that nobody will remember, least of all you.'],
  ['The body as home. Abundance, care, practical and unshowy wealth.','Comfort hoarded. Nurture that refuses to leave the house.'],
@@ -1830,15 +1830,16 @@ const SPREADS = [
  {id:'single', group:'Quick', name:'Single assay (1)', trad:'One-card draw', pos:[
    {t:'Readout', d:'the one thing this culture is telling you today'}]},
 
- {id:'titration', group:'Quick', name:'Yes / no titration (3)', trad:'Yes-or-no draw', verdict:true, pos:[
+ {id:'titration', group:'Quick', name:'Yes/no titration (3)', trad:'Yes-or-no draw', verdict:true,
+   note:'Read each well on its own orientation: upright is yes, reversed is no. The majority answers. Unless all three agree, the answer carries a “but”: the odd card out is the condition.', pos:[
    {t:'First read', d:'the initial titration'},
    {t:'Confirm', d:'the confirmatory read'},
    {t:'Tiebreaker', d:'the deciding well'}]},
 
  {id:'dogma', group:'Quick', name:'Central dogma (3)', trad:'Situation / action / outcome', pos:[
-   {t:'Genotype', d:'what you actually are underneath'},
-   {t:'Phenotype', d:'what is currently expressed and visible'},
-   {t:'Expression', d:'what conditions will bring out next'}]},
+   {t:'Origin', d:'the situation: the sequence you are working from'},
+   {t:'Transcription', d:'the action: what is being copied out of it'},
+   {t:'Translation', d:'the outcome: what gets built from the copy'}]},
 
  {id:'lineage', group:'Quick', name:'Lineage (3)', trad:'Past / present / future', pos:[
    {t:'Parent culture', d:'what you were passaged from'},
@@ -1889,12 +1890,12 @@ const SPREADS = [
  {id:'selection', group:'Structured', name:'Selection (7)', trad:'Two-path decision',
   cols:3, cells:[[2,4],[1,3],[1,2],[1,1],[3,3],[3,2],[3,1]], pos:[
    {t:'The plate', d:'the decision as it actually stands'},
-   {t:'Branch A, first step', d:'what taking this path looks like immediately'},
-   {t:'Branch A, cost', d:'what it charges you'},
-   {t:'Branch A, endpoint', d:'where it leaves you'},
-   {t:'Branch B, first step', d:'what taking this one looks like immediately'},
-   {t:'Branch B, cost', d:'what it charges you'},
-   {t:'Branch B, endpoint', d:'where it leaves you'}]},
+   {t:'Branch A: first step', d:'what taking this path looks like immediately'},
+   {t:'Branch A: cost', d:'what it charges you'},
+   {t:'Branch A: endpoint', d:'where it leaves you'},
+   {t:'Branch B: first step', d:'what taking this one looks like immediately'},
+   {t:'Branch B: cost', d:'what it charges you'},
+   {t:'Branch B: endpoint', d:'where it leaves you'}]},
 
  {id:'systems', group:'Structured', name:'Systems scan (7)', trad:'Chakra / body scan',
   cols:7, cells:[[1,1],[2,1],[3,1],[4,1],[5,1],[6,1],[7,1]], pos:[
@@ -1927,7 +1928,7 @@ const SPREADS = [
    {t:'Downstream', d:'what is arriving next'},
    {t:'Self', d:'how you are behaving in this'},
    {t:'Environment', d:'how it looks from outside'},
-   {t:'Hopes &amp; fears', d:'the thing you will not say out loud'},
+   {t:'Hopes and fears', d:'the thing you will not say out loud'},
    {t:'Outcome', d:'the culture at the end of the run'}]},
 
  {id:'year', group:'Deep', name:'Twelve passages (12)', trad:'Year ahead wheel', compact:'210px',

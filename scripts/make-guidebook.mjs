@@ -33,9 +33,23 @@ function loadAll() {
 }
 
 const D = loadAll();
-const plain = s => String(s)
+const plain0 = s => String(s)
   .replace(/&#8209;/g, '-').replace(/&mdash;/g, '—').replace(/&ndash;/g, '–')
   .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&#183;/g, '·');
+
+/* Four meanings are set with a dash in the printed booklet; the deck itself
+   (tarot.html) keeps the commas, and so does DECK-CONTENTS.csv. */
+const BOOK_DASHES = [
+  ['Not innocence, negligence', 'Not innocence — negligence'],
+  ['in one host, a merger', 'in one host — a merger'],
+  ['Conjugation at speed, by morning', 'Conjugation at speed — by morning'],
+  ['Strategy, or theft, you know which', 'Strategy, or theft — you know which']
+];
+const plain = s => BOOK_DASHES.reduce((t, [from, to]) => t.split(from).join(to), plain0(s));
+
+/* A number that opens a sentence is spelled out. */
+const COUNT_WORDS = ['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten',
+  'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen', 'Twenty'];
 
 const out = [];
 const w = (...l) => out.push(...l);
@@ -43,7 +57,7 @@ const w = (...l) => out.push(...l);
 /* ---------- front matter ---------- */
 w('# Wetware Arcana', '', '*A biopunk tarot, and how to read it*', '',
   'Seventy-eight cards of the old arcana, re-cultured in a wet lab. The deck',
-  'keeps the Rider–Waite skeleton exactly — twenty-two major arcana, four suits',
+  'keeps the skeleton of the historic tarot exactly — twenty-two major arcana, four suits',
   'of fourteen — and changes what every card is made of.', '',
   'The substitution is argued, not decorated. Each card is named for the piece',
   'of biology that genuinely carries its meaning, and where the biology would',
@@ -54,9 +68,9 @@ w('## Reading the deck', '',
   'Every card has an upright and a reversed meaning, and both are printed in',
   'this book. Reversed is not the opposite of upright. It is usually the same',
   'force with the discipline taken out of it, or applied where it does no good.', '',
-  'The card faces carry a name and three keywords and nothing else — no',
+  'The card faces carry a number, a suit or arcanum, a name and three keywords, and nothing else — no',
   'traditional name, no lot number, no chapter and verse. The concordance to',
-  'Rider–Waite is here in the book instead, where it belongs: a card should not',
+  'the historic tarot is here in the book instead, where it belongs: a card should not',
   'have to explain itself to you while you are reading it.', '',
   'The backs are the same whichever way up they are, so a face-down card tells',
   'you nothing about which way it will land.', '');
@@ -86,7 +100,7 @@ const courtNotes = {
   Aliquot: 'A measured portion drawn off something larger. The rank of not yet being committed to any use — a beginner, a sample, a first approach.',
   Kinesis: 'Movement set off by a stimulus. The only rank that travels, and it does not altogether choose its direction: something outside the card set it going.',
   Quorum:  'A population that has reached the threshold where it stops behaving as individuals and acts as one body. The rank of holding others in condition.',
-  Ferment: 'A long conversion held at temperature for as long as it takes. Mastery as something slow, that transforms the whole vessel and will not be hurried.'
+  Ferment: 'A long conversion held at temperature for as long as it takes. Mastery as something slow that transforms the whole vessel and will not be hurried.'
 };
 w('## The Court', '',
   'Four ranks in each suit, in place of Page, Knight, Queen and King. They are',
@@ -107,32 +121,23 @@ for (const s of D.SUITS) {
 
 /* ---------- spreads ---------- */
 w('## Spreads', '',
-  `${D.SPREADS.length} layouts, grouped by how much of a question you are asking.`, '');
+  `${COUNT_WORDS[D.SPREADS.length] ?? D.SPREADS.length} layouts, grouped by how much of a question you are asking.`, '');
 for (const g of D.SPREAD_GROUPS) {
   w(`### ${g}`, '');
   for (const sp of D.SPREADS.filter(x => x.group === g)) {
     w(`**${plain(sp.name)}** — *${plain(sp.trad)}*`, '');
-    sp.pos.forEach((p, i) => w(`${i + 1}. **${plain(p.t)}** — ${plain(p.d)}`));
+    if (sp.note) w(plain(sp.note), '');
+    if (sp.id === 'year') w('1–12. **Month 1 to Month 12** — one card for each month, in order: the dominant condition in that month');
+    else sp.pos.forEach((p, i) => w(`${i + 1}. **${plain(p.t)}** — ${plain(p.d)}`));
     w('');
   }
 }
 
 /* ---------- colophon ---------- */
 w('## Colophon', '',
-  `The cards are ${D.CW} × ${D.CH} units, which is 7:12 — a 70 × 120mm card, the`,
-  'proportion of a real tarot deck — printed with 3mm of bleed on every edge.', '',
-  `One ink on one paper: **${D.PALETTE.ink}** bistre on **${D.PALETTE.paper}** laid rag,`,
-  `with **${D.PALETTE.a1}** struck gold and **${D.PALETTE.a2}** vermilion as the only`,
-  'accents. Nothing in the deck depends on emitted light: every effect is a flat',
-  'shape or a drawn line, because printed ink emits nothing.', '',
-  'Set in Bodoni Moda and EB Garamond.', '',
-  'Each seed grows a *print run* — a strain name, a lot and a passage number,',
-  'and the procedural art on any card without a painted plate. The archetypes',
-  'never move. The seed changes the paperwork, never what a card means.', '',
-  '---', '',
-  '*Generated from the deck itself by `scripts/make-guidebook.mjs`. Do not edit',
-  'this file by hand: card facts live in `tarot.html`, the prose lives in the',
-  'generator.*', '');
+  'The cards are drawn at 7:12, the proportion of a 70 × 120 mm card and of a real tarot deck. They trim to 69.85 × 120.65 mm (2.75 × 4.75 in) and are printed with 3.175 mm of bleed on every edge.', '',
+  `The plates are painted in full colour. The type and ornaments around them keep to one palette: **${D.PALETTE.ink}** bistre on **${D.PALETTE.paper}** laid rag, with **${D.PALETTE.a1}** struck gold and **${D.PALETTE.a2}** oxblood as the accents. Nothing in the deck depends on emitted light, because printed ink emits nothing.`, '',
+  'Set in Bodoni Moda and EB Garamond.', '');
 
 writeFileSync(join(ROOT, 'docs', 'guidebook.md'), out.join('\n'));
 const words = out.join(' ').split(/\s+/).filter(Boolean).length;
