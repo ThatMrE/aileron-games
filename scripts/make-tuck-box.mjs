@@ -119,6 +119,10 @@ const txt = (panel, x, y, s, o = {}) =>
 const RAY = k => 79 * 0.219 * k;
 const haloAt = (svg, cx, cy, k) =>
   `<g transform="translate(${n(cx)} ${n(cy)}) scale(${n(k * 0.219)})">${svg}</g>`;
+/* Suit marks arrive drawn at unit scale about the origin, in the same card
+   units, so they place exactly as the nimbus does. */
+const glyphAt = (svg, cx, cy, k) =>
+  `<g transform="translate(${n(cx)} ${n(cy)}) scale(${n(k * 0.219)})">${svg}</g>`;
 
 /* ---------- dieline ---------- */
 function dieline() {
@@ -127,18 +131,22 @@ function dieline() {
 
   cut.push(`M ${n(X_GLUE + 1.5)} ${n(yB + 2)}`);
   cut.push(`L ${n(X_BACK)} ${n(yB)}`);
-  cut.push(`L ${n(X_BACK)} ${n(yB - TUCK + 4)} Q ${n(X_BACK)} ${n(yB - TUCK)} ${n(X_BACK + 4)} ${n(yB - TUCK)}`);
-  cut.push(`L ${n(X_SIDE1 - 4)} ${n(yB - TUCK)} Q ${n(X_SIDE1)} ${n(yB - TUCK)} ${n(X_SIDE1)} ${n(yB - TUCK + 4)}`);
-  cut.push(`L ${n(X_SIDE1)} ${n(yB)}`);
+  /* The back panel's top edge is plain but for the thumb notch. The notch has
+     to sit opposite the tuck, not beside it: you push the flap out through it.
+     It lives here rather than on the front so the face of the box is whole. */
+  cut.push(`L ${n(X_BACK + W / 2 - NOTCH)} ${n(yB)} A ${NOTCH} ${NOTCH} 0 0 0 ${n(X_BACK + W / 2 + NOTCH)} ${n(yB)} L ${n(X_SIDE1)} ${n(yB)}`);
   cut.push(`L ${n(X_SIDE1 + 1.2)} ${n(yB - DUST + 1.2)} L ${n(X_FRONT - 1.2)} ${n(yB - DUST + 1.2)} L ${n(X_FRONT)} ${n(yB)}`);
-  cut.push(`L ${n(X_FRONT + W / 2 - NOTCH)} ${n(yB)} A ${NOTCH} ${NOTCH} 0 0 0 ${n(X_FRONT + W / 2 + NOTCH)} ${n(yB)} L ${n(X_SIDE2)} ${n(yB)}`);
+  /* the tuck itself, off the front panel, folding back and down inside */
+  cut.push(`L ${n(X_FRONT)} ${n(yB - TUCK + 4)} Q ${n(X_FRONT)} ${n(yB - TUCK)} ${n(X_FRONT + 4)} ${n(yB - TUCK)}`);
+  cut.push(`L ${n(X_SIDE2 - 4)} ${n(yB - TUCK)} Q ${n(X_SIDE2)} ${n(yB - TUCK)} ${n(X_SIDE2)} ${n(yB - TUCK + 4)}`);
+  cut.push(`L ${n(X_SIDE2)} ${n(yB)}`);
   cut.push(`L ${n(X_SIDE2 + 1.2)} ${n(yB - DUST + 1.2)} L ${n(SHEET_W - 1.2)} ${n(yB - DUST + 1.2)} L ${n(SHEET_W)} ${n(yB)}`);
   cut.push(`L ${n(SHEET_W)} ${n(yT)}`);
   cut.push(`L ${n(SHEET_W - 1.2)} ${n(yT + DUST - 1.2)} L ${n(X_SIDE2 + 1.2)} ${n(yT + DUST - 1.2)} L ${n(X_SIDE2)} ${n(yT)}`);
+  cut.push(`L ${n(X_SIDE2)} ${n(yT + TUCK - 4)} Q ${n(X_SIDE2)} ${n(yT + TUCK)} ${n(X_SIDE2 - 4)} ${n(yT + TUCK)}`);
+  cut.push(`L ${n(X_FRONT + 4)} ${n(yT + TUCK)} Q ${n(X_FRONT)} ${n(yT + TUCK)} ${n(X_FRONT)} ${n(yT + TUCK - 4)}`);
   cut.push(`L ${n(X_FRONT)} ${n(yT)}`);
   cut.push(`L ${n(X_FRONT - 1.2)} ${n(yT + DUST - 1.2)} L ${n(X_SIDE1 + 1.2)} ${n(yT + DUST - 1.2)} L ${n(X_SIDE1)} ${n(yT)}`);
-  cut.push(`L ${n(X_SIDE1)} ${n(yT + TUCK - 4)} Q ${n(X_SIDE1)} ${n(yT + TUCK)} ${n(X_SIDE1 - 4)} ${n(yT + TUCK)}`);
-  cut.push(`L ${n(X_BACK + 4)} ${n(yT + TUCK)} Q ${n(X_BACK)} ${n(yT + TUCK)} ${n(X_BACK)} ${n(yT + TUCK - 4)}`);
   cut.push(`L ${n(X_BACK)} ${n(yT)}`);
   cut.push(`L ${n(X_GLUE + 1.5)} ${n(yT - 2)} Z`);
 
@@ -146,15 +154,18 @@ function dieline() {
     <path d="${cut.join(' ')}" stroke="#D01A1A" stroke-width="0.3"/>
     <g stroke="#1A4FD0" stroke-width="0.3" stroke-dasharray="2 1.4">
       ${[X_BACK, X_SIDE1, X_FRONT, X_SIDE2].map(x => `<line x1="${n(x)}" y1="${n(yB)}" x2="${n(x)}" y2="${n(yT)}"/>`).join('')}
-      <line x1="${n(X_BACK)}" y1="${n(yB)}" x2="${n(SHEET_W)}" y2="${n(yB)}"/>
-      <line x1="${n(X_BACK)}" y1="${n(yT)}" x2="${n(SHEET_W)}" y2="${n(yT)}"/>
-      <line x1="${n(X_GLUE)}" y1="${n(yB + 2)}" x2="${n(X_GLUE)}" y2="${n(yT - 2)}"/>
+      <!-- Only where a flap actually folds. The back panel's top and bottom
+           are open edges: the tuck is on the front and the dust flaps are on
+           the sides, so nothing creases across the back and drawing one there
+           tells the diemaker to score a line that should be cut. -->
+      <line x1="${n(X_SIDE1)}" y1="${n(yB)}" x2="${n(SHEET_W)}" y2="${n(yB)}"/>
+      <line x1="${n(X_SIDE1)}" y1="${n(yT)}" x2="${n(SHEET_W)}" y2="${n(yT)}"/>
     </g>
   </g>`;
 }
 
 /* ---------- artwork ---------- */
-function artwork(haloSvg, strain) {
+function artwork(haloSvg, suitArt, strain) {
   const yB = Y_TOP, yT = Y_TOP + H;
   let s = '';
 
@@ -162,27 +173,50 @@ function artwork(haloSvg, strain) {
   s += laid();
 
   /* ---- FRONT ----
-     Nimbus high, binder's rules tangent to its ray tips exactly as on the card
-     back, then the title block beneath it. The rules are placed off RAY(), so
-     resizing the nimbus moves them with it and they can never cross type. */
-  const fx = X_FRONT + W / 2;
-  const fK = 0.92, fCy = yB + H * 0.345, fR = RAY(fK);
-  s += haloAt(haloSvg, fx, fCy, fK);
-  s += rule(X_FRONT + SAFE, fCy - fR, X_FRONT + W - SAFE, fCy - fR, .42);
-  s += rule(X_FRONT + SAFE, fCy + fR, X_FRONT + W - SAFE, fCy + fR, .42);
-  let y = fCy + fR + 22;
-  s += txt('front', fx, y,        'WETWARE', { face:'display', weight:700, size:9.4, track:0.5 });
-  s += txt('front', fx, y + 9.6,  'ARCANA',  { face:'display', weight:700, size:9.4, track:0.5 });
-  s += rule(fx - 15, y + 15.4, fx + 15, y + 15.4, .5);
-  s += txt('front', fx, y + 21.2, 'A BIOPUNK TAROT', { size:3.5, track:1.5, opacity:.78 });
-  s += txt('front', fx, yT - 9,   `${CARDS} CARDS`,  { size:3.2, track:1.2, fill:P.gold });
+     A rosette, which is the Ace composition opened out: the struck nimbus at
+     the middle where an Ace puts its suit mark, the four suits stood at the
+     cardinal points, and the Ace's own dashed ring and twenty-four ticks
+     around the outside. One plate holding the whole deck, in the order the
+     suits are declared in: plasmids north, then flasks, pipettes, colonies
+     clockwise. The binder's rules sit tangent to the outermost ticks, the way
+     the card back sets them tangent to the nimbus rays. */
+  const fx = X_FRONT + W / 2, fcy = yB + 38;
+  const R_GLYPH = 17, R_DASH = 23.5, R_T0 = 25.3, R_T1 = 27.4;
+
+  s += `<circle cx="${n(fx)}" cy="${n(fcy)}" r="${R_DASH}" fill="none" stroke="${P.gold}" stroke-width="0.25" stroke-dasharray="0.9 2.5" opacity=".55"/>`;
+  for (let i = 0; i < 24; i++) {
+    const a = i / 24 * Math.PI * 2 - Math.PI / 2, lg = i % 6 === 0;
+    s += `<line x1="${n(fx + Math.cos(a) * R_T0)}" y1="${n(fcy + Math.sin(a) * R_T0)}" x2="${n(fx + Math.cos(a) * (lg ? R_T1 + 1.1 : R_T1))}" y2="${n(fcy + Math.sin(a) * (lg ? R_T1 + 1.1 : R_T1))}" stroke="${P.gold}" stroke-width="${lg ? 0.4 : 0.26}" opacity="${lg ? .8 : .55}"/>`;
+  }
+  s += haloAt(haloSvg, fx, fcy, 0.58);
+  SUIT_ORDER.forEach((id, i) => {
+    const a = i / 4 * Math.PI * 2 - Math.PI / 2;
+    s += glyphAt(suitArt[id].svg, fx + Math.cos(a) * R_GLYPH, fcy + Math.sin(a) * R_GLYPH, 1.05);
+  });
+  const fRO = R_T1 + 1.1;
+  s += rule(X_FRONT + SAFE, fcy - fRO, X_FRONT + W - SAFE, fcy - fRO, .42);
+  s += rule(X_FRONT + SAFE, fcy + fRO, X_FRONT + W - SAFE, fcy + fRO, .42);
+
+  let y = fcy + fRO + 17;
+  s += txt('front', fx, y,       'WETWARE', { face:'display', weight:700, size:9.4, track:0.5 });
+  s += txt('front', fx, y + 9.6, 'ARCANA',  { face:'display', weight:700, size:9.4, track:0.5 });
+  s += rule(fx - 15, y + 15, fx + 15, y + 15, .5);
+  s += txt('front', fx, y + 20.5, 'A BIOPUNK TAROT', { size:3.5, track:1.5, opacity:.78 });
+  s += txt('front', fx, yT - 8,   `${CARDS} CARDS`,  { size:3.2, track:1.2, fill:P.gold });
 
   /* ---- BACK ----
-     A small nimbus, what the deck is, and the lot it came out of. Lines are
-     kept short enough to sit inside the panel rather than set to the sheet. */
+     The same four marks again, this time named, so the box says what is in it
+     without a paragraph about it. They sit below the thumb notch, which bites
+     eleven millimetres into this panel's top edge. */
   const bx = X_BACK + W / 2;
-  const bK = 0.40;
-  s += haloAt(haloSvg, bx, yB + H * 0.185, bK);
+  const colW = (W - SAFE * 2) / 4;
+  SUIT_ORDER.forEach((id, i) => {
+    const cx = X_BACK + SAFE + colW * (i + 0.5);
+    s += glyphAt(suitArt[id].svg, cx, yB + 25, 0.82);
+    s += txt('back', cx, yB + 34.5, suitArt[id].name, { size:2.1, track:0.35, opacity:.8 });
+  });
+  s += rule(X_BACK + SAFE, yB + 39.5, X_BACK + W - SAFE, yB + 39.5, .35);
+
   const lede = [
     'Seventy-eight plates from an atlas',
     'of a biology that never happened:',
@@ -190,13 +224,13 @@ function artwork(haloSvg, strain) {
     'vats, pulled in bistre ink on laid',
     'rag paper.',
   ];
-  let by = yB + H * 0.40;
+  let by = yB + 48;
   lede.forEach((l, i) => { s += txt('back', bx, by + i * 5.4, l, { size:3.9, opacity:.88 }); });
   by += lede.length * 5.4;
   s += rule(bx - 20, by + 3.5, bx + 20, by + 3.5, .4);
-  s += txt('back', bx, by + 10,   'PYROVIBRIO LU&#8209;24'.replace('PYROVIBRIO LU&#8209;24', strain.name), { size:3.0, track:1.0, fill:P.oxblood, opacity:.9 });
-  s += txt('back', bx, by + 15.4, strain.lot, { size:2.8, track:1.0, fill:P.ink, opacity:.62 });
-  s += txt('back', bx, yT - 9,    'AILERON.GAMES', { size:2.8, track:1.3, opacity:.6 });
+  s += txt('back', bx, by + 10,   strain.name, { size:3.0, track:1.0, fill:P.oxblood, opacity:.9 });
+  s += txt('back', bx, by + 15.4, strain.lot,  { size:2.8, track:1.0, opacity:.62 });
+  s += txt('back', bx, yT - 8,    'AILERON.GAMES', { size:2.8, track:1.3, opacity:.6 });
 
   /* ---- SPINES ----
      Title up one side and down the other, so the box reads right whichever way
@@ -226,6 +260,16 @@ const page = await browser.newPage();
 await page.goto('http://127.0.0.1:8731/tarot.html', { waitUntil: 'networkidle' });
 await page.waitForTimeout(800);
 const haloSvg = await page.evaluate(() => halo(0, 0, GOLD));
+/* The four suit marks, drawn by the deck's own glyph functions at unit scale
+   and centred on the origin, so the box carries the same plasmid ring, flask,
+   pipettor and colony the cards do rather than a second drawing of them. The
+   RNG argument is left null: a box is printed once and should not wobble. */
+const SUIT_ORDER = ['plasmids', 'flasks', 'pipettes', 'colonies'];
+const suitArt = await page.evaluate((order) => Object.fromEntries(
+  order.map(id => {
+    const su = SUITS.find(x => x.id === id);
+    return [id, { svg: GLYPHS[su.glyph](0, 0, 1, PALETTE, null), name: su.name.toUpperCase() }];
+  })), SUIT_ORDER);
 const strain  = await page.evaluate((seed) => {
   const s = strainFor(seed);
   return { name: s.name.toUpperCase(), lot: `${s.lot} · PASSAGE ${s.passage}`.toUpperCase() };
@@ -250,7 +294,7 @@ const fontCss = FACES.map(([family, file, weight]) => {
 const VB = `${-BLEED} ${-BLEED} ${n(SHEET_W + BLEED * 2)} ${n(SHEET_H + BLEED * 2)}`;
 const svg = (withDie) =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${VB}" width="${n(SHEET_W + BLEED * 2)}mm" height="${n(SHEET_H + BLEED * 2)}mm">` +
-  artwork(haloSvg, strain) + (withDie ? dieline() : '') + '</svg>';
+  artwork(haloSvg, suitArt, strain) + (withDie ? dieline() : '') + '</svg>';
 
 mkdirSync(OUT, { recursive: true });
 writeFileSync(join(OUT, 'tuck-box.svg'), svg(false));
@@ -301,6 +345,25 @@ for (const b of boxes) {
   if (b.y0 < T) over.push(`top by ${n(T - b.y0)}mm`);
   if (b.y1 > B) over.push(`bottom by ${n(b.y1 - B)}mm`);
   if (over.length) bad.push(`  ${b.panel.padEnd(6)} "${b.text}" overruns its safe area ${over.join(', ')}`);
+}
+/* Staying on the panel is not enough: two lines set side by side can each sit
+   inside it and still run into one another, which is how the suit names along
+   the back came within a third of a millimetre of touching. Only neighbours on
+   the same line are compared — stacked lines of a paragraph share a column and
+   their em boxes touch by design, which is leading, not a collision. */
+const GAP = 0.8;
+for (let i = 0; i < boxes.length; i++) {
+  for (let j = i + 1; j < boxes.length; j++) {
+    const a = boxes[i], c = boxes[j];
+    if (a.panel !== c.panel) continue;
+    const share = Math.min(a.y1, c.y1) - Math.max(a.y0, c.y0);
+    const sameRow = share > 0.5 * Math.min(a.y1 - a.y0, c.y1 - c.y0);
+    if (!sameRow) continue;
+    const gap = Math.max(a.x0, c.x0) - Math.min(a.x1, c.x1);
+    if (gap < GAP) {
+      bad.push(`  ${a.panel.padEnd(6)} "${a.text}" and "${c.text}" sit ${n(gap)}mm apart, under the ${GAP}mm minimum`);
+    }
+  }
 }
 if (bad.length) {
   console.error(`Type does not fit the box:\n${bad.join('\n')}`);
