@@ -3,7 +3,7 @@
 *A biopunk tarot, and how to read it*
 
 Seventy-eight cards of the old arcana, re-cultured in a wet lab. The deck
-keeps the Rider–Waite skeleton exactly — twenty-two major arcana, four suits
+keeps the skeleton of the historic tarot exactly — twenty-two major arcana, four suits
 of fourteen — and changes what every card is made of.
 
 The substitution is argued, not decorated. Each card is named for the piece
@@ -17,9 +17,9 @@ Every card has an upright and a reversed meaning, and both are printed in
 this book. Reversed is not the opposite of upright. It is usually the same
 force with the discipline taken out of it, or applied where it does no good.
 
-The card faces carry a name and three keywords and nothing else — no
+The card faces carry a number, a suit or arcanum, a name and three keywords, and nothing else — no
 traditional name, no lot number, no chapter and verse. The concordance to
-Rider–Waite is here in the book instead, where it belongs: a card should not
+the historic tarot is here in the book instead, where it belongs: a card should not
 have to explain itself to you while you are reading it.
 
 The backs are the same whichever way up they are, so a face-down card tells
@@ -245,7 +245,7 @@ A population that has reached the threshold where it stops behaving as individua
 
 *King*
 
-A long conversion held at temperature for as long as it takes. Mastery as something slow, that transforms the whole vessel and will not be hurried.
+A long conversion held at temperature for as long as it takes. Mastery as something slow that transforms the whole vessel and will not be hurried.
 
 ## The Minor Arcana
 
@@ -382,7 +382,7 @@ Upright: Two guides, one genome, no decision. A blindfolded stalemate.
 Reversed: Forced to cut with the blindfold still on. The standoff resolves badly.
 
 **Three of Pipettes** — *Three of Swords* — heartbreak · severance · grief  
-Upright: A triple-strand break straight through something you loved.  
+Upright: A double-strand break straight through something you loved.  
 Reversed: Repair beginning. The scar will hold, and it will always be visible.
 
 **Four of Pipettes** — *Four of Swords* — rest · recovery · repair  
@@ -471,7 +471,7 @@ Reversed: Luxury that turns out to be leased from somebody else.
 
 **Ten of Colonies** — *Ten of Coins* — inheritance · legacy · lineage  
 Upright: A lineage of healthy tissue. Inheritance, legacy, good family stock.  
-Reversed: Inherited disease as inheritance. The family line arrives as a liability.
+Reversed: Genetic destiny as inheritance. The family line arrives as a liability.
 
 **Aliquot of Colonies** — *Page of Coins* — apprenticeship · study · diligence  
 Upright: An apprentice at the bench, learning the body as a material.  
@@ -491,7 +491,7 @@ Reversed: Wealth counted in other people’s organs.
 
 ## Spreads
 
-14 layouts, grouped by how much of a question you are asking.
+Fourteen layouts, grouped by how much of a question you are asking.
 
 ### Quick
 
@@ -499,7 +499,9 @@ Reversed: Wealth counted in other people’s organs.
 
 1. **Readout** — the one thing this culture is telling you today
 
-**Yes / no titration (3)** — *Yes-or-no draw*
+**Yes/no titration (3)** — *Yes-or-no draw*
+
+Read each well on its own orientation: upright is yes, reversed is no. The majority answers. Unless all three agree, the answer carries a “but”: the odd card out is the condition.
 
 1. **First read** — the initial titration
 2. **Confirm** — the confirmatory read
@@ -507,9 +509,9 @@ Reversed: Wealth counted in other people’s organs.
 
 **Central dogma (3)** — *Situation / action / outcome*
 
-1. **Genotype** — what you actually are underneath
-2. **Phenotype** — what is currently expressed and visible
-3. **Expression** — what conditions will bring out next
+1. **Origin** — the situation: the sequence you are working from
+2. **Transcription** — the action: what is being copied out of it
+3. **Translation** — the outcome: what gets built from the copy
 
 **Lineage (3)** — *Past / present / future*
 
@@ -564,12 +566,12 @@ Reversed: Wealth counted in other people’s organs.
 **Selection (7)** — *Two-path decision*
 
 1. **The plate** — the decision as it actually stands
-2. **Branch A — first step** — what taking this path looks like immediately
-3. **Branch A — cost** — what it charges you
-4. **Branch A — endpoint** — where it leaves you
-5. **Branch B — first step** — what taking this one looks like immediately
-6. **Branch B — cost** — what it charges you
-7. **Branch B — endpoint** — where it leaves you
+2. **Branch A: first step** — what taking this path looks like immediately
+3. **Branch A: cost** — what it charges you
+4. **Branch A: endpoint** — where it leaves you
+5. **Branch B: first step** — what taking this one looks like immediately
+6. **Branch B: cost** — what it charges you
+7. **Branch B: endpoint** — where it leaves you
 
 **Systems scan (7)** — *Chakra / body scan*
 
@@ -603,42 +605,17 @@ Reversed: Wealth counted in other people’s organs.
 6. **Downstream** — what is arriving next
 7. **Self** — how you are behaving in this
 8. **Environment** — how it looks from outside
-9. **Hopes & fears** — the thing you will not say out loud
+9. **Hopes and fears** — the thing you will not say out loud
 10. **Outcome** — the culture at the end of the run
 
 **Twelve passages (12)** — *Year ahead wheel*
 
-1. **Month 1** — the dominant condition in month 1
-2. **Month 2** — the dominant condition in month 2
-3. **Month 3** — the dominant condition in month 3
-4. **Month 4** — the dominant condition in month 4
-5. **Month 5** — the dominant condition in month 5
-6. **Month 6** — the dominant condition in month 6
-7. **Month 7** — the dominant condition in month 7
-8. **Month 8** — the dominant condition in month 8
-9. **Month 9** — the dominant condition in month 9
-10. **Month 10** — the dominant condition in month 10
-11. **Month 11** — the dominant condition in month 11
-12. **Month 12** — the dominant condition in month 12
+1–12. **Month 1 to Month 12** — one card for each month, in order: the dominant condition in that month
 
 ## Colophon
 
-The cards are 320 × 549 units, which is 7:12 — a 70 × 120mm card, the
-proportion of a real tarot deck — printed with 3mm of bleed on every edge.
+The cards are drawn at 7:12, the proportion of a 70 × 120 mm card and of a real tarot deck. They trim to 69.85 × 120.65 mm (2.75 × 4.75 in) and are printed with 3.175 mm of bleed on every edge.
 
-One ink on one paper: **#33241A** bistre on **#EFE7D7** laid rag,
-with **#8C5A1F** struck gold and **#7A2222** vermilion as the only
-accents. Nothing in the deck depends on emitted light: every effect is a flat
-shape or a drawn line, because printed ink emits nothing.
+The plates are painted in full colour. The type and ornaments around them keep to one palette: **#33241A** bistre on **#EFE7D7** laid rag, with **#8C5A1F** struck gold and **#7A2222** oxblood as the accents. Nothing in the deck depends on emitted light, because printed ink emits nothing.
 
 Set in Bodoni Moda and EB Garamond.
-
-Each seed grows a *print run* — a strain name, a lot and a passage number,
-and the procedural art on any card without a painted plate. The archetypes
-never move. The seed changes the paperwork, never what a card means.
-
----
-
-*Generated from the deck itself by `scripts/make-guidebook.mjs`. Do not edit
-this file by hand: card facts live in `tarot.html`, the prose lives in the
-generator.*
