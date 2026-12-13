@@ -2,7 +2,8 @@
 /* Build the bundle that goes into Grok to work on printing and the campaign.
  *
  *   node scripts/make-print-pack.mjs        # must run first: this reads it
- *   node scripts/make-kickstarter-pack.mjs [--out dist]
+ *   node scripts/make-kickstarter-pack.mjs [--out dist] [--print-pack dist/print-pack]
+ *                                         [--light]
  *
  * A chat model is handed text well and 40 MB PDFs badly, so this ships the
  * deck as prose, tables and web-sized images rather than as press files. The
@@ -30,7 +31,21 @@ const argv = process.argv.slice(2);
 const arg = (n, d) => { const i = argv.indexOf(n); return i === -1 ? d : argv[i + 1]; };
 const OUTDIR = resolve(ROOT, arg('--out', 'dist'));
 const PACK   = join(OUTDIR, 'wetware-arcana-kickstarter');
-const PRINT  = join(OUTDIR, 'print-pack');
+/* Where the press files are read FROM, which is not where this bundle is
+   written to: --out moving both meant the bundle could never be written
+   anywhere but beside the pack it reads. */
+const PRINT  = resolve(ROOT, arg('--print-pack', 'dist/print-pack'));
+/* The rendered proof and the design explorations are inputs too, and they sit
+   beside the print pack rather than beside this bundle's output. Reading them
+   from OUTDIR meant that writing the bundle anywhere else silently lost six
+   images — no error, just a thinner pack. */
+const REF    = dirname(PRINT);
+/* The press files ride along by default, so the bundle is the whole job and
+   not a description of it. They are most of its weight: tens of megabytes of
+   PDF against a few of prose. --light drops them for when the thing reading
+   this cannot take an upload that size, and the spec still describes them
+   exactly. */
+const LIGHT  = argv.includes('--light');
 
 if (!existsSync(join(PRINT, 'README.txt'))) {
   console.error('No print pack found. Run: node scripts/make-print-pack.mjs');
@@ -82,6 +97,36 @@ ${[...bySuit.entries()].map(([suit, cards]) => {
 }).join('\n\n')}
 `);
 
+/* ---------- the press files themselves ----------
+   Copied rather than regenerated: these are the exact bytes that were checked
+   — page boxes, embedded fonts, plate resolution and ink coverage all measured
+   on these files and no others. Rebuilding them here would mean shipping
+   something that had never been verified. */
+const PRESS = [
+  ['wetware-arcana.pdf',                  'cards, RGB, 79 pages'],
+  ['wetware-arcana-cmyk.pdf',             'cards, DeviceCMYK, 79 pages'],
+  ['wetware-arcana-tuck-box.pdf',         'box artwork, one flat dieline'],
+  ['wetware-arcana-tuck-box-cmyk.pdf',    'box artwork, DeviceCMYK'],
+  ['wetware-arcana-tuck-box-dieline.pdf', 'cut and crease over the art — proofing only'],
+  ['wetware-arcana-tuck-box-foil.pdf',    'gold foil stamping die, vector, black on white'],
+];
+let pressRows = '';
+let pressBytes = 0;
+if (!LIGHT) {
+  mkdirSync(join(PACK, 'press'), { recursive: true });
+  for (const [file, what] of PRESS) {
+    const src = join(PRINT, file);
+    if (!existsSync(src)) { pressRows += `| \`${file}\` | MISSING — rebuild the print pack | |\n`; continue; }
+    copyFileSync(src, join(PACK, 'press', file));
+    const b = +execFileSync('stat', ['-c', '%s', src], { encoding: 'utf8' }).trim();
+    pressBytes += b;
+    const size = b < 512 * 1024 ? `${Math.round(b / 1024)} KB` : `${(b / 1048576).toFixed(1)} MB`;
+    pressRows += `| \`press/${file}\` | ${what} | ${size} |\n`;
+  }
+} else {
+  for (const [file, what] of PRESS) pressRows += `| \`${file}\` | ${what} | not in this bundle |\n`;
+}
+
 /* ---------- the print specification ----------
    The print pack writes its own README from the geometry it built the PDFs
    with. Quoting it rather than restating it is the only way the two cannot
@@ -91,20 +136,17 @@ writeFileSync(join(PACK, 'PRINT-SPEC.md'),
 `# Print specification
 
 This is the print pack's own README, reproduced exactly. It is generated from
-the same geometry the PDFs were built with, so it cannot drift from them. The
-press files themselves are not in this bundle — they are tens of megabytes and
-no use to a chat model. They live in \`dist/print-pack/\`.
+the same geometry the PDFs were built with, so it cannot drift from them.
+
+${LIGHT
+  ? 'The press files are NOT in this bundle. They live in `dist/print-pack/`.'
+  : 'The press files are in `press/`, and they are the exact bytes that were checked — not a rebuild.'}
 
 Files a printer receives:
 
-| File | What it is |
-|------|------------|
-| \`wetware-arcana.pdf\` | 79 pages, RGB, one per card plus the shared back |
-| \`wetware-arcana-cmyk.pdf\` | the same, separated to DeviceCMYK |
-| \`wetware-arcana-tuck-box.pdf\` | the box as one flat dieline, artwork only |
-| \`wetware-arcana-tuck-box-cmyk.pdf\` | the same, separated |
-| \`wetware-arcana-tuck-box-dieline.pdf\` | cut and crease drawn over the art — proofing only, never send to press |
-| \`wetware-arcana-tuck-box-foil.pdf\` | the gold foil stamping die, solid black on white, vector |
+| File | What it is | Size |
+|------|------------|------|
+${pressRows.trimEnd()}
 
 ---
 
@@ -267,6 +309,7 @@ of PDF and no use in a conversation. This describes them exactly.
 | \`DECK-CONTENTS.md\` | all ${DECK.length} cards as readable tables |
 | \`DECK-CONTENTS.csv\` | the same, with upright and reversed meanings, for a spreadsheet |
 | \`images/\` | the box, the card back, sample faces, and the design explorations |
+${LIGHT ? '' : `| \`press/\` | **the press files themselves** — ${(pressBytes / 1048576).toFixed(1)} MB of PDF, exactly as checked |`}
 
 ## How to treat what is in here
 
@@ -279,6 +322,7 @@ goal, unit cost or ship date appears anywhere in this bundle, because none has
 been decided. If you need one, ask for it rather than assuming a number.
 
 Images are web resolution for reading on screen. None of them is a press file.
+${LIGHT ? '' : 'The files in `press/` are. Send those to the printer and nothing else from here.'}
 `);
 
 /* ---------- images ---------- */
@@ -301,8 +345,8 @@ const shots = [];
 /* the box, front panel only, cropped out of the flat dieline */
 if (page(join(PRINT, 'wetware-arcana-tuck-box.pdf'), 1, join(PACK, 'images', 'box-flat.png'), 'x900'))
   shots.push('box-flat.png');
-if (existsSync(join(OUTDIR, 'tuck-box-proof.png')) &&
-    im(join(OUTDIR, 'tuck-box-proof.png'), join(PACK, 'images', 'box-dieline.png'), 'x900'))
+if (existsSync(join(REF, 'tuck-box-proof.png')) &&
+    im(join(REF, 'tuck-box-proof.png'), join(PACK, 'images', 'box-dieline.png'), 'x900'))
   shots.push('box-dieline.png');
 if (existsSync(join(ROOT, 'assets/box/front-plate.png')) &&
     im(join(ROOT, 'assets/box/front-plate.png'), join(PACK, 'images', 'box-front-plate.jpg'), 'x1000'))
@@ -326,7 +370,7 @@ for (const id of SAMPLE) {
 for (const f of ['figma-box-v1.png', 'figma-box-v2-elements.png',
                  'figma-box-v3-illuminated.png', 'figma-box-v4-illuminated-correct.png',
                  'figma-plate-blank.png']) {
-  const src = join(OUTDIR, f);
+  const src = join(REF, f);
   if (existsSync(src) && im(src, join(PACK, 'images', 'explorations', f.replace(/\.png$/, '.jpg')), 'x820', 80))
     shots.push(`explorations/${f}`);
 }
@@ -337,5 +381,6 @@ execFileSync('zip', ['-r', '-q', '-9', zip, 'wetware-arcana-kickstarter'], { cwd
 
 const mb = (execFileSync('stat', ['-c', '%s', zip], { encoding: 'utf8' }).trim() / 1048576).toFixed(1);
 console.log(PACK);
-console.log(`  ${DECK.length} cards listed · ${shots.length} images · ${mb} MB zipped`);
+console.log(`  ${DECK.length} cards listed · ${shots.length} images · ` +
+            `${LIGHT ? 'no press files' : `${(pressBytes / 1048576).toFixed(1)} MB of press files`} · ${mb} MB zipped`);
 console.log(`  ${zip}`);
