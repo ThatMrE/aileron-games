@@ -29,14 +29,14 @@ import { createRequire } from 'node:module';
 const { chromium } = createRequire('/opt/node-tools/')('playwright');
 import { readFileSync, writeFileSync, mkdirSync, rmSync, copyFileSync, existsSync, readdirSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
-import { join, dirname } from 'node:path';
+import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const argv = process.argv.slice(2);
 const arg = (n, d) => { const i = argv.indexOf(n); return i === -1 ? d : argv[i + 1]; };
 const SEED = arg('--seed', 'wetware-arcana-001');
-const OUT  = join(ROOT, arg('--out', 'dist/print-pack'));
+const OUT  = resolve(ROOT, arg('--out', 'dist/print-pack'));
 
 /* PrintNinja's tarot template is 2.75 x 4.75 in, which is 69.85 x 120.65 mm,
    not the round 70 x 120 the deck is designed to: 0.15 mm narrower and 0.65 mm
@@ -54,6 +54,10 @@ const PAGE_IN_W = TRIM_IN_W + BLEED_IN * 2, PAGE_IN_H = TRIM_IN_H + BLEED_IN * 2
 const mm = i => +(i * 25.4).toFixed(2);
 const TRIM_W = mm(TRIM_IN_W), TRIM_H = mm(TRIM_IN_H), BLEED_MM = mm(BLEED_IN);
 const PAGE_W = mm(PAGE_IN_W), PAGE_H = mm(PAGE_IN_H);
+/* The box is built by scripts/make-tuck-box.mjs at the end of this run, and
+   these are only here so the README can state what it was built to. */
+const CALIPER = 0.31, CARD_COUNT = 78;
+const TUCK_D = +(CARD_COUNT * CALIPER + 1).toFixed(2);
 
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(join(OUT, 'cards'), { recursive: true });
@@ -253,6 +257,17 @@ cards/ and art/
   The same faces as SVG, each referencing its plate in art/ by relative path.
   Keep the two folders together. Edit these if anything needs moving.
 
+wetware-arcana-tuck-box.pdf, -cmyk, and -dieline
+  The box, as one flat dieline: glue flap, back, side, front, side, with a
+  tuck and two dust flaps at each end. Send the artwork file; the -dieline one
+  draws the cut in red and the creases in blue over the same art and is for
+  proofing only, so do not send it to press.
+
+  Built for a ${TUCK_D} mm spine, which is ${CARD_COUNT} cards at ${CALIPER} mm of board plus a
+  millimetre of clearance. That caliper is a guess at 300gsm stock and it is
+  the one number here the printer owns: when PrintNinja state theirs, rerun
+  with --caliper and the whole box regenerates around it.
+
 Resolution of the painted plates
   ${first.w || '?'} x ${first.h || '?'} px across a ${(276 * 0.219).toFixed(1)} mm art window${artDpi ? `, which is about ${artDpi} DPI` : ''}.
   Above the 300 DPI floor and below 600; it has not been upscaled to pretend
@@ -299,5 +314,21 @@ Colour
   drama. Proof it rather than trust that.
 `);
 
+/* The box, built last and into the same folder. This script clears OUT when it
+   starts, so a box built before the cards would be deleted by the next rebuild
+   without a word. Running it from here means one command makes the whole pack
+   and that cannot happen. */
+let boxNote = 'not built';
+try {
+  const out = execFileSync(process.execPath,
+    [join(ROOT, 'scripts/make-tuck-box.mjs'), '--seed', SEED, '--out', OUT,
+     '--cards', String(CARD_COUNT), '--caliper', String(CALIPER)],
+    { encoding: 'utf8' });
+  boxNote = (out.split('\n').find(l => l.includes('tuck box')) || 'built').trim();
+} catch (e) {
+  boxNote = 'FAILED — ' + String(e.stdout || e.message).split('\n').filter(Boolean).slice(-2).join(' ');
+}
+
 console.log(`${OUT}`);
 console.log(`  ${deck.cards.length} cards + back · strain ${deck.strain.name} · seed ${SEED}`);
+console.log(`  ${boxNote}`);

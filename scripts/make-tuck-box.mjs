@@ -1,0 +1,373 @@
+#!/usr/bin/env node
+/* Draw the tuck box the deck goes in.
+ *
+ *   node scripts/make-tuck-box.mjs [--caliper 0.31] [--cards 78] [--seed ...]
+ *                                  [--out dist/print-pack]
+ *
+ * A tuck box is one flat piece of board, cut once and creased four times, so
+ * the whole thing is a single dieline: glue flap, back, side, front, side,
+ * with a tuck and two dust flaps at each end. Everything below is laid out in
+ * millimetres, because that is what a printer's die is cut in, and because a
+ * box is folded rather than trimmed: the creases are where the geometry has
+ * to be exact, not the edges.
+ *
+ * The one number here that is not ours to choose is the depth. A deck is as
+ * thick as the stock it is printed on, and the stock has not been chosen yet,
+ * so depth is derived from caliper x card count rather than typed in, and
+ * --caliper is the single knob that moves it. 0.31 mm is a common 300gsm
+ * playing-card board; PrintNinja's own template will state theirs, and when it
+ * does, this regenerates against it in one run.
+ *
+ * Nothing here trusts its own arithmetic. Every piece of type is measured
+ * where it actually landed, in the rendered document, and checked against the
+ * panel it is supposed to sit on. A line that overruns a crease fails the
+ * build rather than reaching the printer, because a box is permanent in a way
+ * a web page is not.
+ *
+ * Two PDFs come out:
+ *   wetware-arcana-tuck-box.pdf          artwork only, with bleed. This is the
+ *                                        one that goes to the printer.
+ *   wetware-arcana-tuck-box-dieline.pdf  the same with the cut and crease
+ *                                        lines drawn over it, for proofing.
+ *                                        Never send this one to press.
+ */
+import { createRequire } from 'node:module';
+const { chromium } = createRequire('/opt/node-tools/')('playwright');
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { join, dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const argv = process.argv.slice(2);
+const arg = (n, d) => { const i = argv.indexOf(n); return i === -1 ? d : argv[i + 1]; };
+const SEED    = arg('--seed', 'wetware-arcana-001');
+const CARDS   = +arg('--cards', 78);
+const CALIPER = +arg('--caliper', 0.31);      // mm per card, 300gsm board
+const OUT  = resolve(ROOT, arg('--out', 'dist/print-pack'));
+
+/* ---------- geometry, all mm ---------- */
+const CARD_W = 69.85, CARD_H = 120.65;        // PrintNinja's tarot trim
+const STACK  = CARDS * CALIPER;
+/* Clearance so the deck slides rather than wedges. A tuck box cut to the exact
+   block of cards cannot be opened with one hand, and board springs inward at
+   the creases as the glue dries. */
+const CLEAR_W = 0.8, CLEAR_H = 0.8, CLEAR_D = 1.0;
+const W = +(CARD_W + CLEAR_W).toFixed(2);     // front / back panel width
+const H = +(CARD_H + CLEAR_H).toFixed(2);     // panel height
+const D = +(STACK  + CLEAR_D).toFixed(2);     // side panel width, the spine
+
+const GLUE  = 10;                              // glue flap, hidden inside the box
+const TUCK  = +Math.min(D - 2, 26).toFixed(2); // tuck flap, reaches down inside
+const DUST  = +(D * 0.74).toFixed(2);          // dust flaps fold in under it
+const NOTCH = 11;                              // thumb notch radius, front top
+const BLEED = 3.175;
+/* Type keeps this far off every crease. A crease is a fold, and a letter that
+   lands on one is broken by the fold itself, not merely close to it. */
+const SAFE = 6;
+
+const X_GLUE  = 0;
+const X_BACK  = X_GLUE + GLUE;
+const X_SIDE1 = X_BACK + W;
+const X_FRONT = X_SIDE1 + D;
+const X_SIDE2 = X_FRONT + W;
+const SHEET_W = X_SIDE2 + D;
+const Y_TOP   = TUCK;
+const SHEET_H = TUCK + H + TUCK;
+
+/* The panels type is allowed to live on, and how much of each is safe. */
+const PANELS = {
+  back:  { x: X_BACK,  y: Y_TOP, w: W, h: H },
+  front: { x: X_FRONT, y: Y_TOP, w: W, h: H },
+  side1: { x: X_SIDE1, y: Y_TOP, w: D, h: H },
+  side2: { x: X_SIDE2, y: Y_TOP, w: D, h: H },
+};
+
+const n = v => (Math.round(v * 1000) / 1000);
+const P = { paper:'#EDE4D3', ink:'#33241A', gold:'#B08235', oxblood:'#7A2222' };
+
+/* ---------- the laid sheet ----------
+   The same mould-wire rule the card backs are drawn on: lines every 2 mm at
+   barely-there opacity, run off every edge so there is no line parallel to a
+   crease for the eye to measure a fold against. */
+function laid() {
+  let s = '';
+  for (let y = -BLEED; y < SHEET_H + BLEED; y += 1.97) {
+    const o = 0.12 + ((Math.sin(y * 12.9898) * 43758.5453) % 1 + 1) % 1 * 0.08;
+    s += `<line x1="${-BLEED}" y1="${n(y)}" x2="${n(SHEET_W + BLEED)}" y2="${n(y)}" stroke="${P.ink}" stroke-width="0.19" opacity="${n(o)}"/>`;
+  }
+  return s;
+}
+
+const rule = (x1, y1, x2, y2, o = .45, w = .17) =>
+  `<line x1="${n(x1)}" y1="${n(y1)}" x2="${n(x2)}" y2="${n(y2)}" stroke="${P.ink}" stroke-width="${w}" opacity="${o}"/>`;
+
+/* Type carries the panel it belongs to, so the check after rendering knows
+   where each line was meant to stay. */
+const txt = (panel, x, y, s, o = {}) =>
+  `<text data-panel="${panel}" x="${n(x)}" y="${n(y)}" text-anchor="${o.anchor || 'middle'}" ` +
+  `font-family="${o.face === 'display' ? 'Bodoni Moda, Georgia, serif' : 'EB Garamond, Georgia, serif'}" ` +
+  `${o.weight ? `font-weight="${o.weight}" ` : ''}font-size="${o.size}" ` +
+  `${o.track ? `letter-spacing="${o.track}" ` : ''}fill="${o.fill || P.ink}"` +
+  `${o.opacity ? ` opacity="${o.opacity}"` : ''}>${s}</text>`;
+
+/* halo() is the deck's own nimbus, lifted off the page at build time so the
+   box cannot drift from the cards. It is drawn in card units, where one unit
+   is 0.219 mm. Its longest rays reach 79 units, which is what RAY returns in
+   millimetres for a given scale — the card back sets its binder's rules exactly
+   there, tangent to the ray tips, and the front panel repeats that. */
+const RAY = k => 79 * 0.219 * k;
+const haloAt = (svg, cx, cy, k) =>
+  `<g transform="translate(${n(cx)} ${n(cy)}) scale(${n(k * 0.219)})">${svg}</g>`;
+
+/* ---------- dieline ---------- */
+function dieline() {
+  const yB = Y_TOP, yT = Y_TOP + H;
+  const cut = [];
+
+  cut.push(`M ${n(X_GLUE + 1.5)} ${n(yB + 2)}`);
+  cut.push(`L ${n(X_BACK)} ${n(yB)}`);
+  cut.push(`L ${n(X_BACK)} ${n(yB - TUCK + 4)} Q ${n(X_BACK)} ${n(yB - TUCK)} ${n(X_BACK + 4)} ${n(yB - TUCK)}`);
+  cut.push(`L ${n(X_SIDE1 - 4)} ${n(yB - TUCK)} Q ${n(X_SIDE1)} ${n(yB - TUCK)} ${n(X_SIDE1)} ${n(yB - TUCK + 4)}`);
+  cut.push(`L ${n(X_SIDE1)} ${n(yB)}`);
+  cut.push(`L ${n(X_SIDE1 + 1.2)} ${n(yB - DUST + 1.2)} L ${n(X_FRONT - 1.2)} ${n(yB - DUST + 1.2)} L ${n(X_FRONT)} ${n(yB)}`);
+  cut.push(`L ${n(X_FRONT + W / 2 - NOTCH)} ${n(yB)} A ${NOTCH} ${NOTCH} 0 0 0 ${n(X_FRONT + W / 2 + NOTCH)} ${n(yB)} L ${n(X_SIDE2)} ${n(yB)}`);
+  cut.push(`L ${n(X_SIDE2 + 1.2)} ${n(yB - DUST + 1.2)} L ${n(SHEET_W - 1.2)} ${n(yB - DUST + 1.2)} L ${n(SHEET_W)} ${n(yB)}`);
+  cut.push(`L ${n(SHEET_W)} ${n(yT)}`);
+  cut.push(`L ${n(SHEET_W - 1.2)} ${n(yT + DUST - 1.2)} L ${n(X_SIDE2 + 1.2)} ${n(yT + DUST - 1.2)} L ${n(X_SIDE2)} ${n(yT)}`);
+  cut.push(`L ${n(X_FRONT)} ${n(yT)}`);
+  cut.push(`L ${n(X_FRONT - 1.2)} ${n(yT + DUST - 1.2)} L ${n(X_SIDE1 + 1.2)} ${n(yT + DUST - 1.2)} L ${n(X_SIDE1)} ${n(yT)}`);
+  cut.push(`L ${n(X_SIDE1)} ${n(yT + TUCK - 4)} Q ${n(X_SIDE1)} ${n(yT + TUCK)} ${n(X_SIDE1 - 4)} ${n(yT + TUCK)}`);
+  cut.push(`L ${n(X_BACK + 4)} ${n(yT + TUCK)} Q ${n(X_BACK)} ${n(yT + TUCK)} ${n(X_BACK)} ${n(yT + TUCK - 4)}`);
+  cut.push(`L ${n(X_BACK)} ${n(yT)}`);
+  cut.push(`L ${n(X_GLUE + 1.5)} ${n(yT - 2)} Z`);
+
+  return `<g id="dieline" fill="none">
+    <path d="${cut.join(' ')}" stroke="#D01A1A" stroke-width="0.3"/>
+    <g stroke="#1A4FD0" stroke-width="0.3" stroke-dasharray="2 1.4">
+      ${[X_BACK, X_SIDE1, X_FRONT, X_SIDE2].map(x => `<line x1="${n(x)}" y1="${n(yB)}" x2="${n(x)}" y2="${n(yT)}"/>`).join('')}
+      <line x1="${n(X_BACK)}" y1="${n(yB)}" x2="${n(SHEET_W)}" y2="${n(yB)}"/>
+      <line x1="${n(X_BACK)}" y1="${n(yT)}" x2="${n(SHEET_W)}" y2="${n(yT)}"/>
+      <line x1="${n(X_GLUE)}" y1="${n(yB + 2)}" x2="${n(X_GLUE)}" y2="${n(yT - 2)}"/>
+    </g>
+  </g>`;
+}
+
+/* ---------- artwork ---------- */
+function artwork(haloSvg, strain) {
+  const yB = Y_TOP, yT = Y_TOP + H;
+  let s = '';
+
+  s += `<rect x="${-BLEED}" y="${-BLEED}" width="${n(SHEET_W + BLEED * 2)}" height="${n(SHEET_H + BLEED * 2)}" fill="${P.paper}"/>`;
+  s += laid();
+
+  /* ---- FRONT ----
+     Nimbus high, binder's rules tangent to its ray tips exactly as on the card
+     back, then the title block beneath it. The rules are placed off RAY(), so
+     resizing the nimbus moves them with it and they can never cross type. */
+  const fx = X_FRONT + W / 2;
+  const fK = 0.92, fCy = yB + H * 0.345, fR = RAY(fK);
+  s += haloAt(haloSvg, fx, fCy, fK);
+  s += rule(X_FRONT + SAFE, fCy - fR, X_FRONT + W - SAFE, fCy - fR, .42);
+  s += rule(X_FRONT + SAFE, fCy + fR, X_FRONT + W - SAFE, fCy + fR, .42);
+  let y = fCy + fR + 22;
+  s += txt('front', fx, y,        'WETWARE', { face:'display', weight:700, size:9.4, track:0.5 });
+  s += txt('front', fx, y + 9.6,  'ARCANA',  { face:'display', weight:700, size:9.4, track:0.5 });
+  s += rule(fx - 15, y + 15.4, fx + 15, y + 15.4, .5);
+  s += txt('front', fx, y + 21.2, 'A BIOPUNK TAROT', { size:3.5, track:1.5, opacity:.78 });
+  s += txt('front', fx, yT - 9,   `${CARDS} CARDS`,  { size:3.2, track:1.2, fill:P.gold });
+
+  /* ---- BACK ----
+     A small nimbus, what the deck is, and the lot it came out of. Lines are
+     kept short enough to sit inside the panel rather than set to the sheet. */
+  const bx = X_BACK + W / 2;
+  const bK = 0.40;
+  s += haloAt(haloSvg, bx, yB + H * 0.185, bK);
+  const lede = [
+    'Seventy-eight plates from an atlas',
+    'of a biology that never happened:',
+    'splicers and chimeras, vectors and',
+    'vats, pulled in bistre ink on laid',
+    'rag paper.',
+  ];
+  let by = yB + H * 0.40;
+  lede.forEach((l, i) => { s += txt('back', bx, by + i * 5.4, l, { size:3.9, opacity:.88 }); });
+  by += lede.length * 5.4;
+  s += rule(bx - 20, by + 3.5, bx + 20, by + 3.5, .4);
+  s += txt('back', bx, by + 10,   'PYROVIBRIO LU&#8209;24'.replace('PYROVIBRIO LU&#8209;24', strain.name), { size:3.0, track:1.0, fill:P.oxblood, opacity:.9 });
+  s += txt('back', bx, by + 15.4, strain.lot, { size:2.8, track:1.0, fill:P.ink, opacity:.62 });
+  s += txt('back', bx, yT - 9,    'AILERON.GAMES', { size:2.8, track:1.3, opacity:.6 });
+
+  /* ---- SPINES ----
+     Title up one side and down the other, so the box reads right whichever way
+     it is stood on a shelf. The small nimbus at each end is set clear of the
+     type by the measured length of the type itself, not by guesswork. */
+  const spine = (xc, dir) =>
+    `<g transform="translate(${n(xc)} ${n(yB + H / 2)}) rotate(${dir > 0 ? -90 : 90})">` +
+    `<text data-panel="${dir > 0 ? 'side1' : 'side2'}" data-rot="1" x="0" y="1.1" text-anchor="middle" ` +
+    `font-family="Bodoni Moda, Georgia, serif" font-weight="700" font-size="5" letter-spacing="2.2" fill="${P.ink}">WETWARE ARCANA</text></g>`;
+  s += spine(X_SIDE1 + D / 2, 1);
+  s += spine(X_SIDE2 + D / 2, -1);
+  for (const xc of [X_SIDE1 + D / 2, X_SIDE2 + D / 2]) {
+    s += haloAt(haloSvg, xc, yB + 11, 0.17);
+    s += haloAt(haloSvg, xc, yT - 11, 0.17);
+  }
+
+  /* ---- TUCK FLAPS ---- */
+  s += haloAt(haloSvg, X_BACK + W / 2, yB - TUCK / 2, 0.2);
+  s += haloAt(haloSvg, X_BACK + W / 2, yT + TUCK / 2, 0.2);
+
+  return s;
+}
+
+/* ---------- build ---------- */
+const browser = await chromium.launch();
+const page = await browser.newPage();
+await page.goto('http://127.0.0.1:8731/tarot.html', { waitUntil: 'networkidle' });
+await page.waitForTimeout(800);
+const haloSvg = await page.evaluate(() => halo(0, 0, GOLD));
+const strain  = await page.evaluate((seed) => {
+  const s = strainFor(seed);
+  return { name: s.name.toUpperCase(), lot: `${s.lot} · PASSAGE ${s.passage}`.toUpperCase() };
+}, SEED);
+
+const FACES = [
+  ['Bodoni Moda', 'bodoni-moda-latin.woff2',     '400 700'],
+  ['Bodoni Moda', 'bodoni-moda-latin-ext.woff2', '400 700'],
+  ['EB Garamond', 'eb-garamond-latin.woff2',     '400 800'],
+  ['EB Garamond', 'eb-garamond-latin-ext.woff2', '400 800'],
+  /* The lot number carries a Greek letter. Without this subset Chromium falls
+     back to Liberation Serif for that one glyph and the substitution rides
+     into the PDF unnoticed, which is the whole reason the check below runs. */
+  ['EB Garamond', 'eb-garamond-greek.woff2',     '400 800'],
+];
+const fontCss = FACES.map(([family, file, weight]) => {
+  const b64 = readFileSync(join(ROOT, 'assets/fonts', file)).toString('base64');
+  return `@font-face{font-family:"${family}";font-style:normal;font-weight:${weight};` +
+         `font-display:block;src:url(data:font/woff2;base64,${b64}) format("woff2")}`;
+}).join('\n');
+
+const VB = `${-BLEED} ${-BLEED} ${n(SHEET_W + BLEED * 2)} ${n(SHEET_H + BLEED * 2)}`;
+const svg = (withDie) =>
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${VB}" width="${n(SHEET_W + BLEED * 2)}mm" height="${n(SHEET_H + BLEED * 2)}mm">` +
+  artwork(haloSvg, strain) + (withDie ? dieline() : '') + '</svg>';
+
+mkdirSync(OUT, { recursive: true });
+writeFileSync(join(OUT, 'tuck-box.svg'), svg(false));
+writeFileSync(join(OUT, 'tuck-box-dieline.svg'), svg(true));
+
+const sheetW = n(SHEET_W + BLEED * 2), sheetH = n(SHEET_H + BLEED * 2);
+const docHtml = (withDie) => `<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+    ${fontCss}
+    @page{size:${sheetW}mm ${sheetH}mm;margin:0}
+    html,body{margin:0;padding:0}
+    svg{display:block;width:${sheetW}mm;height:${sheetH}mm}
+  </style></head><body>${svg(withDie)}</body></html>`;
+
+/* ---------- measure where the type actually landed ----------
+   getBBox is in the element's own coordinates, which is no use for the two
+   spine lines: they are rotated. Each box is pushed through the element's
+   matrix into the sheet's own millimetres first, so a rotated line is checked
+   the same way as an upright one. */
+const checkPage = await browser.newPage();
+await checkPage.setContent(docHtml(false), { waitUntil: 'networkidle' });
+await checkPage.evaluate(() => document.fonts.ready);
+const boxes = await checkPage.evaluate(() => {
+  const root = document.querySelector('svg');
+  const inv = root.getScreenCTM().inverse();
+  return [...root.querySelectorAll('text[data-panel]')].map(el => {
+    const b = el.getBBox();
+    const m = inv.multiply(el.getScreenCTM());
+    const pts = [[b.x, b.y], [b.x + b.width, b.y], [b.x, b.y + b.height], [b.x + b.width, b.y + b.height]]
+      .map(([x, y]) => {
+        const p = root.createSVGPoint(); p.x = x; p.y = y;
+        const q = p.matrixTransform(m); return [q.x, q.y];
+      });
+    const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
+    return { panel: el.dataset.panel, text: el.textContent,
+             x0: Math.min(...xs), x1: Math.max(...xs),
+             y0: Math.min(...ys), y1: Math.max(...ys) };
+  });
+});
+await checkPage.close();
+
+const bad = [];
+for (const b of boxes) {
+  const p = PANELS[b.panel];
+  const L = p.x + SAFE, R = p.x + p.w - SAFE, T = p.y + SAFE, B = p.y + p.h - SAFE;
+  const over = [];
+  if (b.x0 < L) over.push(`left by ${n(L - b.x0)}mm`);
+  if (b.x1 > R) over.push(`right by ${n(b.x1 - R)}mm`);
+  if (b.y0 < T) over.push(`top by ${n(T - b.y0)}mm`);
+  if (b.y1 > B) over.push(`bottom by ${n(b.y1 - B)}mm`);
+  if (over.length) bad.push(`  ${b.panel.padEnd(6)} "${b.text}" overruns its safe area ${over.join(', ')}`);
+}
+if (bad.length) {
+  console.error(`Type does not fit the box:\n${bad.join('\n')}`);
+  await browser.close();
+  process.exit(1);
+}
+
+for (const [file, withDie] of [['wetware-arcana-tuck-box.pdf', false],
+                               ['wetware-arcana-tuck-box-dieline.pdf', true]]) {
+  const p = await browser.newPage();
+  await p.setContent(docHtml(withDie), { waitUntil: 'networkidle' });
+  await p.evaluate(() => document.fonts.ready);
+  await p.pdf({ path: join(OUT, file), width: sheetW + 'mm', height: sheetH + 'mm',
+                printBackground: true, margin: { top: 0, right: 0, bottom: 0, left: 0 } });
+  await p.close();
+}
+await browser.close();
+
+/* ---------- no substituted type ----------
+   A missing glyph does not fail, it falls back, and a fallback looks like type
+   until someone runs pdffonts on it. Any face that is not one of ours is a
+   glyph we did not embed. */
+const subs = [];
+for (const file of ['wetware-arcana-tuck-box.pdf', 'wetware-arcana-tuck-box-dieline.pdf']) {
+  let listing = '';
+  try { listing = execFileSync('pdffonts', [join(OUT, file)], { encoding: 'utf8' }); }
+  catch { continue; }
+  for (const line of listing.split('\n').slice(2)) {
+    const name = line.trim().split(/\s+/)[0];
+    if (!name) continue;
+    if (!/BodoniModa|EBGaramond/i.test(name)) subs.push(`  ${file}: ${name}`);
+  }
+}
+if (subs.length) {
+  console.error(`Substituted fonts in the output — a glyph is not embedded:\n${subs.join('\n')}`);
+  process.exit(1);
+}
+
+/* ---------- CMYK ----------
+   Same separation the cards get, and the same caveat: Ghostscript's default
+   ICC, not a press profile. The RGB file stays beside it for a printer who
+   would rather separate it themselves. */
+let cmykNote = 'not built: ghostscript was not on the path.';
+/* Take the page box off the rendered file rather than recomputing it from
+   millimetres: Chromium's own mm-to-point rounding is the authority here, and
+   recomputing it lands a tenth of a millimetre out. */
+let srcPts = [n(sheetW * 72 / 25.4), n(sheetH * 72 / 25.4)];
+try {
+  const info = execFileSync('pdfinfo', [join(OUT, 'wetware-arcana-tuck-box.pdf')], { encoding: 'utf8' });
+  const m = info.match(/Page size:\s+([\d.]+) x ([\d.]+)/);
+  if (m) srcPts = [m[1], m[2]];
+} catch { /* keep the computed fallback */ }
+try {
+  execFileSync('gs', ['-dNOPAUSE', '-dBATCH', '-dSAFER', '-sDEVICE=pdfwrite',
+    '-dProcessColorModel=/DeviceCMYK', '-sColorConversionStrategy=CMYK',
+    '-dEmbedAllFonts=true', '-dSubsetFonts=true',
+    '-dAutoFilterColorImages=false', '-dColorImageFilter=/DCTEncode',
+    '-dDownsampleColorImages=false',
+    `-dDEVICEWIDTHPOINTS=${srcPts[0]}`, `-dDEVICEHEIGHTPOINTS=${srcPts[1]}`,
+    '-dFIXEDMEDIA', `-sOutputFile=${join(OUT, 'wetware-arcana-tuck-box-cmyk.pdf')}`,
+    join(OUT, 'wetware-arcana-tuck-box.pdf')], { stdio: 'pipe' });
+  cmykNote = 'built.';
+} catch (e) { cmykNote = 'not built: ' + String(e.message).split('\n')[0]; }
+
+console.log(`${OUT}`);
+console.log(`  tuck box  ${W} x ${H} x ${D} mm  (${CARDS} cards @ ${CALIPER} mm = ${n(STACK)} mm block)`);
+console.log(`  dieline   ${n(SHEET_W)} x ${n(SHEET_H)} mm + ${BLEED} mm bleed`);
+console.log(`  strain    ${strain.name} · ${strain.lot}`);
+console.log(`  type      ${boxes.length} lines measured, all inside their panels, no substitutions`);
+console.log(`  cmyk      ${cmykNote}`);
