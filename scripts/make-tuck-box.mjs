@@ -45,6 +45,17 @@ const SEED    = arg('--seed', 'wetware-arcana-001');
 const CARDS   = +arg('--cards', 78);
 const CALIPER = +arg('--caliper', 0.31);      // mm per card, 300gsm board
 const OUT  = resolve(ROOT, arg('--out', 'dist/print-pack'));
+/* An optional painted plate for the front panel. With it the front stops being
+   drawn and becomes a window onto the illustration, with the title set live in
+   the cartouche the plate leaves blank — the way a card works: a raster plate
+   inside a vector frame, and type always vector so it stays sharp. */
+const PLATE = arg('--plate', null);
+/* Foil is opaque and stamped after printing, so anything carried on the foil
+   die is normally knocked out of the ink artwork: print it as well and a fifth
+   of a millimetre of drift shows bistre at the edge of every letter. Pass this
+   when the foil is actually being ordered. Without it the title prints in ink
+   and the box needs no foil at all. */
+const FOIL_KNOCKOUT = argv.includes('--foil-knockout');
 
 /* ---------- geometry, all mm ---------- */
 const CARD_W = 69.85, CARD_H = 120.65;        // PrintNinja's tarot trim
@@ -77,11 +88,27 @@ const SHEET_H = TUCK + H + TUCK;
 
 /* The panels type is allowed to live on, and how much of each is safe. */
 const PANELS = {
-  back:  { x: X_BACK,  y: Y_TOP, w: W, h: H },
-  front: { x: X_FRONT, y: Y_TOP, w: W, h: H },
-  side1: { x: X_SIDE1, y: Y_TOP, w: D, h: H },
-  side2: { x: X_SIDE2, y: Y_TOP, w: D, h: H },
+  back:  { x: X_BACK,  y: Y_TOP, w: W, h: H, inset: SAFE },
+  front: { x: X_FRONT, y: Y_TOP, w: W, h: H, inset: SAFE },
+  side1: { x: X_SIDE1, y: Y_TOP, w: D, h: H, inset: SAFE },
+  side2: { x: X_SIDE2, y: Y_TOP, w: D, h: H, inset: SAFE },
 };
+
+/* The plate is 864 x 1536 and covers the front panel, so it is scaled to the
+   larger of the two ratios and the overflow is taken off the top and bottom
+   equally. These pixel bounds are the blank cartouche the plate reserves for
+   type, measured off the file itself rather than guessed. */
+const PLATE_PX_W = 864, PLATE_PX_H = 1536;
+const CART_PX = { x0: 115, x1: 745, y0: 1248, y1: 1382 };
+const pk = Math.max(W / PLATE_PX_W, H / PLATE_PX_H);
+const plateX = X_FRONT - (PLATE_PX_W * pk - W) / 2;
+const plateY = Y_TOP   - (PLATE_PX_H * pk - H) / 2;
+const CART = {
+  x: plateX + CART_PX.x0 * pk, y: plateY + CART_PX.y0 * pk,
+  w: (CART_PX.x1 - CART_PX.x0) * pk, h: (CART_PX.y1 - CART_PX.y0) * pk,
+  inset: 0.4,
+};
+if (PLATE) PANELS.cartouche = CART;
 
 const n = v => (Math.round(v * 1000) / 1000);
 const P = { paper:'#EDE4D3', ink:'#33241A', gold:'#B08235', oxblood:'#7A2222' };
@@ -165,6 +192,12 @@ function dieline() {
 }
 
 /* ---------- artwork ---------- */
+/* Anything that is to be stamped in gold leaf rather than printed is collected
+   here as it is drawn, and emitted again on its own layer. Foil is a die, not
+   an ink: it needs its own artwork, solid black on white, in register with the
+   printed sheet and at the same page size. */
+let foilMarks = '';
+
 function artwork(haloSvg, suitArt, strain) {
   const yB = Y_TOP, yT = Y_TOP + H;
   let s = '';
@@ -173,14 +206,31 @@ function artwork(haloSvg, suitArt, strain) {
   s += laid();
 
   /* ---- FRONT ----
-     A rosette, which is the Ace composition opened out: the struck nimbus at
-     the middle where an Ace puts its suit mark, the four suits stood at the
-     cardinal points, and the Ace's own dashed ring and twenty-four ticks
-     around the outside. One plate holding the whole deck, in the order the
-     suits are declared in: plasmids north, then flasks, pipettes, colonies
-     clockwise. The binder's rules sit tangent to the outermost ticks, the way
-     the card back sets them tangent to the nimbus rays. */
-  const fx = X_FRONT + W / 2, fcy = yB + 38;
+     With a plate, the front is a window onto the painted illustration and the
+     only vector on it is the type, set in the cartouche the plate leaves
+     blank. Type never rasterises: at this size the difference between drawn
+     letters and photographed ones is the difference between a printed box and
+     a photograph of one.
+
+     Without a plate, the front is drawn: a rosette, which is the Ace
+     composition opened out — the nimbus where an Ace puts its suit mark, the
+     four suits at the cardinal points, and the Ace's own dashed ring and
+     twenty-four ticks around the outside. */
+  const fx = X_FRONT + W / 2;
+  if (PLATE) {
+    s += `<clipPath id="fp"><rect x="${n(X_FRONT)}" y="${n(yB)}" width="${n(W)}" height="${n(H)}"/></clipPath>`;
+    s += `<g clip-path="url(#fp)"><image href="data:image/png;base64,${plateB64}" ` +
+         `x="${n(plateX)}" y="${n(plateY)}" width="${n(PLATE_PX_W * pk)}" height="${n(PLATE_PX_H * pk)}"/></g>`;
+    const cy = CART.y + CART.h / 2;
+    const title = txt('cartouche', fx, cy - 0.6, 'WETWARE ARCANA',
+             { face:'display', weight:700, size:3.85, track:0.5 });
+    if (!FOIL_KNOCKOUT) s += title;
+    /* the same letters again, solid, for the stamping die */
+    foilMarks += title.replace(/fill="[^"]*"/, 'fill="#000000"');
+    s += txt('cartouche', fx, cy + 3.9, `A BIOPUNK TAROT · ${CARDS} CARDS`,
+             { size:1.9, track:0.8, opacity:.75 });
+  } else {
+  const fcy = yB + 38;
   const R_GLYPH = 17, R_DASH = 23.5, R_T0 = 25.3, R_T1 = 27.4;
 
   s += `<circle cx="${n(fx)}" cy="${n(fcy)}" r="${R_DASH}" fill="none" stroke="${P.gold}" stroke-width="0.25" stroke-dasharray="0.9 2.5" opacity=".55"/>`;
@@ -203,6 +253,7 @@ function artwork(haloSvg, suitArt, strain) {
   s += rule(fx - 15, y + 15, fx + 15, y + 15, .5);
   s += txt('front', fx, y + 20.5, 'A BIOPUNK TAROT', { size:3.5, track:1.5, opacity:.78 });
   s += txt('front', fx, yT - 8,   `${CARDS} CARDS`,  { size:3.2, track:1.2, fill:P.gold });
+  }
 
   /* ---- BACK ----
      The same four marks again, this time named, so the box says what is in it
@@ -291,6 +342,8 @@ const fontCss = FACES.map(([family, file, weight]) => {
          `font-display:block;src:url(data:font/woff2;base64,${b64}) format("woff2")}`;
 }).join('\n');
 
+const plateB64 = PLATE ? readFileSync(resolve(ROOT, PLATE)).toString('base64') : '';
+
 const VB = `${-BLEED} ${-BLEED} ${n(SHEET_W + BLEED * 2)} ${n(SHEET_H + BLEED * 2)}`;
 const svg = (withDie) =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${VB}" width="${n(SHEET_W + BLEED * 2)}mm" height="${n(SHEET_H + BLEED * 2)}mm">` +
@@ -338,7 +391,8 @@ await checkPage.close();
 const bad = [];
 for (const b of boxes) {
   const p = PANELS[b.panel];
-  const L = p.x + SAFE, R = p.x + p.w - SAFE, T = p.y + SAFE, B = p.y + p.h - SAFE;
+  const ins = p.inset === undefined ? SAFE : p.inset;
+  const L = p.x + ins, R = p.x + p.w - ins, T = p.y + ins, B = p.y + p.h - ins;
   const over = [];
   if (b.x0 < L) over.push(`left by ${n(L - b.x0)}mm`);
   if (b.x1 > R) over.push(`right by ${n(b.x1 - R)}mm`);
@@ -369,6 +423,22 @@ if (bad.length) {
   console.error(`Type does not fit the box:\n${bad.join('\n')}`);
   await browser.close();
   process.exit(1);
+}
+
+if (PLATE && foilMarks) {
+  const foilSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${VB}" width="${sheetW}mm" height="${sheetH}mm">` +
+    `<rect x="${-BLEED}" y="${-BLEED}" width="${n(SHEET_W + BLEED * 2)}" height="${n(SHEET_H + BLEED * 2)}" fill="#ffffff"/>` +
+    foilMarks + '</svg>';
+  const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><style>${fontCss}
+    @page{size:${sheetW}mm ${sheetH}mm;margin:0}html,body{margin:0;padding:0}
+    svg{display:block;width:${sheetW}mm;height:${sheetH}mm}</style></head><body>${foilSvg}</body></html>`;
+  const fp = await browser.newPage();
+  await fp.setContent(html, { waitUntil: 'networkidle' });
+  await fp.evaluate(() => document.fonts.ready);
+  await fp.pdf({ path: join(OUT, 'wetware-arcana-tuck-box-foil.pdf'), width: sheetW + 'mm',
+                 height: sheetH + 'mm', printBackground: true,
+                 margin: { top:0, right:0, bottom:0, left:0 } });
+  await fp.close();
 }
 
 for (const [file, withDie] of [['wetware-arcana-tuck-box.pdf', false],
@@ -434,3 +504,4 @@ console.log(`  dieline   ${n(SHEET_W)} x ${n(SHEET_H)} mm + ${BLEED} mm bleed`);
 console.log(`  strain    ${strain.name} · ${strain.lot}`);
 console.log(`  type      ${boxes.length} lines measured, all inside their panels, no substitutions`);
 console.log(`  cmyk      ${cmykNote}`);
+if (PLATE) console.log(`  foil      title on its own die; ink artwork ${FOIL_KNOCKOUT ? 'knocks it out' : 'prints it (no foil needed)'}`);
