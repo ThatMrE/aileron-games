@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Weji &mdash; The Emoji Spirit Board</title>
-  <meta name="description" content="Weji is a laser-cut wooden spirit board where the ghosts answer in emoji. Try the free digital board, then back the real one on Kickstarter — coming late summer 2027, in time for Halloween. Made in RVA.">
+  <title>Weji &middot; The Emoji Spirit Board</title>
+  <meta name="description" content="Weji is a laser-cut wooden spirit board where the ghosts answer in emoji. Try the free digital board, then back the real one on Kickstarter, coming late summer 2027, in time for Halloween. Made in RVA.">
 
   <!-- PWA: installable Android/iOS app (namespaced so it coexists with the site's other apps) -->
   <link rel="manifest" href="/weji.webmanifest">
@@ -22,19 +22,19 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Weji">
   <meta property="og:url" content="https://aileron.games/weji.html">
-  <meta property="og:title" content="Weji — The Emoji Spirit Board">
-  <meta property="og:description" content="A laser-cut wooden spirit board where the ghosts answer in emoji. Try the free digital board, then back the real one on Kickstarter — coming late summer 2027.">
+  <meta property="og:title" content="Weji, The Emoji Spirit Board">
+  <meta property="og:description" content="A laser-cut wooden spirit board where the ghosts answer in emoji. Try the free digital board, then back the real one on Kickstarter, coming late summer 2027.">
   <meta property="og:image" content="https://aileron.games/photos/weji-card.jpg">
   <meta property="og:image:width" content="1024">
   <meta property="og:image:height" content="576">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Weji — The Emoji Spirit Board">
+  <meta name="twitter:title" content="Weji, The Emoji Spirit Board">
   <meta name="twitter:description" content="A laser-cut wooden spirit board where the ghosts answer in emoji. Coming to Kickstarter late summer 2027.">
   <meta name="twitter:image" content="https://aileron.games/photos/weji-card.jpg">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@400;600;700;900&family=Pirata+One&family=UnifrakturCook:wght@700&family=Orbitron:wght@700;900&family=Space+Mono:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@400;600;700;900&family=Pirata+One&family=UnifrakturCook:wght@700&family=Orbitron:wght@700;900&family=Space+Mono:wght@400;700&family=Hanken+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
       /* Stained-wood palette */
@@ -71,7 +71,7 @@
         radial-gradient(900px 900px at 50% 120%, #1a0f0a 0%, transparent 60%),
         var(--bg);
       color: var(--ink);
-      font-family: 'Inter', sans-serif;
+      font-family: 'Hanken Grotesk', sans-serif;
       min-height: 100vh;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
@@ -160,7 +160,7 @@
       background: rgba(20,12,8,0.85);
       border: 1px solid rgba(201,151,79,0.4);
       color: var(--ink);
-      font-family: 'Inter', sans-serif;
+      font-family: 'Hanken Grotesk', sans-serif;
       font-size: 1rem;
       padding: 0.85rem 1.1rem;
       border-radius: 6px;
@@ -631,7 +631,7 @@
     .notify .hp { position: absolute; left: -9999px; }
     .notify input[type=email] {
       flex: 1 1 220px; background: rgba(20,12,8,0.85); border: 1px solid rgba(201,151,79,0.4);
-      color: var(--ink); font-family: 'Inter', sans-serif; font-size: 0.98rem;
+      color: var(--ink); font-family: 'Hanken Grotesk', sans-serif; font-size: 0.98rem;
       padding: 0.8rem 1rem; border-radius: 8px; outline: none;
       transition: border-color 0.2s, box-shadow 0.2s; }
     .notify input[type=email]::placeholder { color: rgba(239,224,200,0.4); }
@@ -868,7 +868,7 @@
   <div class="wrap">
 
     <nav class="site-nav">
-      <a class="brand-logo" href="index.html" aria-label="Aileron Games — back to home">
+      <a class="brand-logo" href="index.html" aria-label="Aileron Games, back to home">
         <span class="tri" aria-hidden="true">&#9652;</span> Aileron
       </a>
       <div class="nav-right">
@@ -942,7 +942,7 @@
       <div class="result-emojis" id="resultEmojis"></div>
       <div class="result-q" id="resultQ"></div>
       <div class="result-reading" id="resultReading"></div>
-      <div class="result-hint">The board is deterministic &mdash; ask the same question, get the same answer. Change a word to change your fate.</div>
+      <div class="result-hint">The board is deterministic, ask the same question, get the same answer. Change a word to change your fate.</div>
     </div>
 
     <div class="status" id="status"></div>
@@ -952,7 +952,7 @@
       <div class="install-body">
         <div class="cta-eyebrow">&#128123; Take the board with you</div>
         <h2>Install the Weji app</h2>
-        <p>Add Weji to your Android home screen &mdash; full-screen, offline, and free. No app store required.</p>
+        <p>Add Weji to your Android home screen, full-screen, offline, and free. No app store required.</p>
         <button class="cta-btn" id="installBtnMain" type="button" hidden>&#128242; Install on Android</button>
         <div class="install-hint" id="installHint"></div>
       </div>
@@ -963,7 +963,7 @@
     <section class="cta launch">
       <div class="cta-eyebrow">&#127875; Coming late summer 2027 on Kickstarter</div>
       <h2>Summon the Weji Board</h2>
-      <p>The real laser-cut birch-plywood board &mdash; with its hand-finished dark-walnut planchette &mdash; comes to Kickstarter in <strong>late summer 2027</strong>, in time for Halloween. Leave your email and the spirits will call the moment the campaign opens.</p>
+      <p>The real laser-cut birch-plywood board, with its hand-finished dark-walnut planchette, comes to Kickstarter in <strong>late summer 2027</strong>, in time for Halloween. Leave your email and the spirits will call the moment the campaign opens.</p>
 
       <div class="countdown" id="countdown" role="timer" aria-label="Time until the Kickstarter launches">
         <div class="cd-unit"><span class="cd-num" id="cd-d">--</span><span class="cd-lbl">Days</span></div>
@@ -989,7 +989,7 @@
     <section class="campaign">
       <div class="cta-eyebrow">&#128367;&#65039; The campaign</div>
       <h2>What you&rsquo;ll summon</h2>
-      <p class="lede">The ghosts finally answer in emoji. Ask the free digital board above &mdash; then own the real one: a laser-cut birch-plywood spirit board with a hand-finished dark-walnut planchette, born at Global Game Jam and made in Richmond, VA.</p>
+      <p class="lede">The ghosts finally answer in emoji. Ask the free digital board above, then own the real one: a laser-cut birch-plywood spirit board with a hand-finished dark-walnut planchette, born at Global Game Jam and made in Richmond, VA.</p>
       <p class="see-real"><a href="https://wejiboard.com" target="_blank" rel="noopener">&#128073; See the real board at wejiboard.com &rarr;</a></p>
 
       <div class="facts">
@@ -1020,7 +1020,7 @@
         </div>
         <div class="tier">
           <div class="tier-price">$65</div><div class="tier-name">S&eacute;ance Duo</div>
-          <div class="tier-desc">Two boards &mdash; one to keep, one to haunt a friend with.</div>
+          <div class="tier-desc">Two boards, one to keep, one to haunt a friend with.</div>
         </div>
         <div class="tier">
           <div class="tier-price">$120</div><div class="tier-name">Coven Pack</div>
@@ -1038,12 +1038,12 @@
         <ul>
           <li><b>Aug 10, 2027</b> Kickstarter launches (9&nbsp;AM ET).</li>
           <li><b>Sep 2, 2027</b> Campaign closes; backer surveys go out.</li>
-          <li><b>Sep 27&ndash;Oct 15</b> US boards ship &mdash; in your hands before Halloween.</li>
+          <li><b>Sep 27&ndash;Oct 15</b> US boards ship, in your hands before Halloween.</li>
           <li><b>November 2027</b> International &amp; custom boards follow.</li>
         </ul>
       </div>
 
-      <p class="fine">Every dollar funds the first proper production run &mdash; wood, laser time, walnut, finishing, packaging and shipping. Shipping is added at the end of the campaign, and US backers ship first. Tiers &amp; prices are provisional and finalize at launch. We make no supernatural claims &mdash; Weji is a party game for curious people. Spirits not included.</p>
+      <p class="fine">Every dollar funds the first proper production run, wood, laser time, walnut, finishing, packaging and shipping. Shipping is added at the end of the campaign, and US backers ship first. Tiers &amp; prices are provisional and finalize at launch. We make no supernatural claims, Weji is a party game for curious people. Spirits not included.</p>
     </section>
 
     <div class="divider"><span class="crest"><svg viewBox="0 0 60 60"><use href="#ic-crest"/></svg></span></div>
@@ -1069,7 +1069,7 @@
       <div class="gallery" id="gallery">
         <figure class="shot" tabindex="0">
           <img src="photos/weji-1.jpg" alt="The full laser-cut Weji board and walnut planchette leaning against a stone wall in the greenery" loading="lazy">
-          <figcaption>The full board, made in RVA &mdash; basking between s&eacute;ances.</figcaption>
+          <figcaption>The full board, made in RVA, basking between s&eacute;ances.</figcaption>
         </figure>
         <figure class="shot" tabindex="0">
           <img src="photos/weji-2.jpg" alt="A full-size anatomical skeleton reclining with the Weji board across its lap" loading="lazy">
@@ -1236,20 +1236,20 @@
     ];
     const POS = [
       'A favorable current runs through your question. Move toward it.',
-      'The signs lean bright — fortune favors this one.',
+      'The signs lean bright, fortune favors this one.',
       'Say yes. The board is practically celebrating.',
       'Good omens stack in your favor. Proceed.'
     ];
     const NEG = [
       'The board flinches. Tread carefully with this one.',
-      'Dark signs cluster — the answer tilts toward no.',
+      'Dark signs cluster, the answer tilts toward no.',
       'Caution. What you asked carries a shadow.',
       'The spirits are uneasy. Reconsider before you act.'
     ];
     const NEU = [
-      'The board stays coy — the future here is yours to bend.',
+      'The board stays coy, the future here is yours to bend.',
       'A mixed reading. The outcome depends on you, not the wood.',
-      'Neither yes nor no — the board shrugs in three emoji.',
+      'Neither yes nor no, the board shrugs in three emoji.',
       'Chaotic energy. Anything could happen; that is the point.'
     ];
 
@@ -1382,7 +1382,7 @@
       notifyForm.style.display = 'none';
       ksBtn.hidden = false;
       ksBtn.href = KICKSTARTER_URL; ksBtn.target = '_blank'; ksBtn.rel = 'noopener';
-      ctaNote.textContent = 'The campaign is live — thank you for summoning us.';
+      ctaNote.textContent = 'The campaign is live, thank you for summoning us.';
     } else {
       // PRE-LAUNCH — run the countdown.
       cdWhen.textContent = 'Kickstarter goes live ' +
@@ -1401,7 +1401,7 @@
         cdEls.d.textContent = dd; cdEls.h.textContent = pad(hh);
         cdEls.m.textContent = pad(mm); cdEls.s.textContent = pad(ss);
         if (LAUNCH_DATE.getTime() - Date.now() <= 0) {
-          cdWhen.textContent = 'The hour is here — join the list and we will send the Kickstarter link.';
+          cdWhen.textContent = 'The hour is here, join the list and we will send the Kickstarter link.';
         }
       }
       tick();
@@ -1488,7 +1488,7 @@
       navInstallBtn.classList.add('show');
       installBtnMain.hidden = false;
       installCard.hidden = false;
-      installHint.textContent = 'One tap — works offline, no app store, about 1 MB.';
+      installHint.textContent = 'One tap, works offline, no app store, about 1 MB.';
     });
 
     async function doInstall() {
@@ -1506,7 +1506,7 @@
       navInstallBtn.classList.remove('show');
       installBtnMain.hidden = true;
       installCard.hidden = false;
-      installHint.textContent = '👻 Installed — find Weji on your home screen.';
+      installHint.textContent = '👻 Installed, find Weji on your home screen.';
       setTimeout(() => { installCard.hidden = true; }, 6000);
     });
 

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Wetware Arcana &mdash; A Biopunk Tarot Deck Generator | Aileron Games</title>
+<title>Wetware Arcana &middot; A Biopunk Tarot Deck Generator | Aileron Games</title>
 <meta name="description" content="Wetware Arcana is a biopunk tarot deck generator: 78 cards of gene-editing, wet lab and body-horror archetypes, with procedurally generated SVG art. Every seed grows a different strain of the deck.">
 <!-- PWA: installable Android/iOS app (namespaced so it coexists with the site's other apps) -->
 <link rel="manifest" href="/tarot.webmanifest">
@@ -595,7 +595,7 @@
       Seventy-eight cards of the old arcana, re-cultured in a wet lab. The Magician is a
       <strong>Splicer</strong>; Death is <strong>Apoptosis</strong>;
       the four suits are Plasmids, Flasks, Pipettes and Colonies. Every seed grows a different
-      <em>strain</em> of the deck &mdash; its own lot, its own passage number, its own
+      <em>strain</em> of the deck, its own lot, its own passage number, its own
       press. Nothing here is loaded from a server. The whole deck is engraved
       in your browser.
     </p>
@@ -623,7 +623,7 @@
         This deck was drawn to be printed, not to be looked at on a screen: one ink on one
         paper, every colour CMYK-safe, nothing anywhere that depends on a backlight. All
         seventy-eight plates are painted and the press geometry is settled, so the next step
-        is a real object &mdash; <strong>on Kickstarter in April 2027</strong>.
+        is a real object, <strong>on Kickstarter in April 2027</strong>.
       </p>
       <dl class="press-spec">
         <div><dt>Campaign</dt><dd>20 April &ndash; 20 May 2027</dd></div>
@@ -651,7 +651,7 @@
 
   <section class="panel" id="panel-read" role="tabpanel" aria-labelledby="tab-read">
     <h2 class="sec-title">Assay</h2>
-    <p class="sec-note" id="readnote">Pick a spread, then deal. Cards land face down &mdash; click one to flip it, or reveal the whole panel at once. Reversals are on by default. A reversed card is the same organism under different conditions.</p>
+    <p class="sec-note" id="readnote">Pick a spread, then deal. Cards land face down, click one to flip it, or reveal the whole panel at once. Reversals are on by default. A reversed card is the same organism under different conditions.</p>
     <div class="spread-picker" id="spreads"></div>
     <div class="btnrow">
       <button class="btn btn-cyan" id="deal">Deal</button>
@@ -668,7 +668,7 @@
   </section>
 
   <section class="panel" id="panel-deck" role="tabpanel" aria-labelledby="tab-deck" hidden>
-    <h2 class="sec-title">Print run &mdash; 78 cards</h2>
+    <h2 class="sec-title">Print run: 78 cards</h2>
     <p class="sec-note">The whole deck as this seed grew it. Click any card for its full reading, both orientations, and a download.</p>
     <div class="filters" id="filters"></div>
     <div class="btnrow" style="margin-bottom:1.2rem">
@@ -733,7 +733,7 @@
 
 <footer>
   <span class="fl"><svg class="mk" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="8" cy="8" r="2.1" fill="currentColor"/></svg>AILERON GAMES</span>
-  <p>Wetware Arcana &mdash; generated locally, seed and all. &copy; 2025 Aileron Studios</p>
+  <p>Wetware Arcana, generated locally, seed and all. &copy; 2025 Aileron Studios</p>
 </footer>
 
 <script>
@@ -787,7 +787,7 @@ const PALETTE = { bg:'#DCCFB6', bg2:'#EDE4D3', ink:'#33241A',
 const MAJORS = [
 {rn:'0',    name:'Unsequenced',      trad:'The Fool',            motif:'blank',   keys:['potential','naivety','open frame'],
  up:'A genome nobody has read yet. Everything is possible because nothing has been characterised. Step onto the plate.',
- rev:'An untested organism released anyway. Not innocence &mdash; negligence wearing innocence as a lab coat.'},
+ rev:'An untested organism released anyway. Not innocence, negligence wearing innocence as a lab coat.'},
 {rn:'I',    name:'Splicer',          trad:'The Magician',        motif:'splice',  keys:['will','craft','edit'],
  up:'You have the enzymes, the guide, the target and the nerve. Intention becomes sequence at your hands.',
  rev:'Off&#8209;target effects. The cut landed, just not where you aimed, and the cell is already copying it.'},
@@ -871,13 +871,13 @@ const TRAD_RANKS = ['Ace','Two','Three','Four','Five','Six','Seven','Eight','Nin
 const MINORS = {
 plasmids:[
  ['A bare origin of replication: one idea with everything it needs to copy itself.','A construct with no promoter. The ambition is cloned and completely silent.'],
- ['Two compatible origins in one host &mdash; a merger of drives, planned on the bench.','Incompatibility group clash. Two futures fighting over the same cell.'],
+ ['Two compatible origins in one host, a merger of drives, planned on the bench.','Incompatibility group clash. Two futures fighting over the same cell.'],
  ['Colonies on the plate at last. The first transformation that actually took.','Low efficiency. Enormous effort in, nothing growing overnight.'],
  ['Stable maintenance: the construct holds without selection pressure.','Complacency. Drop the antibiotic and the insert quietly walks out.'],
  ['Selection. The plate is lethal and only the resistant are still here.','Competition with no prize. Everybody died on the same antibiotic.'],
  ['The colony everyone picks. Recognition, and a very clean streak.','Credit collected by the lab that did not do the cloning.'],
  ['Holding your niche against invading strains. Vigilance pays here.','Overrun. You cannot personally defend every plate in the incubator.'],
- ['Conjugation at speed &mdash; by morning the idea is in every cell in the flask.','Transfer blocked. The spread stalls at the membrane and momentum dies.'],
+ ['Conjugation at speed, by morning the idea is in every cell in the flask.','Transfer blocked. The spread stalls at the membrane and momentum dies.'],
  ['Nine resistance genes carried at once: guarded, exhausted, still standing.','Burden collapse. Put the plasmid down or be cured by force.'],
  ['Total success and total metabolic load. The payload is crushing its host.','Curing the strain. Choosing to be smaller and alive.'],
  ['A fresh construct arrives in the post. Beginner luck, honest curiosity.','Unverified sequence. Excitement running several days ahead of the data.'],
@@ -908,7 +908,7 @@ pipettes:[
  ['The genome resting between edits. Enforced quiet; annealing is work too.','Rushed back into the reaction before anything had time to anneal.'],
  ['Winning the argument by shredding the template. A hollow, total victory.','Counting the lesions and withdrawing with what dignity is left.'],
  ['Moving the whole construct to gentler conditions. Transit toward calm.','Carrying the same lesions into the new host and blaming the host.'],
- ['Taking the excised fragment quietly. Strategy, or theft &mdash; you know which.','Caught holding the fragment. The lab notebook remembers everything.'],
+ ['Taking the excised fragment quietly. Strategy, or theft, you know which.','Caught holding the fragment. The lab notebook remembers everything.'],
  ['Bound inside your own restriction sites. The trap is self&#8209;engineered.','Finding the one uncut site and slipping out through it.'],
  ['Three in the morning, replaying every off&#8209;target you might have made.','The fear is named out loud and immediately loses processivity.'],
  ['Fully digested. The ending already happened; you can stop cutting now.','One fragment survives. Recovery, slow and unbeautiful, begins.'],
@@ -1889,12 +1889,12 @@ const SPREADS = [
  {id:'selection', group:'Structured', name:'Selection (7)', trad:'Two-path decision',
   cols:3, cells:[[2,4],[1,3],[1,2],[1,1],[3,3],[3,2],[3,1]], pos:[
    {t:'The plate', d:'the decision as it actually stands'},
-   {t:'Branch A &mdash; first step', d:'what taking this path looks like immediately'},
-   {t:'Branch A &mdash; cost', d:'what it charges you'},
-   {t:'Branch A &mdash; endpoint', d:'where it leaves you'},
-   {t:'Branch B &mdash; first step', d:'what taking this one looks like immediately'},
-   {t:'Branch B &mdash; cost', d:'what it charges you'},
-   {t:'Branch B &mdash; endpoint', d:'where it leaves you'}]},
+   {t:'Branch A, first step', d:'what taking this path looks like immediately'},
+   {t:'Branch A, cost', d:'what it charges you'},
+   {t:'Branch A, endpoint', d:'where it leaves you'},
+   {t:'Branch B, first step', d:'what taking this one looks like immediately'},
+   {t:'Branch B, cost', d:'what it charges you'},
+   {t:'Branch B, endpoint', d:'where it leaves you'}]},
 
  {id:'systems', group:'Structured', name:'Systems scan (7)', trad:'Chakra / body scan',
   cols:7, cells:[[1,1],[2,1],[3,1],[4,1],[5,1],[6,1],[7,1]], pos:[
@@ -1983,7 +1983,7 @@ function renderHeroPlate(){
   const card = DECK[RNG(s.seed + '|plate').int(0, DECK.length - 1)];
   host.innerHTML = renderCard(card, s);
   const cap = $('heroPlateCap');
-  if(cap) cap.textContent = plain(card.name) + ' — ' + plain(card.trad);
+  if(cap) cap.textContent = plain(card.name) + ', ' + plain(card.trad);
 }
 
 /* ---------- the shareable link ----------
@@ -2081,7 +2081,7 @@ function renderTable(keepRevealed){
     /* An empty bed, waiting for a card. */
     if(!d.card){
       slot.innerHTML = pos +
-        '<button class="bed" aria-label="' + esc(plain(d.pos.t)) + ' — choose a card">' +
+        '<button class="bed" aria-label="' + esc(plain(d.pos.t)) + ', choose a card">' +
           '<span class="plus" aria-hidden="true">+</span>' +
           '<span>Choose a card</span></button>' +
         '<div class="cap">' + esc(plain(d.pos.d)) + '</div>';
@@ -2098,7 +2098,7 @@ function renderTable(keepRevealed){
     slot.innerHTML = pos +
       '<button class="cardbox' + (d.revealed?' revealed':'') + (built?'':' dealing') +
         '" style="--d:' + (i*0.085) + 's" aria-label="' +
-        esc(plain(d.pos.t)) + (built ? ' — ' + esc(plain(d.card.name)) : ' — reveal card') + '">' +
+        esc(plain(d.pos.t)) + (built ? ', ' + esc(plain(d.card.name)) : ', reveal card') + '">' +
         '<span class="drop"></span><span class="bloom"></span>' +
         '<div class="flipper">' +
           '<div class="face back">' + renderBack(state.strain) + '</div>' +
@@ -2154,8 +2154,8 @@ function setMode(m){
   $('revealall').hidden = building;
   $('revchip').hidden = building;
   $('readnote').innerHTML = building
-    ? 'Fill each position with the card you want. Click an empty bed to choose one, <b>Change</b> to swap it, <b>Reverse</b> to turn it, <b>Clear</b> to empty the position. Anything already dealt stays on the bench, so you can deal first and then adjust. Once every position is filled you get the same lab report a dealt spread gets &mdash; and <b>Share</b> copies a link that rebuilds this exact spread.'
-    : 'Pick a spread, then deal. Cards land face down &mdash; click one to flip it, or reveal the whole panel at once. Reversals are on by default. A reversed card is the same organism under different conditions.';
+    ? 'Fill each position with the card you want. Click an empty bed to choose one, <b>Change</b> to swap it, <b>Reverse</b> to turn it, <b>Clear</b> to empty the position. Anything already dealt stays on the bench, so you can deal first and then adjust. Once every position is filled you get the same lab report a dealt spread gets, and <b>Share</b> copies a link that rebuilds this exact spread.'
+    : 'Pick a spread, then deal. Cards land face down, click one to flip it, or reveal the whole panel at once. Reversals are on by default. A reversed card is the same organism under different conditions.';
   if(building) emptyDraw(true); else state.draw = [];
   $('report').hidden = true;
   renderTable(true);
@@ -2180,7 +2180,7 @@ async function copyLink(){
 
 function shareBlurb(){
   const n = state.draw.filter(d => d && d.card).length;
-  if(!n) return 'Nothing on the bench yet, so this link shares the strain itself — ' +
+  if(!n) return 'Nothing on the bench yet, so this link shares the strain itself, ' +
     'whoever opens it draws from the same print run.';
   const whole = complete();
   return plain(state.spread.name) + ' \u00b7 ' + n + ' card' + (n===1?'':'s') +
@@ -2338,20 +2338,20 @@ function synthesize(){
     const up = n - rev;
     const verdicts = [
       'The answer is <b>no</b>. All three wells read reversed; there is nothing ambiguous here.',
-      'The answer is <b>no, but</b>. One well reads upright — a real caveat, not a loophole.',
+      'The answer is <b>no, but</b>. One well reads upright, a real caveat, not a loophole.',
       'The answer is <b>yes, but</b>. Two upright against one reversed: go, with the reversed card as your condition.',
       'The answer is <b>yes</b>. Three upright reads, no hedging available.'
     ];
     out.push(verdicts[up]);
   }
   if(counts.major/n >= .5) out.push('The majors dominate this panel: whatever is happening is structural, not a matter of technique.');
-  else if(counts.major === 0) out.push('Not a single major arcanum. This is bench work &mdash; ordinary, fixable, and yours to do.');
+  else if(counts.major === 0) out.push('Not a single major arcanum. This is bench work, ordinary, fixable, and yours to do.');
   const top = SUITS.reduce((a, b) => counts[b.id] > counts[a.id] ? b : a);
   if(counts[top.id] >= Math.max(2, Math.ceil(n*0.34)))
-    out.push('The reading runs heavy in <b>' + top.name + '</b> &mdash; ' +
+    out.push('The reading runs heavy in <b>' + top.name + '</b>, ' +
       top.blurb.split('.')[0].toLowerCase() + '.');
   if(state.spread.verdict){ /* the verdict line already accounts for orientation */ }
-  else if(rev === 0 && n > 1) out.push('Nothing reversed &mdash; every card is expressing in its intended direction.');
+  else if(rev === 0 && n > 1) out.push('Nothing reversed, every card is expressing in its intended direction.');
   else if(rev/n >= .5) out.push('More than half the panel is reversed. The organisms are right; the conditions are wrong.');
   return out.join(' ');
 }
@@ -2359,10 +2359,10 @@ function synthesize(){
 function renderReport(){
   const rep = $('report');
   rep.hidden = false;
-  rep.innerHTML = '<h3>Lab report &mdash; ' + esc(state.spread.name) + '</h3><ol>' +
+  rep.innerHTML = '<h3>Lab report: ' + esc(state.spread.name) + '</h3><ol>' +
     state.draw.map(d=>{
       return '<li>' +
-        '<div class="rpos">' + d.pos.t + ' &mdash; <span style="color:var(--muted);text-transform:none;letter-spacing:0">' + d.pos.d + '</span></div>' +
+        '<div class="rpos">' + d.pos.t + ', <span style="color:var(--muted);text-transform:none;letter-spacing:0">' + d.pos.d + '</span></div>' +
         '<div class="rname">' + esc(plain(d.card.name)) + ' <i>' + (d.reversed?'REVERSED':'UPRIGHT') + '</i></div>' +
         '<p>' + (d.reversed ? d.card.rev : d.card.up) + '</p>' +
       '</li>';
@@ -2371,12 +2371,12 @@ function renderReport(){
 
 function readingText(){
   if(!complete()) return '';
-  const L = ['WETWARE ARCANA — ' + plain(state.spread.name),
+  const L = ['WETWARE ARCANA, ' + plain(state.spread.name),
              'Strain ' + plain(state.strain.name) + ' · ' + state.strain.lot,
              'Seed: ' + state.seed, ''];
   state.draw.forEach(d=>{
     L.push(plain(d.pos.t).toUpperCase() + ' (' + plain(d.pos.d) + ')');
-    L.push('  ' + plain(d.card.name) + ' — ' + (d.reversed?'reversed':'upright'));
+    L.push('  ' + plain(d.card.name) + ', ' + (d.reversed?'reversed':'upright'));
     L.push('  ' + plain(d.reversed ? d.card.rev : d.card.up));
     L.push('');
   });
@@ -2459,14 +2459,14 @@ async function exportPNG(){
     URL.revokeObjectURL(url);
     cv.toBlob(b => downloadBlob(b, cardFilename(state.modalCard,'png')));
   };
-  img.onerror = function(){ URL.revokeObjectURL(url); alert('Could not rasterise this card — the SVG download still works.'); };
+  img.onerror = function(){ URL.revokeObjectURL(url); alert('Could not rasterise this card, the SVG download still works.'); };
   img.src = url;
 }
 
 /* ---------- codex ---------- */
 function renderCodex(){
   $('codex').innerHTML =
-    '<p class="sec-note">Wetware Arcana keeps the skeleton of a Rider&ndash;Waite deck &mdash; 22 major arcana, four suits of fourteen &mdash; and re-cultures every card in a biopunk lab. Nothing is random in the deck itself: the archetypes are fixed. What the seed changes is the <em>print run</em>.</p>' +
+    '<p class="sec-note">Wetware Arcana keeps the skeleton of a Rider&ndash;Waite deck, 22 major arcana, four suits of fourteen, and re-cultures every card in a biopunk lab. Nothing is random in the deck itself: the archetypes are fixed. What the seed changes is the <em>print run</em>.</p>' +
     '<div style="display:grid;gap:1.2rem;margin-top:1.6rem;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">' +
     SUITS.map(s=>'<div style="border:1px solid var(--border);background:var(--card-bg);padding:1.1rem;border-radius:6px">' +
       '<h3 style="font-family:Bodoni Moda,Georgia,serif;font-size:1.05rem;margin:.2rem 0 .35rem">' + s.name + '</h3>' +
@@ -2474,15 +2474,15 @@ function renderCodex(){
       '<p class="sec-note" style="font-size:.85rem">' + s.blurb + '</p></div>').join('') +
     '</div>' +
     '<h3 style="font-family:Bodoni Moda,Georgia,serif;font-size:1rem;margin:2rem 0 .6rem">The ranks</h3>' +
-    '<p class="sec-note">Ace through Ten as usual. The court is <b>Aliquot</b> (page &mdash; a measured portion drawn off the whole, not yet committed to anything), <b>Kinesis</b> (knight &mdash; movement set off by a stimulus, the only rank that travels), <b>Quorum</b> (queen &mdash; the population that has reached the threshold where it acts as one body) and <b>Ferment</b> (king &mdash; the long sustained reaction that turns one substance into another, and will not be hurried).</p>' +
+    '<p class="sec-note">Ace through Ten as usual. The court is <b>Aliquot</b> (page, a measured portion drawn off the whole, not yet committed to anything), <b>Kinesis</b> (knight, movement set off by a stimulus, the only rank that travels), <b>Quorum</b> (queen, the population that has reached the threshold where it acts as one body) and <b>Ferment</b> (king, the long sustained reaction that turns one substance into another, and will not be hurried).</p>' +
     '<h3 style="font-family:Bodoni Moda,Georgia,serif;font-size:1rem;margin:2rem 0 .6rem">What the seed controls</h3>' +
     '<ul class="sec-note" style="list-style:disc;padding-left:1.2rem;display:flex;flex-direction:column;gap:.4rem">' +
-      '<li><b>Print run</b> &mdash; the lot and the passage number stamped on every card.</li>' +
-      '<li><b>Art</b> &mdash; every motif is drawn from scratch as SVG, and the seed sets counts, angles, jitter and noise. No two seeds draw the same helix.</li>' +
-      '<li><b>Strain identity</b> &mdash; the organism name, lot number and passage stamped on every card.</li>' +
+      '<li><b>Print run</b>, the lot and the passage number stamped on every card.</li>' +
+      '<li><b>Art</b>, every motif is drawn from scratch as SVG, and the seed sets counts, angles, jitter and noise. No two seeds draw the same helix.</li>' +
+      '<li><b>Strain identity</b>, the organism name, lot number and passage stamped on every card.</li>' +
     '</ul>' +
     '<h3 style="font-family:Bodoni Moda,Georgia,serif;font-size:1rem;margin:2rem 0 .6rem">The spreads</h3>' +
-    '<p class="sec-note">Fourteen layouts, all of them standard tarot spreads under a lab coat. The ones whose shape carries meaning &mdash; the cross, the horseshoe, the celtic cross, the year wheel &mdash; are dealt in that shape on a wide screen and fall back to a plain grid on a narrow one.</p>' +
+    '<p class="sec-note">Fourteen layouts, all of them standard tarot spreads under a lab coat. The ones whose shape carries meaning, the cross, the horseshoe, the celtic cross, the year wheel, are dealt in that shape on a wide screen and fall back to a plain grid on a narrow one.</p>' +
     '<div style="display:grid;gap:.2rem 2.4rem;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));margin-top:.9rem">' +
     SPREADS.map(s=>'<div style="display:flex;gap:.6rem;align-items:baseline;border-bottom:1px solid rgba(51,36,26,.08);padding:.45rem 0">' +
       '<span style="font-family:EB Garamond,Georgia,serif;font-size:.69rem;color:var(--cyan);min-width:5.4em">' + s.group + '</span>' +
@@ -2623,7 +2623,7 @@ function codexCards(){
     writeHash();
     try {
       await navigator.share({
-        title: 'Wetware Arcana — ' + plain(state.spread.name),
+        title: 'Wetware Arcana, ' + plain(state.spread.name),
         text: shareBlurb(),
         url: location.href
       });
