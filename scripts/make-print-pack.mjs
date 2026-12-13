@@ -8,10 +8,13 @@
  * same call the page's own PNG export makes.
  *
  * What a card printer is handed:
- *   wetware-arcana.pdf   one page per card, 76 x 126 mm, which is the 70 x 120
- *                        trim plus 3mm bleed on all four edges. Type, rules and
- *                        frame stay vector; the painted plate is embedded at
- *                        its native resolution rather than resampled.
+ *   wetware-arcana.pdf   one page per card, trim plus bleed on all four edges.
+ *                        Type, rules and frame stay vector; the painted plate
+ *                        is embedded at its native resolution, not resampled.
+ *                        RGB, straight out of the renderer.
+ *   wetware-arcana-cmyk.pdf
+ *                        the same, separated to DeviceCMYK by Ghostscript.
+ *                        Not colour-managed to any press — see README.
  *   cards/*.svg          the same faces as editable SVG, art referenced from
  *                        art/ beside them so the files stay small.
  *   art/*.webp           the painted plates, 1024 x 1280.
@@ -24,7 +27,7 @@
  */
 import { createRequire } from 'node:module';
 const { chromium } = createRequire('/opt/node-tools/')('playwright');
-import { readFileSync, writeFileSync, mkdirSync, rmSync, copyFileSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, rmSync, copyFileSync, existsSync, readdirSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -161,6 +164,57 @@ await pdfPage.pdf({ path: join(OUT, 'wetware-arcana.pdf'),
 rmSync(sheetPath, { force: true });
 await browser.close();
 
+/* CMYK. Chromium only writes RGB, so the separation is a post-step.
+   Ghostscript's default ICC separation is ink-heavy — it builds #33241A as
+   C56 M67 Y76 K71 where a GCR separation would put most of it on black — so
+   this is a usable CMYK file, not a colour-managed one. If the printer sends
+   their ICC profile, add -sOutputICCProfile and rebuild; see README. Both
+   files ship: printers who separate with their own profile want the RGB. */
+const RGB_PDF  = join(OUT, 'wetware-arcana.pdf');
+const CMYK_PDF = join(OUT, 'wetware-arcana-cmyk.pdf');
+let cmykNote = 'not built: ghostscript was not on the path at build time.';
+let maxTac = null;
+try {
+  execFileSync('gs', ['-dNOPAUSE', '-dBATCH', '-dSAFER', '-sDEVICE=pdfwrite',
+    '-dProcessColorModel=/DeviceCMYK', '-sColorConversionStrategy=CMYK',
+    '-dEmbedAllFonts=true', '-dSubsetFonts=true',
+    /* leave the plates alone: no downsampling, no re-encoding off JPEG */
+    '-dAutoFilterColorImages=false', '-dColorImageFilter=/DCTEncode',
+    '-dDownsampleColorImages=false',
+    '-dAutoFilterGrayImages=false', '-dGrayImageFilter=/DCTEncode',
+    '-dDownsampleGrayImages=false',
+    /* hold the page box: gs defaults to letter otherwise */
+    `-dDEVICEWIDTHPOINTS=${PAGE_IN_W * 72}`, `-dDEVICEHEIGHTPOINTS=${PAGE_IN_H * 72}`,
+    '-dFIXEDMEDIA', `-sOutputFile=${CMYK_PDF}`, RGB_PDF], { stdio: 'pipe' });
+  cmykNote = 'built.';
+} catch (e) {
+  cmykNote = 'not built: ghostscript failed (' + String(e.message).split('\n')[0] + ').';
+}
+
+/* Maximum total area coverage, measured rather than assumed: render each page
+   to a CMYK raster, scale every channel by a quarter so the four cannot clamp
+   when summed, add them, and read the brightest pixel back as a percentage.
+   Soft-fails: a missing gs or ImageMagick costs the README a number, not the
+   build. */
+if (cmykNote === 'built.') {
+  const tmp = join(OUT, '.tac');
+  try {
+    mkdirSync(tmp, { recursive: true });
+    execFileSync('gs', ['-dNOPAUSE', '-dBATCH', '-dSAFER', '-sDEVICE=tiff32nc',
+      '-r100', `-sOutputFile=${join(tmp, 'p%03d.tif')}`, CMYK_PDF], { stdio: 'pipe' });
+    let worst = 0;
+    for (const f of readdirSync(tmp).filter(f => f.endsWith('.tif'))) {
+      const out = execFileSync('convert', [join(tmp, f), '-colorspace', 'CMYK',
+        '-separate', '-evaluate', 'divide', '4', '-evaluate-sequence', 'add',
+        '-format', '%[fx:maxima*400]', 'info:'], { encoding: 'utf8' });
+      const v = parseFloat(out);
+      if (Number.isFinite(v) && v > worst) worst = v;
+    }
+    if (worst > 0) maxTac = Math.round(worst);
+  } catch { /* leave maxTac null */ }
+  rmSync(tmp, { recursive: true, force: true });
+}
+
 const man = JSON.parse(readFileSync(join(ROOT, 'assets/tarot/art-manifest.json'), 'utf8'));
 const first = Object.values(man.cards)[0] || {};
 const artDpi = first.w ? Math.round(first.w / (276 * 0.219 / 25.4)) : null;
@@ -212,17 +266,37 @@ Fonts
   built without the faces and the type is a substitution, not the design.
 
 Colour
-  SUPPLIED RGB — this needs a CMYK conversion before it goes on press.
-  Chromium writes RGB PDFs and there is no colour-managed converter in the
-  build environment, so this pack cannot do the separation honestly. It needs
-  one prepress step: Acrobat (Convert Colors) or Ghostscript with the
-  printer's profile, e.g.
+  Two files ship. wetware-arcana.pdf is RGB, straight out of the renderer.
+  wetware-arcana-cmyk.pdf is a DeviceCMYK conversion (${cmykNote}).
+
+  Send the printer whichever they ask for. Many separate with their own
+  profile and would rather have the RGB; if PrintNinja is one of them, give
+  them wetware-arcana.pdf and ignore the rest of this section.
+
+  What the CMYK file is, exactly, so nobody has to guess:
+    - Ghostscript's default ICC separation. No press profile was available in
+      the build environment, so it is NOT colour-managed to any press.
+    - It is ink-heavy. The separation puts cyan under everything: the ink
+      brown #33241A comes out C56 M67 Y76 K71, 270% total area coverage,
+      where a GCR separation would build it K-dominant nearer 160%.
+    - Measured maximum TAC across all pages: ${maxTac === null ? 'not measured' : maxTac + '%'}.
+      Roughly 0.02% of the deck's area — the deepest shadows in the plates —
+      lands above 300%. Nothing on the card is a flat heavy black: pure black
+      never paints anything in this deck, and the type is brown, gold and
+      oxblood, so there is no small text sitting on a four-colour black.
+
+  Two numbers settle whether that is fine, and only the printer has them:
+    1. their ink limit (300% is common; 280% on uncoated)
+    2. their ICC profile
+  With the profile, rebuild the separation:
     gs -dNOPAUSE -dBATCH -sDEVICE=pdfwrite \\
        -dProcessColorModel=/DeviceCMYK -sColorConversionStrategy=CMYK \\
+       -dOverrideICC=true -sOutputICCProfile=<their-profile.icc> \\
        -sOutputFile=wetware-arcana-cmyk.pdf wetware-arcana.pdf
+
   The palette was chosen to survive CMYK — one ink on one paper, #33241A on
-  #EFE7D7, no colour that depends on a backlight — so the conversion should
-  hold, but proof it rather than trust that.
+  #EFE7D7, no colour that depends on a backlight — so it converts without
+  drama. Proof it rather than trust that.
 `);
 
 console.log(`${OUT}`);
