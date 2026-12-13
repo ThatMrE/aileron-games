@@ -35,10 +35,22 @@ const arg = (n, d) => { const i = argv.indexOf(n); return i === -1 ? d : argv[i 
 const SEED = arg('--seed', 'wetware-arcana-001');
 const OUT  = join(ROOT, arg('--out', 'dist/print-pack'));
 
-/* 70 x 120 mm trim, 3mm bleed on every edge. These are the only numbers in
-   this file that are not read back out of the page. */
-const TRIM_W = 70, TRIM_H = 120, BLEED_MM = 3;
-const PAGE_W = TRIM_W + BLEED_MM * 2, PAGE_H = TRIM_H + BLEED_MM * 2;
+/* PrintNinja's tarot template is 2.75 x 4.75 in, which is 69.85 x 120.65 mm,
+   not the round 70 x 120 the deck is designed to: 0.15 mm narrower and 0.65 mm
+   taller. Both are well inside the bleed, so the artwork is scaled to cover
+   the page and the overhang is cut off with the bleed rather than letterboxed.
+   Upload against PRN-Tarot_Card-Template.pdf; the 76 and 80-card templates are
+   for the tuck box. */
+const TRIM_IN_W = 2.75, TRIM_IN_H = 4.75;   // 69.85 x 120.65 mm
+const BLEED_IN  = 0.125;                    // 3.175 mm, the US standard
+/* 3.0 x 5.0 in exactly, which is what the trim plus an eighth on every edge
+   comes to. Whole inches keep the PDF off fractional points: Chromium rounds
+   a page box to whole points and 75.85mm would land a third of a millimetre
+   out, which is not a size anybody meant. */
+const PAGE_IN_W = TRIM_IN_W + BLEED_IN * 2, PAGE_IN_H = TRIM_IN_H + BLEED_IN * 2;
+const mm = i => +(i * 25.4).toFixed(2);
+const TRIM_W = mm(TRIM_IN_W), TRIM_H = mm(TRIM_IN_H), BLEED_MM = mm(BLEED_IN);
+const PAGE_W = mm(PAGE_IN_W), PAGE_H = mm(PAGE_IN_H);
 
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(join(OUT, 'cards'), { recursive: true });
@@ -102,22 +114,49 @@ const embed = c => {
   const uri = 'data:image/jpeg;base64,' + readFileSync(tmpJpg).toString('base64');
   return c.linked.replace(/href="assets\/tarot\/[^"]+"/, `href="${uri}"`);
 };
-const pages = deck.cards.map(c => `<div class="pg">${embed(c)}</div>`).join('') +
-              `<div class="pg">${deck.back}</div>`;
+const cover = svg => svg.replace('<svg ', '<svg preserveAspectRatio="xMidYMid slice" ');
+const pages = deck.cards.map(c => `<div class="pg">${cover(embed(c))}</div>`).join('') +
+              `<div class="pg">${cover(deck.back)}</div>`;
 rmSync(tmpJpg, { force: true });
+/* The deck's faces are self-hosted woff2. This sheet is its own document and
+   loads none of tarot.html's CSS, so without these the SVG's font-family hits
+   nothing and Chromium silently substitutes — the first build of this pack
+   went out set in Liberation Serif and DejaVu Sans. Inlined as data URIs so
+   the PDF embeds real outlines and carries no external reference.
+   unicode-range is deliberately left off: a print sheet should load the whole
+   face rather than let a subset decide a glyph is missing. */
+const FACES = [
+  ['Bodoni Moda', 'bodoni-moda-latin.woff2',     '400 700'],
+  ['Bodoni Moda', 'bodoni-moda-latin-ext.woff2', '400 700'],
+  ['EB Garamond', 'eb-garamond-latin.woff2',     '400 800'],
+  ['EB Garamond', 'eb-garamond-latin-ext.woff2', '400 800'],
+  ['EB Garamond', 'eb-garamond-greek.woff2',     '400 800'],
+  ['Lazy S',      'lazy-s.woff2',                '400'],
+];
+const fontCss = FACES.map(([family, file, weight]) => {
+  const b64 = readFileSync(join(ROOT, 'assets/fonts', file)).toString('base64');
+  return `@font-face{font-family:"${family}";font-style:normal;font-weight:${weight};` +
+         `font-display:block;src:url(data:font/woff2;base64,${b64}) format("woff2")}`;
+}).join('\n');
+
 const sheet = `<!DOCTYPE html><html><head><meta charset="utf-8"><style>
-  @page { size: ${PAGE_W}mm ${PAGE_H}mm; margin: 0; }
+${fontCss}
+  @page { size: ${PAGE_IN_W}in ${PAGE_IN_H}in; margin: 0; }
   html,body { margin:0; padding:0; }
-  .pg { width:${PAGE_W}mm; height:${PAGE_H}mm; break-after:page; overflow:hidden; }
+  .pg { width:${PAGE_IN_W}in; height:${PAGE_IN_H}in; break-after:page; overflow:hidden; }
   .pg:last-child { break-after:auto; }
+  /* The card is 7:12; the page is PrintNinja's slightly different ratio. Cover
+     it so the mismatch is taken out of the bleed, never shown as a gap. */
   .pg svg { display:block; width:100%; height:100%; }
 </style></head><body>${pages}</body></html>`;
 const sheetPath = join(OUT, '.sheet.html');
 writeFileSync(sheetPath, sheet);
 const pdfPage = await browser.newPage();
 await pdfPage.goto('file://' + sheetPath, { waitUntil: 'networkidle' });
+await pdfPage.evaluate(() => document.fonts.ready);
+await pdfPage.waitForTimeout(500);
 await pdfPage.pdf({ path: join(OUT, 'wetware-arcana.pdf'),
-                    width: PAGE_W + 'mm', height: PAGE_H + 'mm',
+                    width: PAGE_IN_W + 'in', height: PAGE_IN_H + 'in',
                     printBackground: true, margin: { top:0, right:0, bottom:0, left:0 } });
 rmSync(sheetPath, { force: true });
 await browser.close();
@@ -136,9 +175,19 @@ Seed          ${SEED}
               card. Rebuild with the same seed to match this run exactly.
 
 Cards         ${deck.cards.length} faces + 1 shared back
-Trim          ${TRIM_W} x ${TRIM_H} mm
-Bleed         ${BLEED_MM} mm on all four edges (pages are ${PAGE_W} x ${PAGE_H} mm)
+Trim          ${TRIM_IN_W} x ${TRIM_IN_H} in (${TRIM_W} x ${TRIM_H} mm), PrintNinja's tarot size
+Bleed         ${BLEED_IN} in (${BLEED_MM} mm) on all four edges
+Page          ${PAGE_IN_W} x ${PAGE_IN_H} in exactly (${PAGE_W} x ${PAGE_H} mm, ${PAGE_IN_W * 72} x ${PAGE_IN_H * 72} pt)
 Safe margin   keep type 4 mm inside the trim; nothing on these cards sits closer
+Template      upload against PRN-Tarot_Card-Template.pdf. The 76 and 80-card
+              templates are for the tuck box, not the cards.
+
+              The deck is drawn 7:12 (70 x 120 mm). This trim is 0.15 mm
+              narrower and 0.65 mm taller than that, so the artwork is scaled
+              to cover the page rather than fitted inside it: the 0.45% of
+              width that does not fit is taken out of the bleed, about 0.17 mm
+              off each side, and never appears as a gap. Nothing on the card
+              comes near the trim, let alone that.
 
 wetware-arcana.pdf
   One page per card, then the back. Page size is the trim plus bleed, so the
@@ -155,9 +204,25 @@ Resolution of the painted plates
   Above the 300 DPI floor and below 600; it has not been upscaled to pretend
   otherwise. Everything else on the card is vector.
 
+Fonts
+  Bodoni Moda and EB Garamond, plus a one-glyph face carrying the keyword
+  separator, are embedded in the PDF as subsetted outlines. Check with
+  "pdffonts wetware-arcana.pdf": every font should read emb=yes, and neither
+  Liberation Serif nor DejaVu Sans should appear. If they do, the sheet was
+  built without the faces and the type is a substitution, not the design.
+
 Colour
-  Supplied RGB. One ink on one paper by design (#33241A on #EFE7D7) and the
-  palette was chosen to survive CMYK, but convert and proof before the run.
+  SUPPLIED RGB — this needs a CMYK conversion before it goes on press.
+  Chromium writes RGB PDFs and there is no colour-managed converter in the
+  build environment, so this pack cannot do the separation honestly. It needs
+  one prepress step: Acrobat (Convert Colors) or Ghostscript with the
+  printer's profile, e.g.
+    gs -dNOPAUSE -dBATCH -sDEVICE=pdfwrite \\
+       -dProcessColorModel=/DeviceCMYK -sColorConversionStrategy=CMYK \\
+       -sOutputFile=wetware-arcana-cmyk.pdf wetware-arcana.pdf
+  The palette was chosen to survive CMYK — one ink on one paper, #33241A on
+  #EFE7D7, no colour that depends on a backlight — so the conversion should
+  hold, but proof it rather than trust that.
 `);
 
 console.log(`${OUT}`);

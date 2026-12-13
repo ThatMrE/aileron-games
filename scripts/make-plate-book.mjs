@@ -143,7 +143,11 @@ const html = `<!DOCTYPE html>
    with its description set beside it. The deck's own two faces and inks. */
 :root{
   --paper:#EFE7D7; --ink:#33241A; --gold:#744B1A; --ox:#7A2222; --wash:#4A6B5C;
-  --board:#E2D6BE; --rule:rgba(51,36,26,.22); --muted:rgba(51,36,26,.62);
+  /* .62 composited to 3.75:1 on the board, under AA for body text, and the
+     reversed meaning on every card is set in it. .72 clears 4.5 and still
+     reads as the quieter of the two voices. Dark mode's .60 already
+     measures 5.97:1 on #0E0B08 and is left alone. */
+  --board:#E2D6BE; --rule:rgba(51,36,26,.22); --muted:rgba(51,36,26,.72);
   --display:"Bodoni Moda",Didot,"Times New Roman",serif;
   --body:"EB Garamond",Garamond,Georgia,serif;
 }
