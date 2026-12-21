@@ -46,7 +46,7 @@ its reversal, and come back to the deck because the cards reward looking.
 FIRST VIEWPORT: One card at plate scale, centred, filling the height, on the
 paper ground. Engraved figure in contrapposto; struck gold ring behind the head;
 vermilion key letters on the body. Below the image, on the paper itself:
-letterpress title, Roman numeral and the Rider–Waite original set small. The
+letterpress title, Roman numeral and the historic tarot name set small. The
 draw action sits directly under the plate as a letterpress rule-and-caps
 control, unmistakable and in the world's own vocabulary. Spread selection reads
 as a plate index, not a dropdown.
