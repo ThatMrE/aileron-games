@@ -154,6 +154,12 @@ sub('mobile js', '</body>', MOBILE_JS + '\n</body>');
 /* 4 ─ strip the PWA plumbing. Inside the APK this is already an installed
       app: the web manifest and its icons are not bundled (so the link would
       404), and the service worker cannot register from file:// anyway. */
+/* The site canonical is crawler metadata, not a render fetch, but the offline
+   bundle must contain no https link at all. The installed app is not a page
+   search engines crawl, so drop it here and leave it on fda.html. */
+sub('canonical link',
+  /\n?<link rel="canonical"[^>]*>/,
+  '');
 sub('web manifest link',
   /\n?<link rel="manifest"[^>]*>/,
   '');
@@ -195,12 +201,7 @@ await writeFile(join(wwwDir, 'index.html'), html);
    Citation <a href> links are fine and expected — the shim opens them in the
    system browser — so this checks only elements that fetch during render. */
 const resourceTags = html.match(/<(?:link|script|img|source|iframe)\b[^>]*>/gi) || [];
-const remoteResources = resourceTags.filter(t => {
-  if (!/(?:src|href)=["']https?:\/\//i.test(t)) return false;
-  // rel=canonical is crawler metadata. The browser does not request it while rendering.
-  if (/\brel=["']canonical["']/i.test(t)) return false;
-  return true;
-});
+const remoteResources = resourceTags.filter(t => /(?:src|href)=["']https?:\/\//i.test(t));
 if (remoteResources.length) {
   throw new Error(
     'build-www: these would fetch from the network at render time and break the ' +
