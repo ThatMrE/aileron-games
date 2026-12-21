@@ -5,21 +5,42 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Aileron Games &middot; Science. Play. Discovery.</title>
   <meta name="description" content="Aileron Games is a nerdy studio making scientific games and novel interfaces: real particle physics, molecular biology, geometry, generative decks, and the machinery of drug approval, all learned by playing. Where curiosity meets competition.">
-  <meta property="og:title" content="Aileron Games &middot; Science. Play. Discovery.">
-  <meta property="og:description" content="Nine playable science games. Real particle physics, molecular biology, geometry and more, each turned into a game you learn by playing.">
+  <link rel="canonical" href="https://aileron.games/">
   <meta name="theme-color" content="#74E4FF">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Aileron Games">
+  <meta property="og:locale" content="en_US">
   <meta property="og:url" content="https://aileron.games/">
+  <meta property="og:title" content="Aileron Games &middot; Science. Play. Discovery.">
+  <meta property="og:description" content="Nine playable science games. Real particle physics, molecular biology, geometry and more, each turned into a game you learn by playing.">
   <meta property="og:image" content="https://aileron.games/assets/brand/og-aileron-games.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Aileron Games &mdash; Science. Play. Discovery.">
+  <meta property="og:image:alt" content="Aileron Games — Science. Play. Discovery.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Aileron Games &middot; Science. Play. Discovery.">
   <meta name="twitter:description" content="Nine playable science games. Real particle physics, molecular biology, geometry and more, each turned into a game you learn by playing.">
   <meta name="twitter:image" content="https://aileron.games/assets/brand/og-aileron-games.jpg">
+  <meta name="twitter:image:alt" content="Aileron Games — Science. Play. Discovery.">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicons/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicons/icon-192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="/assets/favicons/icon-512.png">
   <link rel="apple-touch-icon" href="/assets/favicons/apple-touch-icon.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Aileron Games",
+    "url": "https://aileron.games/",
+    "description": "A nerdy studio making scientific games and novel interfaces. Nine playable science games, free in the browser.",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Aileron Studios",
+      "url": "https://aileron.games/",
+      "email": "hello@aileron.games"
+    }
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800;900&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -43,18 +64,18 @@
     .hero__inner { position: relative; z-index: 2; text-align: center; }
     h1.hero__title {
       font-family: var(--font-display); font-weight: 900;
-      font-size: clamp(2.6rem, 8.5vw, 6rem); line-height: 0.98; letter-spacing: -0.015em;
-      margin: 0 auto 0.7rem; max-width: 12ch;
-      color: #2a3a52;
-      background: linear-gradient(176deg, #ffffff 4%, #cfe6ff 24%, #7ba6cc 50%, #e9f3ff 62%, #5b7fa6 100%);
+      font-size: clamp(2.6rem, 8.5vw, 6rem); line-height: 0.98; letter-spacing: -0.02em;
+      margin: 0 auto 0.85rem; max-width: 12ch;
+      /* Every stop clears 4.5:1 on white. The lip under the letters is the chrome bevel. */
+      color: #1a2c40;
+      background: linear-gradient(180deg, #3a5674 0%, #2a415c 40%, #1a2c40 72%, #314e6e 100%);
       -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
-      text-shadow: 0 2px 1px rgba(255,255,255,0.6), 0 -1px 1px rgba(20,40,70,0.25);
-      filter: drop-shadow(0 2px 2px rgba(10,30,60,0.42)) drop-shadow(0 10px 18px rgba(12,80,150,0.3));
+      filter: drop-shadow(0 2px 0 rgba(8,24,48,0.22));
     }
     /* Authored icon sizing — the sprite replaces every OS emoji */
     .slide__orb .orb-img, .gc__orb .orb-img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .ico-inst { width: 15px; height: 15px; vertical-align: -3px; color: #15233b; }
-    .hero__tagline { font-family: var(--font-display); font-weight: 600; font-size: clamp(1rem, 2.4vw, 1.4rem); letter-spacing: 0.02em; color: #004E86; margin-bottom: 1.1rem; }
+    .hero__tagline { font-family: var(--font-body); font-weight: 600; font-size: clamp(1.05rem, 2.2vw, 1.35rem); letter-spacing: -0.011em; color: #004E86; margin-bottom: 0.85rem; text-wrap: balance; }
     .hero__desc { font-size: clamp(1rem, 1.3vw, 1.1rem); color: var(--ink); line-height: 1.65; max-width: 58ch; margin: 0 auto 1.8rem; }
     .hero__desc strong { color: var(--pink-ink); font-weight: 700; }
     .hero__actions { display: flex; gap: 0.9rem; justify-content: center; flex-wrap: wrap; margin-top: 1.7rem; }
@@ -76,10 +97,11 @@
       background: var(--iridescent); opacity: 0.75; pointer-events: none;
     }
     .carousel__track { display: flex; transition: transform 0.6s var(--ease-blade); will-change: transform; }
-    .slide { flex: 0 0 100%; display: flex; gap: 1.5rem; align-items: center; text-align: left; padding: 1.7rem 2.2rem; min-height: 186px; color: var(--ink); }
+    .slide { flex: 0 0 100%; display: flex; position: relative; min-height: 186px; color: var(--ink); }
+    .slide__link { flex: 1; display: flex; gap: 1.5rem; align-items: center; text-align: left; padding: 1.7rem 2.2rem; min-width: 0; color: var(--ink); }
     .slide__orb { flex: 0 0 auto; width: 92px; height: 92px; border-radius: var(--radius-well); overflow: hidden; background: #fff;
       box-shadow: var(--shadow-sm), inset 0 0 0 1.5px rgba(255,255,255,0.85); }
-    .slide > span:last-child { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+    .slide__link > span:last-child { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
     .slide__tag { display: inline-flex; align-items: center; gap: 0.4rem; margin-bottom: 0.6rem; padding: 0.28rem 0.7rem; border-radius: var(--radius-pill);
       background: var(--bg-recessed); font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); }
     .slide__title, .slide__desc, .slide__cta { display: block; }
@@ -87,25 +109,40 @@
     .slide__title { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.15rem, 2.8vw, 1.6rem); line-height: 1.15; margin-bottom: 0.5rem; color: var(--ink); }
     .slide__desc { font-size: 0.93rem; color: var(--ink-2); line-height: 1.6; margin-bottom: 0.9rem; max-width: 52ch; }
     .slide__cta { font-family: var(--font-mono); font-size: 0.76rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--orange-ink); display: inline-flex; align-items: center; gap: 0.4rem; }
-    a.slide:hover .slide__title { color: var(--sky-ink); }
-    a.slide:focus-visible { outline-offset: -5px; }
-    .slide__install { display: inline-flex; align-items: center; margin-left: 0.7rem; padding: 3px 11px; border-radius: var(--radius-pill); font-size: 0.75rem; letter-spacing: 0.05em; color: var(--sky-ink); background: rgba(116,228,255,0.18); box-shadow: inset 0 0 0 1px rgba(13,147,222,0.4); cursor: pointer; }
-    .slide__install:hover { background: rgba(116,228,255,0.34); }
+    .slide__link:hover .slide__title { color: var(--sky-ink); }
+    .slide__link:focus-visible { outline-offset: -5px; }
+    .slide__install {
+      position: absolute; right: 1.25rem; bottom: 0.85rem; z-index: 2;
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      min-height: 44px; margin: 0; padding: 0 0.95rem; border: none; border-radius: var(--radius-pill);
+      font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;
+      color: var(--ink-on-lime); background: linear-gradient(170deg, #A6F56F, #86E750);
+      box-shadow: var(--shadow-sm); cursor: pointer;
+    }
+    .slide__install:hover { filter: brightness(1.04); }
+    .slide:has(.slide__install) .slide__link { padding-bottom: 3.5rem; }
 
-    .carousel__arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 42px; height: 42px; border-radius: 50%;
-      display: grid; place-items: center; cursor: pointer; z-index: 3; color: var(--sky-ink);
-      background: var(--bg-surface); box-shadow: var(--shadow-md), inset 0 0 0 1.5px rgba(255,255,255,0.9); border: 1.5px solid #c7d4e3; transition: 0.18s; }
-    .carousel__arrow:hover { color: var(--orange-ink); transform: translateY(-50%) scale(1.06); border-color: var(--orange); }
-    .carousel__arrow.prev { left: -21px; } .carousel__arrow.next { right: -21px; }
-    .carousel__arrow svg { width: 18px; height: 18px; }
+    .carousel__controls { display: flex; align-items: center; justify-content: center; gap: 0.25rem; margin-top: 0.85rem; }
+    .carousel__arrow, .carousel__pause { width: 44px; height: 44px; border-radius: 50%;
+      display: grid; place-items: center; cursor: pointer; color: var(--sky-ink);
+      background: var(--bg-surface); box-shadow: var(--shadow-md), inset 0 0 0 1.5px rgba(255,255,255,0.9); border: 1.5px solid #3e5570; transition: 0.18s; }
+    .carousel__arrow { position: absolute; top: 50%; transform: translateY(-50%); z-index: 3; }
+    .carousel__arrow:hover, .carousel__pause:hover { color: var(--orange-ink); border-color: var(--orange-ink); }
+    .carousel__arrow:hover { transform: translateY(-50%) scale(1.06); }
+    .carousel__arrow.prev { left: -22px; } .carousel__arrow.next { right: -22px; }
+    .carousel__arrow svg, .carousel__pause svg { width: 18px; height: 18px; }
+    .carousel__pause .icon-play { display: none; }
+    .carousel__pause[aria-pressed="true"] .icon-pause { display: none; }
+    .carousel__pause[aria-pressed="true"] .icon-play { display: block; }
     .carousel__bar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(12,113,198,0.12); overflow: hidden; }
     .carousel__bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--lime), var(--orange), var(--pink)); }
     .carousel__bar i.run { animation: cbar linear forwards; animation-duration: var(--int, 6s); }
     .carousel__bar i.paused { animation-play-state: paused; }
     @keyframes cbar { from { width: 0; } to { width: 100%; } }
-    .carousel__dots { display: flex; gap: 0.5rem; justify-content: center; margin-top: 1.1rem; }
-    .carousel__dots button { width: 10px; height: 10px; padding: 0; border-radius: 50%; cursor: pointer; border: 1.5px solid #9fb6cc; background: transparent; transition: 0.2s; }
-    .carousel__dots button[aria-current="true"] { background: var(--orange); border-color: var(--orange); transform: scale(1.3); }
+    .carousel__dots { display: flex; flex-wrap: wrap; gap: 0; justify-content: center; }
+    .carousel__dots button { width: 36px; height: 36px; padding: 0; border: none; background: transparent; cursor: pointer; display: grid; place-items: center; }
+    .carousel__dots button::before { content: ""; width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid #3e5570; background: transparent; transition: 0.2s; }
+    .carousel__dots button[aria-current="true"]::before { background: #CE4100; border-color: #CE4100; transform: scale(1.25); }
 
     /* SECTION SCAFFOLD */
     .section { position: relative; z-index: 1; padding: 5rem 0; }
@@ -118,8 +155,10 @@
 
     /* LIBRARY GRID */
     .library { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }
-    .gc { position: relative; display: flex; }
-    .gc > a { display: flex; flex-direction: column; flex: 1; padding: 1.4rem 1.4rem 1.6rem; color: var(--ink); --chamfer: 14px; }
+    .gc { position: relative; display: flex; flex-direction: column; }
+    .gc > a { display: flex; flex-direction: column; flex: 1; padding: 1.4rem 1.4rem 1.15rem; color: var(--ink); --chamfer: 14px; }
+    .gc > a:focus-visible { outline-offset: -6px; }
+    #games, #updates, #about, #main { scroll-margin-top: 5.6rem; }
     .gc__hud { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
     .gc__idx { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.1em; color: var(--ink-3); }
     .gc__status { font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 0.26rem 0.62rem; border-radius: var(--radius-pill); color: var(--ink); background: color-mix(in srgb, var(--accent) 22%, white); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 45%, white); }
@@ -131,16 +170,15 @@
     .gc p .go { color: var(--orange-ink); font-weight: 600; font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.04em; white-space: nowrap; }
     .gc > a:hover .gc__orb { transform: translateY(-2px); }
 
-    /* chips on game cards */
-    .chip { position: absolute; z-index: 4; display: inline-flex; align-items: center; min-height: 34px; padding: 0.4rem 0.8rem; border: none; border-radius: var(--radius-pill);
-      font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; cursor: pointer; box-shadow: var(--shadow-sm); transition: transform 0.15s, filter 0.15s; }
-    .chip:hover { transform: translateY(-1px); filter: brightness(1.05); }
-    .chip--install { top: 14px; right: 14px; color: var(--ink); background: linear-gradient(170deg, #FFA061, #FF7A3A); }
+    /* chips sit in a row under the copy so they never cover the title or the status */
+    .gc__actions { display: flex; flex-wrap: wrap; gap: 0.45rem; padding: 0 1.15rem 1.15rem; }
+    .chip { position: static; z-index: 4; display: inline-flex; align-items: center; min-height: 44px; padding: 0.4rem 0.9rem; border: none; border-radius: var(--radius-pill);
+      font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; cursor: pointer; box-shadow: var(--shadow-sm); transition: filter 0.15s; }
+    .chip:hover { filter: brightness(1.05); }
+    .chip--install { color: var(--ink); background: linear-gradient(170deg, #FFA061, #FF7A3A); }
     .chip--install-lime { color: var(--ink-on-lime); background: linear-gradient(170deg, #A6F56F, #86E750); }
-    .chip--plates { bottom: 14px; right: 14px; color: var(--sky-ink); background: var(--bg-surface); box-shadow: var(--shadow-sm), inset 0 0 0 1.5px #bcd3e6; }
-    .chip--press { bottom: 14px; left: 14px; color: var(--ink); background: color-mix(in srgb, var(--orange) 16%, white); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--orange) 40%, white); pointer-events: none; }
-    .mini-install { display: inline-flex; align-items: center; margin-top: 0.1rem; padding: 3px 11px; border-radius: var(--radius-pill); font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.05em; color: var(--sky-ink); background: rgba(116,228,255,0.18); box-shadow: inset 0 0 0 1px rgba(13,147,222,0.4); cursor: pointer; text-decoration: none; }
-    .mini-install:hover, .mini-install:focus-visible { background: rgba(116,228,255,0.34); outline: none; }
+    .chip--plates { color: var(--sky-ink); background: var(--bg-surface); box-shadow: var(--shadow-sm), inset 0 0 0 1.5px #3e5570; }
+    .chip--press { color: var(--ink); background: color-mix(in srgb, var(--orange) 16%, white); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--orange) 55%, white); pointer-events: none; }
 
     /* UPDATES */
     .update { position: relative; max-width: 780px; padding: 2.1rem 2.3rem; --chamfer: 14px; }
@@ -191,9 +229,25 @@
       .hero { padding: 6.4rem 0 2.5rem; }
       .hero__desc { margin-bottom: 1.8rem; }
       .library { grid-template-columns: 1fr; }
-      .slide { flex-direction: column; text-align: center; padding: 1.6rem 2.6rem; min-height: 0; }
-      .slide > span:last-child { align-items: center; }
-      .carousel__arrow.prev { left: 8px; } .carousel__arrow.next { right: 8px; }
+      .slide { min-height: 0; }
+      .slide__link { flex-direction: column; text-align: center; padding: 1.35rem 1.15rem 1.15rem; }
+      .slide__link > span:last-child { align-items: center; }
+      .slide:has(.slide__install) .slide__link { padding-bottom: 3.6rem; }
+      .slide__install { right: 50%; transform: translateX(50%); }
+      .carousel__controls {
+        display: grid;
+        grid-template-columns: 44px 1fr 44px;
+        grid-template-areas: "dots dots dots" "prev pause next";
+        gap: 0.2rem 0.45rem;
+        margin-top: 0.85rem;
+      }
+      .carousel__dots { grid-area: dots; }
+      .carousel__dots button { width: 28px; height: 28px; }
+      .carousel__arrow { position: static; transform: none; top: auto; }
+      .carousel__arrow.prev { grid-area: prev; justify-self: start; }
+      .carousel__arrow.next { grid-area: next; justify-self: end; }
+      .carousel__pause { grid-area: pause; justify-self: center; }
+      .carousel__arrow:hover { transform: none; }
       .slide__desc { max-width: none; }
       .hero__actions { margin-top: 1.6rem; }
       .stats { gap: 0.55rem; }
@@ -202,11 +256,18 @@
     }
     @media (prefers-reduced-motion: reduce) {
       .carousel__track { transition: none; }
-      .carousel__bar { display: none; }
+      .carousel__bar, .carousel__pause { display: none; }
+      .chip:hover { transform: none; }
+      .carousel__arrow:hover { transform: translateY(-50%); }
+    }
+    @media (max-width: 620px) and (prefers-reduced-motion: reduce) {
+      .carousel__arrow:hover { transform: none; }
     }
   </style>
 </head>
 <body>
+
+  <a class="skip-link" href="#main">Skip to content</a>
 
   <!-- NAV -->
   <nav class="nav" aria-label="Primary">
@@ -214,18 +275,26 @@
       <img class="nav__wing" src="assets/brand/logo-wing.png" alt="" decoding="async">
       <span class="nav__word">AILERON</span>
     </a>
-    <ul class="nav__links">
-      <li class="nav__hide"><a href="#games">Games</a></li>
-      <li class="nav__hide"><a href="#updates">Updates</a></li>
-      <li class="nav__hide"><a href="dice.html">Play Dice</a></li>
-      <li class="nav__hide"><a href="dna-chess.html">DNA Chess</a></li>
-      <li class="nav__hide"><a href="tarot.html">Tarot</a></li>
-      <li class="nav__hide"><a href="#about">About</a></li>
-      <li><button type="button" class="gel gel--orange" id="contactOpen" style="min-height:40px;padding:0.5rem 1.2rem;font-size:0.72rem;">Contact</button></li>
-    </ul>
+    <div class="nav__end">
+      <input class="nav__check" id="navToggle" type="checkbox" aria-label="Menu" aria-controls="navLinks" aria-expanded="false">
+      <label for="navToggle" class="nav__toggle">
+        <svg class="nav__icon-open" viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="nav__icon-close" viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </label>
+      <ul class="nav__links" id="navLinks">
+        <li><a href="#games">Games</a></li>
+        <li><a href="#updates">Updates</a></li>
+        <li><a href="dice.html">Play Dice</a></li>
+        <li><a href="dna-chess.html">DNA Chess</a></li>
+        <li><a href="tarot.html">Tarot</a></li>
+        <li><a href="#about">About</a></li>
+      </ul>
+      <button type="button" class="gel gel--orange nav__contact" id="contactOpen">Contact</button>
+    </div>
   </nav>
 
   <span id="top"></span>
+  <main id="main">
 
   <!-- Authored icon sprite: install glyph only (game emblems now ship as raster art) -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -252,7 +321,8 @@
         <div class="carousel__stage">
           <div class="carousel__track" id="track">
 
-            <a class="slide" href="godsplice.html" role="group" aria-roledescription="slide" aria-label="1 of 9: Godsplice">
+            <div class="slide" role="group" aria-roledescription="slide" aria-label="1 of 9: Godsplice">
+              <a class="slide__link" href="godsplice.html">
               <span class="slide__orb"><img class="orb-img" src="assets/icons/icon-godsplice.webp" alt="" width="92" height="92" loading="eager" decoding="async"></span>
               <span>
                 <span class="slide__tag"><i style="--orb:#FF2A85"></i>8-bit narrative RPG &middot; New playable wireframe</span>
@@ -260,9 +330,11 @@
                 <span class="slide__desc">San Francisco, Christmas week 2049. Two gods want you as their saint: an AI that lives in the fog, and a cult that splices a god-gene into people. You have six nights and six columns to decide what to print.</span>
                 <span class="slide__cta">Walk the City &rarr;</span>
               </span>
-            </a>
+              </a>
+            </div>
 
-            <a class="slide" href="dice.html" role="group" aria-roledescription="slide" aria-label="2 of 9: God Does Not Play Dice">
+            <div class="slide" role="group" aria-roledescription="slide" aria-label="2 of 9: God Does Not Play Dice">
+              <a class="slide__link" href="dice.html">
               <span class="slide__orb"><img class="orb-img" src="assets/icons/icon-dice.webp" alt="" width="92" height="92" loading="eager" decoding="async"></span>
               <span>
                 <span class="slide__tag"><i style="--orb:#74E4FF"></i>Particle physics &middot; Playable now</span>
@@ -270,9 +342,11 @@
                 <span class="slide__desc">Einstein vs. quantum mechanics as a card duel. Collide quarks at real Feynman vertices, harvest gauge bosons, and spend hidden variables to overrule probability itself.</span>
                 <span class="slide__cta">Play the duel &rarr;</span>
               </span>
-            </a>
+              </a>
+            </div>
 
-            <a class="slide" href="tarot.html" role="group" aria-roledescription="slide" aria-label="3 of 9: Wetware Arcana">
+            <div class="slide" role="group" aria-roledescription="slide" aria-label="3 of 9: Wetware Arcana">
+              <a class="slide__link" href="tarot.html">
               <span class="slide__orb"><img class="orb-img" src="assets/icons/icon-tarot.webp" alt="" width="92" height="92" loading="eager" decoding="async"></span>
               <span>
                 <span class="slide__tag"><i style="--orb:#FF2A85"></i>Generative art &middot; New</span>
@@ -280,19 +354,26 @@
                 <span class="slide__desc">A biopunk tarot deck. All 78 cards re-cultured in a wet lab, every one of them painted. The Magician is a Splicer, Death is Apoptosis. Free to read in your browser, and heading to Kickstarter as a printed deck in April 2027.</span>
                 <span class="slide__cta">Draw a card &rarr;</span>
               </span>
-            </a>
+              </a>
+            </div>
 
-            <a class="slide" href="dna-chess.html" role="group" aria-roledescription="slide" aria-label="4 of 9: DNA Chess">
+            <div class="slide" role="group" aria-roledescription="slide" aria-label="4 of 9: DNA Chess">
+              <a class="slide__link" href="dna-chess.html">
               <span class="slide__orb"><img class="orb-img" src="assets/icons/icon-dna-chess.webp" alt="" width="92" height="92" loading="eager" decoding="async"></span>
               <span>
                 <span class="slide__tag"><i style="--orb:#86E750"></i>Molecular biology &middot; Playable prototype</span>
                 <span class="slide__title">DNA Chess</span>
                 <span class="slide__desc">Run the Central Dogma as a war machine: transcribe RNA, translate protein enzymes, and mutate your opponent&rsquo;s genome until they get cancer. Hot-seat or vs AI.</span>
-                <span class="slide__cta">Play the prototype &rarr;<span class="slide__install" data-install="dna-chess.html?install=1" role="button" tabindex="0" aria-label="Install DNA Chess on Android"><svg class="ico-inst" aria-hidden="true"><use href="#ic-install"/></svg>Install</span></span>
+                <span class="slide__cta">Play the prototype &rarr;</span>
               </span>
-            </a>
+              </a>
+              <button type="button" class="slide__install" data-install="dna-chess.html?install=1" aria-label="Install DNA Chess">
+                <svg class="ico-inst" aria-hidden="true"><use href="#ic-install"/></svg>Install
+              </button>
+            </div>
 
-            <a class="slide" href="geometree.html" role="group" aria-roledescription="slide" aria-label="5 of 9: GeomeTree">
+            <div class="slide" role="group" aria-roledescription="slide" aria-label="5 of 9: GeomeTree">
+              <a class="slide__link" href="geometree.html">
               <span class="slide__orb"><img class="orb-img" src="assets/icons/icon-geometree.webp" alt="" width="92" height="92" loading="eager" decoding="async"></span>
               <span>
                 <span class="slide__tag"><i style="--orb:#FF5E14"></i>Geometry &amp; solids &middot; Playable now</span>
@@ -300,9 +381,11 @@
                 <span class="slide__desc">Geometry as evolution: trace each form from a single line up through the polygons and Platonic solids to the dodecahedron. Stack shapes to grow your tree.</span>
                 <span class="slide__cta">Grow a tree &rarr;</span>
               </span>
-            </a>
+              </a>
+            </div>
 
-            <a class="slide" href="fda.html" role="group" aria-roledescription="slide" aria-label="6 of 9: FDA: Forever Doesn&rsquo;t Allow">
+            <div class="slide" role="group" aria-roledescription="slide" aria-label="6 of 9: FDA: Forever Doesn&rsquo;t Allow">
+              <a class="slide__link" href="fda.html">
               <span class="slide__orb"><img class="orb-img" src="assets/icons/icon-fda.webp" alt="" width="92" height="92" loading="eager" decoding="async"></span>
               <span>
                 <span class="slide__tag"><i style="--orb:#86E750"></i>Drug regulation &middot; Playable now</span>
@@ -310,9 +393,11 @@
                 <span class="slide__desc">An 8-bit <em>Oregon Trail</em> for the drug approval process, except you&rsquo;re the patient. Every catch-22 is a cited federal regulation, and the ending is a real person&rsquo;s real timeline.</span>
                 <span class="slide__cta">Walk the trail &rarr;</span>
               </span>
-            </a>
+              </a>
+            </div>
 
-            <a class="slide" href="weji.html" role="group" aria-roledescription="slide" aria-label="7 of 9: Weji">
+            <div class="slide" role="group" aria-roledescription="slide" aria-label="7 of 9: Weji">
+              <a class="slide__link" href="weji.html">
               <span class="slide__orb"><img class="orb-img" src="assets/icons/icon-weji.webp" alt="" width="92" height="92" loading="eager" decoding="async"></span>
               <span>
                 <span class="slide__tag"><i style="--orb:#74E4FF"></i>Novel interface &middot; Playable now</span>
@@ -320,9 +405,11 @@
                 <span class="slide__desc">An emoji spirit board. Ask a question and the planchette drifts across the board to spell your answer out in three emoji.</span>
                 <span class="slide__cta">Ask the board &rarr;</span>
               </span>
-            </a>
+              </a>
+            </div>
 
-            <a class="slide" href="punbearable.html" role="group" aria-roledescription="slide" aria-label="8 of 9: Pun Bearable">
+            <div class="slide" role="group" aria-roledescription="slide" aria-label="8 of 9: Pun Bearable">
+              <a class="slide__link" href="punbearable.html">
               <span class="slide__orb"><img class="orb-img" src="assets/icons/icon-punbearable.webp" alt="" width="92" height="92" loading="eager" decoding="async"></span>
               <span>
                 <span class="slide__tag"><i style="--orb:#FF5E14"></i>Wordplay &middot; Playable now</span>
@@ -330,9 +417,11 @@
                 <span class="slide__desc">A pun-fuelled card game where your wits are the only weapon. Think you can bear the wordplay? Prepare to suffer, brilliantly.</span>
                 <span class="slide__cta">Play a round &rarr;</span>
               </span>
-            </a>
+              </a>
+            </div>
 
-            <a class="slide" href="https://sociovia.netlify.app/" rel="noreferrer" role="group" aria-roledescription="slide" aria-label="9 of 9: Sociovia">
+            <div class="slide" role="group" aria-roledescription="slide" aria-label="9 of 9: Sociovia">
+              <a class="slide__link" href="https://sociovia.netlify.app/" rel="noreferrer">
               <span class="slide__orb"><img class="orb-img" src="assets/icons/icon-sociovia.webp" alt="" width="92" height="92" loading="eager" decoding="async"></span>
               <span>
                 <span class="slide__tag"><i style="--orb:#74E4FF"></i>Party games &middot; Playable now</span>
@@ -340,18 +429,25 @@
                 <span class="slide__desc">Bar games for people who have not met yet. Join the bar WiFi, tap a table, and play something daft with the group two tables over. Everybody picks a colour and a symbol, so you can find each other across a dark room.</span>
                 <span class="slide__cta">Find a table &rarr;</span>
               </span>
-            </a>
+              </a>
+            </div>
 
           </div>
           <div class="carousel__bar" aria-hidden="true"><i id="cbar"></i></div>
         </div>
-        <button type="button" class="carousel__arrow prev" id="cPrev" aria-label="Previous game">
-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-        <button type="button" class="carousel__arrow next" id="cNext" aria-label="Next game">
-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-        <div class="carousel__dots" id="cDots" aria-label="Choose a featured game"></div>
+        <div class="carousel__controls">
+          <button type="button" class="carousel__arrow prev" id="cPrev" aria-label="Previous game">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="carousel__dots" id="cDots" role="group" aria-label="Choose a featured game"></div>
+          <button type="button" class="carousel__pause" id="cPause" aria-pressed="false" aria-label="Pause featured games">
+            <svg class="icon-pause" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+            <svg class="icon-play" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5z" fill="currentColor"/></svg>
+          </button>
+          <button type="button" class="carousel__arrow next" id="cNext" aria-label="Next game">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
       </div>
 
       <div class="hero__actions">
@@ -389,9 +485,11 @@
             <div class="gc__cat">Generative art &middot; Tarot</div>
             <p>A biopunk tarot deck. All 78 cards re-cultured in a wet lab and painted. Death is Apoptosis, and the suits are Plasmids, Flasks, Pipettes and Colonies. <span class="go">Draw a card &rarr;</span></p>
           </a>
-          <button type="button" id="installTarotBtn" class="chip chip--install-lime"><svg class="ico-inst" aria-hidden="true"><use href="#ic-install"/></svg>Install</button>
-          <a href="tarot-plates.html" class="chip chip--plates">All 78 cards &rarr;</a>
-          <span class="chip chip--press">In print &middot; Apr 2027</span>
+          <div class="gc__actions">
+            <button type="button" id="installTarotBtn" class="chip chip--install-lime" aria-label="Install Wetware Arcana"><svg class="ico-inst" aria-hidden="true"><use href="#ic-install"/></svg>Install</button>
+            <a href="tarot-plates.html" class="chip chip--plates">All 78 cards &rarr;</a>
+            <span class="chip chip--press">In print &middot; Apr 2027</span>
+          </div>
         </div>
 
         <div class="gc dorfic" style="--accent:#74E4FF">
@@ -411,8 +509,10 @@
             <h3>DNA Chess</h3>
             <div class="gc__cat">Molecular biology</div>
             <p>Run the Central Dogma as a war machine: transcribe RNA, translate protein enzymes, and mutate your opponent&rsquo;s genome until they get cancer. Hot-seat or vs AI.</p>
-            <p style="margin-top:0.7rem;"><span class="mini-install" data-install="dna-chess.html?install=1" role="button" tabindex="0" aria-label="Install DNA Chess on Android"><svg class="ico-inst" aria-hidden="true"><use href="#ic-install"/></svg>Install app</span></p>
           </a>
+          <div class="gc__actions">
+            <button type="button" class="chip chip--install-lime" data-install="dna-chess.html?install=1" aria-label="Install DNA Chess on Android"><svg class="ico-inst" aria-hidden="true"><use href="#ic-install"/></svg>Install app</button>
+          </div>
         </div>
 
         <div class="gc dorfic" style="--accent:#FF5E14">
@@ -433,7 +533,9 @@
             <div class="gc__cat">Drug regulation</div>
             <p>An 8-bit <em>Oregon Trail</em> for the drug approval process, except you&rsquo;re the patient. Your health bar is the real ECOG scale, your hand is dealt from real distributions, and about one run in twenty reaches treatment. <span class="go">Walk the trail &rarr;</span></p>
           </a>
-          <button type="button" id="installFdaBtn" class="chip chip--install"><svg class="ico-inst" aria-hidden="true"><use href="#ic-install"/></svg>Install</button>
+          <div class="gc__actions">
+            <button type="button" id="installFdaBtn" class="chip chip--install" aria-label="Install FDA: Forever Doesn't Allow"><svg class="ico-inst" aria-hidden="true"><use href="#ic-install"/></svg>Install</button>
+          </div>
         </div>
 
         <div class="gc dorfic" style="--accent:#74E4FF">
@@ -454,7 +556,9 @@
             <div class="gc__cat">Wordplay</div>
             <p>A pun-fuelled card game where your wits are the only weapon. Think you can bear the wordplay? Prepare to suffer, brilliantly. <span class="go">Play a round &rarr;</span></p>
           </a>
-          <button type="button" id="installBtn" class="chip chip--install"><svg class="ico-inst" aria-hidden="true"><use href="#ic-install"/></svg>Install</button>
+          <div class="gc__actions">
+            <button type="button" id="installBtn" class="chip chip--install" aria-label="Install Pun Bearable"><svg class="ico-inst" aria-hidden="true"><use href="#ic-install"/></svg>Install</button>
+          </div>
         </div>
 
         <div class="gc dorfic" style="--accent:#74E4FF">
@@ -465,7 +569,9 @@
             <div class="gc__cat">Party games</div>
             <p>Bar games for people who have not met yet. Join the bar WiFi, tap a table, and shout at the group two tables over. A colour and a symbol help you find each other across a loud room. <span class="go">Find a table &rarr;</span></p>
           </a>
-          <a class="chip chip--install" href="https://github.com/ThatMrE/Spoon-Knife/releases/latest/download/sociovia.apk" rel="noreferrer" aria-label="Download Sociovia for Android"><svg class="ico-inst" aria-hidden="true"><use href="#ic-install"/></svg>APK</a>
+          <div class="gc__actions">
+            <a class="chip chip--install" href="https://github.com/ThatMrE/Spoon-Knife/releases/latest/download/sociovia.apk" rel="noreferrer" aria-label="Download Sociovia for Android"><svg class="ico-inst" aria-hidden="true"><use href="#ic-install"/></svg>APK</a>
+          </div>
         </div>
 
       </div>
@@ -522,10 +628,10 @@
   </section>
 
   <!-- MANIFESTO -->
-  <div class="manifesto">
+  <section class="manifesto" aria-label="Studio line">
     <blockquote>&ldquo;Science isn&rsquo;t boring. <span class="accent">Bad games are boring.</span> We fix that.&rdquo;</blockquote>
     <p class="manifesto__sig">Aileron Studios &middot; Science. Play. Discovery.</p>
-  </div>
+  </section>
 
   <!-- CTA -->
   <section class="wrap cta">
@@ -536,6 +642,7 @@
       <a href="#games" class="gel gel--ghost">Browse All Games</a>
     </div>
   </section>
+  </main>
 
   <!-- FOOTER -->
   <footer class="footer">
@@ -552,7 +659,7 @@
       <li><a href="tarot.html">Wetware Arcana</a></li>
       <li><a href="polygenik.html">Polygenik</a></li>
       <li><a href="privacy.html">Privacy</a></li>
-      <li><button type="button" class="footer__links-contact" id="contactOpen3" style="background:none;border:none;cursor:pointer;font-family:var(--font-mono);font-size:0.72rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--ink-2);padding:0;">Contact</button></li>
+      <li><button type="button" class="footer__contact" id="contactOpen3">Contact</button></li>
     </ul>
     <span class="footer__legal">&copy; 2026 Aileron Studios</span>
   </footer>
@@ -564,12 +671,12 @@
       <button type="button" class="modal__close" data-close aria-label="Close contact dialog">
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
       </button>
-      <div class="modal__title" id="contactTitle">Say hello</div>
+      <h2 class="modal__title" id="contactTitle">Say hello</h2>
       <p style="color:var(--ink-2);font-size:0.95rem;line-height:1.6;">Questions, collaborations, or just want to tell us which game you lost an evening to? Drop us a line.</p>
       <span class="modal__addr"><span id="contactAddr">hello@aileron.games</span></span>
       <div style="display:flex;gap:0.6rem;justify-content:center;margin-top:1.1rem;flex-wrap:wrap;">
-        <button type="button" class="gel gel--sky" id="copyAddr" style="min-height:42px;">Copy address</button>
-        <a href="mailto:hello@aileron.games" class="gel gel--ghost" style="min-height:42px;">Open mail app</a>
+        <button type="button" class="gel gel--sky" id="copyAddr" aria-live="polite">Copy address</button>
+        <a href="mailto:hello@aileron.games" class="gel gel--ghost">Open mail app</a>
       </div>
     </div>
   </div>
@@ -580,8 +687,9 @@
       var track = document.getElementById('track'); if(!track) return;
       var slides = Array.prototype.slice.call(track.querySelectorAll('.slide'));
       var dotsBox = document.getElementById('cDots'), bar = document.getElementById('cbar'), root = document.getElementById('carousel');
-      var n = slides.length, idx = 0, timer = null, paused = false, INTERVAL = 6000;
+      var n = slides.length, idx = 0, timer = null, paused = false, userPaused = false, INTERVAL = 6000;
       var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var pauseBtn = document.getElementById('cPause');
       var dots = slides.map(function(s, i){
         var b = document.createElement('button'); b.type = 'button';
         b.setAttribute('aria-label', s.getAttribute('aria-label'));
@@ -591,18 +699,28 @@
       function go(k){
         idx = (k + n) % n;
         track.style.transform = 'translateX(-' + (idx * 100) + '%)';
-        slides.forEach(function(s, j){ s.setAttribute('aria-hidden', j !== idx ? 'true' : 'false'); s.tabIndex = j === idx ? 0 : -1; });
+        slides.forEach(function(s, j){
+          var on = j === idx;
+          s.setAttribute('aria-hidden', on ? 'false' : 'true');
+          Array.prototype.forEach.call(s.querySelectorAll('a, button'), function(el){ el.tabIndex = on ? 0 : -1; });
+        });
         dots.forEach(function(d, j){ if(j === idx) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
         runBar();
       }
-      function runBar(){ if(reduced || !bar) return; bar.className = ''; void bar.offsetWidth; bar.style.setProperty('--int', (INTERVAL/1000) + 's'); bar.className = 'run' + (paused ? ' paused' : ''); }
-      function start(){ if(reduced) return; stop(); timer = setInterval(function(){ go(idx + 1); }, INTERVAL); }
+      function runBar(){ if(reduced || userPaused || !bar) return; bar.className = ''; void bar.offsetWidth; bar.style.setProperty('--int', (INTERVAL/1000) + 's'); bar.className = 'run' + (paused ? ' paused' : ''); }
+      function start(){ if(reduced || userPaused) return; stop(); timer = setInterval(function(){ go(idx + 1); }, INTERVAL); }
       function stop(){ if(timer){ clearInterval(timer); timer = null; } }
-      function restart(){ if(!paused) start(); }
+      function restart(){ if(!paused && !userPaused) start(); }
       function pause(){ paused = true; stop(); if(bar) bar.classList.add('paused'); }
-      function resume(){ paused = false; if(bar) bar.classList.remove('paused'); start(); }
+      function resume(){ if(userPaused || reduced) return; paused = false; if(bar) bar.classList.remove('paused'); start(); }
+      function setPauseButton(){
+        if(!pauseBtn) return;
+        pauseBtn.setAttribute('aria-pressed', userPaused ? 'true' : 'false');
+        pauseBtn.setAttribute('aria-label', userPaused ? 'Play featured games' : 'Pause featured games');
+      }
       document.getElementById('cPrev').addEventListener('click', function(){ go(idx - 1); restart(); });
       document.getElementById('cNext').addEventListener('click', function(){ go(idx + 1); restart(); });
+      if(pauseBtn) pauseBtn.addEventListener('click', function(){ userPaused = !userPaused; if(userPaused) pause(); else resume(); setPauseButton(); });
       root.addEventListener('mouseenter', pause); root.addEventListener('mouseleave', resume);
       root.addEventListener('focusin', pause);
       root.addEventListener('focusout', function(e){ if(!root.contains(e.relatedTarget)) resume(); });
@@ -651,17 +769,50 @@
     (function(){
       var modal = document.getElementById('contactModal');
       var lastFocus = null;
-      function open(){ lastFocus = document.activeElement; modal.hidden = false; modal.querySelector('.modal__close').focus(); document.addEventListener('keydown', onKey); }
-      function close(){ modal.hidden = true; document.removeEventListener('keydown', onKey); if(lastFocus) lastFocus.focus(); }
-      function onKey(e){ if(e.key === 'Escape') close(); }
+      var main = document.getElementById('main');
+      var foot = document.querySelector('footer');
+      var nav = document.querySelector('.nav');
+      function setInert(on){
+        if(main) main.inert = on;
+        if(foot) foot.inert = on;
+        if(nav) nav.inert = on;
+      }
+      function open(){ lastFocus = document.activeElement; setInert(true); modal.hidden = false; modal.querySelector('.modal__close').focus(); document.addEventListener('keydown', onKey); }
+      function close(){ modal.hidden = true; document.removeEventListener('keydown', onKey); setInert(false); if(lastFocus && lastFocus.focus) lastFocus.focus(); }
+      function onKey(e){
+        if(e.key === 'Escape'){ e.preventDefault(); close(); return; }
+        if(e.key !== 'Tab') return;
+        var nodes = Array.prototype.filter.call(modal.querySelectorAll('button, a[href]'), function(el){ return !el.disabled; });
+        if(!nodes.length) return;
+        var first = nodes[0], last = nodes[nodes.length - 1];
+        if(e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+        else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+      }
       ['contactOpen','contactOpen2','contactOpen3'].forEach(function(id){ var b = document.getElementById(id); if(b) b.addEventListener('click', open); });
       modal.querySelectorAll('[data-close]').forEach(function(el){ el.addEventListener('click', close); });
       var copyBtn = document.getElementById('copyAddr');
       copyBtn.addEventListener('click', function(){
         var addr = 'hello@aileron.games';
-        var done = function(){ var t = copyBtn.textContent; copyBtn.textContent = 'Copied ✓'; setTimeout(function(){ copyBtn.textContent = t; }, 1600); };
+        var done = function(){ var t = copyBtn.textContent; copyBtn.textContent = 'Copied'; setTimeout(function(){ copyBtn.textContent = t; }, 1600); };
         if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(addr).then(done, done); }
         else { var r = document.createRange(); r.selectNode(document.getElementById('contactAddr')); var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r); try { document.execCommand('copy'); } catch(e){} sel.removeAllRanges(); done(); }
+      });
+    })();
+
+    /* ---- Mobile menu: the checkbox opens it without script; this only tidies focus ---- */
+    (function(){
+      var box = document.getElementById('navToggle');
+      var nav = document.querySelector('.nav');
+      var links = document.getElementById('navLinks');
+      if(!box || !nav || !links) return;
+      function sync(){ box.setAttribute('aria-expanded', box.checked ? 'true' : 'false'); }
+      box.addEventListener('change', sync);
+      links.addEventListener('click', function(e){ if(e.target.closest('a')){ box.checked = false; sync(); } });
+      document.addEventListener('keydown', function(e){
+        if(e.key === 'Escape' && box.checked){ box.checked = false; sync(); box.focus(); }
+      });
+      document.addEventListener('click', function(e){
+        if(box.checked && !nav.contains(e.target)){ box.checked = false; sync(); }
       });
     })();
   </script>

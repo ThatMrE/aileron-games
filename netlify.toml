@@ -1,6 +1,16 @@
 [build]
   publish = "."
 
+# Baseline security headers for every response. More specific blocks below
+# still add their own values; Netlify merges them.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
 # Android package downloads. Without an explicit type these are served as
 # application/octet-stream, which mostly works but leaves some browsers
 # guessing; naming it means the download lands as an installable package.

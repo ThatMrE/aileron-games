@@ -5,16 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Privacy Policy &middot; Aileron Games</title>
   <meta name="description" content="Aileron Games collects almost nothing: no accounts, no analytics, no ads, no trackers. Game state stays on your device. The one exception is the optional Weji launch list, an email you give us only to be notified when the Weji Kickstarter opens.">
+  <link rel="canonical" href="https://aileron.games/privacy.html">
   <meta name="theme-color" content="#74E4FF">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Aileron Games">
+  <meta property="og:locale" content="en_US">
   <meta property="og:url" content="https://aileron.games/privacy.html">
   <meta property="og:title" content="Privacy Policy &middot; Aileron Games">
   <meta property="og:description" content="Aileron Games collects almost nothing: no accounts, no analytics, no ads, no trackers. Game state stays on your device.">
   <meta property="og:image" content="https://aileron.games/assets/brand/og-aileron-games.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Aileron Games — Science. Play. Discovery.">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Privacy Policy &middot; Aileron Games">
+  <meta name="twitter:description" content="Aileron Games collects almost nothing: no accounts, no analytics, no ads, no trackers. Game state stays on your device.">
   <meta name="twitter:image" content="https://aileron.games/assets/brand/og-aileron-games.jpg">
+  <meta name="twitter:image:alt" content="Aileron Games — Science. Play. Discovery.">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicons/favicon-32x32.png">
   <link rel="apple-touch-icon" href="/assets/favicons/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -131,20 +138,29 @@
 </head>
 <body id="top">
 
+  <a class="skip-link" href="#main">Skip to content</a>
+
   <!-- NAV (shared system) -->
   <nav class="nav" aria-label="Primary">
     <a class="nav__brand" href="index.html" aria-label="Aileron Games home">
       <img class="nav__wing" src="assets/brand/logo-wing.png" alt="" decoding="async">
       <span class="nav__word">AILERON</span>
     </a>
-    <ul class="nav__links">
-      <li class="nav__hide"><a href="index.html#games">Games</a></li>
-      <li class="nav__hide"><a href="index.html#updates">Updates</a></li>
-      <li class="nav__hide"><a href="dice.html">Play Dice</a></li>
-      <li class="nav__hide"><a href="dna-chess.html">DNA Chess</a></li>
-      <li class="nav__hide"><a href="index.html#about">About</a></li>
-      <li><button type="button" class="gel gel--orange" id="contactOpen" style="min-height:40px;padding:0.5rem 1.2rem;font-size:0.72rem;">Contact</button></li>
-    </ul>
+    <div class="nav__end">
+      <input class="nav__check" id="navToggle" type="checkbox" aria-label="Menu" aria-controls="navLinks" aria-expanded="false">
+      <label for="navToggle" class="nav__toggle">
+        <svg class="nav__icon-open" viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="nav__icon-close" viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </label>
+      <ul class="nav__links" id="navLinks">
+        <li><a href="index.html#games">Games</a></li>
+        <li><a href="index.html#updates">Updates</a></li>
+        <li><a href="dice.html">Play Dice</a></li>
+        <li><a href="dna-chess.html">DNA Chess</a></li>
+        <li><a href="index.html#about">About</a></li>
+      </ul>
+      <button type="button" class="gel gel--orange nav__contact" id="contactOpen">Contact</button>
+    </div>
   </nav>
 
   <!-- HEADER -->
@@ -159,7 +175,7 @@
     </div>
   </header>
 
-  <main class="doc">
+  <main class="doc" id="main">
     <p class="lede">
       Aileron Games collects <b>almost nothing</b> about you. Our games have no
       accounts, no analytics, no advertising, and no third-party trackers, and
@@ -280,7 +296,7 @@
       <li><a href="tarot.html">Wetware Arcana</a></li>
       <li><a href="polygenik.html">Polygenik</a></li>
       <li><a href="privacy.html">Privacy</a></li>
-      <li><button type="button" class="footer__links-contact" id="contactOpen3" style="background:none;border:none;cursor:pointer;font-family:var(--font-mono);font-size:0.72rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--ink-2);padding:0;">Contact</button></li>
+      <li><button type="button" class="footer__contact" id="contactOpen3">Contact</button></li>
     </ul>
     <span class="footer__legal">&copy; 2026 Aileron Studios</span>
   </footer>
@@ -292,12 +308,12 @@
       <button type="button" class="modal__close" data-close aria-label="Close contact dialog">
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
       </button>
-      <div class="modal__title" id="contactTitle">Say hello</div>
+      <h2 class="modal__title" id="contactTitle">Say hello</h2>
       <p style="color:var(--ink-2);font-size:0.95rem;line-height:1.6;">Questions, collaborations, or a note about privacy? Drop us a line.</p>
       <span class="modal__addr"><span id="contactAddr">hello@aileron.games</span></span>
       <div style="display:flex;gap:0.6rem;justify-content:center;margin-top:1.1rem;flex-wrap:wrap;">
-        <button type="button" class="gel gel--sky" id="copyAddr" style="min-height:42px;">Copy address</button>
-        <a href="mailto:hello@aileron.games" class="gel gel--ghost" style="min-height:42px;">Open mail app</a>
+        <button type="button" class="gel gel--sky" id="copyAddr" aria-live="polite">Copy address</button>
+        <a href="mailto:hello@aileron.games" class="gel gel--ghost">Open mail app</a>
       </div>
     </div>
   </div>
@@ -314,9 +330,24 @@
       var copyBtn = document.getElementById('copyAddr');
       copyBtn.addEventListener('click', function(){
         var addr = 'hello@aileron.games';
-        var done = function(){ var t = copyBtn.textContent; copyBtn.textContent = 'Copied ✓'; setTimeout(function(){ copyBtn.textContent = t; }, 1600); };
+        var done = function(){ var t = copyBtn.textContent; copyBtn.textContent = 'Copied'; setTimeout(function(){ copyBtn.textContent = t; }, 1600); };
         if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(addr).then(done, done); }
         else { var r = document.createRange(); r.selectNode(document.getElementById('contactAddr')); var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r); try { document.execCommand('copy'); } catch(e){} sel.removeAllRanges(); done(); }
+      });
+    })();
+    (function(){
+      var box = document.getElementById('navToggle');
+      var nav = document.querySelector('.nav');
+      var links = document.getElementById('navLinks');
+      if(!box || !nav || !links) return;
+      function sync(){ box.setAttribute('aria-expanded', box.checked ? 'true' : 'false'); }
+      box.addEventListener('change', sync);
+      links.addEventListener('click', function(e){ if(e.target.closest('a')){ box.checked = false; sync(); } });
+      document.addEventListener('keydown', function(e){
+        if(e.key === 'Escape' && box.checked){ box.checked = false; sync(); box.focus(); }
+      });
+      document.addEventListener('click', function(e){
+        if(box.checked && !nav.contains(e.target)){ box.checked = false; sync(); }
       });
     })();
   </script>

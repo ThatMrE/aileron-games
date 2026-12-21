@@ -154,6 +154,12 @@ sub('mobile js', '</body>', MOBILE_JS + '\n</body>');
 /* 4 ─ strip the PWA plumbing. Inside the APK this is already an installed
       app: the web manifest and its icons are not bundled (so the link would
       404), and the service worker cannot register from file:// anyway. */
+/* The site canonical is crawler metadata, not a render fetch, but the offline
+   bundle must contain no https link at all. The installed app is not a page
+   search engines crawl, so drop it here and leave it on fda.html. */
+sub('canonical link',
+  /\n?<link rel="canonical"[^>]*>/,
+  '');
 sub('web manifest link',
   /\n?<link rel="manifest"[^>]*>/,
   '');

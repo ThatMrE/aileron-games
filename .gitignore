@@ -39,3 +39,12 @@ gemini.env
 
 # build artifacts (derived, regenerate with scripts/make-grok-zip.mjs)
 dist/
+
+# Packaged archives are not site downloads. The two release APKs above
+# stay tracked because the games link to them.
+*.zip
+*.7z
+*.rar
+*.tgz
+*.tar
+*.tar.gz
