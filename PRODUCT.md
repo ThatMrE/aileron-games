@@ -21,21 +21,21 @@ other games at aileron.games, but they are not who it is designed for.
 
 ## Product Purpose
 
-Wetware Arcana is a biopunk tarot deck. It keeps the whole Rider–Waite skeleton
+Wetware Arcana is a biopunk tarot deck. It keeps the whole historic tarot skeleton
 — 22 major arcana, four suits of fourteen — and re-cultures every card in a wet
 lab. The Magician splices. Death is Apoptosis. The suits are Plasmids, Flasks,
 Pipettes and Colonies.
 
-The archetypes are fixed and are not randomised. The deck has one palette.
-A seed string changes the *print run*: its strain name, its lot and its
-passage number, and the procedural art on any card without a painted plate.
+The archetypes are fixed and are not randomised. The deck has one palette and
+one printed run. Card illustrations are AI-assisted. The creator edits and
+finishes them. The text is human-written.
 
 ## Positioning
 
 The substitution is argued, not decorative: each biotech referent is chosen
 because it genuinely carries the card's meaning. Apoptosis is a better Death
 card than Death — the organism chooses it, executes it tidily, and recycles the
-parts. A deck that merely painted lab equipment over Rider–Waite could not
+parts. A deck that merely painted lab equipment over a historic tarot could not
 truthfully claim this.
 
 ## Operating Context
@@ -46,7 +46,7 @@ truthfully claim this.
   full deck with both meanings.
 - A spread can also be built by hand: choose the card and the orientation for
   each position rather than dealing one.
-- A seed string is shareable, so two people can draw from the same print run.
+- A seed string is shareable, so two people can open the same reading.
   A link now carries the bench as well — the spread, the card in each
   position and which way up — so a particular reading can be sent to someone,
   dealt or built.
@@ -105,8 +105,9 @@ Quorum, Ferment.
 - A 97-pin reference board supplied by the user, "Halos — Deification of
   Humans."
 
-There is no print quote, no manufacturer, no launch date, and no audience data.
-Future work must not invent them.
+Kickstarter opens April 20, 2027. The reward includes a 36-page guidebook.
+Estimated shipping is July–August 2027, after payout. There is no public print
+quote and no audience data. Future work must not invent them.
 
 ## Product Principles
 
@@ -116,8 +117,7 @@ Future work must not invent them.
    archetype's meaning, never decorated onto it.
 3. **Design for ink, show in light.** Screen is where the deck lives today and
    print is where it is going; nothing structural may depend on emitted light.
-4. **The seed changes the print run, never the meaning.** Randomness touches
-   the strain's paperwork and the procedural art — never which card means what.
+4. **The printed deck is one run.** A seed never changes what a card means.
 5. **Offline is not a feature, it is the baseline.** A reading must not require
    a network.
 

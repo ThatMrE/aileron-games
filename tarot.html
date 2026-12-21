@@ -4,13 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Wetware Arcana &middot; A Biopunk Tarot Deck Generator | Aileron Games</title>
-<meta name="description" content="Wetware Arcana is a biopunk tarot deck generator: 78 cards of gene-editing, wet lab and body-horror archetypes, with procedurally generated SVG art. Every seed grows a different strain of the deck.">
+<meta name="description" content="Wetware Arcana is a biopunk tarot of 78 gene-editing, wet-lab and body-horror cards. Card illustrations are AI-assisted and finished by the creator. The text is human-written. Kickstarter opens April 20, 2027, with a 36-page guidebook.">
 <link rel="canonical" href="https://aileron.games/tarot.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Aileron Games">
 <meta property="og:url" content="https://aileron.games/tarot.html">
 <meta property="og:title" content="Wetware Arcana · A Biopunk Tarot Deck">
-<meta property="og:description" content="Wetware Arcana is a biopunk tarot deck: 78 cards of gene-editing, wet lab and body-horror archetypes. Every seed grows a different strain of the deck.">
+<meta property="og:description" content="Wetware Arcana is a biopunk tarot of 78 gene-editing, wet-lab and body-horror cards. Card illustrations are AI-assisted and finished by the creator. The text is human-written. Kickstarter opens April 20, 2027.">
 <meta property="og:image" content="https://aileron.games/assets/brand/og-aileron-games.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -608,10 +608,9 @@
     <p class="sub">A Biopunk Tarot Deck Generator</p>
     <p class="lede">
       Seventy-eight cards of the old arcana, re-cultured in a wet lab. The Magician is a
-      <strong>Splicer</strong>; Death is <strong>Apoptosis</strong>;
-      the four suits are Plasmids, Flasks, Pipettes and Colonies. Every seed grows a different
-      <em>strain</em> of the deck, its own lot, its own passage number, its own
-      press. Nothing here is loaded from a server. The whole deck is engraved
+      <strong>Splicer</strong>. Death is <strong>Apoptosis</strong>.
+      The four suits are Plasmids, Flasks, Pipettes and Colonies. The archetypes stay fixed.
+      Nothing here is loaded from a server. The whole deck is engraved
       in your browser.
     </p>
 
@@ -637,17 +636,18 @@
       <p class="press-lede">
         This deck was drawn to be printed, not to be looked at on a screen: one ink on one
         paper, every colour CMYK-safe, nothing anywhere that depends on a backlight. All
-        seventy-eight plates are painted and the press geometry is settled, so the next step
-        is a real object, <strong>on Kickstarter in April 2027</strong>.
+        seventy-eight plates are finished and the press geometry is settled, so the next step
+        is a real object, <strong>on Kickstarter on April 20, 2027</strong>.
       </p>
       <dl class="press-spec">
-        <div><dt>Campaign</dt><dd>20 April &ndash; 20 May 2027</dd></div>
+        <div><dt>Campaign</dt><dd>April 20 &ndash; May 20, 2027</dd></div>
         <div><dt>Deck</dt><dd>78 cards, 70 &times; 120&nbsp;mm</dd></div>
-        <div><dt>With</dt><dd>Guidebook and tuck box</dd></div>
-        <div><dt>Decks ship</dt><dd>From August 2027</dd></div>
+        <div><dt>With</dt><dd>36-page guidebook and tuck box</dd></div>
+        <div><dt>Decks ship</dt><dd>July&ndash;August 2027, after payout</dd></div>
       </dl>
       <p class="press-note">
-        The guidebook carries every upright and reversed reading and all fourteen spreads.
+        The 36-page guidebook carries every upright and reversed reading and all fourteen spreads.
+        Card illustrations are AI-assisted and edited and finished by the creator. The text is human-written.
         Stock, finish and box are settled against a printed proof before anything is promised,
         and the deck here stays free to read either way.
       </p>
@@ -684,7 +684,7 @@
 
   <section class="panel" id="panel-deck" role="tabpanel" aria-labelledby="tab-deck" hidden>
     <h2 class="sec-title">Print run: 78 cards</h2>
-    <p class="sec-note">The whole deck as this seed grew it. Click any card for its full reading, both orientations, and a download.</p>
+    <p class="sec-note">All 78 cards. Click any card for its full reading, both orientations, and a download.</p>
     <div class="filters" id="filters"></div>
     <div class="btnrow" style="margin-bottom:1.2rem">
       <button class="btn" id="printdeck">Print sheet</button>
@@ -2482,7 +2482,7 @@ async function exportPNG(){
 /* ---------- codex ---------- */
 function renderCodex(){
   $('codex').innerHTML =
-    '<p class="sec-note">Wetware Arcana keeps the skeleton of a Rider&ndash;Waite deck, 22 major arcana, four suits of fourteen, and re-cultures every card in a biopunk lab. Nothing is random in the deck itself: the archetypes are fixed. What the seed changes is the <em>print run</em>.</p>' +
+    '<p class="sec-note">Wetware Arcana keeps the skeleton of a historic tarot, 22 major arcana, four suits of fourteen, and re-cultures every card in a biopunk lab. Nothing is random in the deck itself: the archetypes are fixed. Card illustrations are AI-assisted and edited and finished by the creator. The text is human-written.</p>' +
     '<div style="display:grid;gap:1.2rem;margin-top:1.6rem;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">' +
     SUITS.map(s=>'<div style="border:1px solid var(--border);background:var(--card-bg);padding:1.1rem;border-radius:6px">' +
       '<h3 style="font-family:Bodoni Moda,Georgia,serif;font-size:1.05rem;margin:.2rem 0 .35rem">' + s.name + '</h3>' +

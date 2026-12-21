@@ -334,7 +334,8 @@
   <header class="g-hero">
     <p class="g-eyebrow">&#9652; Aileron Games &middot; formerly HIGGS</p>
     <h1>GOD DOES NOT <span>PLAY DICE</span></h1>
-    <p class="g-tagline">A Standard-Model card duel &middot; Einstein said it. The universe disagreed. Spend hidden variables and settle it.</p>
+    <p class="g-tagline">A Standard-Model card duel. Classical determinism versus quantum mechanics. Spend hidden variables and settle it.</p>
+    <p class="g-tagline">Kickstarter opens May 30, 2028.</p>
   </header>
 
   <main class="board">
@@ -670,7 +671,7 @@ function actFuse(who, useTok){
   let oc;
   if(useTok && p.tok>=FUSE.tokCost){
     p.tok-=FUSE.tokCost; oc=FUSE.outcomes[0];
-    logMsg("fx",(who==="you"?"You spend":"AI spends")+" 3 hidden variables, Einstein's gambit. The Higgs is chosen, not rolled.");
+    logMsg("fx",(who==="you"?"You spend":"AI spends")+" 3 hidden variables, Determinist's Gambit. The Higgs is chosen, not rolled.");
   } else oc=roll(FUSE.outcomes);
   // consume two gluons
   G.stacks.splice(gi[1],1); G.stacks.splice(gi[0],1);
@@ -1011,7 +1012,7 @@ function tryFuse(){
     el.innerHTML='<div class="chamber-hint">g + g fusion: <span class="oc-prob">30%</span> Higgs (+20, ends the run) / 70% c c̅ pair to hand.</div>'+
       '<div style="text-align:center;margin-top:0.5rem;">'+
       '<button class="btn btn-cyan" onclick="actFuse(\'you\',false)">⚄ Roll it</button> '+
-      '<button class="btn btn-gold" onclick="actFuse(\'you\',true)">Einstein’s gambit, 3 hv, guaranteed H</button> '+
+      '<button class="btn btn-gold" onclick="actFuse(\'you\',true)">Determinist\'s Gambit, 3 hv, guaranteed H</button> '+
       '<button class="btn btn-outline" onclick="render()">Cancel</button></div>';
   } else actFuse("you",false);
 }
@@ -1106,7 +1107,7 @@ function renderWall(){
     t("3 antiquarks → antibaryon","same table, antimatter pays the same")+
     '</div><div class="wall-group">Gluon fusion, the endgame</div><div class="tiles">'+
     t("g + g → H | c c̅","<span class='pr'>30%</span> Higgs <span class='pt'>+20, ends run</span> / <span class='pr'>70%</span> pair to hand")+
-    t("Einstein’s gambit","spend <span class='pt'>3 hidden variables</span>: skip the dice, take the Higgs")+
+    t("Determinist's Gambit","spend <span class='pt'>3 hidden variables</span>: skip the dice, take the Higgs")+
     '</div><div class="wall-group">Forbidden vertices (real conservation laws)</div><div class="tiles">'+
     t("e + μ","lepton flavor is conserved, no vertex",1)+
     t("quark + lepton","no low-energy channel here",1)+
@@ -1128,7 +1129,7 @@ function showWin(){
   document.getElementById("modalBody").innerHTML =
     '<h2 class="'+(w==="you"?"win-head":"")+'">'+(w==="tie"?"⚛️ SUPERPOSITION":(w==="you"?"★ DETERMINISM WINS":"☠ THE DICE WIN"))+'</h2>'+
     '<p>Final score '+G.you.score+' : '+G.ai.score+'. '+(w==="you"
-      ?"You bent probability to your will, Einstein sends his regards."
+      ?"You bent probability to your will. Determinism holds."
       :w==="ai"?"The Copenhagen interpretation collapses in its own favor. Bohr smiles.":"Neither player collapsed the advantage.")+'</p>'+
     '<p style="font-size:0.8rem;color:rgba(232,240,255,0.45)">Every collision you resolved was a real Standard-Model vertex; every forbidden play was a real conservation law.</p>'+
     '<div class="modal-close"><button class="btn btn-cyan" onclick="closeOverlay();newGame()">↻ Play Again</button> '+
@@ -1137,7 +1138,7 @@ function showWin(){
 }
 const RULES_HTML = `
   <h2>⚄ HOW TO PLAY</h2>
-  <p><b>Einstein said God does not play dice. The universe spent a century proving him wrong.</b> This game is that argument, played out in cards: every collision rolls real quantum odds, and <span style="color:var(--gold)">hidden variables</span> let you drag determinism back in. I built the physics to be honest and the dice to be negotiable.</p>
+  <p><b>Classical determinism versus quantum mechanics.</b> This game is that argument, played out in cards: every collision rolls real quantum odds, and <span style="color:var(--gold)">hidden variables</span> let you drag determinism back in. I built the physics to be honest and the dice to be negotiable. The physical deck reaches Kickstarter on May 30, 2028.</p>
   <h3>THE GOAL</h3>
   <p>Score 20 points of hadrons before the AI does. A Higgs boson scores 20 points and ends the run immediately.</p>
   <h3>YOUR TURN IS ONE ACTION</h3>
@@ -1145,7 +1146,7 @@ const RULES_HTML = `
     <li><b>Collide</b>: play 1 card from your hand onto 1 object in the collider.</li>
     <li><b>Draw</b>: take 2 cards from the deck. Your hand holds 8 cards maximum.</li>
     <li><b>Salvage</b>: take the top card of the debris pile.</li>
-    <li><b>Fuse</b>: if the collider holds 2 gluons, fuse them. The result is a Higgs (30%) or a c c̅ pair to your hand (70%). Or spend 3 hidden variables to choose the Higgs: Einstein's gambit.</li>
+    <li><b>Fuse</b>: if the collider holds 2 gluons, fuse them. The result is a Higgs (30%) or a c c̅ pair to your hand (70%). Or spend 3 hidden variables to choose the Higgs: Determinist's Gambit.</li>
     <li><b>Jettison</b>: put 1 card from your hand on the debris pile.</li>
   </ul>
   <h3>HOW COLLISIONS WORK</h3>

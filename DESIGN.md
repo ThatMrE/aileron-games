@@ -579,7 +579,7 @@ element a printable mark:
    ink stroke at 0.55 opacity.
 5. **The caption block.** A rule, then the card name in letterpress Bodoni caps
    (22 units, 18 and two lines when it wraps), then the three keywords on one
-   centred line parted by U+223E. Nothing else. The Rider–Waite original, the
+   centred line parted by U+223E. Nothing else. The historic tarot name, the
    lot number and the print-run name were all printed here once and have all
    been taken off: a concordance belongs beside a deck rather than on it, and
    press bookkeeping does not belong on the face of a reading card.

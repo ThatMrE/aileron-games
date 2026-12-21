@@ -13,12 +13,15 @@ A biopunk tarot deck. One file (`tarot.html`), no build step and no network call
 ## The premise
 
 Tarot is already a technology for reading a system you cannot fully see. Wetware Arcana
-keeps the whole Rider–Waite skeleton (22 major arcana, four suits of fourteen) and
+keeps the whole historic tarot skeleton (22 major arcana, four suits of fourteen) and
 re-cultures every card in a wet lab. The Magician has enzymes instead of a wand. Death
 is apoptosis, which is a *better* Death card: the organism chooses it, executes it
 tidily, and recycles the parts.
 
-Nothing about the archetypes is randomised. What the seed changes is the **print run**.
+Nothing about the archetypes is randomised. The printed deck is one run. Kickstarter
+opens April 20, 2027, with a 36-page guidebook. Estimated shipping is July–August 2027,
+after payout. Card illustrations are AI-assisted. The creator edits and finishes them.
+The text is human-written.
 
 ## The deck
 
@@ -238,8 +241,8 @@ cannot hold an API key, and 78 generations should happen once rather than per
 visitor. The key is read from `GEMINI_API_KEY` at generation time only.
 
 **Design decisions worth keeping.** Only the art *window* is replaced — frame,
-numeral, name plate, barcode and the per-seed strain identity stay procedural,
-so every seed still produces a distinct print run over the same
+numeral, name plate and barcode stay on the card,
+and the printed deck is one run over the same
 illustrations. The glow filter is skipped for painted cards
 (it is for linework). Exports inline the bitmap as a data URI first, because
 an SVG loaded from a blob will not resolve a relative `href`. `sync` adds the
