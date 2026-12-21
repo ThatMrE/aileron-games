@@ -195,7 +195,12 @@ await writeFile(join(wwwDir, 'index.html'), html);
    Citation <a href> links are fine and expected — the shim opens them in the
    system browser — so this checks only elements that fetch during render. */
 const resourceTags = html.match(/<(?:link|script|img|source|iframe)\b[^>]*>/gi) || [];
-const remoteResources = resourceTags.filter(t => /(?:src|href)=["']https?:\/\//i.test(t));
+const remoteResources = resourceTags.filter(t => {
+  if (!/(?:src|href)=["']https?:\/\//i.test(t)) return false;
+  // rel=canonical is crawler metadata. The browser does not request it while rendering.
+  if (/\brel=["']canonical["']/i.test(t)) return false;
+  return true;
+});
 if (remoteResources.length) {
   throw new Error(
     'build-www: these would fetch from the network at render time and break the ' +
