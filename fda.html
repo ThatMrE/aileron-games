@@ -452,6 +452,64 @@
     .ov{padding:1rem 0.7rem;}
     .endcard{padding:1.4rem 1.15rem;}
   }
+
+  /* ── MOBILE: the game is one screen ───────────────────────────────────
+     The page used to run 3.6 to 5.7 viewports tall, which put the menu —
+     the only part you need in order to act — below the fold on most
+     screens. You had to scroll to find out what your choices even were.
+
+     This is deliberately all layout and no type. The block above it is an
+     earlier pass that sized this text up on purpose ("reflow, don't
+     shrink", nothing below ~15px), and shrinking the words back down to
+     win space would undo an accessibility decision to fix a layout one.
+     So the space comes from structure instead: the monitor is sized to the
+     viewport, the prose scrolls inside the panel, the choices stay pinned
+     under it, and the walking figure — the one purely decorative element —
+     goes. Sticky does the pinning without moving any DOM, so the inline
+     handlers, keyboard play and animations on those options are untouched.
+
+     This block must stay last among the phone media queries: it shares
+     their specificity, so anything placed after it would silently win. */
+  @media(max-width:700px){
+    .monitor{ display:flex; flex-direction:column; }
+    .screen{ display:flex; flex-direction:column; flex:1 1 auto; min-height:0; }
+
+    /* the HUD and the words are the game; the figure is the costume */
+    #scene{ display:none; }
+    .hud.show{ flex:0 0 auto; }
+
+    /* the prose scrolls here, so the page itself stops growing */
+    .panel{ flex:1 1 auto; min-height:0; overflow-y:auto;
+            overscroll-behavior:contain; -webkit-overflow-scrolling:touch;
+            --pad:0.95rem; padding:0.9rem var(--pad) 0.6rem; }
+
+    /* The name is on the title screen and in the tab; on a phone this second
+       line costs more vertical room than it earns. */
+    .nav-logo small{ display:none; }
+
+    /* The readout is the instrument panel and stays pinned, but four cells
+       of explanatory text ran to 400px of a 667px screen. Capping it keeps
+       every value on screen — they sit at the top of each cell — and puts
+       the prose that explains them a short scroll away inside the panel. */
+    .hud.show{ max-height:30dvh; overflow-y:auto; overscroll-behavior:contain; }
+
+    /* the choices stay put while the prose moves behind them */
+    .panel > .menu, .panel > .doors{
+      position:sticky; bottom:0; z-index:5;
+      /* Must stay under the panel's own height or sticky has nowhere to
+         pin it and the tray hangs past the fold. On the shortest phone
+         this targets (667px) the panel is ~300px, so 40dvh clears it. */
+      max-height:40dvh; overflow-y:auto; overscroll-behavior:contain;
+      background:#0a0c11; border-top:2px solid var(--line);
+      margin:0.7rem calc(-1 * var(--pad)) 0;
+      padding:0.5rem var(--pad) 0.55rem;
+    }
+    .panel > .doors{ display:flex; flex-direction:column; gap:0.5rem; }
+    .panel > .menu .menu-q{ margin-top:0; }
+
+    /* the log is a sidebar on a desktop and a column on a phone: cap it */
+    .log{ max-height:84px; overflow-y:auto; }
+  }
 </style>
 </head>
 <body>
@@ -1325,6 +1383,7 @@ function newGame(pick){
 function swapIn(){
   const p=document.getElementById('panel');
   if(!p) return;
+  p.scrollTop=0;
   p.classList.remove('swap');
   void p.offsetWidth;
   p.classList.add('swap');
@@ -1494,6 +1553,9 @@ function render(){
   const c=CH[S.i];
   if(c.kind==='travel') travelScreen(c); else c.go();
   swapIn();
+  /* On a phone the panel is its own scroll container, so resetting the
+     window alone would leave the new screen opened half way down. */
+  const pn=document.getElementById('panel'); if(pn) pn.scrollTop=0;
   window.scrollTo({top:0,behavior:'smooth'});
 }
 
@@ -1515,6 +1577,28 @@ document.addEventListener('keydown',e=>{
   const fn=keyMap[e.key];
   if(fn){ e.preventDefault(); sfxPick(); fn(); }
 });
+
+/* The phone layout sizes the game to the viewport minus the nav, and the nav
+   wraps to a second row on a narrow screen, so its height is measured rather
+   than assumed. Without this the game hangs below the fold by exactly the
+   amount the guess was wrong. */
+function fitScreen(){
+  const mon=document.querySelector('.monitor');
+  if(!mon) return;
+  if(!window.matchMedia||!window.matchMedia('(max-width:700px)').matches){ mon.style.height=''; return; }
+  /* Subtracting a guessed nav height in the stylesheet was wrong by the
+     monitor's own border and padding and by the nav's second row. Measuring
+     where the box actually starts needs no guess: its own top is already
+     past everything above it, so the remaining viewport is exactly the
+     height it should take. A floor keeps it usable if the nav ever grows
+     to swallow the screen. */
+  const top=mon.getBoundingClientRect().top+window.scrollY;
+  mon.style.height=Math.max(320, Math.round(window.innerHeight-top-4))+'px';
+}
+addEventListener('resize',fitScreen);
+addEventListener('orientationchange',()=>setTimeout(fitScreen,120));
+if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fitScreen);
+fitScreen();
 
 /* ══════════════════ SCREENS ══════════════════ */
 
