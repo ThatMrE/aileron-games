@@ -317,6 +317,51 @@
       .feyn-caption { font-size:0.95rem; }
       .feyn-sub { font-size:0.8rem; }
     }
+    /* ---------- Guided tour + first-move coach ---------- */
+    .help-dot {
+      display:inline-flex; align-items:center; justify-content:center;
+      width:26px; height:26px; margin-left:0.45rem; padding:0; flex:none;
+      border:1px solid rgba(0,229,255,0.45); border-radius:50%;
+      background:rgba(0,229,255,0.06); color:var(--cyan);
+      font-family:'Space Mono',monospace; font-size:0.78rem; font-weight:700; line-height:1;
+      cursor:pointer; vertical-align:middle; -webkit-tap-highlight-color:transparent;
+      transition:background 0.15s, border-color 0.15s;
+    }
+    .help-dot:hover, .help-dot:focus-visible { background:rgba(0,229,255,0.18); border-color:var(--cyan); outline:none; }
+    .hud .help-dot { align-self:center; }
+    .tour-block { position:fixed; inset:0; z-index:500; display:none; }
+    .tour-block.show { display:block; }
+    .tour-block.dim { background:rgba(2,4,10,0.74); }
+    .tour-spot {
+      position:fixed; z-index:501; display:none; pointer-events:none; border-radius:8px;
+      border:1px solid rgba(0,229,255,0.7);
+      box-shadow:0 0 0 9999px rgba(2,4,10,0.74), 0 0 22px rgba(0,229,255,0.35);
+      transition:left 0.25s ease, top 0.25s ease, width 0.25s ease, height 0.25s ease;
+    }
+    .tour-card {
+      position:fixed; z-index:502; display:none; width:min(400px, calc(100vw - 24px));
+      background:var(--dark2); border:1px solid rgba(0,229,255,0.4); border-radius:8px;
+      padding:1.05rem 1.15rem 0.95rem; box-shadow:0 14px 40px rgba(0,0,0,0.6);
+    }
+    .tour-card.show { display:block; }
+    .tour-card .t-count { font-family:'Space Mono',monospace; font-size:0.7rem; color:rgba(232,240,255,0.5); letter-spacing:0.08em; }
+    .tour-card h3 { font-family:'Orbitron',monospace; font-size:0.95rem; color:var(--cyan); margin:0.3rem 0 0.55rem; letter-spacing:0.04em; }
+    .tour-card p { font-size:0.9rem; line-height:1.6; color:var(--text); margin:0 0 0.5rem; }
+    .tour-card p b { color:var(--gold); font-weight:600; }
+    .tour-card .t-nav { display:flex; gap:0.5rem; align-items:center; margin-top:0.8rem; flex-wrap:wrap; }
+    .tour-card .t-nav .t-skip { margin-right:auto; background:none; border:none; color:rgba(232,240,255,0.55); font-family:'Space Mono',monospace; font-size:0.75rem; cursor:pointer; padding:0.5rem 0.2rem; text-decoration:underline; text-underline-offset:3px; }
+    .tour-card .t-nav .t-skip:hover { color:var(--text); }
+    .coach-step { font-family:'Space Mono',monospace; font-size:0.8rem; color:var(--cyan); text-align:center; line-height:1.65; padding:0.35rem 0.4rem 0.55rem; }
+    .coach-step .n { display:inline-block; border:1px solid rgba(0,229,255,0.5); border-radius:3px; padding:0 0.4rem; margin-right:0.45rem; font-size:0.7rem; }
+    .pcard.coach { animation:coachPulse 1.6s ease-in-out infinite; }
+    @keyframes coachPulse {
+      0%,100% { filter:drop-shadow(0 0 2px rgba(0,229,255,0.35)); }
+      50% { filter:drop-shadow(0 0 10px rgba(0,229,255,0.9)); }
+    }
+    @media (prefers-reduced-motion: reduce){
+      .pcard.coach { animation:none; filter:drop-shadow(0 0 8px rgba(0,229,255,0.8)); }
+      .tour-spot { transition:none; }
+    }
   </style>
 </head>
 <body>
@@ -326,6 +371,7 @@
     <ul class="nav-links">
       <li><a href="index.html#games">Games</a></li>
       <li><a href="#" onclick="openRules();return false;">How to Play</a></li>
+      <li><a href="#" onclick="startTour();return false;">Tour</a></li>
       <li><a href="dice-rules.html">Design &amp; Rules</a></li>
       <li><a href="index.html#about">About</a></li>
     </ul>
@@ -343,57 +389,59 @@
     <div class="toss-banner" id="tossBanner"></div>
 
     <!-- Opponent hand (face down) -->
-    <div class="lane">
+    <div class="lane" id="aiLane">
       <div class="lane-head">
-        <span class="lane-title" style="color:var(--pink)">&#x1F916; Copenhagen AI, hand</span>
+        <span class="lane-title" style="color:var(--pink)">&#x1F916; Copenhagen AI, hand<button class="help-dot" onclick="explain('ai')" aria-label="Explain the AI hand">?</button></span>
         <span class="lane-title" id="aiInfo"></span>
       </div>
       <div class="lane-row" id="aiHand"></div>
     </div>
 
     <!-- Shared collider -->
-    <div class="lane" style="border-color:rgba(255,209,102,0.3);">
+    <div class="lane" id="colLane" style="border-color:rgba(255,209,102,0.3);">
       <div class="lane-head">
-        <span class="lane-title mid">&#x269B;&#xFE0F; The Collider, shared beamline (anyone may collide with anything here)</span>
+        <span class="lane-title mid">&#x269B;&#xFE0F; The Collider, shared beamline (anyone may collide with anything here)<button class="help-dot" onclick="explain('collider')" aria-label="Explain the collider">?</button></span>
         <span class="lane-title" id="colInfo"></span>
       </div>
+      <div class="coach-step" id="coachCol" hidden></div>
       <div class="lane-row" id="collider"></div>
     </div>
 
     <!-- Chamber: outcome sheet -->
-    <div class="chamber">
-      <div class="chamber-title">Collision Chamber</div>
+    <div class="chamber" id="chamber">
+      <div class="chamber-title">Collision Chamber<button class="help-dot" onclick="explain('chamber')" aria-label="Explain the collision chamber">?</button></div>
       <div id="chamberBody"></div>
     </div>
 
     <div class="controls" id="controls"></div>
 
     <!-- Your hand -->
-    <div class="lane">
+    <div class="lane" id="youLane">
       <div class="lane-head">
-        <span class="lane-title you">&#x1F0CF; Your hand, tap a card, then a target</span>
+        <span class="lane-title you">&#x1F0CF; Your hand, tap a card, then a target<button class="help-dot" onclick="explain('hand')" aria-label="Explain your hand">?</button></span>
         <span class="lane-title" id="youInfo"></span>
       </div>
+      <div class="coach-step" id="coachHand" hidden></div>
       <div class="lane-row" id="youHand"></div>
     </div>
 
     <!-- Mahjong wall -->
     <div class="wall" id="wall">
       <div class="wall-head" onclick="document.getElementById('wall').classList.toggle('open')">
-        <span class="lane-title mid">&#x1F004; The Wall of Diagrams, every legal collision &amp; its odds</span>
+        <span class="lane-title mid">&#x1F004; The Wall of Diagrams, every legal collision &amp; its odds<button class="help-dot" onclick="event.stopPropagation();explain('wall')" aria-label="Explain the Wall of Diagrams">?</button></span>
         <span class="lane-title">tap to open/close</span>
       </div>
       <div class="wall-body" id="wallBody"></div>
     </div>
 
-    <div class="two-col">
+    <div class="two-col" id="pilesLog">
       <div>
-        <p class="section-label">Score piles</p>
+        <p class="section-label">Score piles<button class="help-dot" onclick="explain('piles')" aria-label="Explain the score piles and log">?</button></p>
         <div class="lane" style="margin-bottom:0.5rem;"><div class="lane-head"><span class="lane-title you">Your hadrons</span></div><div id="youScorePile" style="font-family:'Orbitron',monospace;font-size:0.85rem;line-height:2;color:var(--text);">&mdash;</div></div>
         <div class="lane"><div class="lane-head"><span class="lane-title" style="color:var(--pink)">AI hadrons</span></div><div id="aiScorePile" style="font-family:'Orbitron',monospace;font-size:0.85rem;line-height:2;color:var(--text);">&mdash;</div></div>
       </div>
       <div>
-        <p class="section-label">Interaction log</p>
+        <p class="section-label">Interaction log<button class="help-dot" onclick="explain('piles')" aria-label="Explain the score piles and log">?</button></p>
         <div class="log-box" id="log"></div>
       </div>
     </div>
@@ -416,6 +464,11 @@
 
   <!-- Rules / win overlay -->
   <div class="overlay" id="overlay"><div class="modal" id="modalBody"></div></div>
+
+  <!-- Guided tour -->
+  <div class="tour-block" id="tourBlock"></div>
+  <div class="tour-spot" id="tourSpot"></div>
+  <div class="tour-card" id="tourCard" role="dialog" aria-modal="true" aria-labelledby="tourTitle"></div>
 
 <script>
 /* ==============================================================
@@ -611,6 +664,10 @@ function roll(outcomes){
 /* ---------- ACTIONS (each is one full turn) ---------- */
 function endTurn(){
   if(G.over) return;
+  if(TOUR.coach && G.turn==="you"){
+    TOUR.coach=false;
+    logMsg("sys","First move done. The AI moves now. Watch this log to see what it does.");
+  }
   if(G.lastRound){ G.lastTurns--; if(G.lastTurns<=0){ finishGame(); return; } }
   G.turn = G.turn==="you"?"ai":"you";
   G.sel=null; G.pending=null;
@@ -806,6 +863,7 @@ function ocValue(oc, who){
 }
 function aiAct(){
   if(G.over||G.turn!=="ai") return;
+  if(TOUR.open){ TOUR.aiWait=true; return; }   // the AI waits while you read
   const ai=G.ai;
   // 1) fuse: guaranteed Higgs if it can, else roll when 2 gluons sit there
   const gl=G.stacks.filter(s=>s.type==="gluon").length;
@@ -918,7 +976,8 @@ function render(){
     '<div class="hud-chip"><b>YOU</b> '+y.score+' pts &middot; <span class="hv">'+y.tok+' hidden var'+(y.tok===1?'':'s')+'</span></div>'+
     '<div class="hud-chip">'+(G.over?'RUN COMPLETE':(G.turn==="you"?'&#x25B6; YOUR TURN':'&#x231B; AI TURN'))+' &middot; first to '+TARGET+'</div>'+
     '<div class="hud-chip ai"><b>AI</b> '+a.score+' pts &middot; <span class="hv">'+a.tok+' hv</span></div>'+
-    '<div class="hud-chip">deck '+G.deck.length+' &middot; debris '+G.discard.length+'</div>';
+    '<div class="hud-chip">deck '+G.deck.length+' &middot; debris '+G.discard.length+'</div>'+
+    '<button class="help-dot" onclick="explain(\'hud\')" aria-label="Explain the scoreboard">?</button>';
   document.getElementById("tossBanner").textContent = G.toss||"";
   document.getElementById("aiInfo").textContent = a.hand.length+" cards";
   document.getElementById("youInfo").textContent = y.hand.length+"/8 cards";
@@ -929,10 +988,11 @@ function render(){
   ).join("") || '<span class="empty-hint">empty</span>';
   G.peek=false;
   document.getElementById("collider").innerHTML = G.stacks.map((s,i)=>stackHTML(s,i)).join("") || '<span class="empty-hint">awaiting beam…</span>';
+  const pulse = coachOn() && G.sel==null;
   document.getElementById("youHand").innerHTML = y.hand.map((c,i)=>
-    '<div class="pcard'+(G.sel===i?' sel':'')+'" onclick="clickHand('+i+')">'+cardSVG(c,false)+'</div>'
+    '<div class="pcard'+(G.sel===i?' sel':'')+(pulse&&hasTarget(c)?' coach':'')+'" onclick="clickHand('+i+')">'+cardSVG(c,false)+'</div>'
   ).join("") || '<span class="empty-hint">empty hand, draw or salvage</span>';
-  renderChamber(); renderControls(); renderPiles(); renderWall();
+  renderChamber(); renderControls(); renderPiles(); renderWall(); renderCoach();
   const lg=document.getElementById("log");
   lg.innerHTML=G.log.map(l=>'<div class="log-line '+l.kind+'">'+l.text+'</div>').join("");
   lg.scrollTop=lg.scrollHeight;
@@ -954,7 +1014,9 @@ function renderChamber(){
   const {handIdx,stackIdx,opts}=G.pending;
   const card=G.you.hand[handIdx], st=G.stacks[stackIdx];
   const canFix=!opts.det && G.you.tok>0;
-  el.innerHTML =
+  el.innerHTML = (TOUR.coach && !TOUR.open ? '<div class="coach-step"><span class="n">3 / 3</span>'+
+      (canFix ? 'Press <b>Roll the dice</b> to let quantum odds decide. Or press <b>choose</b> on an outcome and spend 1 hidden variable to force it.'
+              : 'Press <b>'+(opts.det?'Resolve':'Roll the dice')+'</b>. The odds below show what can happen.')+'</div>' : '')+
     '<div class="chamber-hint" style="padding-bottom:0.6rem;">'+esc(P[card.k].sym)+' &rarr; '+(st.type==="di"?"diquark":st.type==="gluon"?"gluon":esc(P[st.keys[0]].sym))+', possible outcomes:</div>'+
     opts.outcomes.map((oc,i)=>{
       const fx = oc.kind==="boson"?BOSON[oc.b].fx : oc.kind==="di"?"Bound state parks in the collider, a third quark (anyone's) completes the baryon." : "";
@@ -986,12 +1048,14 @@ function renderControls(){
     '<button class="btn btn-gold" onclick="tryFuse()" '+(my&&gl>=2?'':'disabled')+' aria-label="Fuse two gluons">Fuse '+(gl>=2?'('+gl+' g)':'')+'</button>'+
     '<button class="btn btn-outline" onclick="actJettison(\'you\',G.sel)" '+(my&&G.sel!=null?'':'disabled')+' aria-label="Jettison selected card">Jettison</button>'+
     '<button class="btn btn-outline" onclick="openRules()" aria-label="How to play">&#x2139; Rules</button>'+
+    '<button class="btn btn-outline" onclick="startTour()" aria-label="Take the guided tour">? Tour</button>'+
     '<button class="btn btn-outline" onclick="newGame()" aria-label="New run">&#x21BB; New</button>';
 }
 function clickHand(i){
   if(G.over||G.turn!=="you"||G.pending) return;
   G.sel = G.sel===i?null:i;
   render();
+  if(coachOn()) coachScroll(G.sel!=null && hasTarget(G.you.hand[G.sel]) ? "colLane" : "youLane");
 }
 function clickStack(i){
   if(G.over||G.turn!=="you"||G.sel==null||G.pending) return;
@@ -999,6 +1063,7 @@ function clickStack(i){
   if(co.illegal){ logMsg("sys","⊘ "+co.illegal); render(); return; }
   G.pending={handIdx:G.sel, stackIdx:i, opts:co};
   render();
+  if(TOUR.coach) coachScroll("chamber");
 }
 function confirmCollide(fixedIdx){
   const pd=G.pending; if(!pd) return;
@@ -1163,7 +1228,7 @@ const RULES_HTML = `
   <h3>SCORING</h3>
   <p>Mesons score 2 to 6 points, by mass: π, then K, then D, then B. Baryons score 6 to 12. To build a baryon: collide 2 quarks to make a diquark, then collide a third quark into it. Plot twist: the collider is shared, so the AI can finish your diquark and take the points. Scored cards leave the game. When the deck runs out, each player gets 1 last turn, and the highest score wins.</p>
   <p style="font-size:0.8rem;color:rgba(232,240,255,0.45)">The card art is one engraving per flavor. Antimatter is the same engraving, inverted. Matter is the night print, antimatter the day print.</p>
-  <div class="modal-close"><button class="btn btn-cyan" onclick="closeOverlay()">Now go collapse something</button></div>
+  <div class="modal-close"><button class="btn btn-cyan" onclick="closeOverlay()">Now go collapse something</button> <button class="btn btn-outline" onclick="closeOverlay();startTour()">Take the tour</button></div>
 `;
 
 /* ---------- PWA: installable Android/desktop app ---------- */
@@ -1185,8 +1250,183 @@ if(typeof window!=="undefined"){
   });
 }
 
+/* ---------- GUIDED TOUR + FIRST-MOVE COACH ---------- */
+const TOUR_KEY = "gdnpd-tour-v1";
+const TOUR = { open:false, i:0, steps:[], solo:false, coach:false, aiWait:false, last:null };
+const TOUR_STEPS = [
+  { key:"welcome", sel:null, title:"Welcome to the collider",
+    body:()=>'<p>Einstein said God does not play dice. Quantum mechanics says the dice are all there is. This game settles it with cards.</p>'+
+             '<p>You play <b>determinism</b>. The Copenhagen AI plays the dice. This tour shows each part of the board in about a minute. Then I coach you through your first move.</p>' },
+  { key:"hud", sel:"#hud", title:"The scoreboard",
+    body:()=>'<p>Your points and <b>hidden variables</b> are on the left. The AI has the same on the right. The middle chip shows whose turn it is.</p>'+
+             '<p>First to <b>'+TARGET+' points</b> wins. A Higgs boson wins on the spot. <b>Deck</b> counts the cards left to draw. <b>Debris</b> is the discard pile. When the deck is empty, each player gets 1 last turn.</p>' },
+  { key:"toss", sel:"#tossBanner", title:"The coin toss",
+    body:()=>'<p>A coin toss picks who opens. The opener gets 1 hidden variable.</p>'+
+             '<p>A hidden variable is how you beat the dice. Spend 1 before a roll and you pick the outcome. Quantum mechanics hates this. That is the point.</p>' },
+  { key:"ai", sel:"#aiLane", title:"The AI's hand",
+    body:()=>'<p>The AI keeps its cards face down. You see only the count.</p>'+
+             '<p>Bosons let you act on this hand. A <b>gluon</b> steals a card. A <b>photon</b> sends one to the bottom of the deck. A <b>W</b> swaps one for yours. A <b>Z</b> shows you the whole hand.</p>' },
+  { key:"collider", sel:"#colLane", title:"The Collider",
+    body:()=>'<p>This beamline is shared. Both players collide cards from their hands into the objects here.</p>'+
+             '<p>Gluons stay here as fuel for a Higgs. A <b>diquark</b> stays here until a third quark makes it a baryon. Careful: the AI can finish your diquark and take the points.</p>' },
+  { key:"chamber", sel:"#chamber", title:"The Collision Chamber",
+    body:()=>'<p>Pick a card and a target, and the chamber lists every possible outcome with its odds.</p>'+
+             '<p>Then you <b>roll the dice</b>. Or you spend 1 hidden variable and <b>choose</b> the outcome yourself. Every legal collision makes something. The dice only decide what.</p>' },
+  { key:"controls", sel:"#controls", title:"Your actions",
+    body:()=>'<p>Each turn is <b>one action</b>. Colliding is the main one. The buttons give you the rest:</p>'+
+             '<p><b>Draw 2</b> takes 2 cards from the deck. <b>Salvage</b> takes the top debris card. <b>Fuse</b> turns 2 gluons into a Higgs or a charm pair. <b>Jettison</b> discards the card you selected.</p>' },
+  { key:"hand", sel:"#youLane", title:"Your hand",
+    body:()=>'<p>These are your fermions: quarks and leptons. The name and mass are on each card. The dots show how heavy the particle is.</p>'+
+             '<p>Antimatter cards have an inverted print. A bar over the symbol, like u̅, also marks antimatter. You hold <b>8 cards</b> at most.</p>' },
+  { key:"wall", sel:"#wall .wall-head", title:"The Wall of Diagrams",
+    body:()=>'<p>This is the cheat sheet. It lists every legal collision, each outcome, and its odds. Tap its header to open or close it.</p>'+
+             '<p>A particle plus its own antiparticle makes a boson. Two different flavors make a meson. A quark into a diquark makes a baryon, and baryons score the most.</p>' },
+  { key:"piles", sel:"#pilesLog", title:"Score piles and the log",
+    body:()=>'<p>Each hadron you make goes to your score pile, with its points.</p>'+
+             '<p>The log records each move and each roll for both players. If a turn surprises you, read the log.</p>' },
+  { key:"go", sel:null, title:"Your first move",
+    body:()=>(G.turn==="ai" && !G.over ? '<p>The AI won the toss, so it moves first. Watch the log. Then it is your turn.</p>' : '')+
+             '<p>Cards with a <b>cyan pulse</b> have a legal target. Tap one. Then tap a <b>gold</b> object in the collider. Then roll or choose.</p>'+
+             '<p>I stay with you for that first collision. Replay this tour any time with the <b>? Tour</b> button.</p>' }
+];
+const $t = id => document.getElementById(id);
+function tourSeen(){ try{ return localStorage.getItem(TOUR_KEY)==="1"; }catch(e){ return false; } }
+function markTourSeen(){ try{ localStorage.setItem(TOUR_KEY,"1"); }catch(e){} }
+function reducedMotion(){ return window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches; }
+
+function startTour(){
+  if(HEADLESS) return;
+  closeOverlay();
+  TOUR.steps = TOUR_STEPS; TOUR.solo = false;
+  openTour(0);
+}
+function explain(key){
+  if(HEADLESS) return;
+  const st = TOUR_STEPS.find(s=>s.key===key);
+  if(!st) return;
+  TOUR.steps = [st]; TOUR.solo = true;
+  openTour(0);
+}
+function openTour(i){
+  if(!TOUR.open) TOUR.last = document.activeElement;
+  TOUR.open = true;
+  $t("tourBlock").classList.add("show");
+  $t("tourCard").classList.add("show");
+  tourShow(i);
+}
+function tourShow(i){
+  TOUR.i = i;
+  const st = TOUR.steps[i], n = TOUR.steps.length, last = i===n-1;
+  const card = $t("tourCard");
+  card.innerHTML =
+    (TOUR.solo ? '' : '<div class="t-count">'+(i+1)+' of '+n+'</div>')+
+    '<h3 id="tourTitle">'+st.title+'</h3>'+st.body()+
+    '<div class="t-nav">'+
+      (TOUR.solo
+        ? '<button class="t-skip" onclick="startTour()">Take the full tour</button>'+
+          '<button class="btn btn-cyan" id="tourNext" onclick="endTour(false)">Got it</button>'
+        : '<button class="t-skip" onclick="endTour(false)">Skip tour</button>'+
+          (i>0 ? '<button class="btn btn-outline" onclick="tourShow('+(i-1)+')">Back</button>' : '')+
+          '<button class="btn btn-cyan" id="tourNext" onclick="'+(last?'endTour(true)':'tourShow('+(i+1)+')')+'">'+(last?'Start playing':'Next')+'</button>')+
+    '</div>';
+  const el = st.sel ? document.querySelector(st.sel) : null;
+  if(el){
+    const r = el.getBoundingClientRect(), ch = card.offsetHeight;
+    const navH = 64, room = innerHeight - navH;
+    const want = navH + Math.max(12, (room - (r.height + ch + 40)) / 2);
+    window.scrollTo({ top: Math.max(0, scrollY + r.top - want), behavior: reducedMotion() ? "auto" : "smooth" });
+  }
+  tourPlace();
+  setTimeout(tourPlace, 420);
+  const nx = $t("tourNext"); if(nx) nx.focus({ preventScroll:true });
+}
+function tourPlace(){
+  if(!TOUR.open) return;
+  const st = TOUR.steps[TOUR.i], spot = $t("tourSpot"), card = $t("tourCard"), block = $t("tourBlock");
+  const el = st.sel ? document.querySelector(st.sel) : null;
+  const vw = innerWidth, vh = innerHeight, pad = 8, gap = 12;
+  const cw = card.offsetWidth, ch = card.offsetHeight;
+  if(!el){
+    spot.style.display = "none"; block.classList.add("dim");
+    card.style.left = Math.max(12, (vw - cw) / 2) + "px";
+    card.style.top = Math.max(12, (vh - ch) / 2) + "px";
+    return;
+  }
+  block.classList.remove("dim");
+  const r = el.getBoundingClientRect();
+  spot.style.display = "block";
+  spot.style.left = (r.left - pad) + "px"; spot.style.top = (r.top - pad) + "px";
+  spot.style.width = (r.width + 2*pad) + "px"; spot.style.height = (r.height + 2*pad) + "px";
+  let top;
+  if(r.bottom + pad + gap + ch <= vh - 8) top = r.bottom + pad + gap;
+  else if(r.top - pad - gap - ch >= 8) top = r.top - pad - gap - ch;
+  else top = vh - ch - 12;
+  const left = Math.min(Math.max(12, r.left + r.width/2 - cw/2), vw - cw - 12);
+  card.style.left = left + "px"; card.style.top = Math.max(8, top) + "px";
+}
+function endTour(start){
+  const wasFull = !TOUR.solo;
+  TOUR.open = false;
+  $t("tourBlock").classList.remove("show", "dim");
+  $t("tourCard").classList.remove("show");
+  $t("tourSpot").style.display = "none";
+  if(wasFull) markTourSeen();
+  if(start){
+    TOUR.coach = true;
+    const hand = document.getElementById("youLane");
+    if(hand) hand.scrollIntoView({ block:"center", behavior: reducedMotion() ? "auto" : "smooth" });
+  }
+  render();
+  if(TOUR.last && TOUR.last.focus && document.contains(TOUR.last)) TOUR.last.focus({ preventScroll:true });
+  if(TOUR.aiWait){ TOUR.aiWait = false; setTimeout(aiAct, 600); }
+}
+function coachOn(){ return TOUR.coach && !TOUR.open && !G.over && G.turn==="you" && !G.pending; }
+function hasTarget(c){ return G.stacks.some(s=>!collideOptions(c.k, s).illegal); }
+function renderCoach(){
+  const h=$t("coachHand"), c=$t("coachCol");
+  if(!h||!c) return;
+  h.hidden=c.hidden=true;
+  if(!coachOn()) return;
+  const inCol = G.sel!=null && hasTarget(G.you.hand[G.sel]);
+  (inCol?c:h).innerHTML=coachHTML();
+  (inCol?c:h).hidden=false;
+}
+function coachScroll(id){
+  const el=$t(id); if(!el) return;
+  const r=el.getBoundingClientRect();
+  if(r.top<70 || r.bottom>innerHeight) el.scrollIntoView({ block:"center", behavior: reducedMotion() ? "auto" : "smooth" });
+}
+function coachHTML(){
+  if(G.sel==null){
+    if(!G.you.hand.some(hasTarget))
+      return '<span class="n">1 / 3</span>No card in your hand has a legal target right now. Press <b>Draw 2</b> for new cards. That uses your turn.';
+    return '<span class="n">1 / 3</span>Tap a card in your hand with a <b>cyan pulse</b>. Those cards have a legal target in the collider, above.';
+  }
+  if(!hasTarget(G.you.hand[G.sel]))
+    return '<span class="n">2 / 3</span>That card has no legal target right now. Tap it again to put it back, then pick a card with a pulse.';
+  return '<span class="n">2 / 3</span>Now tap a collider object with a <b>gold glow</b>. Each one is a legal target for your card.';
+}
+if(typeof window!=="undefined" && !HEADLESS){
+  window.addEventListener("resize", tourPlace);
+  window.addEventListener("scroll", tourPlace, { passive:true });
+  document.addEventListener("keydown", e=>{
+    if(!TOUR.open) return;
+    const last = TOUR.i === TOUR.steps.length - 1;
+    if(e.key==="Escape"){ e.preventDefault(); endTour(false); }
+    else if(e.key==="ArrowRight" && !TOUR.solo){ e.preventDefault(); last ? endTour(true) : tourShow(TOUR.i+1); }
+    else if(e.key==="ArrowLeft" && !TOUR.solo && TOUR.i>0){ e.preventDefault(); tourShow(TOUR.i-1); }
+    else if(e.key==="Tab"){
+      const f = [...$t("tourCard").querySelectorAll("button")];
+      if(!f.length) return;
+      const a = f.indexOf(document.activeElement);
+      e.preventDefault();
+      f[(a + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
+    }
+  });
+}
+
 /* ---------- BOOT ---------- */
-if(typeof document!=="undefined" && !HEADLESS){ newGame(); }
+if(typeof document!=="undefined" && !HEADLESS){ newGame(); if(!tourSeen()) setTimeout(startTour, 350); }
 </script>
 </body>
 </html>
