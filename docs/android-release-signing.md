@@ -87,12 +87,12 @@ apksigner verify --print-certs FDAForeverDoesntAllow.apk
 
 It should name your certificate, not `CN=Android Debug`.
 
-Then update one sentence in the game. `fda.html`'s install panel currently
-says a newer APK may not install over an older one, which is true only while
-the build is debug-signed. Search `fda.html` for "fresh debug key" and
-replace that clause with something like "signed with a stable release key, so
-updates install over each other." Leaving it is a small lie that will outlive
-the problem it describes.
+Nothing in `fda.html` needs changing at this point. Its install panel used to
+explain the debug-key problem in so many words, which would have become wrong
+here; it now says only that an install refused because an older copy is
+present can be fixed by uninstalling that copy first. That is true while the
+build is debug-signed, and harmlessly true afterwards, because it stops
+happening.
 
 ## Building a release later
 
