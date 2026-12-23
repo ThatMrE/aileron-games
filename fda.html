@@ -4,13 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>FDA: Forever Doesn&rsquo;t Allow &mdash; An Oregon Trail for Drug Approval | Aileron Games</title>
-<meta name="description" content="An 8-bit Oregon Trail reskin built from real FDA regulation. Your health stat is the real ECOG performance scale, your starting hand is drawn from real distributions, and every fork is a roll against a published probability. You can win. Roughly one run in twenty does.">
+<meta name="description" content="An 8-bit Oregon Trail reskin built from real FDA regulation. Eight characters, three cancers, and one mutation the FDA has answered three different ways. Your health stat is the real ECOG scale and every fork is a roll against a published probability.">
 <link rel="canonical" href="https://aileron.games/fda.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Aileron Games">
 <meta property="og:url" content="https://aileron.games/fda.html">
 <meta property="og:title" content="FDA: Forever Doesn't Allow">
-<meta property="og:description" content="An Oregon Trail for the drug approval process. Every rule is a real regulation, every fork a real probability. You can win — but not by playing well.">
+<meta property="og:description" content="An Oregon Trail for the drug approval process. The same KRAS mutation gets a drug in a lung, a drug in a colon, and nothing in a pancreas. You can win — but not by playing well.">
 <meta property="og:image" content="https://aileron.games/assets/brand/og-aileron-games.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -401,7 +401,7 @@
     </div>
     <div class="getapp-note" id="getappNote">
       <b>Install as an app</b> adds it to your home screen straight from this page &mdash; no download, no security prompts. Chrome and Edge on Android support it; on iPhone use Safari&rsquo;s Share menu &rarr; <i>Add to Home Screen</i>.<br>
-      <b>The APK</b> is the real Android build, signed and about 430&nbsp;KB. Android will warn you before installing a file from outside the Play Store, which is the correct thing for it to do &mdash; you will need to allow your browser to install unknown apps. Each CI build is signed with a fresh debug key, so a newer APK may not install over an older one; uninstall first if that happens.
+      <b>The APK</b> is the real Android build, signed and about 540&nbsp;KB. Android will warn you before installing a file from outside the Play Store, which is the correct thing for it to do &mdash; you will need to allow your browser to install unknown apps. Each CI build is signed with a fresh debug key, so a newer APK may not install over an older one; uninstall first if that happens.
     </div>
   </div>
 </div>
@@ -455,11 +455,16 @@
      records it so the player can audit the whole run afterwards on the
      Roll Sheet. If a number is a design choice rather than a measured
      one it carries assumption:true and is labelled as such on screen.
-   - THE OPENING HAND IS DEALT, NOT CHOSEN. Molecular profile, insurance,
-     savings, baseline performance status, county and caregiver are all
-     drawn at newGame() from real distributions. The single most
-     important variable in a run — what the sequencing found — is
-     decided before the player touches anything, which is the argument.
+   - THE OPENING HAND IS DEALT, NOT CHOSEN. A character (who fixes
+     coverage, savings, county and caregiver together, so the hand cannot
+     contradict itself) and a disease are drawn at newGame(), then the
+     molecular profile is drawn from THAT disease's own table.
+   - THE ORGAN IS THE ARGUMENT. KRAS p.G12C sits in all three disease
+     tables. In lung it has an approved drug, in colorectal it has an
+     approved combination, in pancreas it has nothing. One mutation,
+     three regulatory answers, and the share of patients who draw ANY
+     approved option runs 41.3% / 15.3% / 6.3% across the three. The
+     player picks none of it.
    - THERE IS A WIN STATE, AND IT IS NOT EARNED. Two routes reach
      treatment: an alteration with an on-label drug (6.3% of this
      disease), or a manufacturer agreeing to supply under expanded
@@ -518,6 +523,18 @@ const SRC = {
   conroy:    { t:'Conroy et al., FOLFIRINOX versus Gemcitabine for Metastatic Pancreatic Cancer, NEJM 2011 (median overall survival 11.1 vs 6.8 months)', u:'https://doi.org/10.1056/NEJMoa1011923' },
   seer:      { t:'NCI SEER — Cancer Stat Facts: Pancreatic Cancer (5-year relative survival, distant stage)', u:'https://seer.cancer.gov/statfacts/html/pancreas.html' },
   compendia: { t:'CMS Medicare Coverage Document — compendia for determining medically-accepted indications of drugs used off-label in anticancer regimens (NCCN Drugs & Biologics Compendium request accepted 2008)', u:'https://www.cms.gov/medicare-coverage-database/view/medicare-coverage-document.aspx?MCDId=14' },
+  flaura:    { t:'Ramalingam et al., Overall Survival with Osimertinib in Untreated EGFR-Mutated Advanced NSCLC (FLAURA), NEJM 2020 — median OS 38.6 months', u:'https://doi.org/10.1056/NEJMoa1913662' },
+  keynote189:{ t:'Gandhi et al., Pembrolizumab plus Chemotherapy in Metastatic Non-Small-Cell Lung Cancer (KEYNOTE-189), NEJM 2018; updated median OS 22.0 vs 10.7 months', u:'https://doi.org/10.1056/NEJMoa1801005' },
+  codebreak: { t:'Skoulidis et al., Sotorasib for Lung Cancers with KRAS p.G12C Mutation (CodeBreaK 100), NEJM 2021 — objective response 37.1%, median OS 12.5 months', u:'https://doi.org/10.1056/NEJMoa2103695' },
+  lungDrivers:{t:'Oncogenic driver prevalence in lung adenocarcinoma — real-world next-generation sequencing cohorts', u:'https://doi.org/10.1186/s40364-024-00566-0' },
+  seerLung:  { t:'NCI SEER — Cancer Stat Facts: Lung and Bronchus Cancer (incidence and survival)', u:'https://seer.cancer.gov/statfacts/html/lungb.html' },
+  seerCrc:   { t:'NCI SEER — Cancer Stat Facts: Colorectal Cancer (incidence and survival)', u:'https://seer.cancer.gov/statfacts/html/colorect.html' },
+  adaCrc:    { t:'FDA — accelerated approval of adagrasib with cetuximab for KRAS G12C-mutated colorectal cancer (21 June 2024); response rate 34%', u:'https://www.fda.gov/drugs/resources-information-approved-drugs/fda-grants-accelerated-approval-adagrasib-cetuximab-kras-g12c-mutated-colorectal-cancer' },
+  encoCrc:   { t:'FDA — approval of encorafenib with cetuximab for BRAF V600E metastatic colorectal cancer (8 April 2020, BEACON CRC)', u:'https://www.fda.gov/drugs/resources-information-approved-drugs/fda-approves-encorafenib-combination-cetuximab-metastatic-colorectal-cancer-braf-v600e-mutation' },
+  encoCrcFirst:{t:'FDA — traditional approval of encorafenib with cetuximab and chemotherapy, first-line BRAF V600E metastatic colorectal cancer (February 2026, BREAKWATER)', u:'https://www.fda.gov/drugs/resources-information-approved-drugs/fda-grants-traditional-approval-encorafenib-metastatic-colorectal-cancer-braf-v600e-mutation' },
+  crcAlterations:{t:'Actionable alteration prevalence in metastatic colorectal cancer — KRAS, NRAS, BRAF, HER2 and MSI status in a large consecutive series', u:'https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10003572/' },
+  crcSurvival:{t:'PROMETCO — real-world continuum of care in metastatic colorectal cancer; median overall survival approaching 30 months', u:'https://doi.org/10.1038/s41416-022-01913-4' },
+  medicareCost:{t:'CMS — 2026 Medicare Parts A & B premiums and deductibles ($283 Part B deductible, 20% coinsurance)', u:'https://www.cms.gov/newsroom/fact-sheets/2026-medicare-parts-b-premiums-deductibles' },
   ssa1861:   { t:'Social Security Act §1861(t)(2) — “medically accepted indication” and the statutory compendia for off-label anticancer use', u:'https://www.ssa.gov/OP_Home/ssact/title18/1861.htm' }
 };
 
@@ -637,6 +654,16 @@ const PROB = {
   aaConfirmedBenefit:{p:0.43,  s:'aaBenefit',
     note:'Share of accelerated approvals with more than five years of follow-up (approved 2013–2017) whose confirmatory trials demonstrated clinical benefit: 20 of 46.' },
 
+  medicaidNetwork:  { p:0.55,  s:'ungerBarriers', assumption:true,
+    note:'Probability that a trial site a Medicaid patient can reach actually accepts the coverage. A scenario assumption. Trial-running centres are disproportionately academic, and academic centres accept Medicaid unevenly; the structural-barrier literature puts insurance among the named reasons patients are not offered studies. The figure is a guess, but the gate is real, and an earlier version of this game claimed the tradeoff in a footnote while giving Medicaid patients a free ride in the code.' },
+  sotorasibLung:    { p:0.37,  s:'codebreak',
+    note:'Objective response rate for sotorasib in KRAS G12C non-small-cell lung cancer: 37.1% in CodeBreaK 100, with median overall survival of 12.5 months. Set this beside the pancreatic row — 21% and 6.9 months, same drug, same mutation — and the gap between them is not biology. It is which organ the trial enrolled.' },
+  driverMatchedTki: { p:0.65,  s:'flaura', assumption:true,
+    note:'Probability that an approved targeted agent, matched to the oncogenic driver it was designed against and used in the disease its label names, produces a meaningful response. A scenario assumption standing in for EGFR, ALK, MET exon 14, BRAF and the ROS1/RET fusions rather than inventing seven separate response rates. Driver-matched inhibitors in lung adenocarcinoma generally report responses between about 60% and 80%; FLAURA, the one anchor verified here, reported median overall survival of 38.6 months on osimertinib.' },
+  g12cCrc:          { p:0.34,  s:'adaCrc',
+    note:'Objective response rate for adagrasib with cetuximab in KRAS G12C colorectal cancer: 34% in 94 patients, median duration of response 5.8 months. Accelerated approval, third line and beyond.' },
+  brafCrc:          { p:0.26,  s:'encoCrc', assumption:true,
+    note:'Probability that encorafenib with cetuximab produces a response in BRAF V600E colorectal cancer. A scenario assumption: the approval and its indication were verified here, the trial response rate was not, so the figure is set in the range such doublets report rather than quoted as though it had been checked.' },
   ecogGood:         { p:0.91,  s:'ecogReal',
     note:'Share of patients presenting with metastatic pancreatic adenocarcinoma at ECOG performance status 0 or 1 in a real-world cohort of 1,012 patients. The remaining ~9% start at ECOG 2 or worse, and start the game closer to the disqualifying line.' },
   metro:            { p:0.86,  s:'ascoGeo',
@@ -654,21 +681,121 @@ const PROB = {
     note:'Objective response rate for larotrectinib across NTRK fusion solid tumours. The highest response rate in this game, attached to its rarest draw.' }
 };
 
-/* ─────────── MOLECULAR PROFILE: the draw the whole game turns on ───────────
-   Prevalences are of pancreatic ductal adenocarcinoma overall and sum to
-   100%. The `route` field is the only thing that matters mechanically:
+/* ─────────── THE DISEASE, AND THE MOLECULAR PROFILE ───────────
+   The first version of this game had one cancer. That hid its own best
+   argument. A mutation is not a fate — a mutation IN AN ORGAN is a fate,
+   and the clearest way to show that is to let the same mutation be drawn
+   in three different organs and watch the answer change.
 
-     onLabel  — an FDA-approved drug exists for THIS alteration in THIS
-                disease, or is tissue-agnostic and therefore covers it.
-                This is the only route with a victory at the end of it.
-     wrongOrgan — an approved drug targets your exact mutation, in a
-                different organ. The original trap.
-     trialOnly — actionable, but only inside a study.
-     none     — no actionable alteration. Chemotherapy and time.
+   KRAS p.G12C is in all three tables below.
+     In lung      — sotorasib and adagrasib are approved. You get the drug.
+     In colon     — adagrasib with cetuximab is approved. You get the drug,
+                    after three prior regimens.
+     In pancreas  — nothing is approved. Same codon. Same protein. No.
 
-   The point of the table is that which one you get is decided before the
-   game starts, by a laboratory, and no play can change it. */
-const ARMS = [
+   `route` is the only field that matters mechanically:
+     onLabel    — an approved drug exists for THIS alteration in THIS
+                  disease, or is tissue-agnostic and so covers it.
+     wrongOrgan — an approved drug targets your exact mutation, in another
+                  organ. The original trap.
+     trialOnly  — actionable, but only inside a study.
+     none       — nothing to aim at. Chemotherapy and time.
+
+   Prevalences are of each disease and sum to 100% within it. Which organ,
+   and which line of the report, are both settled before the first screen. */
+
+const ARMS_LUNG = [
+  { key:'egfr', pct:17.0, route:'onLabel', name:'EGFR exon 19 deletion', short:'EGFR del19',
+    drug:'osimertinib', respKey:'driverMatchedTki',
+    approved:'Approved as first-line treatment for EGFR-mutated metastatic non-small-cell lung cancer.',
+    src:['flaura'],
+    note:'EGFR sensitising mutations run to roughly 15–20% of lung adenocarcinoma, and far higher in never-smokers and in Asian cohorts. FLAURA reported median overall survival of 38.6 months on osimertinib — more than three times the pancreatic figure, for a patient who did nothing differently.' },
+  { key:'g12c', pct:12.0, route:'onLabel', name:'KRAS p.G12C', short:'KRAS G12C',
+    drug:'sotorasib', respKey:'sotorasibLung',
+    approved:'Approved for KRAS G12C non-small-cell lung cancer, May 2021 — the first KRAS inhibitor the FDA ever approved.',
+    src:['sotoLung','sotoPanc'],
+    note:'About 12–13% of lung adenocarcinoma. This is the single most important row in this game: the identical mutation, in a pancreas, has no approved drug at all. Nothing about the biology changes at the organ boundary. The label does.' },
+  { key:'alk', pct:4.0, route:'onLabel', name:'ALK fusion', short:'ALK fusion',
+    drug:'alectinib', respKey:'driverMatchedTki',
+    approved:'ALK inhibitors are approved first-line for ALK-positive metastatic NSCLC.',
+    src:['lungDrivers'],
+    note:'Around 4% of lung adenocarcinoma, concentrated in younger never-smokers.' },
+  { key:'met14', pct:3.0, route:'onLabel', name:'MET exon 14 skipping', short:'MET ex14',
+    drug:'capmatinib', respKey:'driverMatchedTki',
+    approved:'Approved for metastatic NSCLC with MET exon 14 skipping alterations.',
+    src:['lungDrivers'],
+    note:'Roughly 3–5%, and more common in older patients.' },
+  { key:'braf', pct:2.0, route:'onLabel', name:'BRAF V600E', short:'BRAF V600E',
+    drug:'dabrafenib with trametinib', respKey:'driverMatchedTki',
+    approved:'Approved for BRAF V600E metastatic NSCLC.',
+    src:['lungDrivers'],
+    note:'About 2–3% of lung adenocarcinoma.' },
+  { key:'ros1', pct:1.5, route:'onLabel', name:'ROS1 fusion', short:'ROS1 fusion',
+    drug:'entrectinib', respKey:'driverMatchedTki',
+    approved:'Approved for ROS1-positive metastatic NSCLC.',
+    src:['lungDrivers'],
+    note:'1–2% of lung adenocarcinoma.' },
+  { key:'ret', pct:1.5, route:'onLabel', name:'RET fusion', short:'RET fusion',
+    drug:'selpercatinib', respKey:'driverMatchedTki',
+    approved:'Approved for RET fusion-positive metastatic NSCLC.',
+    src:['lungDrivers'],
+    note:'1–2% of lung adenocarcinoma.' },
+  { key:'ntrk', pct:0.3, route:'onLabel', name:'NTRK gene fusion', short:'NTRK fusion',
+    drug:'larotrectinib', respKey:'ntrkResponse',
+    approved:'Approved for any solid tumour with an NTRK gene fusion, November 2018. Tissue-agnostic.',
+    src:['ntrkFDA'],
+    note:'Under 1%. One of the three alterations in this game where the organ genuinely does not matter, because the label says so.' },
+  { key:'krasOther', pct:18.0, route:'trialOnly', name:'KRAS G12D / G12V (non-G12C)', short:'KRAS non-G12C',
+    drug:null, respKey:null,
+    approved:'No approved inhibitor. The G12C drugs do not bind this.',
+    src:['lungDrivers'],
+    note:'The cruellest row in the table. KRAS is mutated in about a third of lung adenocarcinoma, but only the G12C substitution has an approved drug. G12D is one codon away and has nothing. The difference between the two is a single base.' },
+  { key:'none', pct:40.7, route:'none', name:'No targetable driver', short:'no driver',
+    drug:null, respKey:null,
+    approved:'No targeted option. Chemotherapy with immunotherapy is the standard of care.',
+    src:['keynote189'],
+    note:'Roughly 40% of lung adenocarcinoma. Not nothing: KEYNOTE-189 put median overall survival at 22.0 months on pembrolizumab plus chemotherapy against 10.7 on chemotherapy alone. Lung cancer without a driver still does better than pancreatic cancer with one.' }
+];
+
+const ARMS_CRC = [
+  { key:'braf', pct:7.0, route:'onLabel', name:'BRAF V600E', short:'BRAF V600E',
+    drug:'encorafenib with cetuximab', respKey:'brafCrc',
+    approved:'Approved April 2020 for previously treated BRAF V600E metastatic colorectal cancer, and given traditional first-line approval with chemotherapy in February 2026.',
+    src:['encoCrc','encoCrcFirst'],
+    note:'6–8% of metastatic colorectal cancer, and historically one of its worst prognostic groups — which is exactly why an approved combination for it matters.' },
+  { key:'msi', pct:4.5, route:'onLabel', name:'Mismatch repair deficient (MSI-H)', short:'dMMR/MSI-H',
+    drug:'pembrolizumab', respKey:'pembroResponse',
+    approved:'Approved for any unresectable or metastatic MSI-H/dMMR solid tumour, May 2017 — the first tissue-agnostic approval the FDA ever granted.',
+    src:['pembroTA'],
+    note:'About 4–5% of metastatic colorectal cancer.' },
+  { key:'g12c', pct:3.5, route:'onLabel', name:'KRAS p.G12C', short:'KRAS G12C',
+    drug:'adagrasib with cetuximab', respKey:'g12cCrc',
+    approved:'Accelerated approval June 2024, after fluoropyrimidine-, oxaliplatin- and irinotecan-based chemotherapy. The first KRAS G12C approval in any cancer other than lung.',
+    src:['adaCrc'],
+    note:'About 3–4% of colorectal cancer. Note what it took: the same mutation reached lung in 2021 and colon in 2024, and has still not reached pancreas. Response rate 34%, median duration of response 5.8 months.' },
+  { key:'ntrk', pct:0.3, route:'onLabel', name:'NTRK gene fusion', short:'NTRK fusion',
+    drug:'larotrectinib', respKey:'ntrkResponse',
+    approved:'Approved for any solid tumour with an NTRK gene fusion. Tissue-agnostic.',
+    src:['ntrkFDA'],
+    note:'Well under 1% of colorectal cancer.' },
+  { key:'her2', pct:3.0, route:'trialOnly', name:'HER2 amplification', short:'HER2 amp',
+    drug:null, respKey:null,
+    approved:'Reported at roughly 2–9% of metastatic disease. This game does not claim an approved colorectal indication for it, because it could not verify one against the FDA here.',
+    src:['crcAlterations'],
+    note:'Held in the trial-only bucket deliberately rather than guessed at in either direction. See “what this game is honest about not knowing”.' },
+  { key:'krasOther', pct:40.0, route:'trialOnly', name:'RAS mutation (non-G12C)', short:'RAS non-G12C',
+    drug:null, respKey:null,
+    approved:'No approved targeted option — and it also rules out the anti-EGFR antibodies, which only work in RAS wild-type disease.',
+    src:['crcAlterations'],
+    note:'The double penalty: the mutation has no drug of its own AND it closes a door that would otherwise be open.' },
+  { key:'none', pct:41.7, route:'none', name:'No actionable alteration', short:'none found',
+    drug:null, respKey:null,
+    approved:'Nothing to target. Chemotherapy doublets, and time.',
+    src:['crcAlterations'],
+    note:'Metastatic colorectal cancer still carries a median overall survival of roughly 30 months across the whole treatment course — longer than any other disease in this game, with or without a target.' }
+];
+
+const ARMS_PANC = [
   { key:'brca', pct:5.0, route:'onLabel', name:'Germline BRCA2', short:'gBRCA2',
     drug:'olaparib', respKey:'olaparibBenefit',
     approved:'Approved for germline BRCA-mutated metastatic pancreatic adenocarcinoma, December 2019, as maintenance after platinum-based chemotherapy.',
@@ -678,7 +805,7 @@ const ARMS = [
     drug:'pembrolizumab', respKey:'pembroResponse',
     approved:'Approved for any unresectable or metastatic MSI-H/dMMR solid tumour, May 2017 — the first tissue-agnostic approval the FDA ever granted.',
     src:['pembroTA'],
-    note:'Roughly 1% of pancreatic cancers are mismatch-repair deficient. This is the one draw where the organ genuinely does not matter, because the label says so.' },
+    note:'Roughly 1% of pancreatic cancers. This is the one draw where the organ genuinely does not matter, because the label says so.' },
   { key:'ntrk', pct:0.3, route:'onLabel', name:'NTRK gene fusion', short:'NTRK fusion',
     drug:'larotrectinib', respKey:'ntrkResponse',
     approved:'Approved for any solid tumour with an NTRK gene fusion, November 2018. Tissue-agnostic.',
@@ -686,9 +813,9 @@ const ARMS = [
     note:'Under 0.5% of pancreatic cancers. The rarest draw in the game and the best one.' },
   { key:'g12c', pct:1.5, route:'wrongOrgan', name:'KRAS p.G12C', short:'KRAS G12C',
     drug:'sotorasib', respKey:'sotorasibResponse',
-    approved:'Approved for KRAS G12C non-small-cell lung cancer, May 2021. Never approved for pancreatic cancer.',
-    src:['sotoLung','sotoPanc'],
-    note:'1–2% of pancreatic cancers. Your mutation is right and your organ is wrong: the drug exists, is manufactured at scale, and is not for you.' },
+    approved:'Approved for KRAS G12C non-small-cell lung cancer, May 2021, and for KRAS G12C colorectal cancer, June 2024. Never approved for pancreatic cancer.',
+    src:['sotoLung','sotoPanc','adaCrc'],
+    note:'1–2% of pancreatic cancers. Your mutation is right and your organ is wrong: the drug exists, is manufactured at scale, has been approved twice for other organs, and is not for you.' },
   { key:'ddr', pct:8.2, route:'trialOnly', name:'DNA damage repair pathway (ATM / PALB2)', short:'DDR pathway',
     drug:null, respKey:null,
     approved:'No approved indication in pancreatic cancer. PARP inhibition beyond germline BRCA is investigational here.',
@@ -704,6 +831,71 @@ const ARMS = [
     approved:'Nothing to target. Cytotoxic chemotherapy and supportive care.',
     src:['kyt2020'],
     note:'Just under three quarters of profiled pancreatic tumours. The most likely result of sequencing is a report that changes nothing about your treatment.' }
+];
+
+/* Draw weights are the approximate share of US annual incidence among these
+   three cancers — lung ~226,000 cases, colorectal ~153,000, pancreatic
+   ~67,000. Most people who get cancer do not get the one this game was
+   originally about, and the odds they face are not the same odds. */
+const DISEASES = [
+  { key:'nsclc', w:0.51, arms:ARMS_LUNG,
+    name:'metastatic non-small-cell lung cancer', short:'lung',
+    firstLine:'pembrolizumab with pemetrexed and a platinum',
+    secondLine:'docetaxel',
+    osWeeks:95, ecogGood:0.80, src:['keynote189','flaura','seerLung'],
+    osLine:'Median overall survival is <b>22.0 months</b> on pembrolizumab plus chemotherapy, against 10.7 months on chemotherapy alone — and <b>38.6 months</b> if the tumour carries an EGFR mutation and gets osimertinib.',
+    chair:'Every three weeks, a chair by the window, and a scan that will either hold or it will not.' },
+  { key:'crc', w:0.34, arms:ARMS_CRC,
+    name:'metastatic colorectal cancer', short:'colorectal',
+    firstLine:'FOLFOX with bevacizumab',
+    secondLine:'FOLFIRI',
+    osWeeks:130, ecogGood:0.85, src:['crcSurvival','crcAlterations'],
+    osLine:'Median overall survival across the whole treatment course has reached roughly <b>30 months</b>, and above 40 in some subgroups — the longest in this game.',
+    chair:'Every two weeks, a pump you take home in a bag and bring back on Thursday.' },
+  { key:'pancreas', w:0.15, arms:ARMS_PANC,
+    name:'metastatic pancreatic adenocarcinoma', short:'pancreatic',
+    firstLine:'FOLFIRINOX',
+    secondLine:'nanoliposomal irinotecan with fluorouracil',
+    osWeeks:48, ecogGood:0.91, src:['conroy','napoli','seer'],
+    osLine:'Median overall survival on first-line FOLFIRINOX is <b>11.1 months</b>, against 6.8 on gemcitabine alone. Five-year relative survival at distant stage is about <b>3%</b>.',
+    chair:'Every other Tuesday, four hours, then two days of feeling like weather.' }
+];
+
+/* ─────────── THE PATIENT: a person, not six independent dice ───────────
+   The hand used to be rolled attribute by attribute, which produced people
+   who could not exist — a 68-year-old on an employer PPO in a country where
+   65 means Medicare. These are whole people instead. Each one fixes its own
+   coverage, savings band, geography and caregiver together, because in life
+   those things arrive together: the job carries the insurance, the insurance
+   carries the network, the network decides which trials are even visible,
+   and the wage decides whether anyone can afford to drive you there.
+
+   None of them is a hard case. Every one is an ordinary American. */
+const CHARACTERS = [
+  { key:'cook', w:0.14, name:'a line cook', age:[29,37], plan:'bronze',
+    savings:[200,2500], metro:0.9, fmla:0.1,
+    bio:'Thirty hours most weeks, which is ten short of the hours that would make you eligible for anything. You bought the cheapest plan on the exchange because the premium was the number you could see.' },
+  { key:'teacher', w:0.14, name:'a schoolteacher', age:[38,52], plan:'employer',
+    savings:[4000,22000], metro:0.35, fmla:0.85,
+    bio:'Twelve years in the same district, which means decent coverage and protected leave for your partner. It also means a town with one hospital, and the nearest academic centre is a two-hour drive each way.' },
+  { key:'contractor', w:0.13, name:'self-employed, in the trades', age:[44,58], plan:'silver',
+    savings:[3000,30000], metro:0.75, fmla:0.0,
+    bio:'You buy your own insurance and you price it like a job. Nobody covers your leave because you are the person who would approve it, and the work does not happen if you are not standing up.' },
+  { key:'retired', w:0.15, name:'retired', age:[66,78], plan:'medicare',
+    savings:[2000,45000], metro:0.5, fmla:0.2,
+    bio:'Medicare, which is better than most people in this game have, and has no annual limit on what you can be asked to pay. Your daughter is four states away and has her own children.' },
+  { key:'grad', w:0.09, name:'a graduate student', age:[26,33], plan:'medicaid',
+    savings:[0,900], metro:0.95, fmla:0.3,
+    bio:'A stipend that is below the Medicaid threshold in your state, and — the one piece of luck in this hand — a university hospital eleven minutes away that runs trials.' },
+  { key:'warehouse', w:0.14, name:'a warehouse shift lead', age:[33,49], plan:'employerHD',
+    savings:[0,1800], metro:0.4, fmla:0.45,
+    bio:'The company plan, which is real insurance with a deductible the size of a used car. You have never met it before because you have never been ill before.' },
+  { key:'exec', w:0.08, name:'an operations director', age:[48,60], plan:'gold',
+    savings:[40000,180000], metro:0.9, fmla:0.9,
+    bio:'The best hand this game deals: money, a low deductible, a city with three cancer centres, and a spouse who can stop working. It is worth watching how much of the trail this does not fix.' },
+  { key:'farmer', w:0.13, name:'a farmer', age:[52,64], plan:'none',
+    savings:[500,9000], metro:0.05, fmla:0.0,
+    bio:'Land-rich and cash-poor, in a county the trial maps do not reach. You did not buy insurance because the premium was a tractor payment and you had never been sick a day.' }
 ];
 
 /* ─────────── INSURANCE: drawn, not chosen ───────────
@@ -725,8 +917,14 @@ const PLANS = [
     deductible:2000, coins:0.15, oopMax:9200,
     note:'Average 2026 marketplace Gold deductible. The plan most people cannot afford the premium for.' },
   { key:'medicaid', w:0.19, name:'Medicaid',
-    deductible:0, coins:0.0, oopMax:0,
-    note:'Nominal or no cost sharing. The best financial draw in the game, attached to the narrowest network and the fewest trial sites.' },
+    deductible:0, coins:0.0, oopMax:0, narrowNetwork:true,
+    note:'Nominal or no cost sharing — the best financial draw in the game. It is attached to the narrowest network, and that is now modelled rather than merely asserted: a Medicaid patient searching for a trial takes a penalty to the odds that a study is reachable, because academic centres that run trials are disproportionately the ones that do not take the plan.' },
+  { key:'medicare', w:0.0, name:'Medicare (Part B, no supplement)',
+    deductible:283, coins:0.20, oopMax:Infinity, narrowNetwork:false,
+    note:'The 2026 Part B deductible is $283 and coinsurance is 20% of the approved amount. The detail that matters, and that surprises people: Original Medicare has no annual cap on what that 20% can add up to. A Medigap policy is how most people close that hole, and it is a separate premium.' },
+  { key:'employerHD', w:0.0, name:'Employer high-deductible plan',
+    deductible:5000, coins:0.20, oopMax:8050, narrowNetwork:false,
+    note:'A high-deductible employer plan: real insurance, with the first $5,000 yours. Roughly a third of covered workers are in one, and they are the fastest-growing kind of employer coverage.' },
   { key:'none',     w:0.08, name:'Uninsured',
     deductible:0, coins:1.0, oopMax:Infinity,
     note:'Every charge is billed at the gross rate with no negotiated price and no out-of-pocket ceiling. About 8% of the US population, and the number rose in 2024 for the first time since 2019.' }
@@ -927,24 +1125,34 @@ const SAVINGS_TIERS = [
    happen to live on, and whether the person driving you can keep their
    job. That is the argument. The draw IS the game. */
 function rollStartingConditions(){
-  const plan=draw(PLANS);
-  const tier=draw(SAVINGS_TIERS);
-  const savings=Math.round(rnd(tier.lo,tier.hi)/50)*50;
-  const metro=Math.random()<PROB.metro.p;
-  const goodPS=Math.random()<PROB.ecogGood.p;
+  /* One person, one disease, in that order. The character fixes everything
+     that arrives together in life — coverage, money, county, who can drive
+     you — so the hand can no longer contradict itself. Age decides coverage
+     where US law decides it: at 65 you are on Medicare whatever your job
+     was the week before. */
+  const who=draw(CHARACTERS);
+  const age=Math.round(rnd(who.age[0],who.age[1]));
+  const planKey = age>=65 ? 'medicare' : who.plan;
+  const plan=PLANS.find(x=>x.key===planKey) || PLANS.find(x=>x.key==='none');
+  const savings=Math.round(rnd(who.savings[0],who.savings[1])/50)*50;
+  const tier=SAVINGS_TIERS.find(t=>savings<=t.hi) || SAVINGS_TIERS[SAVINGS_TIERS.length-1];
+
+  const disease=draw(DISEASES);
+  const goodPS=Math.random()<disease.ecogGood;
+
   return {
-    plan,
+    who, age, plan, disease,
     savings, savingsLabel:tier.label,
-    metro,
-    /* ECOG 0–1 maps to a high reserve, ECOG 2 to one already past the
-       line most later-line trials draw. 91% / 9%, per the real cohort. */
+    metro: Math.random()<who.metro,
+    /* ECOG 0–1 maps to a high reserve, ECOG 2 to one already past the line
+       most later-line trials draw. The split is the real one for THIS
+       disease: 91% present well in pancreatic cancer, 80% in lung. */
     reserve: goodPS ? rnd(86,98) : rnd(58,64),
     startedGood: goodPS,
-    fmla: Math.random()<PROB.fmlaEligible.p,
-    age: Math.round(rnd(38,71)),
+    fmla: Math.random()<who.fmla,
     /* The tumour is sequenced at the first landmark; the result is drawn
        here so it exists from the start, exactly as it does in life. */
-    arm: draw(ARMS,'pct'),
+    arm: draw(disease.arms,'pct'),
     tissueOK: Math.random()<PROB.tissueAdequate.p
   };
 }
@@ -954,7 +1162,7 @@ function newGame(){
   S={ reserve:st.reserve, funds:st.savings, week:0, lines:0, i:0,
       spentOOP:0, deductibleMet:false, flags:{}, log:[], dead:false, busy:false,
       epitaph:'', companion:'', rolls:[], won:false, onTherapy:null,
-      start:st, plan:st.plan, arm:st.arm };
+      start:st, plan:st.plan, arm:st.arm, disease:st.disease, who:st.who };
   CH=buildChapters();
   sceneMoving=true;
   document.getElementById('log').classList.remove('show');
@@ -998,6 +1206,30 @@ function hud(){
               ? `Deductible met (${money(S.plan.deductible)}).`
               : `${money(Math.max(0,S.plan.deductible-S.spentOOP))} of deductible left.`)}</div>
     </div>`;
+}
+
+/* share of a disease that draws an alteration with an approved drug for it —
+   the single number this game most wants you to compare across organs */
+function onLabelPct(d){
+  return d.arms.filter(a=>a.route==='onLabel').reduce((t,a)=>t+a.pct,0).toFixed(1).replace(/\.0$/,'');
+}
+function otherDiseasePcts(d){
+  return DISEASES.filter(x=>x.key!==d.key)
+    .map(x=>`<b>${onLabelPct(x)}%</b> in ${x.short}`).join(' and ');
+}
+function cap(t){ return t.charAt(0).toUpperCase()+t.slice(1); }
+
+/* Landmark numbering.
+   The numbers used to be written into each chapter by hand, which broke as
+   soon as a route skipped a chapter: the wrong-organ run printed "Landmark 5"
+   twice and the no-alteration run went 2 -> 4 -> 10. Numbers are assigned on
+   first render instead, so they count the landmarks this run actually
+   reaches, stay contiguous, and survive a chapter re-rendering itself (the
+   three doors re-render on every knock). */
+function mark(title){
+  if(!S.landmarkNo){ S.landmarkNo={}; S.landmarkNext=1; }
+  if(S.landmarkNo[S.i]===undefined) S.landmarkNo[S.i]=S.landmarkNext++;
+  return `<div class="land">Landmark ${S.landmarkNo[S.i]}${armTag()} &mdash; ${title}</div>`;
 }
 
 /* the drawn tumour marker, once the report is back — shown on every
@@ -1118,7 +1350,8 @@ function titleScreen(){
     <div class="land">Aileron Games presents</div>
     <h2>FDA:<br><span class="hl">FOREVER DOESN&rsquo;T ALLOW</span></h2>
     <div class="txt">
-      <p>You are ${S.start.age} years old. You have <b>metastatic pancreatic adenocarcinoma</b>. Everything below was decided before you arrived, and none of it was decided by you.</p>
+      <p>You are ${S.start.age} years old, ${S.who.name}. You have <b>${S.disease.name}</b>. Everything below was decided before you arrived, and none of it was decided by you.</p>
+      <p style="color:var(--dim)">${S.who.bio}</p>
     </div>
     <div class="cite" style="border-left-color:var(--cyan);color:#cfd6e4;">
       <b style="color:var(--cyan)">THIS RUN&rsquo;S HAND</b><br>
@@ -1131,8 +1364,9 @@ function titleScreen(){
       <b>Your tumour:</b> not yet sequenced
     </div>
     <div class="txt">
-      <p>Somewhere in that tumour is a molecular result you have already got and do not yet know. Roughly <b>26%</b> of pancreatic cancers carry an alteration something can be aimed at. A far smaller number carry one with a drug already approved for it.</p>
-      <p><b>This trail can be completed.</b> Not often, and not by playing well. In the largest registry of its kind, of the patients who had an actionable alteration, <b>24%</b> actually received a therapy matched to it &mdash; and those who did lived a median of <b>2.58 years</b> against <b>1.51</b>. Both of those numbers are on this screen for a reason.</p>
+      <p>Somewhere in that tumour is a molecular result you have already got and do not yet know. In <b>${S.disease.short}</b> cancer, <b>${onLabelPct(S.disease)}%</b> of patients carry an alteration with a drug <i>already approved for this disease</i>. In the other two cancers this game deals, that number is ${otherDiseasePcts(S.disease)}. Nobody chooses which of the three they are in.</p>
+      <p><b>This trail can be completed.</b> Not often, and not by playing well. In the largest registry of its kind, of the pancreatic patients who had an actionable alteration, <b>24%</b> actually received a therapy matched to it &mdash; and those who did lived a median of <b>2.58 years</b> against <b>1.51</b>.</p>
+      <p>Your odds, though, were mostly set by which organ this started in. Nobody picks that either.</p>
       <p>Every obstacle here is a real, in-force rule, cited as you meet it. Every fork is a draw against a published probability, and you can read the whole table before you start, or audit every roll after you finish.</p>
     </div>
     ${menu('You may:',[
@@ -1232,7 +1466,7 @@ function travelScreen(c){
     <div class="land">Week ${S.week+1}${armTag()} &mdash; on the trail &mdash; ${c.label}</div>
     <h2>${c.head}</h2>
     <div class="txt"><p>${c.body}</p></div>
-    ${menu('How are you spending this cycle? <span style="font-size:1rem;opacity:.7">(two weeks — first-line FOLFIRINOX runs every other Tuesday)</span>',[
+    ${menu('How are you spending this cycle? <span style="font-size:1rem;opacity:.7">(two weeks — one cycle)</span>',[
       { label:'Keep working, keep every appointment',
         sub:'Oregon Trail called this a grueling pace. Here it means holding down a job through chemotherapy.',
         cost:`<span class="h">performance status falls faster</span> &middot; <span class="m">income ${money(COSTS.weeklyWage.v*2)}</span>`,
@@ -1283,14 +1517,14 @@ function travelSkip(){
 function chDiagnosis(){
   const panel=document.getElementById('panel');
   panel.innerHTML=`
-    <div class="land">Landmark 1 &mdash; Diagnosis</div>
+    ${mark('Diagnosis')}
     <h2>THE SCAN HAS<br>A NAME NOW</h2>
     <div class="txt">
-      <p>Metastatic pancreatic adenocarcinoma. Your oncologist is kind and direct: first-line chemotherapy, probably FOLFIRINOX, and a molecular profile of the tumour so you know what you are dealing with.</p>
-      <p>Median overall survival with first-line FOLFIRINOX in metastatic disease is <b>11.1 months</b>, against 6.8 on gemcitabine alone. Five-year relative survival at distant stage is about <b>3%</b>. Nobody says these numbers out loud in the room. They are in the literature, and this game is calibrated to them: the median run ends at about week 48.</p>
+      <p>${cap(S.disease.name)}. Your oncologist is kind and direct: first-line treatment, probably ${S.disease.firstLine}, and a molecular profile of the tumour so you know what you are dealing with.</p>
+      <p>${S.disease.osLine} Nobody says these numbers out loud in the room. They are in the literature, and this game is calibrated to them.</p>
       <p>The sequencing panel is the thing that will matter later. It is, in fact, the thing that will matter most, and there is no version of this where you get to influence what it says. It is also a bill.</p>
     </div>
-    <div class="cite"><b>Cited:</b> ${A(SRC.conroy)}. Five-year relative survival at distant stage &mdash; ${A(SRC.seer)}. Sequencing yield and actionability &mdash; ${A(SRC.kyt2020)}.</div>
+    <div class="cite"><b>Cited:</b> ${S.disease.src.map(k=>A(SRC[k])).filter(Boolean).join(' &middot; ')}. Sequencing yield and actionability &mdash; ${A(SRC.kyt2020)}.</div>
     ${menu('Do you send the tumour for sequencing?',[
       { label:'Yes. Send the full sequencing panel.',
         sub:'It is how you would ever find a targetable mutation.',
@@ -1330,11 +1564,11 @@ function chReport(){
     onLabel:`
       <p>The report names <b>${a.name}</b>. There is a drug for this, and — this is the part that almost never happens — it is approved for <i>you</i>.</p>
       <p><b>${a.drug}</b>. ${a.approved}</p>
-      <p>You are in a small group. Roughly <b>26%</b> of pancreatic tumours carry an actionable alteration at all, and only a fraction of those carry one with a label already attached to it. Nothing you did produced this result. It was in the tissue before the first scan.</p>`,
+      <p>You are in a minority. In ${S.disease.short} cancer, <b>${onLabelPct(S.disease)}%</b> of patients draw an alteration with an approved drug attached to it. Nothing you did produced this result. It was in the tissue before the first scan.</p>`,
     wrongOrgan:`
       <p>The report names <b>${a.name}</b>. For most of the history of this disease that would have been a curiosity. It is not any more, because a drug exists that targets that exact mutation.</p>
       <p><b>${a.drug}</b>. ${a.approved} It is on the market. It is manufactured at scale. Pharmacies stock it.</p>
-      <p>In the same trial programme, heavily pretreated pancreatic cancer patients with your mutation were treated with it: a <b>21%</b> response rate, median overall survival <b>6.9 months</b>. Real, modest, and better than nothing.</p>
+      <p>Heavily pretreated pancreatic patients with your mutation were given it anyway, in a trial: a <b>21%</b> response rate, median overall survival <b>6.9 months</b>. In <i>lung</i> cancer the same drug responds in <b>37%</b> and was approved in 2021. In <i>colorectal</i> it was approved in 2024. Your organ is the one still waiting.</p>
       <p>Your mutation is right. Your organ is wrong.</p>`,
     trialOnly:`
       <p>The report names <b>${a.name}</b>. It is actionable, which is a word that means less than it sounds like.</p>
@@ -1342,18 +1576,18 @@ function chReport(){
       <p>Actionable means somebody, somewhere, is studying a drug aimed at this. It does not mean you can have one. The distance between those two facts is the rest of this game.</p>`,
     none:`
       <p>The report comes back and changes nothing. <b>No actionable alteration.</b></p>
-      <p>This is the most common result, by a distance: just under <b>three quarters</b> of profiled pancreatic tumours have nothing in them that any current drug is aimed at. The panel was not wasted — it is how anyone ever finds the other quarter — but for you it is a page confirming that the standard treatment is the only treatment.</p>
+      <p>This is the most common single result in ${S.disease.short} cancer. The panel was not wasted — it is how anyone ever finds the patients who do have something — but for you it is a page confirming that the standard treatment is the only treatment.</p>
       <p>Cytotoxic chemotherapy, and time.</p>`
   }[a.route];
 
   document.getElementById('panel').innerHTML=`
-    <div class="land">Landmark 2 &mdash; The Molecular Report</div>
+    ${mark('The Molecular Report')}
     <h2>${a.route==='none'?'THE REPORT<br>CHANGES<br>NOTHING':'THE REPORT<br>IS BACK'}</h2>
     ${routeLine}
     <div class="txt">${body}</div>
-    <div class="cite"><b>Cited:</b> ${a.src.map(k=>A(SRC[k])).join(' &middot; ')}. Prevalence and actionability rates &mdash; ${A(SRC.kyt2020)} and ${A(SRC.kyt2018)}.</div>
+    <div class="cite"><b>Cited:</b> ${a.src.map(k=>A(SRC[k])).filter(Boolean).join(' &middot; ')}. Prevalence in ${S.disease.short} cancer &mdash; ${S.disease.src.map(k=>A(SRC[k])).filter(Boolean).join(' &middot; ')}.</div>
     <div class="cite" style="border-left-color:var(--cyan);color:#9fd8e4;">
-      <b>THE DRAW:</b> ${a.name} &mdash; ${a.pct}% of pancreatic cancers.<br>
+      <b>THE DRAW:</b> ${a.name} &mdash; ${a.pct}% of ${S.disease.short} cancers.<br>
       ${a.note}
     </div>
     ${menu('You may:',[
@@ -1378,7 +1612,7 @@ function chOnLabelAuth(){
   const a=S.arm;
   if(S.plan.key==='none'){
     document.getElementById('panel').innerHTML=`
-      <div class="land">Landmark 3${armTag()} &mdash; Prior Authorisation</div>
+      ${mark('Prior Authorisation')}
       <h2>THERE IS NO<br>ONE TO ASK</h2>
       <div class="txt">
         <p>Your oncologist writes for <b>${a.drug}</b>. It is on-label, biomarker matched, and there is no insurer to send it to, because you do not have one.</p>
@@ -1396,7 +1630,7 @@ function chOnLabelAuth(){
     return;
   }
   document.getElementById('panel').innerHTML=`
-    <div class="land">Landmark 3${armTag()} &mdash; Prior Authorisation</div>
+    ${mark('Prior Authorisation')}
     <h2>THE ONE REQUEST<br>THAT IS SUPPOSED<br>TO WORK</h2>
     <div class="txt">
       <p>Your oncologist writes for <b>${a.drug}</b> and attaches the molecular report. This is not an off-label argument. The label names your alteration. ${a.approved}</p>
@@ -1436,7 +1670,7 @@ function doOnLabelCash(){
 function chOffLabel(){
   const a=S.arm;
   document.getElementById('panel').innerHTML=`
-    <div class="land">Landmark 3${armTag()} &mdash; Prior Authorisation</div>
+    ${mark('Prior Authorisation')}
     <h2>NOT THE FDA.<br>THE <span class="hl">PAYER</span>.</h2>
     <div class="txt">
       <p>Your oncologist can legally write that prescription. She did. It came back denied: <i>not medically necessary for this indication &mdash; investigational.</i></p>
@@ -1486,7 +1720,7 @@ function chTherapy(){
   if(!S.flags.haveDrug){ skipChapter('The drug never came.'); return; }
   const a=S.arm;
   document.getElementById('panel').innerHTML=`
-    <div class="land">Landmark 4${armTag()} &mdash; On Treatment</div>
+    ${mark('On Treatment')}
     <h2>YOU HAVE<br>THE DRUG</h2>
     <div class="txt">
       <p>${a.drug} arrives in a bottle with your name printed on it. After everything, it is an unremarkable object.</p>
@@ -1520,11 +1754,11 @@ function doTherapyRoll(){
    demand, and which you can only reach by getting worse. */
 function chSecondLine(){
   document.getElementById('panel').innerHTML=`
-    <div class="land">Landmark ${S.arm.route==='none'||S.arm.route==='trialOnly'?4:5}${armTag()} &mdash; Progression</div>
+    ${mark('Progression')}
     <h2>THE SCANS<br>HAVE CHANGED</h2>
     <div class="txt">
-      <p>First-line chemotherapy has stopped working. This was always going to happen; the only question was when. Median overall survival on first-line FOLFIRINOX in metastatic disease is <b>11.1 months</b>, against 6.8 on gemcitabine alone, and progression-free survival is about half of that.</p>
-      <p>There is a second line. Nanoliposomal irinotecan with fluorouracil and folinic acid, after gemcitabine-based therapy, produced median overall survival of <b>6.1 months</b> against <b>4.2</b> for fluorouracil alone. That is the size of the win: seven weeks.</p>
+      <p>First-line treatment has stopped working. This was always going to happen; the only question was when. ${S.disease.osLine}</p>
+      <p>There is a second line: <b>${S.disease.secondLine}</b>. In pancreatic cancer, where this game measured it, second-line nanoliposomal irinotecan produced median overall survival of <b>6.1 months</b> against <b>4.2</b> for fluorouracil alone. That is the size of the win: seven weeks.</p>
       <p>Take it and you will have <b>two prior lines of therapy</b>, which is the number nearly every later-line trial protocol asks for. You will have bought that qualification with the only currency this disease accepts.</p>
     </div>
     <div class="cite"><b>Cited:</b> first-line survival &mdash; ${A(SRC.conroy)}. Second-line survival &mdash; ${A(SRC.napoli)}. Five-year survival at distant stage &mdash; ${A(SRC.seer)}.</div>
@@ -1556,7 +1790,7 @@ function doDeclineSecond(){
 function chSearch(){
   const avail=S.start.metro?PROB.trialAvailableMetro:PROB.trialAvailableNonMetro;
   document.getElementById('panel').innerHTML=`
-    <div class="land">Landmark 5${armTag()} &mdash; The Search</div>
+    ${mark('The Search')}
     <h2>THOUSANDS OF<br>TRIALS. THE<br>QUESTION IS<br>WHERE.</h2>
     <div class="txt">
       <p>If the approved route is closed to you, the investigational ones might not be. You start where everyone starts: the federal registry, thousands of open studies, a search box, and a diagnosis that has to match on every line.</p>
@@ -1572,7 +1806,16 @@ function chSearch(){
 }
 function doSearchRoll(){
   const key=S.start.metro?'trialAvailableMetro':'trialAvailableNonMetro';
-  const ok=roll(key,'A reachable trial exists');
+  /* Medicaid's narrow network is a real barrier to trial access, not a
+     flavour note: the centres that run studies are disproportionately the
+     ones that do not take the plan. Rolled as a second, separate gate so
+     the Roll Sheet shows it as its own refusal rather than hiding it
+     inside the geography number. */
+  let ok=roll(key,'A reachable trial exists');
+  if(ok && S.plan.narrowNetwork){
+    const inNetwork=roll('medicaidNetwork','That trial site accepts your coverage');
+    if(!inNetwork) ok=false;
+  }
   S.flags.trialFound=ok;
   if(ok) step({reserve:-rnd(1,3),weeks:2},'A study within reach. Screening visit scheduled.','good');
   else { step({reserve:-rnd(2,4),weeks:2},'Nothing within reach. The nearest study is a different life away.','bad'); sfxBad(); }
@@ -1584,7 +1827,7 @@ function chTrialA(){
   const psFails = g>=2;
   const linesFail = S.lines<2;   /* the other half of the trap, now binding */
   document.getElementById('panel').innerHTML=`
-    <div class="land">Landmark 6${armTag()} &mdash; Screening</div>
+    ${mark('Screening')}
     <h2>${psFails?'THE TRAP<br>WAS ALWAYS<br>GOING TO CLOSE':'SCREENING'}</h2>
     <div class="txt">
       <p>The study requires <b>two or more prior lines of therapy</b>. You have ${S.lines}. ${linesFail?'<b class="bad">You do not qualify.</b> The only way to qualify is to fail another regimen first &mdash; to be sicker, in the correct order, on paper.':'You qualify on that line, and you earned it the worst way there is.'}</p>
@@ -1624,7 +1867,7 @@ function chTrialB(){
   if(!S.flags.trialFound||S.flags.screenFailed){ skipChapter('No study to enrol in.'); return; }
   if(S.flags.bDrawn) return;
   document.getElementById('panel').innerHTML=`
-    <div class="land">Landmark 7${armTag()} &mdash; Randomisation</div>
+    ${mark('Randomisation')}
     <h2>A COIN&rsquo;S CHANCE<br>AT THE DRUG</h2>
     <div class="txt">
       <p>The study will take you. It is a randomised phase 3: the investigational agent plus standard of care, against standard of care alone, one to one. A computer decides which you get. Neither you nor your oncologist is allowed to influence it, and that is not a flaw &mdash; randomisation is the only reason anyone will ever know whether the drug works.</p>
@@ -1640,7 +1883,7 @@ function doRandomise(){
   if(S.dead||S.flags.bDrawn) return;
   S.flags.bDrawn=true;
   document.getElementById('panel').innerHTML=`
-    <div class="land">Landmark 7${armTag()} &mdash; Randomisation</div>
+    ${mark('Randomisation')}
     <h2>ASSIGNING&hellip;</h2>
     <div class="txt"><p>The randomisation module is deciding. <span class="cursor"></span></p></div>`;
   let n=0;
@@ -1649,7 +1892,7 @@ function doRandomise(){
     const drug=roll('randomisedToDrug','Randomisation: assigned to the investigational arm');
     S.flags.onDrug=drug;
     document.getElementById('panel').innerHTML=`
-      <div class="land">Landmark 7${armTag()} &mdash; Randomisation</div>
+      ${mark('Randomisation')}
       <h2>${drug?'INVESTIGATIONAL<br>ARM':'CONTROL<br>ARM'}</h2>
       <div class="stamp ${drug?'ok':''}">${drug?'YOU GET THE DRUG':'YOU GET STANDARD OF CARE'}</div>
       <div class="txt">
@@ -1672,7 +1915,7 @@ function chResearchBill(){
   if(!S.flags.bDrawn){ skipChapter('No protocol, and so no protocol bill.'); return; }
   const extra=COSTS.researchProcedures.v;
   document.getElementById('panel').innerHTML=`
-    <div class="land">Landmark 8${armTag()} &mdash; The Research Bill</div>
+    ${mark('The Research Bill')}
     <h2>BEING IN<br>THE TRIAL IS<br>ITSELF A BILL</h2>
     <div class="txt">
       <p>The protocol requires restaging CT scans of your abdomen and pelvis on a fixed schedule &mdash; more often than your own oncologist would order them, because the study needs the data points, not because you need the pictures.</p>
@@ -1714,7 +1957,7 @@ function doCrowdfund(){
 function chIRB(){
   if(!S.flags.bDrawn){ skipChapter('No study to be held up.'); return; }
   document.getElementById('panel').innerHTML=`
-    <div class="land">Landmark 9${armTag()} &mdash; The Institutional Crossing</div>
+    ${mark('The Institutional Crossing')}
     <h2>THE QUEUE IS<br>ELEVEN WEEKS<br>DEEP</h2>
     <div class="txt">
       <p>A safety signal at another site puts the whole study on <b>clinical hold</b>. Dosing stops. Enrolment stops. Federal rules give the FDA up to <b>30 days</b> simply to act on an IND submission, and a hold runs until the agency is satisfied. Your site&rsquo;s ethics board &mdash; the IRB that must approve every protocol amendment &mdash; meets on its own calendar, and the amendment that lifts the hold has to go through it.</p>
@@ -1789,7 +2032,7 @@ function chDoors(){
   const granted=!!S.flags.eaGranted;
   const D=doorResults(granted);
   document.getElementById('panel').innerHTML=`
-    <div class="land">Landmark 10${armTag()} &mdash; Three Doors</div>
+    ${mark('Three Doors')}
     <h2>THE PATHWAYS<br>THAT EXIST<br>FOR THIS</h2>
     <div class="txt">
       <p>There is another agent &mdash; genuinely investigational this time, approved for nothing, sitting inside a company that is running its own study. Your oncologist tries every lawful route to it. There are exactly three.</p>
@@ -1883,7 +2126,7 @@ function buildChapters(){
 
   const opening=[
     M(chDiagnosis),
-    T('first-line chemotherapy','THE INFUSION CHAIR','Every other Tuesday, four hours, then two days of feeling like weather. The chair by the window is the good one. You learn the names of the nurses before you learn the name of your regimen.'),
+    T('first-line treatment','THE INFUSION CHAIR',`${S.disease.chair} The chair by the window is the good one. You learn the names of the nurses before you learn the name of your regimen.`),
     M(chReport)
   ];
 
@@ -1946,7 +2189,7 @@ function ledgerLine(){
   const pct=(L.wins/L.runs*100).toFixed(0);
   return `<p style="color:var(--dim)">You have walked this trail <b>${L.runs}</b> times.
     <b>${L.wins}</b> ${L.wins===1?'run has':'runs have'} ended in treatment &mdash; ${pct}%.
-    The published figure, among patients who had an actionable alteration, is 24%.</p>`;
+    The published figure, among pancreatic patients who had an actionable alteration, is 24%.</p>`;
 }
 
 /* what actually killed this run, which depends entirely on the draw */
@@ -1959,7 +2202,7 @@ function deathCause(){
     return `Your tumour carried <b>${a.name}</b>, and there is a drug approved for exactly that &mdash; approved for <i>your</i> disease, not somebody else's. You died on the correct side of every regulation and never took a dose. The delay was not the FDA and it was not the science.`;
   }
   if(a.route==='wrongOrgan'){
-    return `You never received the drug that targeted your mutation. It was on the market the entire time, approved for a different organ.`;
+    return `You never received the drug that targeted your mutation. It was on the market the entire time &mdash; approved in 2021 for the same mutation in a lung, and in 2024 for the same mutation in a colon. The molecule did not need to change. The label did, twice, for other people.`;
   }
   if(a.route==='trialOnly'){
     return `Your tumour carried <b>${a.name}</b> &mdash; actionable, which turned out to mean that somebody, somewhere, was studying something for it. ${S.flags.eaGranted===false?'The company that had it decided not to send it.':'You never got close enough to be refused.'}`;
@@ -1983,7 +2226,7 @@ function victory(mode){
     <h2 style="color:var(--green)">THE DRUG<br>REACHED YOU<br>IN TIME</h2>
     <div class="stamp ok">DISEASE CONTROL &mdash; SCANS STABLE</div>
     <div class="txt">
-      <p>The eight-week scans are better. Not gone &mdash; <b>better</b>. Your oncologist uses the word <i>response</i> and then, carefully, does not use the word <i>cure</i>, because this is metastatic pancreatic cancer and that word is not available.</p>
+      <p>The eight-week scans are better. Not gone &mdash; <b>better</b>. Your oncologist uses the word <i>response</i> and then, carefully, does not use the word <i>cure</i>, because this is ${S.disease.name} and that word is not available.</p>
       <p>${mode==='expandedAccess'
         ? `You got here because a company said yes. Not because a law required it, not because the FDA authorised it &mdash; it did, in days, as it does for nearly everyone who asks &mdash; but because a committee inside a private firm made a discretionary decision in your favour. The identical request, filed by the identical physician for an identical patient, is refused about ${Math.round((1-PROB.companyGrantsEA.p)*100)}% of the time.`
         : `You got here because of a line in a laboratory report. <b>${a.name}</b>, present in roughly <b>${a.pct}%</b> of pancreatic cancers, and attached to it a drug that was already approved for your disease. ${a.approved}`}</p>
@@ -2084,13 +2327,23 @@ function victoryCard(){
   const L=S.ledger||loadLedger();
   document.getElementById('panel').outerHTML=`<div id="panel" class="endcard">
     <div class="kicker">The game stops here. This part is not fiction.</div>
-    <h2>You are the 24%</h2>
-    <div class="dates">Know Your Tumor registry &middot; 1,856 patients referred &middot; 46 treated on a matched therapy</div>
+    <h2>You got the drug</h2>
+    <div class="dates">${cap(S.disease.name)} &middot; ${S.arm.name} &middot; week ${S.week}</div>
+
+    <p><b>Before anything else, the part that was not about you.</b> You were dealt ${S.disease.short} cancer, where <b>${onLabelPct(S.disease)}%</b> of patients carry an alteration with a drug approved for this disease. Had the same dice dealt you the other two, that number would have been ${otherDiseasePcts(S.disease)}. You did not choose the organ, and the organ did most of the work.</p>
 
     <p>Between 2014 and 2019, 1,856 patients with pancreatic cancer were referred to a programme that would sequence their tumours and tell them what was in them. <b>1,082 got a report at all.</b> Of those, <b>282 &mdash; 26% &mdash; had an alteration something could be aimed at.</b></p>
     <p>Of the 189 of those patients whose outcomes were recorded, <b>46 actually received a therapy matched to their alteration.</b> Twenty-four percent. The other 143 had the same reports, the same alterations, and the same disease, and did not get the drug.</p>
     <p>Those 46 lived a median of <b>2.58 years</b> from diagnosis of advanced disease. The ones with actionable alterations who did not receive matched therapy lived <b>1.51 years</b>. The ones with nothing actionable lived 1.32. Between the first number and the second there is no difference in biology, in diligence, or in how much anybody wanted to live. There is a difference in what happened after the report came back.</p>
     <p>You are on the good side of that number. Nothing you typed on this screen put you there.</p>
+
+    <div class="rule"></div>
+
+    <p><b>One mutation, three answers.</b> KRAS p.G12C is a single amino-acid substitution in a single gene. It appears in all three cancers this game deals, and the FDA has answered it three different ways:</p>
+    <p style="margin-left:1.2rem"><b>Lung</b> — sotorasib approved May 2021. Response rate 37%.<br>
+    <b>Colorectal</b> — adagrasib with cetuximab approved June 2024, after three prior regimens. Response rate 34%.<br>
+    <b>Pancreas</b> — nothing. The same drug produced a 21% response rate in a pancreatic trial cohort and has never been approved for it.</p>
+    <p>Nothing about the protein changes at the organ boundary. What changes is which trial was run, how many patients could be enrolled, and whether a company filed. A pancreatic patient with this mutation is not failed by the science. They are failed by the order in which the studies happened.</p>
 
     <div class="rule"></div>
 
@@ -2183,17 +2436,31 @@ function SOURCES_HTML(){
   h+='</ul>';
 
   h+=`<h3>The opening draw: what the tumour turned out to be</h3>
-    <p>The single most important number in any run is one the player has no contact with. Prevalences are of pancreatic ductal adenocarcinoma and sum to 100%.</p><ul>`;
-  ARMS.forEach(a=>{
+    <p>The single most important number in any run is one the player has no contact with. Prevalences are of each disease and sum to 100% within it. Read down the three <b>KRAS G12C</b> rows in particular: identical mutation, three organs, three different regulatory answers.</p>
+    <p>Disease draw weights are the approximate share of US annual incidence among these three cancers &mdash; lung about 226,000 new cases a year, colorectal about 153,000, pancreatic about 67,000 &mdash; so most runs deal the disease with the best odds, which is itself the point. ${A(SRC.seerLung)} &middot; ${A(SRC.seerCrc)} &middot; ${A(SRC.seer)}</p><ul>`;
+  DISEASES.forEach(d=>{
+    h+=`<p style="margin-top:0.9rem"><b class="num">${d.short}</b> &mdash; <b>${onLabelPct(d)}%</b> of patients draw an alteration with a drug approved for this disease</p>`;
+    d.arms.forEach(a=>{
     h+=`<li style="margin-bottom:0.6rem;"><b class="num">${a.pct}%</b> &mdash; <b>${a.name}</b>
       ${a.route==='onLabel'?' <b style="color:var(--green)">[an approved drug exists for this, in this disease]</b>':''}
       ${a.route==='wrongOrgan'?' <b style="color:var(--red)">[approved — for a different organ]</b>':''}
-      <br>${a.note}<br><span style="opacity:.8">${a.src.map(k=>A(SRC[k])).join(' &middot; ')}</span></li>`;
+      <br>${a.note}<br><span style="opacity:.8">${a.src.map(k=>A(SRC[k])).filter(Boolean).join(' &middot; ')}</span></li>`;
+    });
   });
   h+=`</ul>
     <p>Add the three on-label rows together and you get <b class="num">6.3%</b>. That is the fraction of this disease for which a targeted drug is both approved and, on paper, yours. It is also within rounding distance of the fraction of Know Your Tumor patients who actually received a matched therapy, which is either a coincidence or the whole point.</p>`;
 
-  h+=`<h3>The coverage draw</h3>
+  h+=`<h3>The patient draw</h3>
+    <p>The hand used to be rolled attribute by attribute, which produced people who could not exist &mdash; a 68-year-old on an employer PPO in a country where 65 means Medicare. These are whole people instead: each one fixes its own coverage, savings band, geography and caregiver together, because in life those arrive together. Age overrides coverage where US law does: at 65 you are on Medicare whatever last week's job was.</p><ul>`;
+  CHARACTERS.forEach(c=>{
+    const pl=PLANS.find(x=>x.key===c.plan);
+    h+=`<li style="margin-bottom:0.6rem;"><b class="num">${Math.round(c.w*100)}%</b> &mdash; <b>${cap(c.name)}</b>, ${c.age[0]}&ndash;${c.age[1]}.
+      ${pl?pl.name:c.plan}; ${money(c.savings[0])}&ndash;${money(c.savings[1])} liquid; ${Math.round(c.metro*100)}% metropolitan; ${Math.round(c.fmla*100)}% chance the caregiver has protected leave.
+      <br><span style="opacity:.85">${c.bio}</span></li>`;
+  });
+  h+=`</ul>
+
+    <h3>The coverage draw</h3>
     <p>Weights approximate the US non-elderly coverage distribution. The deductible, coinsurance and out-of-pocket maximum attached to each are published averages for that kind of plan. The player never chooses this, and neither does the patient.</p><ul>`;
   PLANS.forEach(p=>{
     h+=`<li style="margin-bottom:0.5rem;"><b class="num">${Math.round(p.w*100)}%</b> &mdash; <b>${p.name}</b>:
@@ -2224,16 +2491,19 @@ function SOURCES_HTML(){
   h+=`<h3>What this game measures about itself</h3>
     <p>A game that asserts its odds are real should check. The shipped build was run headlessly several thousand times, driving its own interface and taking its own rolls, choosing randomly among the options on every screen. What came out:</p>
     <ul>
-      <li><b class="num">5.4%</b> of runs reach treatment (2,000 runs). The published comparator is <b class="num">6.3%</b> &mdash; 26% of profiled patients have an actionable alteration, and 24% of those receive a matched therapy.</li>
-      <li>Median run length <b class="num">49 weeks</b>. The published comparator is <b class="num">11.1 months</b>, or about 48 weeks, of median overall survival on first-line FOLFIRINOX &mdash; ${A(SRC.conroy)}. The single calibration constant in the code (<span class="num">DECLINE</span>) exists to make that line up, and it is the only number in the game tuned by measurement rather than taken from a source.</li>
-      <li>Molecular routes come out at <b class="num">74%</b> nothing actionable, <b class="num">18%</b> actionable but trial-only, <b class="num">6%</b> with an approved drug for this disease, <b class="num">2%</b> right mutation and wrong organ &mdash; matching the prevalence table above, as it should.</li>
-      <li><b>Playing differently barely moves it.</b> Three fixed strategies were run: choose at random, <b class="num">5.4%</b>; always take the first option, <b class="num">4.7%</b>; always take the last, <b class="num">4.1%</b>. The whole strategic range this game contains is about one percentage point wide, and most of even that is one real effect rather than skill — the last option on a screen is usually the passive one (let it go, decline the next line), and declining treatment genuinely does lower your chance of receiving treatment. What no choice does is improve your odds, because no published figure describes a decision that would.</li>
+      <li><b class="num">14.0%</b> of runs reach treatment, over 4,000 runs &mdash; but that single figure hides the thing worth seeing. Split by organ it is <b class="num">21.0%</b> in lung, <b class="num">6.9%</b> in colorectal and <b class="num">5.8%</b> in pancreatic. The pancreatic figure is the one with a published comparator, and it lands on it: 26% of profiled patients have an actionable alteration and 24% of those receive a matched therapy, which is 6.3%. The game was calibrated against that number before the other two diseases existed, and adding them did not move it.</li>
+      <li><b>The spread between runs is real and worth stating.</b> Five separate samples of 1,500 runs returned 11.9%, 14.0%, 14.9%, 14.9% and 17.1%. That is far wider than coin-flipping noise would give, because the length of a run is itself random: how many treatment cycles the walk takes decides whether you are still alive when you reach the three doors. One quoted figure would have been tidier and less true.</li>
+      <li>Median run length <b class="num">49 weeks</b> across all three diseases. The calibration anchor is pancreatic: <b class="num">11.1 months</b>, or about 48 weeks, of median overall survival on first-line FOLFIRINOX &mdash; ${A(SRC.conroy)}. The single calibration constant in the code (<span class="num">DECLINE</span>) exists to make that line up, and it is the only number in the game tuned by measurement rather than taken from a source.</li>
+      <li>Disease and character draws come out at their table weights &mdash; lung 51%, colorectal 33%, pancreatic 15%, and the eight characters within a point or two of theirs &mdash; as they should.</li>
+      <li><b>Playing differently barely moves it.</b> Three fixed strategies over 800 runs each: choose at random, <b class="num">14.0%</b>; always take the first option, <b class="num">14.4%</b>; always take the last, <b class="num">13.8%</b>. All three sit inside the run-to-run spread above, which is itself the point. The whole strategic range this game contains is smaller than the gap between two identical samples, and such of it as exists is one real effect rather than skill — the last option on a screen is usually the passive one (let it go, decline the next line), and declining treatment genuinely does lower your chance of receiving treatment. What no choice does is improve your odds, because no published figure describes a decision that would.</li>
     </ul>
 
     <h3>What this game is honest about not knowing</h3>
     <p>Published US prices for PET/CT, bone marrow biopsy, single infusion visits and office visits could not be traced to a source worth citing &mdash; the figures that circulate come from price-comparison sites, not research. So the game does not use them. The imaging cost it does use is the one with a peer-reviewed price attached. The genomic panel figure is the oldest number here and may be out of date. Where a range exists rather than a number, the game says range.</p>
     <p><b>The compendia route is real; its current scope here is not fully verified.</b> The statutory mechanism is solid: under ${A(SRC.ssa1861)}, an off-label anticancer use supported by a recognised drug compendium is a &ldquo;medically accepted indication&rdquo; that Medicare must cover, and CMS accepted the NCCN Drugs &amp; Biologics Compendium into that list &mdash; ${A(SRC.compendia)}. Secondary reporting indicates that NCCN has since listed a KRAS G12C inhibitor as an option in KRAS G12C-mutated pancreatic cancer, which would open exactly this route for the wrong-organ draw. <b>That listing could not be confirmed against the guideline itself while building this</b>, so the game models the route as existing with an uncertain success rate rather than asserting either that the drug is unreachable or that it is routinely covered. If you have the current guideline in front of you, you know something this game does not.</p>
     <p><b>The appeal probabilities are quoted, not compounded.</b> It would have been easy to chain the published figures &mdash; 15% approved first pass, then 34% of internal appeals, then 44% of external reviews &mdash; into a 68% eventual-coverage rate. That would be wrong. Those rates describe all denials, and are dominated by administrative and billing disputes that reverse easily, not by refusals to fund an $18,000-a-month off-label drug. The game uses one labelled assumption instead, and says so on the line above.</p>
+    <p><b>The game models who gets tested, not whether they were tested at all.</b> Every run here sends the panel and gets a result back, bar a 4% tissue failure. In life a large share of eligible patients are never sequenced — the order is not placed, the tissue is never sent, the result arrives after the decision was taken. That gap is best documented in lung cancer, where it is substantial, and this game does not model it. Including it would push every win rate below what you see here, lung's most of all.</p>
+    <p><b>The response rates for most lung drivers are one shared assumption, not seven measurements.</b> EGFR, ALK, MET exon 14, BRAF and the ROS1/RET fusions all draw against a single <span class="num">driverMatchedTki</span> figure, labelled as an assumption. Only the KRAS G12C rates (37% lung, 34% colorectal, 21% pancreatic) and the colorectal approvals were verified individually. Seven invented numbers would have looked more precise and been less honest.</p>
     <p><b>There is now a win state, and it deserves a caveat of its own.</b> Earlier versions of this game asserted that no sequence of choices reaches the drug. That was true of those versions and false of the world: patients do reach matched therapy, at a low and measurable rate, and expanded-access requests are granted, at a low and measurable rate. Building the win in made the game more accurate and the argument sharper, because the win is not earned. It is drawn. What no version of this game has ever contained is a choice that improves your odds, because the published data does not describe one.</p>`;
   return h;
 }
@@ -2268,7 +2538,7 @@ function ROLLS_HTML(){
   });
   h+='</ul>';
   h+=`<h3>Outcome</h3><p>${S.won
-    ? 'This run reached treatment. Published rate among patients with an actionable alteration: <b class="num">24%</b>.'
+    ? `This run reached treatment. In ${S.disease.short} cancer, <b class="num">${onLabelPct(S.disease)}%</b> of patients draw an approved option at all.`
     : 'This run did not reach treatment. That is the more common outcome, and the reason the game exists.'}</p>`;
   return h;
 }
