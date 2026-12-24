@@ -4,25 +4,25 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>DNA Chess &middot; Aileron Games</title>
-<meta name="description" content="DNA Chess: run the Central Dogma as a war machine and give your opponent cancer. Interactive board and pieces in the style of David Goodsell's Machinery of Life.">
+<meta name="description" content="DNA Chess: run the Central Dogma as a war machine and give your opponent cancer. Play the AI or a friend, free on your phone.">
 <link rel="canonical" href="https://aileron.games/dna-chess.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Aileron Games">
 <meta property="og:url" content="https://aileron.games/dna-chess.html">
 <meta property="og:title" content="DNA Chess · Aileron Games">
-<meta property="og:description" content="DNA Chess: run the Central Dogma as a war machine and give your opponent cancer. Interactive board and pieces in the style of David Goodsell's Machinery of Life.">
+<meta property="og:description" content="DNA Chess: run the Central Dogma as a war machine and give your opponent cancer. Play the AI or a friend, free on your phone.">
 <meta property="og:image" content="https://aileron.games/assets/brand/og-aileron-games.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Aileron Games — Science. Play. Discovery.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="DNA Chess · Aileron Games">
-<meta name="twitter:description" content="Run the Central Dogma as a war machine. Transcribe RNA, translate enzymes, and play hot-seat or against the AI.">
+<meta name="twitter:description" content="Run the Central Dogma as a war machine. Build enzymes from RNA and mutate 5 of 8 genes. Play the AI or a friend.">
 <meta name="twitter:image" content="https://aileron.games/assets/brand/og-aileron-games.jpg">
 <meta name="twitter:image:alt" content="Aileron Games — Science. Play. Discovery.">
 <!-- PWA: installable Android/iOS app (namespaced so it coexists with the site's other apps) -->
 <link rel="manifest" href="/dna-chess.webmanifest">
-<meta name="theme-color" content="#b39a68">
+<meta name="theme-color" content="#a9e4fb">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -37,984 +37,561 @@
 })();
 </script>
 <style>
+  @font-face{font-family:"Orbitron";font-weight:800;font-display:swap;src:url("/assets/fonts/orbitron-latin-800.woff2") format("woff2")}
   :root{
-    /* Goodsell cytoplasm palette */
-    --paper:#d9c9a3;
-    --paper2:#cdbb90;
-    --ink:#2b2416;
-    --ink-soft:#4a3f28;
-    --tile-a:#c9b487;
-    --tile-b:#bda676;
-    --home:#a88f5f;
-    --line:#7a6a45;
-    --card:#e5d8b8;
-    --accent:#7a8b3f;
-    /* side accents (the two organisms) */
-    --sideA:#3f6f7a;   /* you — cool teal */
-    --sideB:#9c4a5a;   /* opponent — rose */
+    --ink:#141E2B; --soft:#46566a; --line:#c9d7e4; --paper:#F6F9FC; --card:#fff;
+    --lime:#86E750; --lime-deep:#2f7a10; --hit:#FF5E14; --hit-deep:#b83a00;
+    --you:#1f86dc; --you-deep:#0b5ea8; --opp:#f0408f; --opp-deep:#b3125c;
+    --sq-a:#eef8fd; --sq-b:#c5e5f5;
+    --ui:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    --disp:"Orbitron",system-ui,sans-serif;
+    --cut:14px;
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{
-    background:
-      radial-gradient(circle at 18% 12%, rgba(122,139,63,0.10), transparent 40%),
-      radial-gradient(circle at 82% 78%, rgba(156,74,90,0.10), transparent 42%),
-      radial-gradient(circle at 60% 40%, rgba(63,111,122,0.08), transparent 50%),
-      var(--paper);
-    color:var(--ink);
-    font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
-    line-height:1.6;
-    -webkit-font-smoothing:antialiased;
+  html{-webkit-text-size-adjust:100%}
+  body{font-family:var(--ui);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased;
+    background:linear-gradient(#a9e4fb 0,#dff4fd 420px,var(--paper) 860px) no-repeat var(--paper);min-height:100vh;min-height:100dvh}
+  button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+  :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+  [hidden]{display:none!important}
+
+  .top{display:flex;align-items:center;gap:10px;max-width:1080px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top)) 16px 6px}
+  .top a{color:var(--ink);text-decoration:none;font-size:.95rem;font-weight:600;padding:10px 0;margin-right:auto}
+  .top h1{font-family:var(--disp);font-weight:800;font-size:1.15rem;letter-spacing:.02em;position:absolute;left:50%;transform:translateX(-50%)}
+  .install{display:none;border:0;border-radius:99px;background:var(--lime);font-weight:700;font-size:.9rem;min-height:40px;padding:0 16px}
+  .install.show{display:block}
+
+  /* ---------- the game: phone first ---------- */
+  .game{max-width:560px;margin:0 auto;padding:0 6px 12px;display:grid;gap:6px;grid-template-columns:minmax(0,1fr);
+    grid-template-areas:"opp" "board" "you" "say" "dock" "bar"}
+  .who{display:flex;align-items:center;gap:8px;padding:0 8px;min-height:34px;font-size:.95rem}
+  .who b{font-weight:700}
+  .who b,.who .rna{white-space:nowrap}
+  .who .dot{width:14px;height:14px;border-radius:50%;border:2.5px solid var(--ink);flex:none}
+  .who.on b{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px;text-decoration-color:var(--c)}
+  .who .rna{color:var(--soft)}
+  .hits{margin-left:auto;display:flex;align-items:center;gap:4px}
+  .hits span{color:var(--soft);margin-right:3px}
+  .hits i{width:15px;height:15px;border:2px solid var(--ink);border-radius:4px;background:#fff}
+  .hits i.x{background:var(--hit)}
+  #opp{grid-area:opp;--c:var(--opp)} #you{grid-area:you;--c:var(--you)}
+  #opp .dot{background:var(--opp)} #you .dot{background:var(--you)}
+
+  .plate{grid-area:board;position:relative;padding:6px;background:#fff;
+    clip-path:polygon(var(--cut) 0,calc(100% - var(--cut)) 0,100% var(--cut),100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,var(--cut) 100%,0 calc(100% - var(--cut)),0 var(--cut))}
+  .plate::before{content:"";position:absolute;inset:0;background:
+    linear-gradient(135deg,var(--lime) 30px,transparent 0),linear-gradient(225deg,var(--lime) 30px,transparent 0),
+    linear-gradient(45deg,var(--lime) 30px,transparent 0),linear-gradient(315deg,var(--lime) 30px,transparent 0)}
+  .plate.warn{background:var(--hit)}
+  .board{position:relative;aspect-ratio:1;width:100%;border-radius:10px;overflow:hidden;background:var(--sq-b)}
+  .board svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+  #cells{position:absolute;inset:0;display:grid;grid-template:repeat(8,1fr)/repeat(8,1fr)}
+  #cells button{background:none;border:0;border-radius:6px;min-width:0;min-height:0}
+  #cells button:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
+  @media(hover:hover){#cells button.go:hover{background:rgba(134,231,80,.38)}}
+
+  .p{transition:transform .3s cubic-bezier(.22,.8,.3,1),opacity .25s}
+  .p.pop use{animation:pop .4s cubic-bezier(.2,.9,.3,1)}
+  .p.hitfx use{animation:shake .45s linear}
+  @keyframes pop{from{transform:scale(.45)}}
+  @keyframes shake{20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+  .p use{transform-box:fill-box;transform-origin:center}
+
+  .say{grid-area:say;min-height:46px;padding:2px 8px;font-size:1rem;line-height:1.35;display:flex;align-items:center}
+  .dock{grid-area:dock;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .dock button{display:grid;grid-template-columns:40px minmax(0,1fr);align-items:center;column-gap:4px;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:5px 6px;min-height:62px}
+  .dock svg{width:40px;height:40px;grid-row:1/3}
+  .dock b{font-size:.92rem;line-height:1.1;align-self:end}
+  .dock small{font-size:.82rem;color:var(--soft);line-height:1.2;align-self:start}
+  .dock button[aria-pressed=true]{border-color:var(--ink);background:#e4fbd6}
+  .dock button.no{background:transparent}
+  .dock button.no svg{opacity:.4}
+  .bar{grid-area:bar;display:grid;grid-template-columns:repeat(4,auto);gap:6px;padding-bottom:env(safe-area-inset-bottom)}
+  .bar button,.btn{min-height:46px;border-radius:12px;border:2px solid var(--line);background:var(--card);font-weight:600;font-size:.95rem;padding:0 8px;white-space:nowrap}
+  .bar button:disabled{color:#8493a3;background:transparent;cursor:default}
+  .btn.go{background:var(--lime);border-color:var(--ink);font-weight:700}
+  .log{display:none}
+
+  @media(max-width:380px){.dock button{grid-template-columns:34px 1fr}.dock svg{width:34px;height:34px}.dock b{font-size:.86rem}.dock small{font-size:.76rem}.bar button{font-size:.86rem}}
+  @media(max-height:700px) and (max-width:899px){.say{min-height:40px;font-size:.95rem}.who{min-height:28px}.game{gap:4px}.dock button{min-height:52px}.top{padding-top:calc(4px + env(safe-area-inset-top));padding-bottom:0}}
+
+  @media(min-width:900px){
+    .game{--b:min(660px,calc(100vh - 110px));max-width:1080px;grid-template-columns:var(--b) 330px;justify-content:center;column-gap:34px;padding:10px 16px 30px;
+      grid-template-areas:"board opp" "board say" "board dock" "board bar" "board log" "board you";grid-template-rows:auto auto auto auto minmax(0,1fr) auto}
+    .plate{padding:14px;--cut:26px;align-self:start}
+    .plate::before{background:linear-gradient(135deg,var(--lime) 58px,transparent 0),linear-gradient(225deg,var(--lime) 58px,transparent 0),linear-gradient(45deg,var(--lime) 58px,transparent 0),linear-gradient(315deg,var(--lime) 58px,transparent 0)}
+    .say{font-size:1.15rem;min-height:84px}
+    .dock{grid-template-columns:1fr;gap:8px}.dock button{grid-template-columns:56px 1fr;padding:6px 12px}.dock svg{width:50px;height:50px}.dock b{font-size:1.05rem}.dock small{font-size:.92rem}
+    .bar{grid-template-columns:1fr 1fr;margin-top:8px}
+    .log{grid-area:log;display:block;overflow:auto;min-height:0;font-size:.92rem;color:var(--soft);padding:8px;list-style:none;max-height:170px}
+    .log li{padding:2px 0}
   }
-  /* faint crowded-cytoplasm speckle */
-  body::before{
-    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:0.5;
-    background-image:
-      radial-gradient(3px 3px at 10% 20%, rgba(43,36,22,0.10) 40%, transparent 50%),
-      radial-gradient(4px 4px at 30% 70%, rgba(43,36,22,0.08) 40%, transparent 50%),
-      radial-gradient(2px 2px at 55% 30%, rgba(43,36,22,0.10) 40%, transparent 50%),
-      radial-gradient(5px 5px at 75% 55%, rgba(43,36,22,0.07) 40%, transparent 50%),
-      radial-gradient(3px 3px at 88% 22%, rgba(43,36,22,0.09) 40%, transparent 50%),
-      radial-gradient(4px 4px at 42% 88%, rgba(43,36,22,0.07) 40%, transparent 50%);
-  }
-  .wrap{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:0 22px 90px}
-
-  /* top bar */
-  .topbar{display:flex;align-items:center;justify-content:space-between;padding:20px 0 8px;font-family:"Trebuchet MS",system-ui,sans-serif}
-  .brand{font-weight:700;letter-spacing:0.14em;text-transform:uppercase;font-size:0.78rem;color:var(--ink-soft)}
-  .brand span{color:var(--accent)}
-  .topbar a{color:var(--ink-soft);text-decoration:none;font-size:0.8rem;border-bottom:1px solid rgba(43,36,22,0.3)}
-
-  header.hero{padding:34px 0 10px;max-width:820px}
-  .eyebrow{font-family:"Trebuchet MS",system-ui,sans-serif;text-transform:uppercase;letter-spacing:0.28em;font-size:0.72rem;color:var(--accent);font-weight:700}
-  h1{font-size:clamp(2.4rem,6vw,4rem);line-height:1.02;margin:.35em 0 .3em;letter-spacing:-0.01em}
-  h1 .sub{display:block;font-size:0.34em;letter-spacing:0.02em;color:var(--ink-soft);font-style:italic;font-weight:400;margin-top:.5em}
-  .lede{font-size:1.18rem;max-width:640px;color:var(--ink-soft)}
-  .lede b{color:var(--ink)}
-
-  /* dogma strip */
-  .dogma{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:26px 0 4px;font-family:"Trebuchet MS",system-ui,sans-serif;font-size:0.82rem}
-  .dogma .step{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:40px;padding:7px 16px 7px 8px;box-shadow:0 1px 0 rgba(0,0,0,0.06)}
-  .dogma .chip{width:26px;height:26px;border-radius:50%;flex:0 0 auto;box-shadow:inset 0 0 0 2px rgba(43,36,22,.55)}
-  .dogma .arrow{color:var(--line);font-size:1.3rem}
-
-  h2{font-size:1.9rem;margin:64px 0 6px;letter-spacing:-0.01em}
-  h2 .n{font-family:"Trebuchet MS",system-ui,sans-serif;color:var(--accent);font-size:0.7em;font-weight:700;margin-right:.5em}
-  .section-note{color:var(--ink-soft);max-width:680px;margin-bottom:22px}
-
-  /* board layout */
-  .board-layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:26px;align-items:start}
-  @media(max-width:880px){.board-layout{grid-template-columns:1fr}}
-  .board-frame{background:linear-gradient(160deg,#b39a68,#8f7a4e);padding:16px;border-radius:14px;box-shadow:0 18px 40px rgba(43,36,22,.28), inset 0 0 0 1px rgba(255,255,255,.15)}
-  .board-frame svg{display:block;width:100%;height:auto;border-radius:6px}
-  .filekey{display:flex;justify-content:space-between;font-family:"Space Mono",ui-monospace,monospace;font-size:0.7rem;color:#efe6cf;letter-spacing:.2em;padding:2px 6px 8px}
-
-  .inspector{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;position:sticky;top:16px;box-shadow:0 8px 22px rgba(43,36,22,.14)}
-  .inspector h3{font-size:1.25rem;margin-bottom:2px}
-  .inspector .tag{font-family:"Trebuchet MS",system-ui,sans-serif;font-size:0.68rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;padding:3px 9px;border-radius:20px;display:inline-block;margin:2px 4px 8px 0}
-  .inspector .row{font-size:0.9rem;margin:9px 0;color:var(--ink-soft)}
-  .inspector .row b{color:var(--ink);font-family:"Trebuchet MS",system-ui,sans-serif;font-size:0.72rem;letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:1px}
-  .inspector .previewsvg{width:118px;height:118px;float:right;margin:-6px -4px 4px 8px}
-  .hint{font-size:0.78rem;color:var(--ink-soft);font-style:italic;margin-top:14px;border-top:1px dashed var(--line);padding-top:12px}
-  .legdot{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:middle;margin-right:5px}
-
-  /* roster */
-  .roster{display:grid;grid-template-columns:repeat(auto-fill,minmax(224px,1fr));gap:18px}
-  .pcard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:0 6px 16px rgba(43,36,22,.12);transition:transform .15s}
-  .pcard:hover{transform:translateY(-3px)}
-  .pcard .pc-top{display:flex;gap:12px;align-items:center;margin-bottom:8px}
-  .pcard svg{width:74px;height:74px;flex:0 0 auto}
-  .pcard h4{font-size:1.12rem;margin-bottom:1px}
-  .pcard .mol{font-family:"Trebuchet MS",system-ui,sans-serif;font-size:0.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700}
-  .pcard .stat{font-family:"Trebuchet MS",system-ui,sans-serif;font-size:0.78rem;margin:6px 0;color:var(--ink-soft)}
-  .pcard .stat b{color:var(--ink)}
-  .pcard p{font-size:0.86rem;color:var(--ink-soft);margin-top:6px}
-
-  /* rules columns */
-  .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
-  .panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px;box-shadow:0 6px 16px rgba(43,36,22,.10)}
-  .panel h3{font-size:1.25rem;margin-bottom:8px}
-  .panel h3 .ico{color:var(--accent)}
-  .panel ol,.panel ul{margin-left:1.1em;font-size:0.95rem;color:var(--ink-soft)}
-  .panel li{margin:8px 0}
-  .panel li b{color:var(--ink)}
-  .phase-num{font-family:"Trebuchet MS",system-ui,sans-serif;font-weight:700;color:var(--sideA)}
-
-  .win{background:linear-gradient(160deg,#e8d9b4,#dcc99f);border:1px solid var(--line);border-radius:14px;padding:26px 28px;box-shadow:0 8px 22px rgba(43,36,22,.14)}
-  .win .big{font-size:1.5rem;line-height:1.35}
-  .win .big b{color:var(--sideB)}
-  .meter{height:34px;border-radius:8px;overflow:hidden;display:flex;margin:16px 0 6px;border:2px solid var(--line);background:#c7b485}
-  .meter .seg{flex:1;border-right:2px solid rgba(43,36,22,.25);display:flex;align-items:center;justify-content:center;font-family:"Trebuchet MS",system-ui,sans-serif;font-size:0.7rem;color:#efe6cf}
-  .meter .seg:last-child{border-right:none}
-  .meter .mut{background:repeating-linear-gradient(45deg,#8a3b30,#8a3b30 6px,#722f26 6px,#722f26 12px);color:#f3e2d8}
-  .meter .ok{background:#5e7a4e}
-  .caption{font-size:0.8rem;color:var(--ink-soft);font-style:italic;margin-top:6px}
-
-  footer{margin-top:70px;padding-top:22px;border-top:1px solid var(--line);font-family:"Trebuchet MS",system-ui,sans-serif;font-size:0.8rem;color:var(--ink-soft);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
-
-  a.inline{color:var(--sideA);text-decoration:none;border-bottom:1px solid rgba(63,111,122,.4)}
-
-  /* board interactivity */
-  .cell-hit{cursor:pointer}
-  .selring{fill:none;stroke:#f4e9c9;stroke-width:3;stroke-dasharray:5 4;opacity:.95}
-
-  /* embed mode — show only the board+panel (used by the homepage iframe) */
-  html.embed .wrap{padding:10px 12px 16px}
-  html.embed .wrap > *:not(.board-layout){display:none}
-  html.embed .inspector{position:static}
-
-  /* how-to-play overlay */
-  .modal-backdrop{position:fixed;inset:0;background:rgba(30,24,12,0.55);z-index:50;display:flex;align-items:center;justify-content:center;padding:20px}
-  .modal{background:var(--card);color:var(--ink);max-width:560px;width:100%;max-height:88vh;overflow:auto;border:1px solid var(--line);border-radius:14px;padding:26px 28px;box-shadow:0 24px 60px rgba(43,36,22,.4)}
-  .modal h3{font-size:1.5rem;margin-bottom:4px}
-  .modal .eyebrow{margin-bottom:12px}
-  .modal ol{margin:10px 0 12px 1.1em;font-size:.95rem;color:var(--ink-soft)}
-  .modal li{margin:7px 0}
-  .modal li b{color:var(--ink)}
-  .modal .orow{display:flex;gap:9px;align-items:flex-start;font-size:.9rem;color:var(--ink-soft);margin:6px 0}
-  .modal .sw{width:15px;height:15px;border-radius:3px;flex:0 0 auto;margin-top:2px}
-  .modal .btn-go{margin-top:16px;width:100%;font-family:"Trebuchet MS",system-ui,sans-serif;font-weight:700;font-size:.85rem;letter-spacing:.04em;padding:11px;border-radius:8px;border:none;cursor:pointer;background:var(--accent);color:#f4efdf}
-  .helpbtn{font-family:"Trebuchet MS",system-ui,sans-serif;font-size:.7rem;padding:5px 10px;border-radius:20px;border:1px solid var(--line);background:#efe6cf;color:var(--ink);cursor:pointer}
-  .installbtn{display:none;font-family:"Trebuchet MS",system-ui,sans-serif;font-weight:700;font-size:.72rem;padding:6px 13px;border-radius:20px;border:1px solid #4a5a24;background:linear-gradient(180deg,#8fa356,#6f8b3f);color:#f4efdf;cursor:pointer;box-shadow:0 2px 8px rgba(90,110,40,.35)}
-  .installbtn.show{display:inline-block}
-  .installbtn:hover{filter:brightness(1.06)}
-
-  /* danger: pulsing frame when you're one mutation from cancer */
-  @keyframes dangerpulse{0%,100%{box-shadow:0 18px 40px rgba(43,36,22,.28), 0 0 0 0 rgba(160,40,30,0)}50%{box-shadow:0 18px 40px rgba(43,36,22,.28), 0 0 0 7px rgba(160,40,30,.4)}}
-  .board-frame.danger{animation:dangerpulse 1.3s ease-in-out infinite}
-  /* click layer + chess-style hover indicator on legal destinations */
-  #board .hit{fill:transparent;cursor:pointer}
-  #board .hit.legal:hover{fill:rgba(244,233,201,0.14);stroke:#f7ecdf;stroke-width:3}
-  .danger-strip{background:linear-gradient(90deg,#8a2f24,#a5432f);color:#f6e7e2;font-family:"Trebuchet MS",system-ui,sans-serif;font-size:.78rem;font-weight:700;padding:8px 11px;border-radius:8px;margin-bottom:8px;letter-spacing:.02em}
-  .op-strip{background:linear-gradient(90deg,#4a7a3a,#5e7a4e);color:#f2f6ea;font-family:"Trebuchet MS",system-ui,sans-serif;font-size:.78rem;font-weight:700;padding:8px 11px;border-radius:8px;margin-bottom:8px}
-
-  /* mobile: board above panel, no sticky, roomier tap targets */
-  @media(max-width:880px){
-    .inspector{position:static}
-    .wrap{padding:0 14px 70px}
-    .topbar{flex-wrap:wrap;gap:8px}
+  /* phone on its side: board left, controls right */
+  @media(orientation:landscape) and (max-height:520px){
+    .top{display:none}
+    .game{--b:calc(100vh - 12px);max-width:none;grid-template-columns:var(--b) minmax(0,1fr);column-gap:12px;padding:6px max(10px,env(safe-area-inset-right)) 6px max(6px,env(safe-area-inset-left));
+      grid-template-areas:"board opp" "board say" "board dock" "board bar" "board you";grid-template-rows:auto 1fr auto auto auto}
+    .plate{padding:6px;--cut:14px}.log{display:none}
+    .dock{grid-template-columns:repeat(3,1fr)}.dock button{grid-template-columns:34px 1fr;padding:4px 6px}.dock svg{width:34px;height:34px}.dock small{font-size:.76rem}.dock b{font-size:.86rem}
+    .bar{grid-template-columns:repeat(4,1fr);margin:0}.bar button{min-height:44px;font-size:.86rem}
   }
 
-  /* touch feel: no tap flash, no accidental selection, no 300ms delay */
-  button,select,a,.helpbtn,.installbtn,.brand span,#board .hit,.cell-hit{-webkit-tap-highlight-color:transparent}
-  button,select{touch-action:manipulation;-webkit-user-select:none;user-select:none}
-  #board{touch-action:manipulation}
-  img,svg{max-width:100%}
+  dialog{border:0;padding:0;margin:auto;width:min(440px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border-radius:18px;background:#fff;color:var(--ink);box-shadow:0 18px 50px rgba(12,60,100,.35)}
+  dialog::backdrop{background:rgba(20,30,43,.5)}
+  .d{padding:22px 20px 18px;display:grid;gap:14px}
+  .d h2,.ref h2{font-family:var(--disp);font-weight:800;font-size:1.3rem;line-height:1.2;text-wrap:balance}
+  .d p{color:var(--soft)} .d p b,.d li b{color:var(--ink)}
+  .d .row{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center}
+  .d .row svg{width:64px;height:64px}
+  .opts{display:grid;gap:8px;border:0}
+  .opts legend{font-weight:700;margin-bottom:8px}
+  .opts label{display:flex;gap:12px;align-items:center;min-height:50px;padding:6px 14px;border:2px solid var(--line);border-radius:12px;cursor:pointer}
+  .opts label:has(:checked){border-color:var(--ink);background:#e4fbd6}
+  .opts input{accent-color:var(--lime-deep);width:20px;height:20px}
+  .opts small{color:var(--soft);font-size:.9rem;display:block;line-height:1.25}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 
-  /* ===== MOBILE (phones ~360–430px) ===== */
-  @media (max-width:600px){
-    html,body{overflow-x:hidden}
-    .wrap{padding:0 14px 60px;max-width:100%}
+  .ref{max-width:1000px;margin:0 auto;padding:44px 18px 60px;display:grid;gap:44px}
+  .ref h2{font-size:1.5rem;margin-bottom:14px}
+  .ref p,.ref li{max-width:66ch;color:var(--soft);font-size:1.03rem}
+  .ref b{color:var(--ink)}
+  .ref ol{padding-left:1.3em;display:grid;gap:10px}
+  .mol{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:22px 34px}
+  .mol div{display:grid;grid-template-columns:84px 1fr;gap:14px;align-items:start}
+  .mol svg{width:84px;height:84px}
+  .mol h3{font-size:1.1rem}
+  .mol p{font-size:.98rem}
+  .ref a{color:var(--you-deep)}
+  footer{border-top:1px solid var(--line);padding-top:18px;font-size:.95rem;color:var(--soft)}
 
-    /* rubric 2: legible body + label text (body ≥16px) */
-    .lede{font-size:1.1rem}
-    .section-note{font-size:1rem !important}
-    .eyebrow{font-size:0.82rem}
-    .dogma{font-size:0.95rem;gap:8px}
-    .panel ol,.panel ul{font-size:1rem}
-    .panel p{font-size:1rem !important}
-    .pcard p{font-size:1rem}
-    .pcard .stat{font-size:0.95rem}
-    .pcard .mol{font-size:0.8rem}
-    .caption{font-size:0.95rem}
-    footer{font-size:0.95rem}
-    .hint{font-size:0.92rem !important}
-    .inspector .row{font-size:1rem}
-    .win .big{font-size:1.2rem}
-
-    /* rubric 5: no horizontal overflow; board fills width */
-    .board-frame{padding:10px}
-    .board-frame svg{width:100%;height:auto}
-    .roster{grid-template-columns:1fr}
-    .cols{grid-template-columns:1fr}
-
-    /* rubric 3: topbar tap targets ≥44px, comfortable spacing */
-    .topbar{gap:10px}
-    .brand{font-size:0.9rem}
-    .helpbtn,.installbtn{font-size:15px;padding:11px 16px;min-height:44px;border-radius:24px}
-    .topbar a{font-size:15px;padding:9px 4px;display:inline-block}
-
-    /* rubric 3: inspector controls — big, spaced, wrapping */
-    .inspector{padding:16px}
-    #inspector div[style*="display:flex"]{flex-wrap:wrap !important}
-    #inspector div[style*="gap:6px"]{gap:12px !important}
-    #inspector button,#inspector select{min-height:44px !important;font-size:15px !important;padding:10px 12px !important}
-    #inspector button[data-tp]{font-size:15px !important;padding:11px 14px !important}
-    #inspector button#snd{min-width:48px}
-
-    /* how-to overlay: legible copy + big primary button */
-    .modal{padding:22px 20px}
-    .modal ol,.modal li,.modal .orow{font-size:1rem}
-    .modal p{font-size:1rem !important}
-    .modal .btn-go{font-size:1rem;padding:14px;min-height:48px}
-  }
+  /* installed app or iframe: only the game */
+  html.embed .ref,html.embed .top a{display:none}
+  html.embed .top h1{position:static;transform:none;margin-right:auto}
+  @media(prefers-reduced-motion:reduce){.p,.p use{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
-<div class="wrap">
+<header class="top">
+  <a href="index.html">&larr; Library</a>
+  <h1>DNA Chess</h1>
+  <button class="install" id="installBtn" type="button">Install</button>
+</header>
 
-  <div class="topbar">
-    <div class="brand">&#9652; Aileron <span>Games</span></div>
-    <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
-      <button class="installbtn" id="installBtn" type="button" aria-label="Install the DNA Chess app">&#128241; Install</button>
-      <button class="helpbtn" id="howto-btn" aria-label="How to play">? How to play</button>
-      <a href="index.html" aria-label="Back to the library">&larr; Library</a>
+<main class="game" id="game">
+  <div class="who" id="opp"><span class="dot"></span><b></b><span class="rna"></span><span class="hits"></span></div>
+  <div class="plate" id="plate">
+    <div class="board">
+      <svg id="art" viewBox="0 0 800 800" aria-hidden="true"></svg>
+      <div id="cells" role="group" aria-label="Board, 8 by 8. Use the arrow keys to move between squares."></div>
     </div>
   </div>
-
-  <header class="hero">
-    <div class="eyebrow">A game of molecular sabotage</div>
-    <h1>DNA Chess
-      <span class="sub">Run the Central Dogma as a war machine. Give your opponent cancer.</span>
-    </h1>
-    <p class="lede">
-      Your back rank is your <b>genome</b>: ten genes, ten lives. Switch them on to
-      transcribe <b>RNA</b>, translate RNA into <b>protein enzymes</b>, and march those enzymes
-      across the cell to <b>edit the enemy's DNA</b>. Mutate more than half of their genome and
-      their cell loses control: <b>cancer</b>, and the game.
-    </p>
-
-    <div class="dogma">
-      <div class="step"><span class="chip" style="background:#3f6f7a"></span> DNA <em style="font-style:italic;color:var(--ink-soft)">&nbsp;the genome / your lives</em></div>
-      <span class="arrow">&rarr;</span>
-      <div class="step"><span class="chip" style="background:#9c4a5a"></span> RNA <em style="font-style:italic;color:var(--ink-soft)">&nbsp;blocker &amp; builder</em></div>
-      <span class="arrow">&rarr;</span>
-      <div class="step"><span class="chip" style="background:#7a8b3f"></span> Protein <em style="font-style:italic;color:var(--ink-soft)">&nbsp;the enzymes that mutate</em></div>
-    </div>
-  </header>
-
-  <!-- ================= BOARD ================= -->
-  <h2><span class="n">01</span>Play the board <span style="font-size:.55em;color:var(--accent);font-family:'Trebuchet MS',sans-serif;letter-spacing:.1em">v0.3 · PLAYABLE</span></h2>
-  <p class="section-note">
-    A 10&times;10 cell interior dotted with <b>organelles</b>, drawn after David Goodsell's
-    <em>Machinery of Life</em>. Fully playable, go hot-seat, or tap <em>New&nbsp;·&nbsp;AI</em> for the bot.<br>
-    <b>How to play:</b> <b>two actions per turn</b>. Each action: tap a <b>gene</b> to express an RNA, or
-    tap a <b>molecule</b> then a highlighted square to move or act. Build a Nuclease and mutate
-    <b>6 of the opponent's 10 genes</b> to give them cancer. Both sides open with <b>6 RNA + 3 proteins</b>.
-  </p>
-  <p class="section-note" style="margin-top:-10px;font-size:.9rem">
-    <b>Organelles</b> (coloured tiles): a <b style="color:#6e5a34">Ribosome</b> makes translating an RNA
-    cluster there cost 1 less; <b style="color:#3f5a6e">ER</b> lets a molecule that starts on it move
-    farther; a <b style="color:#6e3f48">Golgi</b> traps any piece that lands on it for a turn, shove enemies in with a Helicase. <b>v0.3</b> folds in the
-    <a class="inline" href="docs/dna-chess-playtest-01.md">break-analysis</a> fixes plus a faster economy.
-  </p>
-
-  <div class="board-layout">
-    <div>
-      <div class="board-frame">
-        <div class="filekey"><span style="opacity:.55">&#9651; opponent</span><span>OPPONENT&nbsp;GENOME</span></div>
-        <svg id="board" viewBox="0 0 680 680" role="img" aria-label="DNA Chess board"></svg>
-        <div class="filekey"><span style="opacity:.55">&#9651; you</span><span>YOUR&nbsp;GENOME</span></div>
-      </div>
-    </div>
-
-    <aside class="inspector" id="inspector">
-      <div id="insp-body">
-        <h3>Select a molecule</h3>
-        <span class="tag" style="background:#c7b485;color:var(--ink)">the board is live</span>
-        <p class="row">Tap any piece on the board to inspect its movement, its biological role, and
-        its in-game action. Legal destinations light up on the board.</p>
-        <div class="hint">
-          <span class="legdot" style="background:var(--sideA)"></span>Your organism &nbsp;
-          <span class="legdot" style="background:var(--sideB)"></span>Opponent<br>
-          <span class="legdot" style="background:#f4e9c9;border:1px solid #7a6a45"></span>Move &nbsp;
-          <span class="legdot" style="background:#8a3b30"></span>Capture / mutate target
-        </div>
-      </div>
-    </aside>
+  <div class="who" id="you"><span class="dot"></span><b></b><span class="rna"></span><span class="hits"></span></div>
+  <p class="say" id="say" role="status"></p>
+  <div class="dock" id="dock" role="group" aria-label="Build an enzyme"></div>
+  <div class="bar">
+    <button type="button" id="undo">Undo</button>
+    <button type="button" id="new">New game</button>
+    <button type="button" id="help">Rules</button>
+    <button type="button" id="snd"></button>
   </div>
+  <ol class="log" id="log" aria-label="Move log"></ol>
+</main>
 
-  <!-- ================= PIECES ================= -->
-  <h2><span class="n">02</span>The molecules</h2>
-  <p class="section-note">
-    Movement follows a chess analogy so it's fast to learn. The <em>action</em> is where the
-    biology lives. You build proteins by translating RNA, there is no fixed army, you
-    express the one the position needs.
-  </p>
-  <div class="roster" id="roster"></div>
+<dialog id="dNew" aria-labelledby="dNewT"><form method="dialog" class="d">
+  <h2 id="dNewT">New game</h2>
+  <fieldset class="opts"><legend>Who do you play?</legend>
+    <label><input type="radio" name="o" value="easy"><span>AI: Easy<small>Looks one move ahead and makes mistakes</small></span></label>
+    <label><input type="radio" name="o" value="normal"><span>AI: Normal<small>Sees your reply before it moves</small></span></label>
+    <label><input type="radio" name="o" value="hard"><span>AI: Hard<small>Searches as deep as it can in half a second</small></span></label>
+    <label><input type="radio" name="o" value="2p"><span>Two players<small>Share this device and take turns</small></span></label>
+  </fieldset>
+  <p id="rec"></p>
+  <div class="two"><button class="btn" value="no">Cancel</button><button class="btn go" value="go">Start</button></div>
+</form></dialog>
 
-  <!-- ================= TURN ================= -->
-  <h2><span class="n">03</span>How a turn runs <span style="font-size:.55em;color:var(--accent);font-family:'Trebuchet MS',sans-serif;letter-spacing:.1em">v0.3</span></h2>
-  <p class="section-note">Each turn you take <b>two actions</b> (a main + a bonus). The board doesn't fill on its own, you decide how to spend each one. Those choices are the whole game.</p>
-  <div class="cols">
-    <div class="panel">
-      <h3><span class="ico">&#10112;</span> Express <span style="font-size:.7rem;color:var(--ink-soft)">(an action)</span></h3>
-      <p style="font-size:.95rem;color:var(--ink-soft)">Click one of your <b>genes</b> to transcribe a single <b>RNA</b> in front of it. With two actions you can express <b>up to two genes a turn</b>. Genes that are <b>blocked</b>, <b>silenced</b>, or at the <b>RNA cap (10)</b> can't fire. Route RNA onto a <b style="color:#6e5a34">Ribosome</b> to translate it for 1 less.</p>
-    </div>
-    <div class="panel">
-      <h3><span class="ico">&#10113;</span> Move / act / build</h3>
-      <p style="font-size:.95rem;color:var(--ink-soft)">Or spend an action to:</p>
-      <ul>
-        <li><b>Move</b> a molecule (start on an <b style="color:#3f5a6e">ER</b> tile to go farther), or</li>
-        <li><b>Mutate</b> with a Nuclease adjacent to an enemy gene, move <em>or</em> mutate, and</li>
-        <li><b>Translate</b> an RNA cluster into a protein, <b>Repair</b> an unguarded lesion with a Ligase, or <b>shove</b> with a Helicase (into a <b style="color:#6e3f48">Golgi</b> to trap them).</li>
-      </ul>
-    </div>
-    <div class="panel">
-      <h3><span class="ico">&#10114;</span> Combo &amp; cap <span style="font-size:.7rem;color:var(--ink-soft)">(no timers)</span></h3>
-      <p style="font-size:.95rem;color:var(--ink-soft)">A <b>Kinase</b> spends an action to grant <b>+1 action</b> this turn, so a set-up Nuclease can mutate twice (the sudden-death swing to watch). RNA is simply <b>capped at 10 per side</b>: no decay counters. Then it's the opponent's turn.</p>
-    </div>
+<dialog id="dHelp" aria-labelledby="dHelpT"><form method="dialog" class="d">
+  <h2 id="dHelpT">Give the other cell cancer</h2>
+  <p>Your back row is your genome: <b>8 genes</b>. Mutate <b>5</b> of your opponent&rsquo;s genes before they mutate 5 of yours.</p>
+  <p>Each turn, one of your genes makes one <b>RNA</b> by itself. Then you take <b>one action</b>: build, move, or use an enzyme.</p>
+  <div class="row"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#s03"/></svg><p><b>RNA</b> blocks squares and pays for enzymes. It moves up to 3 squares in a straight line.</p></div>
+  <div class="row"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#s04"/></svg><p><b>Nuclease, 3 RNA.</b> Moves on diagonals. Mutates an enemy gene that it touches.</p></div>
+  <div class="row"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#s06"/></svg><p><b>Ligase, 2 RNA.</b> Moves 1 square. Repairs a gene that it touches. The repair uses it up.</p></div>
+  <div class="row"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#s05"/></svg><p><b>Helicase, 1 RNA.</b> Moves up to 3 squares straight. Pushes back an enemy enzyme that it touches.</p></div>
+  <p>Move onto enemy RNA to destroy it. Nothing can destroy an enzyme.</p>
+  <button class="btn go" value="go">Play</button>
+</form></dialog>
+
+<dialog id="dEnd" aria-labelledby="endT"><form method="dialog" class="d">
+  <h2 id="endT"></h2><p id="endP"></p>
+  <div class="two"><button class="btn" value="look">See the board</button><button class="btn go" value="again" autofocus>Play again</button></div>
+</form></dialog>
+
+<section class="ref">
+  <div>
+    <h2>How a turn works</h2>
+    <ol>
+      <li><b>Transcribe.</b> One of your genes makes one RNA by itself. The green arrow shows which gene is next.</li>
+      <li><b>Take one action.</b> Build an enzyme from RNA, move one molecule, or use an enzyme on something it touches.</li>
+      <li><b>Win.</b> When 5 of a cell&rsquo;s 8 genes are mutated, that cell gets cancer and loses.</li>
+    </ol>
   </div>
-
-  <!-- ================= WIN ================= -->
-  <h2><span class="n">04</span>Winning: cancer</h2>
-  <div class="win">
-    <p class="big">You lose the moment <b>6 of your 10 genes are mutated</b>, strictly more than
-    half. Regulation collapses, the cell goes cancerous. So: <b>race to mutate six of your
-    opponent's genes before they mutate six of yours.</b></p>
-    <div class="meter" id="winmeter"></div>
-    <p class="caption">Opponent's genome, 6 of 10 mutated tips them into cancer. Silenced genes (switched off) do <em>not</em> count. Only permanent mutations do. Only a Ligase, reaching a fresh lesion in time, can pull a gene back.</p>
+  <div>
+    <h2>The molecules</h2>
+    <div class="mol" id="mol"></div>
   </div>
-
-  <!-- ================= DESIGN NOTES ================= -->
-  <h2><span class="n">05</span>Why it works &amp; what's still open</h2>
-  <div class="cols">
-    <div class="panel">
-      <h3>The core tension</h3>
-      <ul>
-        <li><b>Two actions, many wants:</b> express RNA, march a piece, translate at a ribosome, defend a gene, you get two of those per turn and always want three. That squeeze is the game.</li>
-        <li><b>RNA is dual-use:</b> spend it to <b>build</b> a protein, or move it to <b>degrade</b> enemy RNA and <b>silence</b> a gene by sitting beside it.</li>
-        <li><b>Mutations are permanent</b> unless a slow, short-range Ligase reaches an <em>unguarded</em> lesion, so you can't just turtle.</li>
-        <li><b>Tempo is king:</b> a Kinase grants a bonus action, so a double-mutate can swing the count by two in one turn.</li>
-      </ul>
-    </div>
-    <div class="panel">
-      <h3>Open questions for playtest</h3>
-      <ul>
-        <li>With expression regulated, is RNA now <em>too</em> scarce, does the opening drag?</li>
-        <li>First-player advantage: use a pie rule, or give player&nbsp;2 a free starting RNA?</li>
-        <li>Is the Kinase bonus-action combo too swingy? (test barring a <em>mutate</em> as the bonus action)</li>
-        <li>Does the wider board make the middle a stall? Repair rule &amp; Nuclease cost are the balance dials.</li>
-      </ul>
-    </div>
+  <div>
+    <h2>Design notes</h2>
+    <p>The molecules follow David Goodsell&rsquo;s <em>Machinery of Life</em> paintings: round atoms, flat color, ink outlines.
+    Read the <a href="docs/dna-chess-rules.md">full rules</a>, the <a href="docs/dna-chess-design.md">first design</a>, the <a href="docs/dna-chess-playtest-01.md">first playtest</a>
+    and the <a href="docs/dna-chess-vs-chess.md">comparison with chess</a>.</p>
   </div>
+  <footer>Aileron Games. Art after D. Goodsell.</footer>
+</section>
 
-  <p style="margin-top:28px;color:var(--ink-soft)">
-    Design docs: <a class="inline" href="docs/dna-chess-design.md">v0.1 spec</a> &middot;
-    <a class="inline" href="docs/dna-chess-playtest-01.md">playtest &amp; break analysis</a>.
-    This page is a self-contained, playable prototype of the v0.3 rules.
-  </p>
+<script id="engine">
+/* ============================================================
+   RULES ENGINE  (no DOM, so it can run in Node for balance tests)
+   The board is 64 integers. 0 = empty, otherwise id*16 + side + type.
+   Side A (you) sits on row 7 and moves up. Side B sits on row 0.
 
-  <footer>
-    <span>&#9652; Aileron Games &middot; Science. Play. Discovery.</span>
-    <span>DNA Chess &middot; playable v0.3 &middot; art after D. Goodsell</span>
-  </footer>
-</div>
+   A turn:  one gene transcribes one RNA by itself, then one action.
+   Win:     mutate 5 of the enemy's 8 genes.
+   ============================================================ */
+const DNACHESS=(function(){
+  const N=8, WIN=5;
+  const GENE=1, MUT=2, RNA=3, NUC=4, HEL=5, LIG=6;
+  const COST={[HEL]:1,[LIG]:2,[NUC]:3};
+  const START_RNA=[3,4,2], SHOVE=3;
+  const ORTHO=[[-1,0],[1,0],[0,-1],[0,1]], DIAG=[[-1,-1],[-1,1],[1,-1],[1,1]], KING=ORTHO.concat(DIAG);
+  const typ=v=>v&7, side=v=>(v>>3)&1, idOf=v=>v>>4;
+  const inb=(r,c)=>r>=0&&r<N&&c>=0&&c<N;
+  const home=s=>s?0:N-1, fwd=s=>s?1:-1;
 
+  function start(){
+    const b=new Array(64).fill(0);let id=1;
+    const put=(r,c,s,t)=>{b[r*N+c]=(id++<<4)|(s<<3)|t;};
+    for(const s of [0,1])for(let c=0;c<N;c++)put(home(s),c,s,GENE);
+    for(const s of [0,1])for(const c of START_RNA)put(home(s)+fwd(s),s?N-1-c:c,s,RNA);
+    const st={b,turn:0,pol:[0,0],nid:id,n:1,over:-1,mut:[0,0],rna:[3,3],born:-1};
+    transcribe(st);
+    return st;
+  }
+  const clone=s=>({b:s.b.slice(),turn:s.turn,pol:[s.pol[0],s.pol[1]],nid:s.nid,n:s.n,over:s.over,mut:[s.mut[0],s.mut[1]],rna:[s.rna[0],s.rna[1]],born:s.born});
+
+  /* The polymerase walks the genome left to right. It reads the first healthy
+     gene that has an empty square in front, and moves on for next turn. */
+  function nextGene(st,s){
+    const h=home(s)*N,f=(home(s)+fwd(s))*N;
+    for(let k=0;k<N;k++){const i=(st.pol[s]+k)%N,c=s?N-1-i:i;
+      if(typ(st.b[h+c])===GENE&&!st.b[f+c])return c;}
+    return -1;
+  }
+  function transcribe(st){
+    const s=st.turn,c=nextGene(st,s);st.born=-1;
+    if(c<0)return;
+    const sq=(home(s)+fwd(s))*N+c;
+    st.b[sq]=(st.nid++<<4)|(s<<3)|RNA;st.rna[s]++;st.born=sq;
+    st.pol[s]=((s?N-1-c:c)+1)%N;
+  }
+
+  function pieceActions(st,f,out){
+    const b=st.b,v=b[f],s=side(v),t=typ(v),r=f>>3,c=f&7;
+    if(t===GENE||t===MUT)return;
+    const dirs=t===NUC?DIAG:t===LIG?KING:ORTHO, max=t===NUC?N:t===LIG?1:3;
+    if(t>RNA)for(const [dr,dc] of KING){const y=r+dr,x=c+dc;if(!inb(y,x))continue;const o=b[y*N+x];
+      if(t===NUC&&o&&side(o)!==s&&typ(o)===GENE)out.push({k:'mutate',f,t:y*N+x});
+      if(t===LIG&&o&&side(o)===s&&typ(o)===MUT)out.push({k:'repair',f,t:y*N+x});
+      if(t===HEL&&o&&side(o)!==s&&typ(o)>RNA){const d=fwd(side(o));let to=-1;
+        for(let k=1;k<=SHOVE;k++){const yy=y-d*k;if(!inb(yy,x)||b[yy*N+x])break;to=yy*N+x;}
+        if(to>=0)out.push({k:'shove',f,t:y*N+x,to});}}
+    for(const [dr,dc] of dirs)for(let k=1;k<=max;k++){const y=r+dr*k,x=c+dc*k;if(!inb(y,x))break;
+      const q=y*N+x,o=b[q];
+      if(!o){out.push({k:'move',f,t:q});continue;}
+      if(side(o)!==s&&typ(o)===RNA)out.push({k:'take',f,t:q});
+      break;}
+    if(t===RNA)for(const e of [NUC,HEL,LIG])if(st.rna[s]>=COST[e])out.push({k:'build',f,t:f,e});
+  }
+  function actions(st){const out=[];if(st.over>=0)return out;
+    for(let i=0;i<64;i++){const v=st.b[i];if(v&&side(v)===st.turn)pieceActions(st,i,out);}return out;}
+
+  /* RNA spent on a build: the one you tapped, then the ones nearest to it. */
+  function payment(st,f,e){
+    const s=side(st.b[f]),r=f>>3,c=f&7,l=[];
+    for(let i=0;i<64;i++){const v=st.b[i];if(i!==f&&v&&side(v)===s&&typ(v)===RNA)l.push([Math.max(Math.abs((i>>3)-r),Math.abs((i&7)-c))*64+i,i]);}
+    l.sort((a,z)=>a[0]-z[0]);return l.slice(0,COST[e]-1).map(x=>x[1]);
+  }
+
+  function apply(prev,a){
+    const st=clone(prev),b=st.b,s=st.turn,o=1-s;
+    if(a.k==='move'){b[a.t]=b[a.f];b[a.f]=0;}
+    else if(a.k==='take'){b[a.t]=b[a.f];b[a.f]=0;st.rna[o]--;}
+    else if(a.k==='shove'){b[a.to]=b[a.t];b[a.t]=0;}
+    else if(a.k==='mutate'){b[a.t]=(b[a.t]&~7)|MUT;if(++st.mut[o]>=WIN){st.over=o;st.born=-1;return st;}}
+    else if(a.k==='repair'){b[a.t]=(b[a.t]&~7)|GENE;st.mut[s]--;b[a.f]=0;}
+    else if(a.k==='build'){for(const i of payment(st,a.f,a.e))b[i]=0;b[a.f]=(b[a.f]&~7)|a.e;st.rna[s]-=COST[a.e];}
+    st.turn=o;st.n++;transcribe(st);
+    return st;
+  }
+
+  /* ---------- AI: alpha-beta search over one-action turns ---------- */
+  function evalFor(st,me){
+    if(st.over>=0)return st.over===me?-1e5+st.n:1e5-st.n;
+    const b=st.b;let sc=[0,0];const nuc=[[],[]],lig=[[],[]];let nn=[0,0],hh=[0,0],ll=[0,0];
+    for(let i=0;i<64;i++){const v=b[i];if(!v)continue;const t=typ(v),s=side(v);
+      if(t===NUC){nuc[s].push(i);nn[s]++;}else if(t===LIG){lig[s].push(i);ll[s]++;}else if(t===HEL)hh[s]++;
+      else if(t===RNA){const adv=s?(i>>3):7-(i>>3);sc[s]+=9+adv*0.7;}}
+    for(const s of [0,1]){const o=1-s,H=home(o)*N,m=st.mut[o];
+      sc[s]+=m*100+(m>=3?60:0)+(m>=4?90:0);
+      nn[s]&&(sc[s]+=[0,44,72,84][Math.min(3,nn[s])]);hh[s]&&(sc[s]+=20);ll[s]&&(sc[s]+=[0,14,18][Math.min(2,ll[s])]);
+      const hit=new Set();
+      for(const i of nuc[s]){let near=9;for(let c=0;c<N;c++)if(typ(b[H+c])===GENE){const d=Math.max(Math.abs((i>>3)-home(o)),Math.abs((i&7)-c));if(d<near)near=d;if(d===1)hit.add(c);}
+        sc[s]+=(8-near)*4;}
+      sc[s]+=Math.min(4,hit.size)*17;
+      for(const i of lig[s]){let near=9;const h=home(s)*N;for(let c=0;c<N;c++)if(typ(b[h+c])===MUT){const d=Math.max(Math.abs((i>>3)-home(s)),Math.abs((i&7)-c));if(d<near)near=d;}
+        if(near<9)sc[s]+=(8-near)*3;}
+    }
+    return sc[me]-sc[1-me]+(st.turn===me?14:-14);
+  }
+  const RANK={mutate:0,repair:1,shove:2,build:3,take:4,move:5};
+  let nodes=0,stopAt=0;
+  function search(st,d,al,be,me){
+    if(st.over>=0||d===0)return evalFor(st,me);
+    if((++nodes&255)===0&&Date.now()>stopAt)throw 0;
+    const L=actions(st);if(!L.length)L.push({k:'pass'});
+    L.sort((x,y)=>RANK[x.k]-RANK[y.k]);
+    if(st.turn===me){let v=-1e9;for(const a of L){v=Math.max(v,search(apply(st,a),d-1,al,be,me));if(v>al)al=v;if(al>=be)break;}return v;}
+    let v=1e9;for(const a of L){v=Math.min(v,search(apply(st,a),d-1,al,be,me));if(v<be)be=v;if(al>=be)break;}return v;
+  }
+  /* level: easy looks one action ahead and often slips; normal two; hard goes
+     as deep as `ms` allows. `seen` holds earlier positions, to avoid loops. */
+  function choose(st,level,ms,seen,rnd){
+    rnd=rnd||Math.random;const me=st.turn;let L=actions(st);if(!L.length)return{k:'pass'};
+    const maxD=level==='easy'?1:level==='normal'?2:6, noise=level==='easy'?34:level==='normal'?9:3;
+    if(level==='easy'&&rnd()<0.22)return L[Math.floor(rnd()*L.length)];
+    stopAt=Date.now()+(level==='hard'?ms:4000);
+    let kids=L.map(a=>{const s=apply(st,a);return{a,s,j:rnd()*noise-(seen&&seen(s)?45*seen(s):0),v:0};});
+    for(const k of kids)k.v=evalFor(k.s,me)+k.j;
+    kids.sort((x,y)=>y.v-x.v);let best=kids[0].a;
+    for(let d=2;d<=maxD;d++){
+      try{let al=-1e9,b=null;for(const k of kids){k.v=search(k.s,d-1,al-60,1e9,me)+k.j;if(k.v>al){al=k.v;b=k.a;}}
+        best=b;kids.sort((x,y)=>y.v-x.v);if(al>9e4||al<-9e4)break;}
+      catch(e){if(e!==0)throw e;break;}
+    }
+    return best;
+  }
+  const key=st=>st.turn+':'+st.b.map(v=>v&15).join('');
+  return{N,WIN,GENE,MUT,RNA,NUC,HEL,LIG,COST,typ,side,idOf,home,start,clone,nextGene,pieceActions,actions,payment,apply,evalFor,choose,key};
+})();
+</script>
 <script>
-/* ============================================================
-   Deterministic molecule renderer — David Goodsell style
-   (clusters of overlapping spheres, dark ink outlines,
-    muted cytoplasmic palette). All SVG, self-contained.
-   ============================================================ */
-function mulberry32(seed){let a=seed>>>0;return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
-function hexToRgb(h){h=h.replace('#','');return{r:parseInt(h.slice(0,2),16),g:parseInt(h.slice(2,4),16),b:parseInt(h.slice(4,6),16)};}
-function clamp(v){return Math.max(0,Math.min(255,Math.round(v)));}
-function shade(hex,amt){const c=hexToRgb(hex);return `rgb(${clamp(c.r+amt)},${clamp(c.g+amt)},${clamp(c.b+amt)})`;}
+(function(){
+'use strict';
+const E=DNACHESS,{N,WIN,GENE,MUT,RNA,NUC,HEL,LIG,COST,typ,side}=E;
+const $=s=>document.querySelector(s), store={get(k,d){try{const v=localStorage.getItem('dnachess_'+k);return v===null?d:v;}catch(e){return d;}},set(k,v){try{localStorage.setItem('dnachess_'+k,v);}catch(e){}}};
+const NAME={[GENE]:'gene',[MUT]:'mutated gene',[RNA]:'RNA',[NUC]:'Nuclease',[HEL]:'Helicase',[LIG]:'Ligase'};
+const sq=i=>'abcdefgh'[i&7]+(8-(i>>3));
 
-/* palette per molecule type */
-const PAL={
-  dna:   {base:'#3f6f7a', dark:'#1c2e30', base2:'#c79a3f', name:'DNA'},
-  rna:   {base:'#9c4a5a', dark:'#3a1a20', name:'RNA'},
-  nuclease:{base:'#7a8b3f', dark:'#2f3618', site:'#c9b45a', name:'Nuclease'},
-  polymerase:{base:'#4f6f92', dark:'#1e2c3c', site:'#b7c7d8', name:'Polymerase'},
-  methyltransferase:{base:'#b5923f', dark:'#453718', site:'#e6d199', name:'Methyltransferase'},
-  kinase:{base:'#7d5c86', dark:'#2e2032', site:'#c9a9d0', name:'Kinase'},
-  helicase:{base:'#a5673f', dark:'#3d2415', site:'#dcae86', name:'Helicase'},
-  ligase:{base:'#5f8f6a', dark:'#213524', site:'#b7d6bd', name:'Ligase'}
+/* ============================================================
+   MOLECULE ART, after David Goodsell: groups of round atoms, flat
+   color, one ink outline around each group. The color tells you the
+   side. The shape tells you the molecule.
+   ============================================================ */
+const INK='#141E2B';
+const TONE=[{a:'#3f9bea',b:'#1f7acb',c:'#8fc8f7'},{a:'#ff5fa5',b:'#e02a7c',c:'#ffadd0'}], AMBER='#ffc83d', TIP='#fff3c4';
+const ci=(x,y,r,f)=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${f}"/>`;
+/* one subunit: the ink layer first, then the atoms */
+function sub(at,fill,w){w=w||3.2;return at.map(([x,y,r])=>ci(x,y,r+w,INK)).join('')+at.map(([x,y,r],i)=>ci(x,y,r,Array.isArray(fill)?fill[i%fill.length]:fill)).join('');}
+const pol=(cx,cy,r,deg)=>[cx+Math.cos(deg*Math.PI/180)*r,cy+Math.sin(deg*Math.PI/180)*r];
+function helix(t,x0,amp,y0,y1,steps,mut){
+  let back='',front='',rung='';
+  for(let i=0;i<steps;i++){const u=i/(steps-1),y=y0+(y1-y0)*u,ph=u*Math.PI*2.6+.5;
+    if(mut&&u>.36&&u<.64)continue;
+    const s=Math.sin(ph),z=Math.cos(ph),x1=x0+s*amp,x2=x0-s*amp,A=mut?'#6d7a88':t.a,B=mut?'#4f5b68':t.b,r=mut?7:7.6;
+    if(i%2===0&&Math.abs(s)>.35)rung+=`<path d="M${x1.toFixed(1)} ${y.toFixed(1)}H${x2.toFixed(1)}" stroke="${INK}" stroke-width="9"/><path d="M${x1.toFixed(1)} ${y.toFixed(1)}H${x2.toFixed(1)}" stroke="${mut?'#aeb8c2':AMBER}" stroke-width="4.5"/>`;
+    const one=(x,c)=>sub([[x,y,r]],c,2.8);
+    if(z>0){front+=one(x1,A);back+=one(x2,B);}else{front+=one(x2,A);back+=one(x1,B);}
+  }
+  return back+rung+front;
+}
+const ART={
+  [GENE]:t=>helix(t,50,21,11,89,14,false),
+  [MUT]:t=>helix(t,50,21,11,89,14,true)+`<path d="M14 58 34 41 45 57 58 40 68 57 87 42" fill="none" stroke="${INK}" stroke-width="15" stroke-linejoin="round" stroke-linecap="round"/><path d="M14 58 34 41 45 57 58 40 68 57 87 42" fill="none" stroke="#FF5E14" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>`,
+  /* one strand, bases on one side */
+  [RNA]:t=>{const p=[],b=[];for(let i=0;i<9;i++){const u=i/8,y=18+64*u,x=50+Math.sin(u*Math.PI*2.1)*19;p.push([x,y,7.4]);if(i%2)b.push([x+(i%4===1?-13:13),y+1,4.6]);}
+    return sub(b,AMBER,2.8)+sub(p,[t.c,t.a],3);},
+  /* two lobes with an open jaw that points at the enemy */
+  [NUC]:t=>{const L=[],R=[];for(const d of [118,146,174,202,230])L.push([...pol(50,55,27,d),d===230?9:12]);for(const d of [62,34,6,-22,-50])R.push([...pol(50,55,27,d),d===-50?9:12]);
+    return sub([[50,79,12],[40,70,9],[60,70,9]],t.b)+sub(L,t.a)+sub(R,[t.a,t.c])+
+     `<path d="M31 26 47 41 30 45Z M69 26 53 41 70 45Z" fill="${TIP}" stroke="${INK}" stroke-width="3.6" stroke-linejoin="round"/>`;},
+  /* a ring of six subunits around a strand */
+  [HEL]:t=>{let o='';for(let k=0;k<6;k++){const d=k*60-90;o+=sub([[...pol(50,50,29,d),12],[...pol(50,50,23,d+20),7]],k%2?t.b:t.c);}
+    return o+`<circle cx="50" cy="50" r="12.5" fill="#fff" stroke="${INK}" stroke-width="3.4"/><circle cx="50" cy="50" r="5" fill="${AMBER}" stroke="${INK}" stroke-width="2.4"/>`;},
+  /* a clamp closed around a piece of DNA */
+  [LIG]:t=>{let rod='';for(const y of [13,24,76,87])rod+=sub([[41,y,6.6],[59,y,6.6]],[AMBER,TIP],2.8);
+    return rod+sub([[24,40,10],[21,54,11],[28,66,9]],t.b)+sub([[76,40,10],[79,54,11],[72,66,9]],t.b)+sub([[36,46,11],[50,44,12],[64,46,11],[39,60,10],[50,61,11],[61,60,10]],[t.a,t.a,t.c]);}
 };
-const SIDE={A:'#3f6f7a',B:'#9c4a5a'};
+function symbols(){let o='';for(const s of [0,1])for(const t of [GENE,MUT,RNA,NUC,HEL,LIG]){
+  const g=ART[t](TONE[s]);o+=`<symbol id="s${s}${t}" viewBox="0 0 100 100" overflow="visible">${s&&t===NUC?`<g transform="rotate(180 50 50)">${g}</g>`:g}</symbol>`;}return o;}
+const pic=(s,t)=>`<svg viewBox="0 0 100 100" aria-hidden="true"><use href="#s${s}${t}"/></svg>`;
 
-/* ---- globular protein blob ---- */
-function blobSVG(S,type,seed){
-  const p=PAL[type];const R=mulberry32(seed);
-  const cx=S/2,cy=S*0.52,rx=S*0.40,ry=S*0.40;
-  const circ=[];const n=24;
-  for(let i=0;i<n;i++){
-    const t=Math.sqrt(R())*0.98,ang=R()*Math.PI*2;
-    circ.push({x:cx+Math.cos(ang)*rx*t,y:cy+Math.sin(ang)*ry*t,r:S*(0.11+R()*0.055),s:R()});
-  }
-  circ.sort((a,b)=>a.y-b.y);
-  let out='<g>';
-  // dark outline layer
-  for(const c of circ) out+=`<circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="${(c.r+1.8).toFixed(1)}" fill="${p.dark}"/>`;
-  // colored fill layer with per-sphere shading
-  for(const c of circ){
-    const d=(c.s-0.45)*26;
-    out+=`<circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="${c.r.toFixed(1)}" fill="${shade(p.base,d)}" stroke="${p.dark}" stroke-width="0.7" stroke-opacity="0.55"/>`;
-    // subtle highlight
-    out+=`<circle cx="${(c.x-c.r*0.3).toFixed(1)}" cy="${(c.y-c.r*0.32).toFixed(1)}" r="${(c.r*0.34).toFixed(1)}" fill="${shade(p.base,44)}" opacity="0.5"/>`;
-  }
-  // active-site cleft (contrasting)
-  if(p.site){
-    const ang=R()*Math.PI*2,sr=S*0.30;const sx=cx+Math.cos(ang)*sr,sy=cy+Math.sin(ang)*sr*0.9;
-    for(let k=0;k<3;k++){
-      const a2=ang+(k-1)*0.5;
-      out+=`<circle cx="${(sx+Math.cos(a2)*S*0.05).toFixed(1)}" cy="${(sy+Math.sin(a2)*S*0.05).toFixed(1)}" r="${(S*0.05).toFixed(1)}" fill="${p.site}" stroke="${p.dark}" stroke-width="0.6"/>`;
-    }
-  }
-  out+='</g>';return out;
+/* still parts of the board: squares, crowded cytoplasm, membranes */
+function ground(){
+  let a=0x5eed;const R=()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+  let o='<rect width="800" height="800" fill="var(--sq-b)"/>';
+  for(let i=0;i<64;i++)if(((i>>3)+(i&7))%2===0)o+=`<rect x="${(i&7)*100}" y="${(i>>3)*100}" width="100" height="100" fill="var(--sq-a)"/>`;
+  o+='<rect width="800" height="100" fill="#f0408f" opacity=".16"/><rect y="700" width="800" height="100" fill="#1f86dc" opacity=".16"/><g fill="#5fb4dc" opacity=".17">';
+  for(let k=0;k<46;k++){const x=R()*800,y=110+R()*580,n=3+Math.floor(R()*5),r=5+R()*6;for(let j=0;j<n;j++)o+=ci(x+(R()-.5)*r*4,y+(R()-.5)*r*4,r.toFixed(1),'inherit').replace(' fill="inherit"','');}
+  o+='</g>';
+  for(const y of [100,700]){let m='';for(let x=8;x<800;x+=16)m+=ci(x,y-5,4.6,'#fff')+ci(x,y+5,4.6,'#fff');o+=`<g stroke="#4f93b5" stroke-width="1.6">${m}</g>`;}
+  return o;
 }
 
-/* ---- DNA double helix ---- */
-function dnaSVG(S,seed,mutated){
-  const p=PAL.dna;const R=mulberry32(seed||7);
-  const cx=S/2,amp=S*0.20,top=S*0.12,bot=S*0.88,turns=1.9,steps=26;
-  const bb= mutated?'#6b6a55':p.base, bbd=mutated?'#2c2b22':p.dark, baseCol=mutated?'#8a5a3a':p.base2;
-  let rungs='',s1='',s2='';
-  for(let i=0;i<steps;i++){
-    const t=i/(steps-1);const y=top+(bot-top)*t;const ph=t*turns*Math.PI*2;
-    const x1=cx+Math.sin(ph)*amp, x2=cx-Math.sin(ph)*amp;
-    const brk = mutated && t>0.42 && t<0.60;           // lesion gap
-    if(!brk){
-      if(i%2===0){
-        rungs+=`<line x1="${x1.toFixed(1)}" y1="${y.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y.toFixed(1)}" stroke="${bbd}" stroke-width="${S*0.035}" opacity="0.55"/>`;
-        const mx=(x1+x2)/2;
-        rungs+=`<circle cx="${(mx-Math.sign(x1-x2)*S*0.05).toFixed(1)}" cy="${y.toFixed(1)}" r="${(S*0.045).toFixed(1)}" fill="${baseCol}" stroke="${bbd}" stroke-width="0.6"/>`;
-        rungs+=`<circle cx="${(mx+Math.sign(x1-x2)*S*0.05).toFixed(1)}" cy="${y.toFixed(1)}" r="${(S*0.045).toFixed(1)}" fill="${shade(baseCol,-24)}" stroke="${bbd}" stroke-width="0.6"/>`;
-      }
-      s1+=`<circle cx="${x1.toFixed(1)}" cy="${y.toFixed(1)}" r="${(S*0.075).toFixed(1)}" fill="${shade(bb, (i%2?14:-10))}" stroke="${bbd}" stroke-width="0.8"/>`;
-      s2+=`<circle cx="${x2.toFixed(1)}" cy="${y.toFixed(1)}" r="${(S*0.075).toFixed(1)}" fill="${shade(bb, (i%2?-14:8))}" stroke="${bbd}" stroke-width="0.8"/>`;
-    }
-  }
-  let lesion='';
-  if(mutated){
-    const ly=top+(bot-top)*0.51;
-    lesion=`<path d="M ${cx-amp} ${ly-6} L ${cx-4} ${ly+3} L ${cx+5} ${ly-5} L ${cx+amp} ${ly+7}" fill="none" stroke="#8a2f24" stroke-width="${S*0.05}" stroke-linejoin="round" stroke-linecap="round"/>
-      <circle cx="${cx}" cy="${ly}" r="${(S*0.11).toFixed(1)}" fill="#8a2f24" opacity="0.85" stroke="#3a130e" stroke-width="1"/>
-      <circle cx="${(cx-2)}" cy="${(ly-2)}" r="${(S*0.045).toFixed(1)}" fill="#c76b4a" opacity="0.9"/>`;
-  }
-  return `<g>${rungs}${s1}${s2}${lesion}</g>`;
+/* ---------- state ---------- */
+let G, opp=store.get('opp','normal'); if(!/^(easy|normal|hard|2p)$/.test(opp))opp='normal';
+let sel=-1, want=0, timer=0;                       // chosen square, enzyme picked in the dock, AI timer
+const vsAI=()=>G.opp!=='2p', mine=()=>G.st.over<0&&!(vsAI()&&G.st.turn===1);
+const who=s=>vsAI()?(s?'The AI':'You'):(s?'Pink':'Blue');
+function newGame(){clearTimeout(timer);G={st:E.start(),hist:[],log:[],opp,last:null,done:false,born:true};sel=-1;want=0;hint='';save();draw();}
+function save(){store.set('game',JSON.stringify({st:G.st,opp:G.opp,log:G.log.slice(0,60),last:G.last,done:G.done,hist:G.hist.slice(-30)}));}
+function load(){try{const g=JSON.parse(store.get('game','null'));if(g&&g.st&&g.st.b.length===64&&g.st.over<0){G=g;return true;}}catch(e){}return false;}
+
+function describe(s,a){const w=who(s),n=NAME[typ(G.st.b[a.f])];
+  return a.k==='move'?`${w} moved ${n} to ${sq(a.t)}`:a.k==='take'?`${w} destroyed RNA on ${sq(a.t)}`:a.k==='mutate'?`${w} mutated the gene on ${sq(a.t)}`:
+    a.k==='repair'?`${w} repaired the gene on ${sq(a.t)}`:a.k==='shove'?`${w} pushed a ${NAME[typ(G.st.b[a.t])]} back to ${sq(a.to)}`:a.k==='build'?`${w} built a ${NAME[a.e]} on ${sq(a.f)}`:`${w} had no move`;}
+function act(a){
+  const s=G.st.turn;G.hist.push({st:G.st,last:G.last,n:G.log.length});if(G.hist.length>200)G.hist.shift();
+  G.log.unshift(describe(s,a));G.last=a;G.st=E.apply(G.st,a);sel=-1;want=0;hint='';
+  const S={mutate:[170,.2,.12],repair:[620,.16,.08],build:[440,.14,.08],shove:[240,.12,.08],take:[210,.1,.08]}[a.k]||[330,.07,.05];beep(...S);
+  if(G.st.over>=0)finish();
+  save();draw();
 }
-
-/* ---- RNA single strand ---- */
-function rnaSVG(S,seed){
-  const p=PAL.rna;const cx=S/2,amp=S*0.17,top=S*0.14,bot=S*0.86,waves=1.6,steps=15;
-  let out='<g>';
-  const pts=[];
-  for(let i=0;i<steps;i++){const t=i/(steps-1);const y=top+(bot-top)*t;const x=cx+Math.sin(t*waves*Math.PI*2)*amp;pts.push({x,y,i});}
-  // backbone ribbon
-  let d='M '+pts.map(q=>`${q.x.toFixed(1)} ${q.y.toFixed(1)}`).join(' L ');
-  out+=`<path d="${d}" fill="none" stroke="${p.dark}" stroke-width="${S*0.14}" stroke-linecap="round" opacity="0.5"/>`;
-  for(const q of pts){
-    out+=`<circle cx="${q.x.toFixed(1)}" cy="${q.y.toFixed(1)}" r="${(S*0.085).toFixed(1)}" fill="${shade(p.base,(q.i%2?16:-12))}" stroke="${p.dark}" stroke-width="0.8"/>`;
-    out+=`<circle cx="${(q.x-2).toFixed(1)}" cy="${(q.y-2).toFixed(1)}" r="${(S*0.03).toFixed(1)}" fill="${shade(p.base,50)}" opacity="0.7"/>`;
-  }
-  out+='</g>';return out;
+function finish(){
+  if(vsAI()&&!G.done){const r=record();G.st.over===1?r.w++:r.l++;store.set('record',JSON.stringify(r));}
+  G.done=true;const w=1-G.st.over,youWin=vsAI()&&w===0,built=G.log.filter(l=>l.startsWith(who(w)+' built')).length;
+  $('#endT').textContent=vsAI()?(youWin?'You win':'You lose'):who(w)+' wins';
+  $('#endP').textContent=`${vsAI()?(youWin?'The AI’s cell has cancer.':'Your cell has cancer.'):who(1-w)+' has cancer.'} The last gene fell on turn ${Math.ceil(G.st.n/2)}. ${who(w)} built ${built} enzyme${built===1?'':'s'} and had ${G.st.mut[w]} of ${WIN} mutations.`;
+  if(youWin||!vsAI())[523,659,784,1047].forEach((f,i)=>setTimeout(()=>beep(f,.16,.09),i*110+250));
+  setTimeout(()=>{if(G.st.over>=0&&!$('#dEnd').open)$('#dEnd').showModal();},900);
 }
-
-function molSVG(S,type,seed,mutated){
-  if(type==='dna') return dnaSVG(S,seed,mutated);
-  if(type==='rna') return rnaSVG(S,seed);
-  return blobSVG(S,type,seed);
-}
-
-/* ============================================================
-   v0.3 PLAYABLE GAME ENGINE (10x10)
-   - Two actions per turn (a main + a bonus action)
-   - Start loaded: 6 RNA + 3 proteins per side; RNA cap 10, no timers
-   - Express one gene per action (so up to 2 genes/turn)
-   - Nuclease mutates ANY adjacent gene (king-adjacency; move OR mutate)
-   - Organelles: Ribosome (translate −1 RNA), ER (start here → move farther),
-     Golgi (landing traps a piece for one turn)
-   - Polymerase = pure transport; Methyltransferase parked
-   - Ligase repairs only an unguarded lesion; Kinase grants +1 action
-   - Alternating turns. Cancer = 6 of your genes mutated.
-   ============================================================ */
-const N=10, CELL=68, BP=N*CELL, LAST=N-1;
-const CAP_RNA=10, WIN=6, ACTIONS_PER_TURN=2;
-const COST={ligase:1,kinase:2,helicase:2,polymerase:2,nuclease:3};
-const PROTEINS=[['nuclease',3],['polymerase',2],['helicase',2],['kinase',2],['ligase',1]];
-const ORTHO=[[1,0],[-1,0],[0,1],[0,-1]];
-const DIAG=[[1,1],[1,-1],[-1,1],[-1,-1]];
-const KING=ORTHO.concat(DIAG);
-const KNIGHT=[[1,2],[2,1],[-1,2],[-2,1],[1,-2],[2,-1],[-1,-2],[-2,-1]];
-const board=document.getElementById('board');
-board.setAttribute('viewBox',`0 0 ${BP} ${BP}`);
-
-// static organelle terrain (rows 3-6 midfield; symmetric)
-const TERRAIN={};
-[['3,3','ribosome'],['3,6','ribosome'],['6,3','ribosome'],['6,6','ribosome'],
- ['4,4','er'],['4,5','er'],['5,4','er'],['5,5','er'],
- ['4,2','golgi'],['4,7','golgi'],['5,2','golgi'],['5,7','golgi']].forEach(([k,v])=>TERRAIN[k]=v);
-const ter=(r,c)=>(G&&G.mode==='core')?null:(TERRAIN[r+','+c]||null);   // Core mode = flat board
-
-let AI_DIFF='normal';   // 'easy' | 'normal' | 'hard'
-// 'core' (1 action, 3 enzymes, flat board — the default on-ramp) | 'advanced' (full v0.3).
-// First-time players get Core; a returning player's last choice is remembered.
-let GAME_MODE=(function(){try{return localStorage.getItem('dnachess_mode')||'core';}catch(e){return 'core';}})();
-const CORE_PROTEINS=['nuclease','helicase','ligase'];
-const isCore=()=>G&&G.mode==='core';
-const aptFor=mode=>mode==='core'?1:ACTIONS_PER_TURN;
-let G;
-function initGame(vsAI){
-  let id=1; const P=[];
-  const add=(r,c,type,side,state)=>P.push({id:id++,r,c,type,side,state:state||null,trap:0});
-  for(let c=0;c<N;c++) add(0,c,'dna','B','healthy');
-  for(let c=0;c<N;c++) add(LAST,c,'dna','A','healthy');
-  // starting loadout: 6 RNA + 3 proteins per side (Nuclease / Helicase / Ligase)
-  add(7,4,'nuclease','A'); add(8,2,'helicase','A'); add(8,7,'ligase','A');
-  [[8,3],[8,4],[7,3],[8,5],[8,6],[7,6]].forEach(([r,c])=>add(r,c,'rna','A'));
-  add(2,5,'nuclease','B'); add(1,7,'helicase','B'); add(1,2,'ligase','B');
-  [[1,6],[1,5],[2,6],[1,4],[1,3],[2,3]].forEach(([r,c])=>add(r,c,'rna','B'));
-  G={pieces:P,turn:'A',sel:null,over:null,vsAI:!!vsAI,mode:GAME_MODE,diff:AI_DIFF,actions:aptFor(GAME_MODE),kinaseUsed:false,
-     log:[],fulllog:[],history:[],turnCount:1,lastMove:null,stats:{mut:{A:0,B:0},build:{A:0,B:0},repair:{A:0,B:0},express:{A:0,B:0}}};
-  G.prompt=defaultPrompt();
-  recomputeSilence(); render();
-}
-
-const at=(r,c)=>G.pieces.find(p=>p.r===r&&p.c===c);
-const byId=id=>G.pieces.find(p=>p.id===id);
-const inb=(r,c)=>r>=0&&r<N&&c>=0&&c<N;
-const enemy=s=>s==='A'?'B':'A';
-const fwd=s=>s==='A'?-1:1;                 // A advances up (row -1), B down (+1)
-const genesOf=s=>G.pieces.filter(p=>p.type==='dna'&&p.side===s);
-const mutCount=s=>genesOf(s).filter(g=>g.state==='mutated').length;
-const rnaCount=s=>G.pieces.filter(p=>p.type==='rna'&&p.side===s).length;
-const nextId=()=>G.pieces.reduce((m,p)=>Math.max(m,p.id),0)+1;
-const sq=(r,c)=>String.fromCharCode(97+c)+(N-r);
-const LABEL={rna:'RNA',nuclease:'Nuclease',polymerase:'Polymerase',kinase:'Kinase',helicase:'Helicase',ligase:'Ligase',dna:'gene'};
-const label=p=>LABEL[p.type]||p.type;
-
-function recomputeSilence(){
-  if(isCore()){for(const g of G.pieces)if(g.type==='dna'&&g.state==='silenced')g.state='healthy';return;}   // Core = no silencing
-  for(const g of G.pieces){
-    if(g.type!=='dna'||g.state==='mutated') continue;         // mutation is permanent
-    const sil=ORTHO.some(([dr,dc])=>{const o=at(g.r+dr,g.c+dc);return o&&o.type==='rna'&&o.side!==g.side;});
-    g.state=sil?'silenced':'healthy';                          // positional, reversible
-  }
-}
-
-// ER boost: a piece STARTING its move on an ER tile moves farther
-function reach(p){const onER=ter(p.r,p.c)==='er';
-  if(p.type==='rna'||p.type==='helicase') return onER?6:3;
-  if(p.type==='ligase') return onER?2:1;
-  return N;}                                                   // nuclease / polymerase = full board
-
-function slideT(p,dirs,max){
-  const moves=[],caps=[];
-  for(const [dr,dc] of dirs){
-    for(let k=1;k<=max;k++){const r=p.r+dr*k,c=p.c+dc*k;if(!inb(r,c))break;
-      const o=at(r,c);
-      if(!o){moves.push({r,c});}
-      else{if(o.type==='rna'&&o.side!==p.side)caps.push({r,c});break;}   // capture enemy RNA only
-    }
-  }
-  return {moves,caps};
-}
-
-// what a current-player piece can do right now (empty if trapped in a Golgi)
-function targetsFor(p){
-  const res={moves:[],caps:[],mutates:[],repairs:[],pushes:[],activates:[]};
-  if(!p||p.side!==G.turn||p.trap>0) return res;
-  if(p.type==='rna'){const t=slideT(p,ORTHO,reach(p));res.moves=t.moves;res.caps=t.caps;}
-  else if(p.type==='nuclease'){const t=slideT(p,DIAG,N);res.moves=t.moves;res.caps=t.caps;
-    for(const [dr,dc] of KING){const o=at(p.r+dr,p.c+dc);if(o&&o.type==='dna'&&o.side!==p.side&&o.state!=='mutated')res.mutates.push({r:o.r,c:o.c});}}
-  else if(p.type==='polymerase'){const t=slideT(p,ORTHO,N);res.moves=t.moves;res.caps=t.caps;}
-  else if(p.type==='kinase'){const t=slideT(p,KNIGHT,1);res.moves=t.moves;res.caps=t.caps;
-    for(const [dr,dc] of KING){const o=at(p.r+dr,p.c+dc);if(o&&o.side===p.side&&o.type!=='dna'&&o.type!=='kinase')res.activates.push({r:o.r,c:o.c});}}
-  else if(p.type==='helicase'){const R=reach(p);const t=slideT(p,ORTHO,R);res.moves=t.moves;
-    for(const [dr,dc] of ORTHO){for(let k=1;k<=R;k++){const r=p.r+dr*k,c=p.c+dc*k;if(!inb(r,c))break;const o=at(r,c);if(!o)continue;
-      if(o.side!==p.side&&o.type!=='dna'){const br=r+dr,bc=c+dc;if(inb(br,bc)&&!at(br,bc))res.pushes.push({r,c,dir:[dr,dc]});}break;}}}
-  else if(p.type==='ligase'){const t=slideT(p,KING,reach(p));res.moves=t.moves;res.caps=t.caps;
-    for(const [dr,dc] of KING){const o=at(p.r+dr,p.c+dc);if(o&&o.type==='dna'&&o.side===p.side&&o.state==='mutated'){
-      const guarded=isCore()?false:KING.some(([er,ec])=>{const n=at(o.r+er,o.c+ec);return n&&n.side!==p.side&&n.type!=='dna';});
-      if(!guarded)res.repairs.push({r:o.r,c:o.c});}}}
-  return res;
-}
-
-function canExpress(g){return g.type==='dna'&&g.side===G.turn&&g.state==='healthy'&&rnaCount(G.turn)<CAP_RNA&&inb(g.r+fwd(g.side),g.c)&&!at(g.r+fwd(g.side),g.c);}
-
-function connectedRNA(start){
-  const seen=new Set([start.id]),stack=[start],out=[start];
-  while(stack.length){const cur=stack.pop();
-    for(const [dr,dc] of ORTHO){const o=at(cur.r+dr,cur.c+dc);if(o&&o.type==='rna'&&o.side===start.side&&!seen.has(o.id)){seen.add(o.id);stack.push(o);out.push(o);}}}
-  return out;
-}
-// translation cost, discounted by 1 when the anchor RNA sits on a Ribosome
-function transCost(rna,type){return Math.max(1,COST[type]-(ter(rna.r,rna.c)==='ribosome'?1:0));}
-
-function logMove(s){G.log.unshift(s);if(G.log.length>8)G.log.pop();G.fulllog.push(s);}
-
-/* ---- history / undo (snapshot before every action) ---- */
-function snap(){return{pieces:G.pieces.map(p=>({...p})),turn:G.turn,actions:G.actions,kinaseUsed:G.kinaseUsed,over:G.over,turnCount:G.turnCount,lastMove:G.lastMove,stats:JSON.parse(JSON.stringify(G.stats)),log:[...G.log],fulllog:[...G.fulllog]};}
-function pushHistory(){G.history.push(snap());if(G.history.length>250)G.history.shift();}
 function undo(){
-  if(!G.history.length)return;
-  let s;
-  if(G.vsAI){do{s=G.history.pop();}while(G.history.length&&s.turn!=='A');}   // rewind past AI moves to your last decision
-  else{s=G.history.pop();}
-  G.pieces=s.pieces.map(p=>({...p}));G.turn=s.turn;G.actions=s.actions;G.kinaseUsed=s.kinaseUsed;G.over=s.over;
-  G.turnCount=s.turnCount;G.lastMove=s.lastMove;G.stats=JSON.parse(JSON.stringify(s.stats));G.log=[...s.log];G.fulllog=[...s.fulllog];
-  G.sel=null;G.prompt=G.over?'':actionPrompt();recomputeSilence();render();
+  if(!G.hist.length)return;clearTimeout(timer);let h;
+  do h=G.hist.pop();while(vsAI()&&h.st.turn===1&&G.hist.length);
+  G.log=G.log.slice(Math.max(0,G.log.length-h.n));G.st=h.st;G.last=h.last;sel=-1;want=0;hint='';save();draw();
+}
+function think(){
+  const st=G.st;timer=setTimeout(()=>{if(G.st!==st)return;
+    const seen={};for(const h of G.hist){const k=E.key(h.st);seen[k]=(seen[k]||0)+1;}
+    act(E.choose(st,G.opp,500,x=>seen[E.key(x)]||0));},620);
 }
 
-/* ---- actions (snapshot, mutate state, then spend an action) ---- */
-function endAction(extra){G.actions-=1;if(extra)G.actions+=extra;finishAction();}
-function trapIfGolgi(p){if(ter(p.r,p.c)==='golgi'){p.trap=2;logMove(`${G.turn}: ${label(p)} caught in Golgi (1 turn)`);}}
-function doExpress(g){pushHistory();G.stats.express[G.turn]++;logMove(`${G.turn}: express ${sq(g.r,g.c)} → RNA`);G.lastMove={from:{r:g.r,c:g.c},to:{r:g.r+fwd(g.side),c:g.c}};G.pieces.push({id:nextId(),r:g.r+fwd(g.side),c:g.c,type:'rna',side:g.side,state:null,trap:0});G.sel=null;endAction();}
-function doMove(p,r,c){pushHistory();const fr={r:p.r,c:p.c};const o=at(r,c);if(o&&o.type==='rna'&&o.side!==p.side){G.pieces=G.pieces.filter(x=>x!==o);logMove(`${G.turn}: ${label(p)} ${sq(p.r,p.c)}→${sq(r,c)} × RNA`);}else logMove(`${G.turn}: ${label(p)} ${sq(p.r,p.c)}→${sq(r,c)}`);p.r=r;p.c=c;G.lastMove={from:fr,to:{r,c}};trapIfGolgi(p);G.sel=null;endAction();}
-function doMutate(p,g){pushHistory();g.state='mutated';G.stats.mut[G.turn]++;logMove(`${G.turn}: Nuclease mutates ${sq(g.r,g.c)} ⚠`);G.lastMove={from:{r:p.r,c:p.c},to:{r:g.r,c:g.c}};G.fx={r:g.r,c:g.c};beep(170,0.18,0.11);G.sel=null;endAction();setTimeout(()=>{G.fx=null;if(G&&!G.over)render();},600);}
-function doRepair(p,g){pushHistory();g.state='healthy';G.stats.repair[G.turn]++;logMove(`${G.turn}: Ligase repairs ${sq(g.r,g.c)}`);G.lastMove={from:{r:p.r,c:p.c},to:{r:g.r,c:g.c}};G.sel=null;endAction();}
-function doPush(p,tgt,dir){pushHistory();const or=tgt.r,oc=tgt.c;tgt.r=or+dir[0];tgt.c=oc+dir[1];p.r=or;p.c=oc;logMove(`${G.turn}: Helicase shoves ${label(tgt)} → ${sq(tgt.r,tgt.c)}`);G.lastMove={from:{r:or,c:oc},to:{r:tgt.r,c:tgt.c}};if(ter(tgt.r,tgt.c)==='golgi'){tgt.trap=2;logMove(`  ${label(tgt)} shoved into Golgi!`);}G.sel=null;endAction();}
-function doActivate(p,tgt){pushHistory();logMove(`${G.turn}: Kinase activates ${label(tgt)} (+1 action)`);G.kinaseUsed=true;G.sel=tgt.id;endAction(2);}   // spend 1, grant 2 = net +1
-function doTranslate(rna,type){if(isCore()&&!CORE_PROTEINS.includes(type))return;pushHistory();const need=transCost(rna,type);const comp=connectedRNA(rna);if(comp.length<need){G.history.pop();return;}
-  const consume=[rna];for(const x of comp){if(consume.length>=need)break;if(x!==rna)consume.push(x);}
-  const ids=new Set(consume.map(x=>x.id));G.pieces=G.pieces.filter(x=>!ids.has(x.id));
-  G.pieces.push({id:nextId(),r:rna.r,c:rna.c,type,side:G.turn,state:null,trap:0});G.stats.build[G.turn]++;
-  G.lastMove={from:{r:rna.r,c:rna.c},to:{r:rna.r,c:rna.c}};
-  logMove(`${G.turn}: translate ${need} RNA → ${LABEL[type]}${ter(rna.r,rna.c)==='ribosome'?' (ribosome −1)':''}`);G.sel=null;endAction();}
-
-function checkWin(){if(mutCount('A')>=WIN)return 'A';if(mutCount('B')>=WIN)return 'B';return null;}
-function defaultPrompt(){return G.turn==='A'?`Your turn (A), ${G.actions} actions. Express a gene or move a molecule.`:'Opponent (B) to move.';}
-function actionPrompt(){return G.turn==='A'?`Your turn (A), ${G.actions} action${G.actions===1?'':'s'} left.`:'Opponent (B) acting…';}
-
-function finishAction(){
-  recomputeSilence();
-  const loser=checkWin();
-  if(loser){G.over=loser;G.sel=null;G.prompt='';
-    if(!G.recorded){G.recorded=true;const won=enemy(loser)==='A';
-      if(G.vsAI){const r=getRecord();won?r.w++:r.l++;setRecord(r);}
-      won?fanfare():beep(120,0.4,0.12);}
-    render();return;}
-  if(G.actions>0){                       // same player keeps going (bonus / granted action)
-    G.prompt=actionPrompt();render();
-    if(G.vsAI&&G.turn==='B') setTimeout(aiStep,340);
-    return;
-  }
-  switchTurn();
+/* ---------- input ---------- */
+let hint='';
+const reach=i=>{const o=[];if(i>=0&&G.st.b[i])E.pieceActions(G.st,i,o);return o;};
+const INFO={[RNA]:'RNA moves up to 3 squares straight. Or pick an enzyme below to build it here.',
+  [NUC]:'Nuclease moves on diagonals. It mutates an enemy gene that it touches.',
+  [HEL]:'Helicase moves up to 3 squares straight. It pushes back an enemy enzyme that it touches.',
+  [LIG]:'Ligase moves 1 square. It repairs a mutated gene that it touches, and is used up.'};
+function tap(i){
+  if(G.st.over>=0)return;
+  const v=G.st.b[i],mineP=v&&side(v)===G.st.turn&&mine(),t=typ(v);
+  if(want&&mineP&&t===RNA){act({k:'build',f:i,t:i,e:want});return;}
+  if(sel>=0&&mine()&&side(G.st.b[sel])===G.st.turn){const a=reach(sel).find(a=>a.k!=='build'&&a.t===i);if(a){act(a);return;}}
+  want=0;
+  if(!v||i===sel){sel=-1;hint='';}
+  else if(t===GENE||t===MUT){sel=-1;const own=side(v)===(vsAI()?0:G.st.turn);
+    hint=t===MUT?(own?'This gene is mutated. Move a Ligase next to it to repair it.':'You mutated this gene. It counts toward 5.'):(own?'This is your gene. Genes make RNA by themselves, one each turn.':'This is an enemy gene. Put a Nuclease next to it, then tap the gene.');}
+  else{sel=i;hint=mineP?INFO[t]:`${side(v)?(vsAI()?'The AI’s ':'Pink ') : (vsAI()?'Your ':'Blue ')}${INFO[t].replace(/ Or pick.*/,'')}`;}
+  draw();
 }
-function switchTurn(){
-  G.turn=enemy(G.turn);G.actions=aptFor(G.mode);G.kinaseUsed=false;G.sel=null;G.turnCount++;
-  for(const p of G.pieces) if(p.side===G.turn&&p.trap>0) p.trap--;   // Golgi releases after one own turn
-  G.prompt=defaultPrompt();render();
-  if(G.vsAI&&G.turn==='B'&&!G.over) setTimeout(aiStep,420);
+function pick(e){
+  if(!mine())return;
+  if(G.st.rna[G.st.turn]<COST[e]){want=0;hint=`${NAME[e]} costs ${COST[e]} RNA. You have ${G.st.rna[G.st.turn]}.`;draw();return;}
+  if(sel>=0&&typ(G.st.b[sel])===RNA&&side(G.st.b[sel])===G.st.turn){act({k:'build',f:sel,t:sel,e});return;}
+  want=want===e?0:e;sel=-1;hint=want?`Tap the RNA that becomes the ${NAME[e]}.`:'';draw();
 }
 
-function promptFor(p){return ({
-  rna:'RNA: move straight (dots) · take enemy RNA (red) · or Translate in the panel.',
-  nuclease:'Nuclease: move on diagonals (dots) OR click a red gene to mutate it (move OR mutate).',
-  polymerase:'Polymerase: transport on ranks/files (dots) · take enemy RNA (red).',
-  kinase:'Kinase: jump (dots) or click a blue ally to grant +1 action this turn.',
-  helicase:'Helicase: move straight (dots) or click an orange enemy to shove it back (into a Golgi if you can!).',
-  ligase:'Ligase: move (dots) or click a green gene to repair it.'
-})[p.type]||'Selected.';}
+/* ---------- drawing ---------- */
+const art=$('#art'),cells=$('#cells');
+art.innerHTML=`<defs>${symbols()}<radialGradient id="hot"><stop offset=".35" stop-color="#FF5E14" stop-opacity=".75"/><stop offset="1" stop-color="#FF5E14" stop-opacity=".12"/></radialGradient></defs>${ground()}<g id="under"></g><g id="pieces"></g><g id="over"></g>`;
+const under=$('#under'),over=$('#over'),pg=$('#pieces'),live=new Map(),btns=[];
+for(let i=0;i<64;i++){const b=document.createElement('button');b.type='button';b.tabIndex=i===56?0:-1;b.addEventListener('click',()=>{roam(i);tap(i);});cells.appendChild(b);btns.push(b);}
+let at=56;function roam(i,focus){btns[at].tabIndex=-1;at=i;btns[i].tabIndex=0;if(focus)btns[i].focus();}
+cells.addEventListener('keydown',e=>{const d={ArrowUp:-8,ArrowDown:8,ArrowLeft:-1,ArrowRight:1}[e.key];if(!d)return;const n=at+d;if(n<0||n>63||(Math.abs(d)===1&&n>>3!==at>>3))return;e.preventDefault();roam(n,true);});
+const XY=i=>[(i&7)*100,(i>>3)*100], put=(g,i)=>{const [x,y]=XY(i);g.style.transform=`translate(${x}px,${y}px)`;};
+$('#dock').innerHTML=[[NUC,'mutates'],[LIG,'repairs'],[HEL,'pushes']].map(([e,w])=>`<button type="button" data-e="${e}"><svg viewBox="0 0 100 100" aria-hidden="true"><use/></svg><b>${NAME[e]}</b><small>${COST[e]} RNA, ${w}</small></button>`).join('');
+const docks=[...$('#dock').children];docks.forEach(b=>b.addEventListener('click',()=>pick(+b.dataset.e)));
 
-function onCell(r,c){
-  if(G.over) return;
-  const clicked=at(r,c);
-  if(G.sel!=null){
-    const sel=byId(G.sel);
-    if(sel&&sel.side===G.turn){
-      const t=targetsFor(sel), hit=arr=>arr.some(m=>m.r===r&&m.c===c);
-      if(hit(t.mutates)){doMutate(sel,at(r,c));return;}
-      if(hit(t.repairs)){doRepair(sel,at(r,c));return;}
-      if(hit(t.activates)){doActivate(sel,at(r,c));return;}
-      const pu=t.pushes.find(m=>m.r===r&&m.c===c);if(pu){doPush(sel,at(r,c),pu.dir);return;}
-      if(hit(t.moves)||hit(t.caps)){doMove(sel,r,c);return;}
-    }
-  }
-  if(clicked&&clicked.type==='dna'&&clicked.side===G.turn){
-    if(canExpress(clicked)){doExpress(clicked);return;}
-    G.sel=null;G.prompt='That gene can’t express now (blocked, silenced, mutated, or RNA cap reached).';render();return;
-  }
-  if(clicked&&clicked.side===G.turn&&clicked.type!=='dna'){
-    if(clicked.trap>0){G.sel=null;G.prompt=`${label(clicked)} is trapped in a Golgi this turn.`;render();return;}
-    G.sel=clicked.id;G.prompt=promptFor(clicked);render();return;}
-  G.sel=null;G.prompt=actionPrompt();render();
+function draw(){
+  const st=G.st,b=st.b,L=sel>=0?reach(sel):[],own=sel>=0&&side(b[sel])===st.turn&&mine();
+  /* pieces keep their identity, so a move slides */
+  const ids=new Set();
+  for(let i=0;i<64;i++){const v=b[i];if(!v)continue;const id=v>>4,s=side(v),t=typ(v);ids.add(id);let p=live.get(id);
+    if(!p){const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('class','p');g.innerHTML='<use x="4" y="4" width="92" height="92"/>';pg.appendChild(g);p={g,u:g.firstChild,t:0,i};live.set(id,p);
+      if(i===st.born){put(g,E.home(s)*8+(i&7));g.style.opacity=0;g.getBoundingClientRect();g.style.opacity=1;}}
+    if(p.t!==t){const was=p.t;p.t=t;p.u.setAttribute('href',`#s${s}${t}`);p.g.classList.remove('pop','hitfx');
+      if(was){p.g.getBoundingClientRect();p.g.classList.add(t===MUT?'hitfx':'pop');}}
+    put(p.g,i);p.i=i;}
+  for(const [id,p] of live)if(!ids.has(id)){live.delete(id);p.g.style.opacity=0;setTimeout(()=>p.g.remove(),260);}
+
+  let u='',o='';const box=(i,f)=>{const [x,y]=XY(i);u+=`<rect x="${x}" y="${y}" width="100" height="100" fill="${f}"/>`;};
+  if(G.last&&G.last.k!=='pass'){for(const i of new Set([G.last.f,G.last.t,G.last.to]))if(i>=0)box(i,'rgba(255,200,61,.5)');}
+  for(let i=0;i<64;i++)if(typ(b[i])===NUC)for(let j=0;j<64;j++)if(typ(b[j])===GENE&&side(b[j])!==side(b[i])&&Math.abs((i>>3)-(j>>3))<2&&Math.abs((i&7)-(j&7))<2)box(j,'url(#hot)');
+  if(sel>=0){const [x,y]=XY(sel);u+=`<rect x="${x+3}" y="${y+3}" width="94" height="94" rx="10" fill="rgba(134,231,80,.65)" stroke="${INK}" stroke-width="5"/>`;}
+  for(const a of L){const [x,y]=XY(a.t);
+    if(a.k==='move')u+=`<circle cx="${x+50}" cy="${y+50}" r="15" fill="${own?'#86E750':'#fff'}" stroke="${INK}" stroke-width="4"/>`;
+    else if(a.k!=='build')o+=`<circle cx="${x+50}" cy="${y+50}" r="44" fill="none" stroke="${INK}" stroke-width="13"/><circle cx="${x+50}" cy="${y+50}" r="44" fill="none" stroke="${a.k==='repair'?'#86E750':a.k==='shove'?AMBER:'#FF5E14'}" stroke-width="7"/>`;}
+  if(want&&mine())for(let i=0;i<64;i++)if(typ(b[i])===RNA&&side(b[i])===st.turn){const [x,y]=XY(i);u+=`<rect x="${x+4}" y="${y+4}" width="92" height="92" rx="10" fill="rgba(134,231,80,.6)" stroke="${INK}" stroke-width="4"/>`;}
+  /* the gene that makes RNA next */
+  if(st.over<0)for(const s of [0,1]){const c=E.nextGene(st,s);if(c<0)continue;const x=c*100+50,y=s?108:692,d=s?1:-1;o+=`<path d="M${x-13} ${y}h26l-13 ${d*17}z" fill="#86E750" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>`;}
+  const f='font-size="17" font-weight="700" fill="#33536b" font-family="system-ui,sans-serif"';
+  for(let k=0;k<8;k++)u+=`<text x="5" y="${k*100+20}" ${f}>${8-k}</text><text x="${k*100+94}" y="794" text-anchor="end" ${f}>${'abcdefgh'[k]}</text>`;
+  under.innerHTML=u;over.innerHTML=o;
+
+  const go=new Map(L.filter(a=>own&&a.k!=='build').map(a=>[a.t,a.k]));
+  btns.forEach((el,i)=>{const v=b[i],g=go.get(i);el.className=g||(want&&typ(v)===RNA&&side(v)===st.turn)?'go':'';
+    el.setAttribute('aria-label',sq(i)+', '+(v?(side(v)?(vsAI()?'AI ':'pink '):(vsAI()?'your ':'blue '))+NAME[typ(v)]:'empty')+(g?', you can '+({move:'move here',take:'destroy this',mutate:'mutate this',repair:'repair this',shove:'push this back'})[g]:'')+(i===sel?', selected':''));});
+
+  for(const s of [0,1]){const el=$(s?'#opp':'#you');el.classList.toggle('on',st.over<0&&st.turn===s);
+    el.children[1].textContent=vsAI()?(s?'AI, '+G.opp:'You'):(s?'Pink':'Blue');el.children[2].textContent=st.rna[s]+' RNA';
+    el.children[3].innerHTML=`<span>Mutated</span>`+Array.from({length:WIN},(_,k)=>`<i class="${k<st.mut[s]?'x':''}"></i>`).join('');el.children[3].setAttribute('role','img');el.children[3].setAttribute('aria-label',`${st.mut[s]} of ${WIN} genes mutated`);}
+  const near=st.over<0&&st.mut[vsAI()?0:st.turn]===WIN-1;$('#plate').classList.toggle('warn',near);
+  const last=G.log[0];
+  $('#say').textContent=st.over>=0?`${who(1-st.over)} ${who(1-st.over)==='You'?'win':'wins'}. Start a new game to play again.`:hint?hint:
+    !mine()?(last?last+'. ':'')+'The AI is thinking.':
+    !last?`${vsAI()?'You go':'Blue goes'} first. Pick an enzyme to build, or tap one of your molecules.`:
+    `${last}. ${near?'One more mutation and '+(vsAI()?'you lose':'this cell loses')+'.':vsAI()?'Your turn.':who(st.turn)+' to play.'}`;
+  const ds=vsAI()?0:st.turn;docks.forEach(d=>{const e=+d.dataset.e;d.classList.toggle('no',!mine()||st.rna[ds]<COST[e]);d.setAttribute('aria-pressed',want===e);d.querySelector('use').setAttribute('href',`#s${ds}${e}`);});
+  $('#undo').disabled=!G.hist.length;$('#snd').textContent=quiet()?'Sound off':'Sound on';
+  $('#log').innerHTML=G.log.slice(0,40).map(l=>`<li>${l}</li>`).join('');
+  clearTimeout(timer);
+  if(st.over<0&&mine()&&!E.actions(st).length)timer=setTimeout(()=>act({k:'pass',f:0}),900);
+  else if(st.over<0&&!mine())think();
 }
 
-/* ---- heuristic AI (opponent B); one action per aiStep() call ---- */
-function aiStep(){
-  if(G.over||G.turn!=='B')return;
-  try{ (G.diff==='easy')?aiEasy():aiSmart(G.diff==='hard'); }
-  catch(e){switchTurn();}
-}
-const chebyshev=(a,b)=>Math.max(Math.abs(a.r-b.r),Math.abs(a.c-b.c));
-const nearestDist=(s,list)=>list.length?Math.min(...list.map(g=>chebyshev(s,g))):99;
-function pickMutate(muts,hard){
-  if(!hard)return muts[0];
-  const ligs=G.pieces.filter(p=>p.side==='A'&&p.type==='ligase');
-  let best=muts[0],bs=-1;for(const m of muts){const d=nearestDist(m,ligs);if(d>bs){bs=d;best=m;}}   // hit genes the Ligase can't reach
-  return best;
-}
-function aiSmart(hard){
-  const Bs=t=>G.pieces.filter(p=>p.side==='B'&&p.type===t&&p.trap<=0);
-  const openA=genesOf('A').filter(g=>g.state!=='mutated');
-  // 1) WIN / mutate toward win
-  if(mutCount('A')>=WIN-1){for(const p of Bs('nuclease')){const t=targetsFor(p);if(t.mutates.length){doMutate(p,at(t.mutates[0].r,t.mutates[0].c));return;}}}
-  // 2) DEFEND: shove an attacking A nuclease off a B gene (hard reacts one mutation earlier)
-  if(mutCount('B')>=WIN-(hard?2:1)){
-    const threats=G.pieces.filter(p=>p.side==='A'&&p.type==='nuclease'&&KING.some(([dr,dc])=>{const o=at(p.r+dr,p.c+dc);return o&&o.type==='dna'&&o.side==='B'&&o.state!=='mutated';}));
-    for(const h of Bs('helicase')){const t=targetsFor(h);for(const pu of t.pushes){const v=at(pu.r,pu.c);if(v&&threats.includes(v)){doPush(h,v,pu.dir);return;}}}
-  }
-  // 3) KINASE combo when a double-mutate could close the game
-  if(!G.kinaseUsed&&mutCount('A')>=WIN-2){
-    for(const k of Bs('kinase')){const t=targetsFor(k);for(const a of t.activates){const ally=at(a.r,a.c);if(ally&&ally.type==='nuclease'&&targetsFor(ally).mutates.length){doActivate(k,ally);return;}}}
-  }
-  // 4) MUTATE for progress (hard aims where the Ligase can't reach)
-  for(const p of Bs('nuclease')){const t=targetsFor(p);if(t.mutates.length){const m=pickMutate(t.mutates,hard);doMutate(p,at(m.r,m.c));return;}}
-  // 5) BUILD a nuclease (cheapest; ribosome discount); up to 3 (hard: 4)
-  if(Bs('nuclease').length<(hard?4:3)){let best=null,bn=99;
-    for(const p of Bs('rna')){const need=transCost(p,'nuclease');if(connectedRNA(p).length>=need&&need<bn){best=p;bn=need;}}
-    if(best){doTranslate(best,'nuclease');return;}}
-  // 6) ADVANCE a nuclease toward the nearest open A gene
-  for(const p of Bs('nuclease')){const t=targetsFor(p);if(t.moves.length&&openA.length){let b=t.moves[0],bd=1e9;for(const m of t.moves){const d=nearestDist(m,openA);if(d<bd){bd=d;b=m;}}doMove(p,b.r,b.c);return;}}
-  // 7) ROUTE RNA to a ribosome / degrade enemy RNA
-  const ribos=Object.keys(TERRAIN).filter(k=>TERRAIN[k]==='ribosome').map(k=>{const[r,c]=k.split(',').map(Number);return{r,c};});
-  for(const p of Bs('rna')){const t=targetsFor(p);if(t.caps.length){doMove(p,t.caps[0].r,t.caps[0].c);return;}
-    if(t.moves.length){const goals=ribos.length?ribos:openA;let b=t.moves[0],bd=1e9;for(const m of t.moves){const d=nearestDist(m,goals);if(d<bd){bd=d;b=m;}}doMove(p,b.r,b.c);return;}}
-  // 8) EXPRESS economy
-  if(rnaCount('B')<CAP_RNA){for(const g of genesOf('B')){if(canExpress(g)){doExpress(g);return;}}}
-  // 9) develop
-  for(const p of G.pieces.filter(p=>p.side==='B'&&p.type!=='dna'&&p.trap<=0)){const t=targetsFor(p);if(t.moves.length){doMove(p,t.moves[0].r,t.moves[0].c);return;}}
-  switchTurn();
-}
-function aiEasy(){
-  const mob=G.pieces.filter(p=>p.side==='B'&&p.type!=='dna'&&p.trap<=0);
-  if(Math.random()<0.35){const acts=[];for(const p of mob){const t=targetsFor(p);for(const m of t.moves)acts.push(()=>doMove(p,m.r,m.c));for(const m of t.mutates)acts.push(()=>doMutate(p,at(m.r,m.c)));}
-    if(acts.length){acts[Math.floor(Math.random()*acts.length)]();return;}}
-  for(const p of G.pieces.filter(p=>p.side==='B'&&p.type==='nuclease'&&p.trap<=0)){const t=targetsFor(p);if(t.mutates.length){doMutate(p,at(t.mutates[0].r,t.mutates[0].c));return;}}
-  if(Math.random()<0.5){for(const p of G.pieces.filter(p=>p.side==='B'&&p.type==='rna'&&p.trap<=0)){if(connectedRNA(p).length>=transCost(p,'nuclease')){doTranslate(p,'nuclease');return;}}}
-  const openA=genesOf('A').filter(g=>g.state!=='mutated');
-  for(const p of G.pieces.filter(p=>p.side==='B'&&p.type==='nuclease'&&p.trap<=0)){const t=targetsFor(p);if(t.moves.length&&openA.length){let b=t.moves[0],bd=1e9;for(const m of t.moves){const d=chebyshev(m,openA[0]);if(d<bd){bd=d;b=m;}}doMove(p,b.r,b.c);return;}}
-  if(rnaCount('B')<CAP_RNA){for(const g of genesOf('B')){if(canExpress(g)){doExpress(g);return;}}}
-  for(const p of mob){const t=targetsFor(p);if(t.moves.length){doMove(p,t.moves[0].r,t.moves[0].c);return;}}
-  switchTurn();
-}
+/* ---------- sound, record, dialogs ---------- */
+let AC;const quiet=()=>store.get('sound','on')==='off';
+function beep(f,d,v){if(quiet())return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();const t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d+.03);}catch(e){}}
+function record(){try{const r=JSON.parse(store.get('record','{}'));return{w:r.w|0,l:r.l|0};}catch(e){return{w:0,l:0};}}
+const dNew=$('#dNew'),dHelp=$('#dHelp'),dEnd=$('#dEnd');
+function askNew(){dNew.querySelector(`[value="${opp}"]`).checked=true;const r=record();$('#rec').textContent=r.w+r.l?`Your record against the AI: ${r.w} won, ${r.l} lost.`:'';$('#rec').hidden=!(r.w+r.l);dNew.returnValue='';dNew.showModal();}
+dNew.addEventListener('close',()=>{if(dNew.returnValue!=='go')return;opp=dNew.querySelector('[name=o]:checked').value;store.set('opp',opp);newGame();});
+dEnd.addEventListener('close',()=>{if(dEnd.returnValue==='again')newGame();dEnd.returnValue='';});
+dHelp.addEventListener('close',()=>store.set('rules_seen','4'));
+$('#undo').addEventListener('click',undo);$('#new').addEventListener('click',askNew);$('#help').addEventListener('click',()=>{dHelp.showModal();dHelp.scrollTop=0;});
+$('#snd').addEventListener('click',()=>{store.set('sound',quiet()?'on':'off');beep(660,.1,.08);$('#snd').textContent=quiet()?'Sound off':'Sound on';});
 
-/* ---- render board + panel ---- */
-function terrainGlyph(ty,x,y){const cx=x+CELL/2,cy=y+CELL/2;
-  if(ty==='ribosome') return `<g opacity="0.55"><circle cx="${cx}" cy="${cy+4}" r="${CELL*0.15}" fill="#6e5a34"/><circle cx="${cx}" cy="${cy-7}" r="${CELL*0.10}" fill="#8a713f"/></g>`;
-  if(ty==='golgi') return `<g fill="none" stroke="#6e3f48" stroke-width="2.6" opacity="0.55"><path d="M ${x+CELL*0.26} ${cy-8} Q ${cx} ${cy-16} ${x+CELL*0.74} ${cy-8}"/><path d="M ${x+CELL*0.23} ${cy} Q ${cx} ${cy-8} ${x+CELL*0.77} ${cy}"/><path d="M ${x+CELL*0.26} ${cy+8} Q ${cx} ${cy} ${x+CELL*0.74} ${cy+8}"/></g>`;
-  if(ty==='er') return `<g fill="none" stroke="#3f5a6e" stroke-width="2.6" opacity="0.55"><path d="M ${x+7} ${cy-6} q ${CELL*0.14} -9 ${CELL*0.27} 0 t ${CELL*0.27} 0"/><path d="M ${x+7} ${cy+7} q ${CELL*0.14} -9 ${CELL*0.27} 0 t ${CELL*0.27} 0"/></g>`;
-  return '';}
+$('#mol').innerHTML=[[GENE,'Gene','8 per side. Genes do not move. Each turn, one healthy gene makes one RNA in the square in front of it.'],
+  [MUT,'Mutated gene','It makes no RNA. It counts toward the 5 that lose the game. A Ligase can repair it.'],
+  [RNA,'RNA','Moves up to 3 squares in a straight line. It blocks squares and pays for enzymes.'],
+  [NUC,'Nuclease, 3 RNA','Moves any distance on diagonals. It mutates one enemy gene that it touches.'],
+  [LIG,'Ligase, 2 RNA','Moves 1 square in any direction. It repairs one of your genes that it touches, and is used up.'],
+  [HEL,'Helicase, 1 RNA','Moves up to 3 squares in a straight line. It pushes an enemy enzyme that it touches up to 3 squares back toward its own side.']]
+  .map(([t,h,p])=>`<div>${pic(0,t)}<span><h3>${h}</h3><p>${p}</p></span></div>`).join('');
 
-function render(){
-  const sel=G.sel!=null?byId(G.sel):null;
-  const t=sel?targetsFor(sel):{moves:[],caps:[],mutates:[],repairs:[],pushes:[],activates:[]};
-  const ctr=m=>[m.c*CELL+CELL/2,m.r*CELL+CELL/2];
-  const cellRect=(r,c,fill)=>`<rect x="${c*CELL}" y="${r*CELL}" width="${CELL}" height="${CELL}" fill="${fill}"/>`;
-  const legalKeys=new Set();
-  [...t.moves,...t.caps,...t.mutates,...t.repairs,...t.activates,...t.pushes].forEach(m=>legalKeys.add(m.r+','+m.c));
-  let svg='<defs><radialGradient id="chk" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#c22f22" stop-opacity="0.55"/><stop offset="62%" stop-color="#c22f22" stop-opacity="0.16"/><stop offset="100%" stop-color="#c22f22" stop-opacity="0"/></radialGradient></defs>';
-  // board tiles
-  for(let r=0;r<N;r++)for(let c=0;c<N;c++){const x=c*CELL,y=r*CELL;let fill=(r+c)%2===0?'#c9b487':'#bda676';if(r===0||r===LAST)fill=(r+c)%2===0?'#b39a68':'#a88f5f';svg+=`<rect x="${x}" y="${y}" width="${CELL}" height="${CELL}" fill="${fill}"/>`;}
-  // organelle terrain
-  if(G.mode!=='core')for(const key in TERRAIN){const [r,c]=key.split(',').map(Number);const x=c*CELL,y=r*CELL;const ty=TERRAIN[key];
-    const tint={ribosome:'#b89a5f',golgi:'#b07f88',er:'#7f97a8'}[ty];
-    svg+=`<rect x="${x}" y="${y}" width="${CELL}" height="${CELL}" fill="${tint}" opacity="0.5"/>`+terrainGlyph(ty,x,y);}
-  // chess-style square highlights: last move (from/to), then selected square
-  if(G.lastMove){if(G.lastMove.from)svg+=cellRect(G.lastMove.from.r,G.lastMove.from.c,'rgba(181,146,63,0.32)');if(G.lastMove.to)svg+=cellRect(G.lastMove.to.r,G.lastMove.to.c,'rgba(181,146,63,0.46)');}
-  if(sel)svg+=cellRect(sel.r,sel.c,'rgba(122,139,63,0.5)')+`<rect x="${sel.c*CELL+1.5}" y="${sel.r*CELL+1.5}" width="${CELL-3}" height="${CELL-3}" fill="none" stroke="#54622c" stroke-width="2.5"/>`;
-  // "check": a red radial under any gene an enemy Nuclease is poised to mutate next (like a king in check)
-  if(!G.over){const attacked=g=>KING.some(([dr,dc])=>{const o=at(g.r+dr,g.c+dc);return o&&o.type==='nuclease'&&o.side!==g.side&&o.trap<=0;});
-    for(const g of G.pieces)if(g.type==='dna'&&g.state!=='mutated'&&attacked(g))svg+=cellRect(g.r,g.c,'url(#chk)');}
-  // nuclear-membrane lines
-  svg+=`<line x1="0" y1="${CELL}" x2="${BP}" y2="${CELL}" stroke="#7a6a45" stroke-width="2" stroke-dasharray="3 5" opacity=".5"/>`;
-  svg+=`<line x1="0" y1="${LAST*CELL}" x2="${BP}" y2="${LAST*CELL}" stroke="#7a6a45" stroke-width="2" stroke-dasharray="3 5" opacity=".5"/>`;
-  // legal-move DOTS on empty squares (chess "move here" indicator)
-  for(const m of t.moves){const [x,y]=ctr(m);svg+=`<circle cx="${x}" cy="${y}" r="${CELL*0.17}" fill="#2b2416" opacity="0.30"/>`;}
-  // pieces
-  for(const p of G.pieces){
-    const x=p.c*CELL,y=p.r*CELL,ring=SIDE[p.side];
-    svg+=`<g transform="translate(${x},${y})">`;
-    svg+=`<circle cx="${CELL/2}" cy="${CELL/2}" r="${CELL*0.44}" fill="${ring}" opacity="0.13"/><circle cx="${CELL/2}" cy="${CELL/2}" r="${CELL*0.44}" fill="none" stroke="${ring}" stroke-width="2.5" opacity="0.55"/>`;
-    svg+=`<circle cx="${CELL*0.14}" cy="${CELL*0.14}" r="5" fill="${ring}" stroke="#2b2416" stroke-width="1"/>`;
-    svg+=molSVG(CELL,p.type,(p.id*97)+(p.type.length*13),p.state==='mutated');
-    if(p.type==='dna'&&p.state==='silenced'){svg+=`<circle cx="${CELL/2}" cy="${CELL/2}" r="${CELL*0.42}" fill="#3b352a" opacity="0.4"/><text x="${CELL/2}" y="${CELL*0.62}" text-anchor="middle" font-size="${CELL*0.34}" fill="#f4e9c9" opacity=".85">✕</text>`;}
-    if(p.trap>0)svg+=`<circle cx="${CELL/2}" cy="${CELL/2}" r="${CELL*0.47}" fill="none" stroke="#6e3f48" stroke-width="3" stroke-dasharray="4 4"/>`;
-    svg+=`</g>`;
-  }
-  // capture/action RINGS on target pieces (chess "capture here" indicator), colour-coded by action
-  const ring2=(m,col)=>{const [x,y]=ctr(m);return `<circle cx="${x}" cy="${y}" r="${CELL*0.455}" fill="none" stroke="${col}" stroke-width="${CELL*0.075}" opacity="0.92"/><circle cx="${x}" cy="${y}" r="${CELL*0.455}" fill="none" stroke="#f7ecdf" stroke-width="1.4" opacity="0.85"/>`;};
-  for(const m of t.caps) svg+=ring2(m,'#8a2f24');
-  for(const m of t.mutates) svg+=ring2(m,'#8a2f24');
-  for(const m of t.repairs) svg+=ring2(m,'#4a7a3a');
-  for(const m of t.activates) svg+=ring2(m,'#3f6f8a');
-  for(const m of t.pushes) svg+=ring2(m,'#a5673f');
-  if(G.fx){const x=G.fx.c*CELL+CELL/2,y=G.fx.r*CELL+CELL/2;
-    svg+=`<circle cx="${x}" cy="${y}" r="${CELL*0.2}" fill="#c7502f" opacity="0.5"><animate attributeName="r" from="${CELL*0.2}" to="${CELL*0.6}" dur="0.55s" fill="freeze"/><animate attributeName="opacity" from="0.55" to="0" dur="0.55s" fill="freeze"/></circle>`+
-      `<circle cx="${x}" cy="${y}" r="${CELL*0.2}" fill="none" stroke="#8a2f24" stroke-width="5"><animate attributeName="r" from="${CELL*0.2}" to="${CELL*0.62}" dur="0.55s" fill="freeze"/><animate attributeName="opacity" from="0.95" to="0" dur="0.55s" fill="freeze"/></circle>`;}
-  // embedded coordinates (Lichess-style): rank numbers down the left, file letters along the bottom
-  for(let r=0;r<N;r++)svg+=`<text x="3" y="${r*CELL+13}" font-size="11" font-family="'Space Mono',ui-monospace,monospace" fill="#4a3f28" opacity="0.7">${N-r}</text>`;
-  for(let c=0;c<N;c++)svg+=`<text x="${c*CELL+CELL-3}" y="${BP-4}" text-anchor="end" font-size="11" font-family="'Space Mono',ui-monospace,monospace" fill="#4a3f28" opacity="0.7">${String.fromCharCode(97+c)}</text>`;
-  // click layer — mark legal destinations so CSS can show a hover indicator
-  for(let r=0;r<N;r++)for(let c=0;c<N;c++){const cls='hit'+(legalKeys.has(r+','+c)?' legal':'');svg+=`<rect class="${cls}" data-r="${r}" data-c="${c}" x="${c*CELL}" y="${r*CELL}" width="${CELL}" height="${CELL}"/>`;}
-  board.innerHTML=svg;
-  board.querySelectorAll('.hit').forEach(el=>el.addEventListener('click',()=>onCell(+el.dataset.r,+el.dataset.c)));
-  const frame=board.closest('.board-frame'); if(frame)frame.classList.toggle('danger',!G.over&&mutCount('A')===WIN-1);
-  renderPanel(sel);
-  if(window.__IFRAME_EMBED__) postEmbedHeight();
-}
-function embedMode(){return document.documentElement.classList.contains('embed');}
-function postEmbedHeight(){try{const h=document.querySelector('.wrap').scrollHeight+10;parent.postMessage({dnachess:'height',h},'*');}catch(e){}}
-
-const BTN="font-family:'Trebuchet MS',sans-serif;font-size:.72rem;padding:6px;border-radius:6px;border:1px solid var(--line);cursor:pointer;background:#efe6cf";
-function recapHTML(){
-  const w=enemy(G.over),wn=w==='A'?'You (A)':'Opponent (B)',ln=G.over==='A'?'You (A)':'Opponent (B)',st=G.stats;
-  const by=n=>G.fulllog.some(l=>l.startsWith(w+':')&&l.includes(n));
-  const notes=[];
-  if(by('Kinase activates'))notes.push('chained a Kinase bonus action');
-  if(by('ribosome'))notes.push('built at a ribosome for the discount');
-  if(G.fulllog.some(l=>l.includes('into Golgi')))notes.push('sprang a Golgi trap');
-  return `<div style="background:${SIDE[w]};color:#f4e9c9;padding:12px 13px;border-radius:8px;font-family:'Trebuchet MS',sans-serif">
-      <div style="font-weight:700;font-size:1.05rem">🎉 ${wn} win${w==='A'?'':'s'}</div>
-      <div style="font-size:.82rem;margin-top:3px">${ln} developed cancer, ${WIN}/${N} genes mutated.</div></div>
-    <div class="row" style="font-size:.84rem;margin-top:8px"><b>How it was won</b><br>
-      Over ${G.turnCount} turns, ${wn} landed <b>${st.mut[w]} mutation${st.mut[w]===1?'':'s'}</b>, built ${st.build[w]} protein${st.build[w]===1?'':'s'}, and expressed ${st.express[w]} RNA${st.repair[G.over]?`; the defender managed ${st.repair[G.over]} repair${st.repair[G.over]===1?'':'s'} but couldn't keep up`:''}.${notes.length?` ${wn} ${notes.join(', ')}.`:''}</div>
-    <details style="margin-top:8px"><summary style="cursor:pointer;font-family:'Trebuchet MS',sans-serif;font-size:.75rem">Full move log (${G.fulllog.length})</summary>
-      <div style="max-height:150px;overflow:auto;font-size:.72rem;margin-top:4px;line-height:1.5">${G.fulllog.map((l,i)=>`${i+1}. ${l}`).join('<br>')||'—'}</div></details>`;
-}
-function renderPanel(sel){
-  const el=document.getElementById('inspector');
-  let head;
-  if(G.over){ head=recapHTML(); }
-  else {
-    const tn=G.turn==='A'?'Your turn (A)':(G.vsAI?`AI thinking… (B · ${G.diff})`:'Opponent turn (B)');
-    head=`<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span style="width:14px;height:14px;border-radius:50%;background:${SIDE[G.turn]};display:inline-block"></span><b style="font-family:'Trebuchet MS',sans-serif">${tn}</b> · <span style="font-family:'Space Mono',monospace;font-size:.78rem">${Math.max(0,G.actions)} action${G.actions===1?'':'s'} left</span> <span style="font-family:'Trebuchet MS',sans-serif;font-size:.62rem;letter-spacing:.08em;background:${G.mode==='core'?'#5e7a4e':'#7d5c86'};color:#f4efdf;padding:2px 7px;border-radius:20px">${G.mode==='core'?'CORE':'ADVANCED'}</span></div>
-      <div class="row" style="display:flex;gap:16px;font-family:'Trebuchet MS',sans-serif;font-size:.78rem;margin-top:8px">
-        <div><b style="color:${SIDE.A}">You · A</b><br>RNA ${rnaCount('A')}/${CAP_RNA}<br>You've mutated B: <b>${mutCount('B')}/${WIN}</b></div>
-        <div><b style="color:${SIDE.B}">Opp · B</b><br>RNA ${rnaCount('B')}/${CAP_RNA}<br>B has mutated you: <b>${mutCount('A')}/${WIN}</b></div></div>
-      <div class="row" style="min-height:30px;font-style:italic">${G.prompt||''}</div>`;
-    if(sel&&sel.type==='rna'&&sel.side===G.turn){
-      const size=connectedRNA(sel).length,onR=ter(sel.r,sel.c)==='ribosome';
-      head+=`<div class="row" style="margin-top:2px"><b>Translate</b>, cluster ${size}${onR?' · <span style="color:#6e5a34">on RIBOSOME (−1)</span>':''}</div><div style="display:flex;flex-wrap:wrap;gap:6px">`+
-        PROTEINS.filter(([tp])=>!isCore()||CORE_PROTEINS.includes(tp)).map(([tp])=>{const cost=transCost(sel,tp);const ok=size>=cost;return `<button data-tp="${tp}" ${ok?'':'disabled'} style="font-family:'Trebuchet MS',sans-serif;font-size:.72rem;padding:5px 8px;border-radius:6px;border:1px solid var(--line);cursor:${ok?'pointer':'not-allowed'};background:${ok?'#e8dcbb':'#d8c9a0'};opacity:${ok?1:.55}">${LABEL[tp]} (${cost})</button>`;}).join('')+`</div>`;
-    }
-  }
-  if(!G.over){
-    if(mutCount('A')===WIN-1) head=`<div class="danger-strip">⚠ CANCER IMMINENT, one more mutated gene and you lose. Repair or defend!</div>`+head;
-    else if(mutCount('B')===WIN-1) head=`<div class="op-strip">⚡ Match point, B is one gene from cancer. Land the last mutation!</div>`+head;
-  }
-  const R=getRecord();
-  if(R.w||R.l) head+=`<div style="font-size:.72rem;color:var(--ink-soft);margin-top:8px;font-family:'Trebuchet MS',sans-serif">vs&nbsp;AI record: <b>${R.w}W–${R.l}L</b> · <a href="#" id="resetrec" style="color:var(--sideA)">reset</a></div>`;
-  const undoOff=!G.history.length;
-  const controls=`<div style="display:flex;gap:6px;margin-top:12px">
-      <button id="undo" ${undoOff?'disabled':''} style="flex:1;${BTN};background:#e8dcbb;opacity:${undoOff?.5:1};cursor:${undoOff?'not-allowed':'pointer'}">↶ Undo</button>
-      ${G.over?'':`<button id="pass" aria-label="Pass / end turn" style="flex:1;${BTN};background:#e8dcbb">Pass</button>`}</div>
-    <div style="display:flex;gap:6px;margin-top:6px;align-items:center">
-      <span style="font-family:'Trebuchet MS',sans-serif;font-size:.64rem;letter-spacing:.08em;color:var(--ink-soft)">MODE</span>
-      <select id="mode" title="Ruleset" style="${BTN};flex:1;background:#efe6cf;font-size:.68rem">
-        <option value="core">Core, simple (1 action · 3 enzymes · flat)</option>
-        <option value="advanced">Advanced, full (2 actions · organelles · combos)</option></select></div>
-    <div style="display:flex;gap:6px;margin-top:6px;align-items:stretch">
-      <button id="newh" style="flex:1;${BTN};font-size:.68rem">New · 2P</button>
-      <button id="newai" style="flex:1;${BTN};font-size:.68rem">New · vs AI</button>
-      <select id="diff" title="AI difficulty" style="${BTN};background:#efe6cf;font-size:.68rem">
-        <option value="easy">Easy</option><option value="normal">Normal</option><option value="hard">Hard</option></select>
-      <button id="snd" title="Sound on/off" style="${BTN};flex:0 0 auto;font-size:.9rem;padding:5px 8px">${soundOff()?'🔇':'🔊'}</button></div>
-    <div style="margin-top:6px"><button id="help2" style="${BTN};width:100%;font-size:.68rem;background:#e5d8b8">? How to play</button></div>`;
-  const legend=G.mode==='core'
-    ? `<div class="hint" style="font-size:.72rem;margin-top:10px"><b>Core rules</b>, 1 action/turn · build <b>Nuclease</b> (attack), <b>Ligase</b> (repair), <b>Helicase</b> (defend) · flat board, no organelles or silencing. Switch to <b>Advanced</b> above for the full game.</div>`
-    : `<div class="hint" style="font-size:.72rem;margin-top:10px"><b>Organelles</b><br>
-    <span style="display:inline-block;width:11px;height:11px;background:#b89a5f;border:1px solid #6e5a34;vertical-align:middle"></span> Ribosome, translate costs −1 RNA &nbsp;
-    <span style="display:inline-block;width:11px;height:11px;background:#7f97a8;border:1px solid #3f5a6e;vertical-align:middle"></span> ER, start here, move farther<br>
-    <span style="display:inline-block;width:11px;height:11px;background:#b07f88;border:1px solid #6e3f48;vertical-align:middle"></span> Golgi, landing traps a piece for one turn</div>`;
-  const log=G.over?'':`<div class="hint" style="max-height:120px;overflow:auto"><b style="display:block;margin-bottom:3px">Log</b>${G.log.map(l=>`<div>${l}</div>`).join('')||'—'}</div>`;
-  el.innerHTML=`<div id="insp-body">${head}${controls}${legend}${log}</div>`;
-  const q=s=>el.querySelector(s);
-  if(q('#undo'))q('#undo').addEventListener('click',()=>undo());
-  if(q('#pass'))q('#pass').addEventListener('click',()=>{if(!G.over){pushHistory();logMove(`${G.turn}: pass`);switchTurn();}});
-  q('#newh').addEventListener('click',()=>initGame(false));
-  q('#newai').addEventListener('click',()=>initGame(true));
-  q('#snd').addEventListener('click',toggleSound);
-  q('#help2').addEventListener('click',showHowto);
-  if(q('#resetrec'))q('#resetrec').addEventListener('click',e=>{e.preventDefault();resetRecord();});
-  const ds=q('#diff');if(ds){ds.value=AI_DIFF;ds.addEventListener('change',()=>{AI_DIFF=ds.value;if(G.vsAI){G.diff=ds.value;}render();});}
-  const ms=q('#mode');if(ms){ms.value=G.mode;ms.addEventListener('change',()=>{GAME_MODE=ms.value;try{localStorage.setItem('dnachess_mode',ms.value);}catch(e){}initGame(G.vsAI);});}
-  el.querySelectorAll('button[data-tp]').forEach(b=>b.addEventListener('click',()=>{const s=G.sel!=null?byId(G.sel):null;if(s&&s.type==='rna')doTranslate(s,b.dataset.tp);}));
-}
-
-// expose for headless testing
-/* ---- sound (WebAudio), win/loss record, how-to overlay ---- */
-let AC=null;
-const soundOff=()=>{try{return localStorage.getItem('dnachess_sound')==='off';}catch(e){return false;}};
-function beep(freq,dur,vol){if(soundOff())return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();
-  const t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();o.type='triangle';o.frequency.setValueAtTime(freq,t);
-  g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol||0.1,t+0.012);g.gain.exponentialRampToValueAtTime(0.0001,t+(dur||0.18));
-  o.connect(g).connect(AC.destination);o.start(t);o.stop(t+(dur||0.18)+0.03);}catch(e){}}
-function fanfare(){[523,659,784,1047].forEach((f,i)=>setTimeout(()=>beep(f,0.16,0.09),i*110));}
-function toggleSound(){try{localStorage.setItem('dnachess_sound',soundOff()?'on':'off');}catch(e){}if(!soundOff())beep(660,0.1,0.08);render();}
-function getRecord(){try{return JSON.parse(localStorage.getItem('dnachess_record')||'{"w":0,"l":0}');}catch(e){return{w:0,l:0};}}
-function setRecord(r){try{localStorage.setItem('dnachess_record',JSON.stringify(r));}catch(e){}}
-function resetRecord(){setRecord({w:0,l:0});render();}
-
-function howtoHTML(){const core=(GAME_MODE==='core');
-  return `<div class="modal">
-  <div class="eyebrow">DNA Chess · how to play${core?' · Core':''}</div>
-  <h3>Give your opponent cancer</h3>
-  <p style="color:var(--ink-soft);font-size:.95rem">Your back rank is your genome, <b>ten genes</b>. Mutate <b>six of your opponent's</b> and their cell loses control: cancer, and the game.</p>
-  <ol>
-    <li><b>${core?'One action':'Two actions'} per turn.</b> Each action: click one of your <b>genes</b> to express an <b>RNA</b>, or click a <b>molecule</b> then a highlighted square to move or act.</li>
-    <li><b>Build a Nuclease.</b> Select an RNA in a cluster of your RNA and hit <b>Translate → Nuclease</b> (3 RNA), your win weapon.</li>
-    <li><b>Mutate.</b> Move the Nuclease next to an enemy gene, then click that gene (red ring) to edit it. Move <em>or</em> mutate, one per action.</li>
-    <li><b>Defend.</b> A <b>Ligase</b> repairs a mutated gene; a <b>Helicase</b> shoves attackers off your genes.</li>
-  </ol>
-  ${core?'<p style="color:var(--ink-soft);font-size:.86rem"><b>Core</b> is the quick game: three enzymes (Nuclease/Ligase/Helicase), a flat board, one action a turn. Switch to <b>Advanced</b> in the panel for organelles, extra enzymes, and 2-action turns.</p>'
-        :`<div class="orow"><span class="sw" style="background:#b89a5f"></span><span><b>Ribosome</b>, translate a cluster here for 1 less RNA.</span></div>
-  <div class="orow"><span class="sw" style="background:#7f97a8"></span><span><b>ER</b>, a molecule that starts here moves farther.</span></div>
-  <div class="orow"><span class="sw" style="background:#b07f88"></span><span><b>Golgi</b>, landing here traps a piece for a turn (shove enemies in!).</span></div>`}
-  <p style="color:var(--ink-soft);font-size:.84rem;margin-top:10px;border-top:1px dashed var(--line);padding-top:9px">Board cues (like an online chess board): a <b>dot</b> = you can move there · a <b>ring</b> around a molecule = you can act on it (mutate / degrade / repair / shove) · a <b>red glow</b> on a gene = a Nuclease is poised to mutate it (in "check"). Your last move and selected square stay highlighted.</p>
-  <button class="btn-go" id="howto-close">Got it, let's play</button></div>`;}
-function showHowto(){if(document.getElementById('howto-modal'))return;
-  const d=document.createElement('div');d.className='modal-backdrop';d.id='howto-modal';d.innerHTML=howtoHTML();
-  document.body.appendChild(d);
-  const close=()=>{d.remove();try{localStorage.setItem('dnachess_seen','1');}catch(e){}};
-  d.addEventListener('click',e=>{if(e.target===d)close();});
-  d.querySelector('#howto-close').addEventListener('click',close);
-}
-
-window.__dnachess={cell:(r,c)=>onCell(r,c),state:()=>G,at:(r,c)=>at(r,c),init:initGame,undo:()=>undo(),howto:showHowto,
-  setDiff:d=>{AI_DIFF=d;if(G)G.diff=d;},setMode:m=>{GAME_MODE=m;initGame(G?G.vsAI:false);},targets:(r,c)=>{const p=at(r,c);return p?targetsFor(p):null;},ter:(r,c)=>ter(r,c)};
-const _hb=document.getElementById('howto-btn');if(_hb)_hb.addEventListener('click',showHowto);
-const _mp=(location.search.match(/[?&]mode=(core|advanced)/)||[])[1];if(_mp)GAME_MODE=_mp;   // URL override, e.g. ?mode=advanced
-initGame(false);
-// show the how-to on first visit everywhere EXCEPT inside the homepage iframe (app/standalone still show it)
-if(!window.__IFRAME_EMBED__){try{if(!localStorage.getItem('dnachess_seen'))setTimeout(showHowto,300);}catch(e){}}
-// embed auto-height: report content height only to the homepage iframe (not in the standalone app)
-if(window.__IFRAME_EMBED__){
-  const p=()=>postEmbedHeight();
-  window.addEventListener('load',p); window.addEventListener('resize',p);
-  try{new ResizeObserver(p).observe(document.querySelector('.wrap'));}catch(e){}
-  setTimeout(p,200); setTimeout(p,600);
-}
-
-/* ---- roster cards ---- */
-const ROSTER=[
-  {type:'dna',title:'DNA',mol:'Genome',move:'Immobile · back rank',cost:'—',desc:'Your ten genes and ten lives. Transcribes RNA each turn. Mutate six of the enemy’s and they get cancer.'},
-  {type:'rna',title:'RNA',mol:'mRNA / miRNA',move:'Up to 3 · orthogonal',cost:'made by DNA',desc:'Blocker and builder. Silences genes, degrades enemy RNA, or translates into any protein.'},
-  {type:'nuclease',title:'Nuclease',mol:'CRISPR-Cas9',move:'Diagonal · any dist.',cost:'3 RNA',desc:'The win condition. v0.3: mutates ANY adjacent enemy gene (move OR mutate each turn). Expensive, earn it.'},
-  {type:'polymerase',title:'Polymerase',mol:'DNA polymerase',move:'Straight · any dist.',cost:'2 RNA',desc:'v0.3: pure transport, the fastest way across the cell; can degrade enemy RNA it runs into. No mutate.'},
-  {type:'methyltransferase',title:'Methyltransferase',mol:'Epigenetic writer',move:'1 · any direction',cost:'—',desc:'Silences an enemy gene (reversible). Parked for the v0.3 test, silencing now comes from RNA adjacency instead.'},
-  {type:'kinase',title:'Kinase',mol:'Signaling kinase',move:'Knight’s L · jumps',cost:'2 RNA',desc:'Grants a friendly piece a second action this turn, the combo engine (and the sudden-death risk to watch).'},
-  {type:'helicase',title:'Helicase',mol:'Helicase',move:'Up to 3 · can push',cost:'2 RNA',desc:'Shoves an enemy piece one square back: breaks silencing locks and bodyguards your genome across the middle.'},
-  {type:'ligase',title:'Ligase',mol:'DNA ligase',move:'1 · any direction',cost:'1 RNA',desc:'Repairs a mutated gene back to healthy, v0.3: only while no enemy touches the lesion. Your anti-cancer lifeline.'}
-];
-const rosterEl=document.getElementById('roster');
-ROSTER.forEach((p,i)=>{
-  const div=document.createElement('div');div.className='pcard';
-  div.innerHTML=`
-    <div class="pc-top">
-      <svg viewBox="0 0 84 84">${molSVG(84,p.type,(i+3)*57+31,false)}</svg>
-      <div><h4>${p.title}</h4><div class="mol">${p.mol}</div></div>
-    </div>
-    <div class="stat"><b>Moves:</b> ${p.move}</div>
-    <div class="stat"><b>Cost:</b> ${p.cost}</div>
-    <p>${p.desc}</p>`;
-  rosterEl.appendChild(div);
-});
-
-/* ---- win meter ---- */
-const wm=document.getElementById('winmeter');
-const genes=['A','B','C','D','E','F','G','H','I','J'];
-genes.forEach((g,i)=>{
-  const seg=document.createElement('div');
-  const mutated=i<6; // illustrate the losing threshold (>half of 10)
-  seg.className='seg '+(mutated?'mut':'ok');
-  seg.textContent=mutated?'MUT':'ok';
-  wm.appendChild(seg);
-});
+window.__dnachess={state:()=>G.st,tap,pick,undo,engine:E,set(st,o,log){clearTimeout(timer);G={st,hist:[],log:log||[],opp:o||opp,last:null,done:false};sel=-1;want=0;hint='';draw();}};
+if(load())draw();else newGame();
+if(!window.__IFRAME_EMBED__&&store.get('rules_seen','')!=='4')dHelp.showModal();
+})();
 </script>
 <script>
 /* ── PWA: service worker + one-click install ── */

@@ -1,5 +1,8 @@
 # DNA Chess vs. Chess — ruleset comparison, simplification verdict & UI adoption
 
+> **History.** This page describes an earlier version of the game. The current
+> rules are in [dna-chess-rules.md](dna-chess-rules.md).
+
 Reference pass over popular chess and chess-family games to answer two questions:
 **(1) how far has DNA Chess drifted from "chess-simple", and does it need trimming?**
 and **(2) which chess-emulator UI/UX conventions should the board adopt?** (The UI
