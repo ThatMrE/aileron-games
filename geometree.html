@@ -186,6 +186,15 @@
     .btn-outline:hover{border-color:var(--cyan);background:rgba(0,229,255,0.08);}
 
     /* controls row */
+    /* the narrator's wry aside, in the Thomas-Was-Alone key */
+    .narr-cap{
+      font-family:'Space Mono',monospace;font-size:0.8rem;line-height:1.5;
+      color:rgba(232,240,255,0.0);min-height:1.5em;margin-top:0.55rem;
+      letter-spacing:0.01em;transition:color .6s ease;text-transform:lowercase;
+      font-style:italic;
+    }
+    .narr-cap.show{color:rgba(199,210,254,0.78);}
+    .narr-cap.fight{color:rgba(174,230,255,0.9);text-transform:none;font-style:normal;}
     .controls{
       display:flex;align-items:center;gap:0.6rem;flex-wrap:wrap;margin-top:0.9rem;
     }
@@ -450,10 +459,14 @@
           </div>
         </div>
 
+        <div class="narr-cap" id="narrCap" aria-live="polite"></div>
+
         <div class="controls">
           <button class="ghostbtn" id="hintBtn">&#128161; Hint</button>
           <button class="ghostbtn" id="resetBtn" aria-label="Reset this form">&#8635; Reset</button>
           <button class="ghostbtn on" id="spinBtn" title="Toggle auto-spin for 3D forms">&#8635; Spin</button>
+          <button class="ghostbtn" id="tiltBtn" title="Tilt your device to turn the form" style="display:none;">&#128241; Tilt</button>
+          <button class="ghostbtn" id="penBtn" title="Lift the pen" style="display:none;">&#9999; Lift pen</button>
           <span class="spacer"></span>
           <button class="ghostbtn" id="soundBtn">&#128266; Sound</button>
         </div>
@@ -637,59 +650,59 @@
 
   /* ---------- the evolution ladder (each form is a branch / a dimension) ---------- */
   const LEVELS = [
-    { name:'Line', dim:'1D', d3:false, seed:'&#9679;', chapter:'I &middot; Lineland',
+    { name:'Line', dim:'1D', d3:false, seed:'&#9679;', chapter:'I &middot; Lineland', trait:'a line. the whole universe, and it points one way. it is enough, for now.',
       verts:[[-1,0,0],[1,0,0]], edges:[[0,1]],
       story:'The World-Tree has collapsed to a single point &mdash; dimensionless, finished, every direction folded shut. That is what killed it: it tried to be perfect and complete, and a complete thing has nowhere left to grow. So you begin where growth begins. Two points, a great deal of dark between them, and the first brave act of reaching: draw the edge that joins them &mdash; the <b>First Edge</b>, shy and straight &mdash; and length is invented, and so, quietly, are <b>you</b>.',
       fact:'One dimension. The <b>shortest path between two points</b>, no width, no area, pure direction. To reach is to live, every shape that follows is made of lines like this one.' },
-    { name:'Triangle', dim:'2D', d3:false, chapter:'II &middot; Flatland',
+    { name:'Triangle', dim:'2D', d3:false, chapter:'II &middot; Flatland', trait:'three sides, and quite sure of itself. nothing will ever bend it, and it knows.',
       verts:regPoly(3), edges:ringEdges(3),
       story:'The <b>Triangle</b> arrives with opinions. It decides, before it is even finished, that it will not be pushed around by anyone &mdash; and three edges later it turns out to be right: nothing can bend it. It is perfect, and it knows it. Hold onto that word, <i>perfect</i>. Up near the crown something perfect is coming for the whole Tree, and the Triangle is exactly the kind of flawless thing it wants on its side.',
       fact:'The first polygon, and the <b>only rigid one</b>. Push a triangle and it holds its shape, which is why bridges, roof trusses and cranes are built from them.' },
-    { name:'Square', dim:'2D', d3:false, chapter:'II &middot; Flatland',
+    { name:'Square', dim:'2D', d3:false, chapter:'II &middot; Flatland', trait:'four right angles, all in agreement. it finds this deeply reassuring.',
       verts:regPoly(4), edges:ringEdges(4),
       story:'The <b>Square</b> likes things to be, well, square: four equal sides, four honest right angles, no nonsense. It would make the whole world regular if you let it &mdash; and that is the quiet danger of the regular shapes. They are beautiful, and they dream of a place where everything matches. Lay its four true edges; let it have its ninety degrees. Just remember that a Tree made only of squares is a crystal, and a crystal does not grow.',
       fact:'Four equal sides, four right angles. Squares <b>tile the plane</b> with no gaps, the reason floors, pixels and graph paper are built on them.' },
-    { name:'Pentagon', dim:'2D', d3:false, chapter:'II &middot; Flatland',
+    { name:'Pentagon', dim:'2D', d3:false, chapter:'II &middot; Flatland', trait:'it keeps a golden secret folded in its diagonals, and will not tell.',
       verts:regPoly(5), edges:ringEdges(5),
       story:'The <b>Pentagon</b> keeps a secret folded along its diagonals &mdash; the golden ratio, which it is a little in love with and would never admit. That secret is why the Pentagon is not quite as rigid, not quite as tameable, as its cousins; the golden ratio never resolves, never finishes, never sits still. Trace its five edges and it glows, pleased to be seen. Remember its face; twelve of them build the crown, up where the real trouble waits.',
       fact:'Five sides, with the <b>golden ratio &phi;</b> hidden in its diagonals. Remember this face, twelve pentagons build the finale of your tree.' },
-    { name:'Hexagon', dim:'2D', d3:false, chapter:'II &middot; Flatland',
+    { name:'Hexagon', dim:'2D', d3:false, chapter:'II &middot; Flatland', trait:'it misses the swarm. it was built to be one cell among thousands.',
       verts:regPoly(6), edges:ringEdges(6),
       story:'The <b>Hexagon</b> remembers the swarm. It was built long ago to be one cell among thousands, tiling without waste, and it misses the company. It is the last of the easy, regular shapes &mdash; the comfortable ones that tile forever and never surprise you. Re-weave the comb and the dead leaves stir faintly green. Then look ahead, to the branches that grew wrong, because those are the ones the Tree will need.',
       fact:'Nature&rsquo;s favourite shape. <b>Bees build honeycomb in hexagons</b> because they tile a surface using the least wall for the most space.' },
-    { name:'Irregular Pentagon', dim:'2D', d3:false, chapter:'II &middot; The Crooked',
+    { name:'Irregular Pentagon', dim:'2D', d3:false, chapter:'II &middot; The Crooked', trait:'lopsided, and bracing for a scolding. it did nothing wrong.', rot:{interval:4200,damage:false}, fight:['strike'],
       verts:irregularV, edges:ringEdges(5),
       story:'Not everything the Tree grows comes out straight, and here is the first proof: a pentagon gone lopsided, no two sides agreeing, every angle insisting on its own measure, quietly sure it has done something wrong. It has not. It has done the one thing the regular shapes never can &mdash; it <i>varied</i>. A shape does not have to be perfect to hold, and only the imperfect ones can grow. Close it, and keep it close. The thing crystallizing the crown wants shapes exactly like this one gone.',
       fact:'An <b>irregular polygon</b>: same rules, no symmetry. Sides and angles all differ, yet it still closes into a loop. Life runs on variation like this, a field of identical, perfect things cannot evolve, and cannot grow.' },
-    { name:'Concave Dart', dim:'2D', d3:false, chapter:'II &middot; The Crooked',
+    { name:'Concave Dart', dim:'2D', d3:false, chapter:'II &middot; The Crooked', trait:'it dents inward where the others bulge. that dent is a direction.', rot:{interval:3800,damage:false}, fight:['strike'],
       verts:concaveV, edges:ringEdges(4),
       story:'The <b>Dart</b> is the strange one, and knows it &mdash; an angle turned back on its own body, denting inward where the others bulge out. Perfection cannot stand it; it will try to push the Dart back out, to <i>correct</i> it into something regular and tidy and dead. Do not let it. The dent is not a flaw, it is a direction the Tree would never have found on its own. Close the Dart, and carry it with you. The crooked shapes are the ones that will still be alive at the end.',
       fact:'A <b>concave polygon</b> has a reflex angle (&gt; 180&deg;) that dents inward. The regular world calls that an error, evolution calls it a mutation, and mutation is the only reason anything has ever become more than a point.' },
-    { name:'Tetrahedron', dim:'3D', d3:true, chapter:'III &middot; Spaceland',
+    { name:'Tetrahedron', dim:'3D', d3:true, chapter:'III &middot; Spaceland', trait:'the first of us with depth, and a little dizzy about it.', rot:{interval:3800,damage:false}, fight:['strike'],
       verts:tetraV, edges:autoEdges(tetraV),
       story:'Then you do the unthinkable: you take a point and pull it <i>up</i>, along a direction that did not exist a breath ago, and the <b>Tetrahedron</b> is born mid-fall, giddy with vertigo. It is the first of you to have depth, the first to look back down on the plane it came from, and it never quite gets over it.',
       fact:'Your first <b>solid</b>: 4 triangular faces, 4 corners, 6 edges. It is the simplest of the five <b>Platonic solids</b>, geometry leaving the flat page.' },
-    { name:'Cube', dim:'3D', d3:true, chapter:'III &middot; Spaceland',
+    { name:'Cube', dim:'3D', d3:true, chapter:'III &middot; Spaceland', trait:'dependable to a fault. it was made to shelter things.',
       verts:cubeV, edges:autoEdges(cubeV),
       story:'The <b>Cube</b> is dependable to a fault: six walls, eight corners, twelve edges, all balanced on a law it is rather smug about (V &minus; E + F = 2). It was made to shelter things. Raise the Keep and it stands over the branch as if built for exactly this &mdash; because it was.',
       fact:'6 square faces, 8 corners, 12 edges. Notice <b>V &minus; E + F = 2</b> (8 &minus; 12 + 6): Euler&rsquo;s formula holds for every solid you build here.' },
-    { name:'Octahedron', dim:'3D', d3:true, chapter:'III &middot; Spaceland',
+    { name:'Octahedron', dim:'3D', d3:true, chapter:'III &middot; Spaceland', trait:'the cube seen in a mirror. the last clean thing before the air changes.',
       verts:octaV, edges:autoEdges(octaV),
       story:'The <b>Octahedron</b> is the Cube seen in a mirror that trades every corner for a face &mdash; its twin, its opposite, its closest friend. Where one has a wall, the other has a point. It is the last clean, symmetric thing before the air changes. Build it while you can; just past here the branches start to <b>crystallize</b>, and you will learn what has really been killing the Tree.',
       fact:'8 triangular faces meeting at 6 points, the cube&rsquo;s <b>dual twin</b>. Swap every face of a cube for a corner and this is what you get.' },
-    { name:'Icosahedron', dim:'3D', d3:true, chapter:'IV &middot; The Lattice', rot:{interval:4000,count:1}, skills:true,
+    { name:'Icosahedron', dim:'3D', d3:true, chapter:'IV &middot; The Lattice', rot:{interval:4000,count:1}, skills:true, fight:['strike','purify'], trait:'twenty faces to answer for. it does not panic; it keeps drawing.',
       verts:icosaV, edges:autoEdges(icosaV),
       story:'Now you meet it: the <b>Lattice</b>, the reach of the perfect thing above. It slides <b>flawless planes</b> through your work and tries to <b>crystallize</b> the edges you draw &mdash; to freeze them regular and matching and dead. Twenty faces is a great many to answer for, and the <b>Icosahedron</b> feels every one, but it does not panic. It keeps drawing, crooked and alive, faster than the Lattice can perfect it.',
       fact:'20 triangular faces, 12 corners, 30 edges, the <b>most faces of any Platonic solid</b>, and the <b>dual of the dodecahedron</b> you build next. Many virus shells take exactly this shape.' },
-    { name:'Dodecahedron', dim:'3D', d3:true, chapter:'V &middot; The Crown', rot:{interval:3600,count:1}, skills:true,
+    { name:'Dodecahedron', dim:'3D', d3:true, chapter:'V &middot; The Crown', rot:{interval:3600,count:1}, skills:true, fight:['strike','purify','pulse'], trait:'the crown, carried the way last and finest things are.',
       verts:dodecaV, edges:autoEdges(dodecaV),
       story:'The crown: twelve pentagons, each one keeping the old golden secret, assembled into the shape Plato handed the whole cosmos. The <b>Dodecahedron</b> carries it with a certain lonely grace, the way last and finest things do. Hold it against the Lattice &mdash; and feel, just past depth, a door you have no name for begin to open. Something is waiting on the far side of it. Something perfect, and patient, and very glad you came.',
       fact:'The crown, and the <b>last of the five Platonic solids</b>: 12 pentagons, 20 corners, 30 edges. Plato tied it to the cosmos itself, the whole tree grows toward this single form.' },
-    { name:'Tesseract', dim:'4D', d3:true, d4:true, chapter:'VI &middot; The Fourth', rot:{interval:3200,count:1}, skills:true,
+    { name:'Tesseract', dim:'4D', d3:true, d4:true, chapter:'VI &middot; The Fourth', rot:{interval:3200,count:1}, skills:true, fight:['strike','purify','pulse'], trait:'a plain cube of cubes, turning inside-out. humble, and still climbing.',
       verts:tesseractV, edges:hypercubeEdges(tesseractV),
       story:'You cross into the fourth dimension and finally see what has been killing the Tree: the <b>24-cell</b>. It was the Tree&rsquo;s own flower once, a bloom so perfect it refused to fall and scatter &mdash; so it closed on itself, dual to nothing but itself, and set about making all of creation as finished and flawless and dead as it is. It cannot abide a crooked thing. The <b>Tesseract</b> is your answer: humble, a plain cube of cubes, turning inside-out through a direction you can only lean into. Build it, because unlike the 24-cell it can keep climbing &mdash; and inside it, small and crooked and alive, is the <b>seed</b>.',
       fact:'The <b>tesseract</b> (4-cube): 16 corners, <b>32 edges</b>, 8 cubic cells. Four dimensions is the richest place in geometry, <b>six</b> regular forms live here and nowhere holds more, yet only the plain ones ever climb higher.' },
-    { name:'5-Simplex', dim:'5D', d3:true, d5:true, chapter:'VII &middot; The Fifth',
+    { name:'5-Simplex', dim:'5D', d3:true, d5:true, chapter:'VII &middot; The Fifth', trait:'six points, every pair joined. small enough to reach where perfection cannot.',
       verts:simplex5V, edges:allEdges(simplex5V),
       story:'You carry the living seed up one more direction &mdash; and the 24-cell cannot follow. In the fifth dimension its perfection simply does not exist; only <b>three</b> forms survive the climb, and every one of them is plain, open, and humble enough to go on forever. The first is the <b>5-Simplex</b>: six points, every pair joined, the smallest possible reach into a brand-new dimension. Draw it here, where perfection cannot reach, and plant the seed in ground the finished thing can never touch.',
       fact:'The <b>5-simplex</b> (hexateron): 6 corners, <b>15 edges</b>, the 5D kin of the triangle and tetrahedron. In 5D and every dimension above it, <b>forever</b>, only three regular forms remain, the simplex, the hypercube, and the cross-polytope. The humble inherit the infinite.' },
@@ -783,6 +796,18 @@
   let rewindReadyAt = 0, freezeReadyAt = 0;   // cooldown timestamps (performance.now())
   let rotFrozenUntil = 0;       // the Rot is frozen until this time
   let timeFx = 0;               // cyan time-ripple when a skill fires (0..1)
+  let pulseImmuneUntil = 0;     // a loop-pulse grants brief immunity from the Lattice
+  const fightTaught = new Set();// fight verbs whose tutorial caption has already shown
+  // ── opening title sequence ──
+  let intro = null;             // active opening animation (null = not playing)
+  // ── mobile input ──
+  const activePointers = new Map();  // live pointer positions for multi-touch (id → {x,y})
+  let twoFinger = null;         // {dist, ang} snapshot while two fingers rotate 4D/5D
+  let gyroOn = false;           // device-orientation rotation enabled
+  let gyroBase = null;          // {beta, gamma} zero-reference captured when gyro turns on
+  const coarse = (window.matchMedia && window.matchMedia('(pointer:coarse)').matches);
+  // ── ambient drone pad ──
+  let drone = null;             // {osc:[], filt, gain, lfo} running pad, or null
 
   /* ---------- persistence ---------- */
   const SAVE = 'geometree_progress_v1';
@@ -854,6 +879,51 @@
     g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(0.045,t+0.05);
     g.gain.exponentialRampToValueAtTime(0.0001,t+0.55);
     o.start(t); o.stop(t+0.6);
+  }
+  // a low, continuous pad under everything — the Tree breathing. Retunes per level.
+  function startDrone(){
+    const ac = audio(); if(!ac || drone) return;
+    const g = ac.createGain(); g.gain.value = 0; g.connect(master);
+    const filt = ac.createBiquadFilter(); filt.type='lowpass'; filt.frequency.value=520; filt.Q.value=0.4; filt.connect(g);
+    const root = rootFor(cur);
+    const oscs = [0, 7, 12].map((semi,i)=>{
+      const o = ac.createOscillator();
+      o.type = i===0 ? 'sine' : 'triangle';
+      o.frequency.value = (root/2) * Math.pow(2, semi/12) * (i===2?1:0.5);
+      o.detune.value = (i-1)*4;
+      o.connect(filt); o.start();
+      return o;
+    });
+    const lfo = ac.createOscillator(), lfoG = ac.createGain();
+    lfo.frequency.value = 0.08; lfoG.gain.value = 0.012;
+    lfo.connect(lfoG); lfoG.connect(g.gain); lfo.start();
+    g.gain.linearRampToValueAtTime(0.05, ac.currentTime + 3.0);
+    drone = { oscs, filt, gain:g, lfo, lfoG };
+  }
+  function retuneDrone(){
+    if(!drone) return;
+    const ac = audio(); if(!ac) return;
+    const root = rootFor(cur), t = ac.currentTime;
+    [0,7,12].forEach((semi,i)=>{
+      const target = (root/2) * Math.pow(2, semi/12) * (i===2?1:0.5);
+      try{ drone.oscs[i].frequency.linearRampToValueAtTime(target, t+1.2); }catch(e){}
+    });
+    try{ drone.filt.frequency.linearRampToValueAtTime(440 + 120*(cur/(LEVELS.length-1)), t+1.2); }catch(e){}
+  }
+  function setDroneMute(m){ if(drone){ try{ drone.gain.gain.linearRampToValueAtTime(m?0:0.05, audio().currentTime+0.4); }catch(e){} } }
+
+  /* ---------- the narrator's aside (Thomas-Was-Alone caption) ---------- */
+  let narrHideT = 0;
+  function narrate(text, kind){
+    const el = document.getElementById('narrCap'); if(!el) return;
+    el.textContent = text || '';
+    el.classList.toggle('fight', kind==='fight');
+    el.classList.add('show');
+    narrHideT = performance.now() + (kind==='fight' ? 6400 : 5200);
+  }
+  function tickNarr(now){
+    const el = document.getElementById('narrCap'); if(!el) return;
+    if(narrHideT && now > narrHideT){ el.classList.remove('show'); narrHideT = 0; }
   }
 
   /* ---------- particles & motes ---------- */
@@ -1489,6 +1559,7 @@
     ctx.globalCompositeOperation = 'source-over';
 
     // ── World-Tree interstitial takes over between levels ──
+    if(intro){ drawIntro(now, dt); requestAnimationFrame(draw); return; }
     if(finale){ drawFinale(now, dt); requestAnimationFrame(draw); return; }
     if(tesser){ drawTesser(now, dt); requestAnimationFrame(draw); return; }
     if(liftout){ drawLiftout(now, dt); requestAnimationFrame(draw); return; }
@@ -1521,9 +1592,13 @@
 
     PTS = screenPoints(L);
 
+    // ── the perfect thing, far off and growing ──
+    drawLatticePresence(now);
+
     // ── the Rot: enemy encounter ──
     if(rotActive && L.rot){ updateRot(now, dt, L); renderEnemies(now, L); }
     updateSkillUI(now);
+    tickNarr(now);
 
     // ghost (unplaced) target edges
     for(const [i,j] of L.edges){
@@ -1562,6 +1637,19 @@
       ctx.moveTo(a.sx,a.sy); ctx.lineTo(b.sx,b.sy); ctx.stroke();
     }
     ctx.shadowBlur = 0;
+
+    // crystallized edges the Lattice froze — cold and cracked, waiting to be re-traced (purified)
+    if(corrupted.size){
+      const pulse = 0.5 + 0.5*Math.sin(now/260);
+      for(const kk of corrupted){
+        const [i,j] = kk.split('-').map(Number); const a=PTS[i], b=PTS[j]; if(!a||!b) continue;
+        ctx.beginPath(); ctx.setLineDash([3,5]);
+        ctx.strokeStyle = 'hsla(200,100%,82%,'+(0.4+0.4*pulse)+')';
+        ctx.lineWidth = 2.2; ctx.shadowColor='hsla(200,100%,70%,0.7)'; ctx.shadowBlur=8;
+        ctx.moveTo(a.sx,a.sy); ctx.lineTo(b.sx,b.sy); ctx.stroke();
+      }
+      ctx.setLineDash([]); ctx.shadowBlur = 0;
+    }
 
     // the live cursor: the pointer when the mouse leads, else the keyboard vertex
     const cursorV = (inputMode==='key') ? keyV : hoverV;
@@ -1651,8 +1739,9 @@
     if(placed.size === 0){ rotTimer = 0; return; }              // countdown starts once you have edges
     if(completed || reveal || smEl.classList.contains('show')) return;  // pause during reveal / story
     if(now < rotFrozenUntil) return;                            // frozen in time by a skill
+    if(now < pulseImmuneUntil) return;                          // a loop-pulse holds it off
     rotTimer += dt*1000;
-    if(rotTimer >= L.rot.interval){ rotTimer = 0; rotStrike(L); }
+    if(rotTimer >= L.rot.interval){ rotTimer = 0; if(L.rot.damage!==false) rotStrike(L); else rotTimer = -600; }
   }
   function rotStrike(L){
     if(!placed.size) return;
@@ -1666,14 +1755,37 @@
     tone(90,0.28,'sawtooth',0.06); tone(60,0.34,'square',0.05);
     updateEdgeCount(); updateRotWarn();
   }
+  // the far-off perfect thing, felt long before it is named — grows with each dimension climbed
+  function drawLatticePresence(now){
+    let lp = Math.max(0, (cur-1)) / (LEVELS.length-1);           // 0 at the line, ~1 at the fifth
+    if(lp<=0.001) return;
+    if(rotActive) lp *= 0.35;                                    // the live Lattice already carries the menace
+    const R = Math.min(W,H), n = 3 + Math.floor(lp*5);
+    ctx.save(); ctx.globalCompositeOperation='lighter';
+    for(let s=0;s<n;s++){
+      const ph = s*1.7, drift = now/ (7000 - lp*3000);
+      const ex = W/2 + Math.cos(drift+ph)*R*(0.42+0.06*Math.sin(now/2000+s));
+      const ey = H/2 + Math.sin(drift*0.8+ph)*R*0.34;
+      const sz = (10 + 16*lp)*(0.8+0.3*Math.sin(now/1300+s));
+      ctx.save(); ctx.translate(ex,ey); ctx.rotate(now/3400 + ph);
+      ctx.strokeStyle = 'hsla(206,100%,72%,'+(0.05 + 0.10*lp)+')'; ctx.lineWidth = 1;
+      ctx.strokeRect(-sz/2,-sz/2,sz,sz);
+      if(lp>0.5){ ctx.beginPath(); ctx.moveTo(-sz/2,0); ctx.lineTo(sz/2,0); ctx.moveTo(0,-sz/2); ctx.lineTo(0,sz/2); ctx.stroke(); }
+      ctx.restore();
+    }
+    ctx.restore(); ctx.globalCompositeOperation='source-over';
+  }
   function renderEnemies(now, L){
     const frozen = now < rotFrozenUntil;
     const hue = frozen ? 175 : 205;                              // the Lattice: cold crystal; frozen = held in time
     const telegraph = (!frozen && !completed && !reveal && placed.size>0) ? Math.min(1, rotTimer/L.rot.interval) : 0;
     const R = Math.min(W,H);
+    const strikeable = fightHas('strike');
     ctx.globalCompositeOperation = 'lighter';
     for(const en of rotEnemies){
+      if(en.respawn && now < en.respawn){ en.sx=null; en.sy=null; continue; }  // a struck plane is briefly gone
       const ex = W/2 + Math.cos(en.ang)*R*en.rad, ey = H/2 + Math.sin(en.ang)*R*en.rad*0.7;
+      en.sx = ex; en.sy = ey;                                   // remember where, for strike hit-testing
       const a = 0.10 + 0.30*telegraph + 0.05*Math.sin(now/300 + en.phase);
       const s = en.size*(1 + 0.2*telegraph);
       if(telegraph > 0.6){                                       // menace line toward the shape as a strike nears
@@ -1684,7 +1796,12 @@
       ctx.fillStyle = 'hsla('+hue+',90%,55%,'+a+')';
       ctx.shadowColor = 'hsla('+hue+',100%,50%,0.6)'; ctx.shadowBlur = 12*telegraph + 4;
       ctx.beginPath(); ctx.moveTo(-s,-s*0.5); ctx.lineTo(s*0.7,-s); ctx.lineTo(s,s*0.5); ctx.lineTo(-s*0.7,s); ctx.closePath();
-      ctx.fill(); ctx.restore();
+      ctx.fill();
+      if(strikeable){                                           // a target ring says "you can break this"
+        ctx.globalAlpha=0.5+0.3*Math.sin(now/240+en.phase); ctx.strokeStyle='hsla(198,100%,80%,0.8)';
+        ctx.lineWidth=1.2; ctx.beginPath(); ctx.arc(0,0,s*1.5,0,Math.PI*2); ctx.stroke(); ctx.globalAlpha=1;
+      }
+      ctx.restore();
     }
     ctx.globalCompositeOperation = 'source-over';
     ctx.shadowBlur = 0;
@@ -1729,6 +1846,206 @@
     const el = document.getElementById('rotWarn'); if(!el) return;
     if(rotActive && !completed){ el.style.display='inline-flex'; el.innerHTML = '&#10052; The Lattice'+(rotCount? ' &middot; '+rotCount+' crystallized' : ''); }
     else el.style.display='none';
+  }
+
+  /* ---------- fighting the rot: strike the planes, trace to purify, pulse a closed loop ---------- */
+  function fightHas(verb){ const L = LEVELS[cur]; return !!(L.fight && L.fight.indexOf(verb)>=0); }
+  function canStrike(){ return rotActive && !completed && fightHas('strike') && rotEnemies.length>0; }
+  // tap/swipe a drifting plane to shatter it; on a damage level this also pushes the next crystallization back
+  function strikeEnemyAt(x,y){
+    let hit=-1, bd=1e9;
+    for(let i=0;i<rotEnemies.length;i++){
+      const en=rotEnemies[i]; if(en.sx==null) continue;
+      const dx=en.sx-x, dy=en.sy-y, d=dx*dx+dy*dy, r=(en.size*1.5+18);
+      if(d<r*r && d<bd){ bd=d; hit=i; }
+    }
+    if(hit<0) return false;
+    const en = rotEnemies[hit];
+    spawnBurst(en.sx, en.sy, 198, 20, 1.9);
+    spawnRing(en.sx, en.sy, 198, 3, 34, 0.5);
+    tone(520,0.12,'triangle',0.05); tone(780,0.10,'sine',0.03);
+    rotTimer = Math.max(0, rotTimer - 1600);          // striking a plane buys time before the next strike
+    // the plane re-forms elsewhere, a little later — the Lattice does not give up
+    rotEnemies[hit] = { ang:Math.random()*Math.PI*2, rad:0.42+Math.random()*0.06,
+      spin:(Math.random()<0.5?-1:1)*(0.15+Math.random()*0.25), phase:Math.random()*6,
+      size:14+Math.random()*10, sx:null, sy:null, respawn:performance.now()+900 };
+    if(!fightTaught.has('struck')){ fightTaught.add('struck'); narrate('a plane, shattered. stay crooked and it cannot hold you.', 'fight'); }
+    return true;
+  }
+  // closing a loop sends a shockwave that pushes the Lattice back and clears what it froze nearby
+  function emitLoopPulse(){
+    if(!fightHas('pulse')) return;
+    spawnRing(W/2, H/2, 150, 12, Math.min(W,H)*0.6, 0.9);
+    for(const en of rotEnemies){ en.rad = Math.min(0.58, en.rad + 0.1); }
+    pulseImmuneUntil = performance.now() + 2200;
+    rotTimer = 0;
+    // thaw any crystallized edges the pulse reaches
+    if(corrupted.size){
+      for(const kk of [...corrupted]){ placed.add(kk); corrupted.delete(kk);
+        const [i,j]=kk.split('-').map(Number); edgeSeq.push([i,j]); }
+      updateEdgeCount(); updateRotWarn();
+    }
+    tone(220,0.5,'sine',0.05); tone(330,0.4,'triangle',0.035); tone(440,0.3,'sine',0.025);
+    if(!fightTaught.has('pulsed')){ fightTaught.add('pulsed'); narrate('a closed loop rings out — the lattice falls back.', 'fight'); }
+    if(placed.size === LEVELS[cur].edges.length) onComplete();
+  }
+  // does adding edge (a,b) close a cycle? (a and b already connected through placed edges)
+  function closesLoop(a,b){
+    if(!placed.size) return false;
+    const adj = new Map();
+    for(const kk of placed){ const [i,j]=kk.split('-').map(Number);
+      if(!adj.has(i)) adj.set(i,[]); if(!adj.has(j)) adj.set(j,[]);
+      adj.get(i).push(j); adj.get(j).push(i); }
+    if(!adj.has(a) || !adj.has(b)) return false;
+    const seen=new Set([a]); const stack=[a];
+    while(stack.length){ const n=stack.pop(); if(n===b) return true;
+      for(const m of (adj.get(n)||[])) if(!seen.has(m)){ seen.add(m); stack.push(m); } }
+    return false;
+  }
+
+  /* ---------- two-finger rotation of the 4D / 5D axes (touch) ---------- */
+  function twoFingerState(){
+    const pts=[...activePointers.values()]; if(pts.length<2) return null;
+    const a=pts[0], b=pts[1];
+    return { dist:Math.hypot(b.x-a.x, b.y-a.y), ang:Math.atan2(b.y-a.y, b.x-a.x) };
+  }
+  function beginTwoFinger(){ twoFinger = twoFingerState(); down=null; }
+  function updateTwoFinger(){
+    const L=LEVELS[cur]; const s=twoFingerState(); if(!s||!twoFinger){ return; }
+    if(L.d4||L.d5){
+      userDragged = true;
+      let dAng = s.ang - twoFinger.ang;
+      if(dAng>Math.PI) dAng-=Math.PI*2; if(dAng<-Math.PI) dAng+=Math.PI*2;
+      if(L.d5){ rot5 += dAng; rot5 += (s.dist - twoFinger.dist)*0.004; }   // twist → 5th, pinch → within 5th
+      else    { rot4 += dAng + (s.dist - twoFinger.dist)*0.004; }           // twist + pinch → the 4th
+    }
+    twoFinger = s;
+  }
+
+  /* ---------- the opening: a point becomes a world, and meets the perfect thing ---------- */
+  const INTRO_LINES = [
+    'a point. the whole of everything, folded shut, with nowhere left to grow.',
+    'then it reached. one direction &mdash; a line &mdash; and that was enough to begin.',
+    'width came next, and shapes, and a whole flat world to be alive in.',
+    'but something flawless is climbing too, and it wants every shape finished.',
+    ''
+  ];
+  const INTRO_BEATS = [1600, 1900, 2100, 2300];   // durations of beats 0..3; beat 4 (title) holds for the tap
+  function introElapsed(now){ return now - intro.t0; }
+  function introBeat(el){
+    let acc = 0;
+    for(let i=0;i<INTRO_BEATS.length;i++){ if(el < acc + INTRO_BEATS[i]) return {i, bt:(el-acc)/INTRO_BEATS[i], b0:acc}; acc += INTRO_BEATS[i]; }
+    return {i:4, bt:Math.min(1,(el-acc)/900), b0:acc};
+  }
+  function startIntro(firstTime){
+    intro = { t0: performance.now(), firstTime:!!firstTime, titleStart:0 };
+  }
+  function endIntro(){
+    const first = intro && intro.firstTime;
+    intro = null;
+    if(first){ try{ localStorage.setItem('geometree_seen','1'); }catch(e){}
+      setTimeout(()=>showStoryBeat(PROLOGUE.act, PROLOGUE.text, null), 350); }
+  }
+  function drawIntro(now, dt){
+    const el = introElapsed(now), B = introBeat(el);
+    const cx = W/2, cy = H*0.42, R = Math.min(W,H)*0.16;
+    const eo = t => 1 - Math.pow(1-Math.max(0,Math.min(1,t)), 3);   // easeOutCubic
+    ctx.save();
+    ctx.lineCap='round'; ctx.lineJoin='round';
+    const hue = 188 + 50*Math.min(1, el/6000);
+
+    // the cold perfect lattice, creeping in from the edges during the later beats
+    const latA = B.i>=3 ? eo((el-5600)/1800)*0.5 : 0;
+    if(latA>0.001){
+      ctx.globalCompositeOperation='lighter';
+      for(let s=0;s<5;s++){
+        const px = (s/4)*W, sz = 26+10*Math.sin(now/600+s);
+        ctx.save(); ctx.translate(px, 18+10*Math.sin(now/900+s)); ctx.rotate(now/2600+s);
+        ctx.strokeStyle='hsla(205,100%,70%,'+(latA*0.5)+')'; ctx.lineWidth=1;
+        ctx.strokeRect(-sz/2,-sz/2,sz,sz); ctx.restore();
+        ctx.save(); ctx.translate(px, H-18-10*Math.sin(now/800+s)); ctx.rotate(-now/2400+s);
+        ctx.strokeStyle='hsla(205,100%,70%,'+(latA*0.5)+')'; ctx.lineWidth=1;
+        ctx.strokeRect(-sz/2,-sz/2,sz,sz); ctx.restore();
+      }
+      ctx.globalCompositeOperation='source-over';
+    }
+
+    // the growing form
+    ctx.globalCompositeOperation='lighter';
+    ctx.shadowColor='hsla('+hue+',100%,60%,0.9)'; ctx.shadowBlur=16;
+    ctx.strokeStyle='hsla('+hue+',100%,66%,0.95)'; ctx.fillStyle='hsla('+hue+',100%,72%,0.95)'; ctx.lineWidth=3;
+    const dotPulse = 0.5+0.5*Math.sin(now/260);
+    if(B.i===0){                                    // a single point
+      ctx.beginPath(); ctx.arc(cx,cy, 4+3*dotPulse, 0, Math.PI*2); ctx.fill();
+    } else if(B.i===1){                             // the first edge opens
+      const p = eo(B.bt), half = R*p;
+      ctx.beginPath(); ctx.moveTo(cx-half,cy); ctx.lineTo(cx+half,cy); ctx.stroke();
+      ctx.beginPath(); ctx.arc(cx-half,cy,4,0,Math.PI*2); ctx.fill();
+      ctx.beginPath(); ctx.arc(cx+half,cy,4,0,Math.PI*2); ctx.fill();
+    } else if(B.i===2){                             // the plane: a polygon grows its sides, 2 → 5
+      const n = 3 + Math.floor(B.bt*3);             // 3..5 sides
+      const rot = -Math.PI/2 + now/2400;
+      ctx.beginPath();
+      for(let k=0;k<n;k++){ const a=rot+k/n*Math.PI*2; const x=cx+Math.cos(a)*R, y=cy+Math.sin(a)*R; k?ctx.lineTo(x,y):ctx.moveTo(x,y); }
+      ctx.closePath(); ctx.stroke();
+    } else {                                        // depth → the fold: a cube turning into a tesseract
+      const fold = B.i>=4 ? 1 : eo(B.bt);
+      const rx=now/1700, ry=now/1300;
+      const cube=(sc,ox,oy)=>{
+        const V=[[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]];
+        const P=V.map(v=>{
+          let [x,y,z]=v;
+          let x1=x*Math.cos(ry)-z*Math.sin(ry), z1=x*Math.sin(ry)+z*Math.cos(ry);
+          let y1=y*Math.cos(rx)-z1*Math.sin(rx), z2=y*Math.sin(rx)+z1*Math.cos(rx);
+          const d=3/(3+z2);
+          return {x:cx+ox+x1*sc*d, y:cy+oy+y1*sc*d};
+        });
+        const E=[[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]];
+        ctx.beginPath(); for(const [a,b] of E){ ctx.moveTo(P[a].x,P[a].y); ctx.lineTo(P[b].x,P[b].y); } ctx.stroke();
+        return P;
+      };
+      const inner = R*0.62, outer = R*(0.62 + 0.5*fold);
+      ctx.globalAlpha = 1;
+      const Po = cube(outer,0,0);
+      ctx.globalAlpha = 0.55 + 0.45*fold;
+      const Pi = cube(inner,0,0);
+      if(fold>0.02){ ctx.globalAlpha=0.4*fold; ctx.lineWidth=1.4;
+        ctx.beginPath(); for(let k=0;k<8;k++){ ctx.moveTo(Po[k].x,Po[k].y); ctx.lineTo(Pi[k].x,Pi[k].y); } ctx.stroke(); ctx.lineWidth=3; }
+      ctx.globalAlpha = 1;
+    }
+    ctx.shadowBlur=0; ctx.globalCompositeOperation='source-over';
+
+    // the typed narrator line for this beat
+    if(B.i<4){
+      const line = INTRO_LINES[B.i] || '';
+      const plain = line.replace(/<[^>]+>/g,'').replace(/&mdash;/g,'—');
+      const shown = Math.floor(Math.max(0, B.bt)* (plain.length) * 1.6);
+      ctx.save(); ctx.textAlign='center';
+      ctx.font = "italic 400 "+Math.round(Math.min(W,H)*0.032)+"px 'Inter', sans-serif";
+      ctx.fillStyle='rgba(215,208,240,0.88)';
+      wrapText(plain.slice(0, shown), W/2, H*0.72, W*0.8, Math.round(Math.min(W,H)*0.046));
+      ctx.restore();
+    } else {
+      // the title blooms, then invites the first touch
+      const tp = eo(B.bt);
+      ctx.save(); ctx.textAlign='center';
+      ctx.globalAlpha = tp;
+      const g = ctx.createLinearGradient(W*0.3,0,W*0.7,0);
+      g.addColorStop(0,'#00e5ff'); g.addColorStop(1,'#e8e9ff');
+      ctx.fillStyle = g; ctx.shadowColor='rgba(0,229,255,0.5)'; ctx.shadowBlur=24;
+      ctx.font = "800 "+Math.round(Math.min(W,H)*0.11)+"px 'Orbitron', sans-serif";
+      ctx.fillText('GeomeTree', W/2, H*0.52);
+      ctx.shadowBlur=0;
+      ctx.font = "italic 400 "+Math.round(Math.min(W,H)*0.03)+"px 'Inter', sans-serif";
+      ctx.fillStyle='rgba(215,208,240,'+(0.8*tp)+')';
+      ctx.fillText('a world of shapes, dying of perfection — trace it back to life', W/2, H*0.62);
+      const blink = 0.5+0.5*Math.sin(now/420);
+      ctx.font = "700 "+Math.round(Math.min(W,H)*0.028)+"px 'Space Mono', monospace";
+      ctx.fillStyle='rgba(0,229,255,'+(tp*(0.4+0.5*blink))+')';
+      ctx.fillText(coarse? 'tap to begin' : 'click to begin', W/2, H*0.76);
+      ctx.restore();
+    }
+    ctx.restore();
   }
 
   /* ---------- the score reveal: unroll to 2D + redraw the player's path + tally ---------- */
@@ -1826,7 +2143,8 @@
       const dx=PTS[i].sx-x, dy=PTS[i].sy-y, d=dx*dx+dy*dy;
       if(d<bd){ bd=d; best=i; }
     }
-    return bd <= 22*22 ? best : -1;
+    const r = coarse ? 32 : 22;                 // a fat-finger-friendly hit radius on touch devices
+    return bd <= r*r ? best : -1;
   }
   // keyboard navigation: step the cursor to the vertex best matching a screen direction [dx,dy]
   function navVertex(dx,dy){
@@ -1856,19 +2174,24 @@
   }
   canvas.addEventListener('pointerdown', ev=>{
     ev.preventDefault();
-    resumeAudio();
+    resumeAudio(); if(soundOn) startDrone();
+    if(intro){ endIntro(); return; }                               // tap to begin
     if(finale){ if(finale.phase==='hold') finale.holding=true; return; }   // press to begin the weighted hold
     if(tesser){ endTesser(); return; }                             // click to skip the tesseract turn
     if(liftout){ endLiftout(); return; }                           // click to skip the lift-out
     if(overworld){ endOverworld(); return; }                       // click to skip the interstitial
     if(reveal && !reveal.finalized){ finalizeReveal(); return; }   // click to skip the reveal
-    canvas.setPointerCapture(ev.pointerId);
+    try{ canvas.setPointerCapture(ev.pointerId); }catch(e){}
     const p = localXY(ev);
+    activePointers.set(ev.pointerId, {x:p.x, y:p.y});
+    if(activePointers.size >= 2){ beginTwoFinger(); down=null; return; }   // second finger → rotate the hyperform
     down = {x:p.x, y:p.y, moved:false, t:performance.now()};
     pointer.x=p.x; pointer.y=p.y; pointer.active=true; inputMode='pointer';
   });
   canvas.addEventListener('pointermove', ev=>{
     const p = localXY(ev);
+    if(activePointers.has(ev.pointerId)) activePointers.set(ev.pointerId, {x:p.x, y:p.y});
+    if(twoFinger){ updateTwoFinger(); return; }                    // two fingers = rotate the hyperform, nothing else
     pointer.x=p.x; pointer.y=p.y; inputMode='pointer';
     if(down){
       const dx=p.x-down.x, dy=p.y-down.y;
@@ -1881,21 +2204,25 @@
         hoverV=-1;
         return;
       }
+      if(down.moved && canStrike() && strikeEnemyAt(p.x,p.y)) { return; }  // swipe through a plane to shatter it
     }
     if(!completed) hoverV = nearestVertex(p.x,p.y);
   });
   function endPointer(ev){
     if(finale){ if(finale.phase==='hold' && finale.holding && !finale.released){ finale.released=true; finale.phase='plant'; finale.pt0=performance.now(); } finale.holding=false; return; }   // release = let go
     const p = localXY(ev);
+    activePointers.delete(ev.pointerId);
+    if(twoFinger){ if(activePointers.size<2) twoFinger=null; down=null; pointer.active=false; return; }
     const wasClick = down && !down.moved;
     down=null; pointer.active=false;
     if(!wasClick || completed) return;
+    if(canStrike() && strikeEnemyAt(p.x,p.y)) return;               // tap a plane to shatter it
     const v = nearestVertex(p.x,p.y);
     if(v<0){ selected=-1; return; }
     handleVertexClick(v);
   }
   canvas.addEventListener('pointerup', endPointer);
-  canvas.addEventListener('pointercancel', ()=>{ down=null; pointer.active=false; });
+  canvas.addEventListener('pointercancel', ev=>{ activePointers.delete(ev.pointerId); if(activePointers.size<2) twoFinger=null; down=null; pointer.active=false; });
   window.addEventListener('keyup', e=>{   // release the weighted hold → plant the seed
     if(finale && finale.phase==='hold' && finale.holding && !finale.released && (e.key===' '||e.key==='Enter')){
       e.preventDefault(); finale.released=true; finale.phase='plant'; finale.pt0=performance.now(); finale.holding=false;
@@ -1912,19 +2239,24 @@
     const k = key(selected,v);
     if(isTarget(selected,v) && !placed.has(k)){
       const a=PTS[selected], b=PTS[v];
+      const wasCorrupt = corrupted.has(k);             // re-tracing a frozen edge = purify
+      const loop = closesLoop(selected, v);            // this step may close a cycle
       placed.add(k); corrupted.delete(k);              // redrawing repairs a Rot-corrupted edge
       edgeSeq.push([selected, v]);                     // record trace order for the reveal
       playEdgeNote(placed.size-1);                     // rising pentatonic as you trace
       placedT.set(k, performance.now());               // brief flare along the fresh edge
       if(a && b){
         const mx=(a.sx+b.sx)/2, my=(a.sy+b.sy)/2;
-        spawnBurst(mx,my, curHue, 14, 1.2);
-        spawnRing(mx,my, curHue, 4, 40, 0.5);          // a pulse of light at the join
+        spawnBurst(mx,my, wasCorrupt?198:curHue, 14, 1.2);
+        spawnRing(mx,my, wasCorrupt?198:curHue, 4, 40, 0.5);  // a pulse of light at the join
         spawnRing(b.sx,b.sy, curHue, 2, 22, 0.4);      // and a smaller one where the pen lands
       }
+      if(wasCorrupt){ updateRotWarn(); tone(620,0.16,'sine',0.045);
+        if(fightHas('purify') && !fightTaught.has('purified')){ fightTaught.add('purified'); narrate('re-trace what it froze, and the edge is yours again.', 'fight'); } }
       selected = v;                 // keep the pen down: the path continues from here until you click off
       hintEdge = null;
       updateEdgeCount();
+      if(loop) emitLoopPulse();                        // a closed loop pushes the Lattice back
       if(placed.size === LEVELS[cur].edges.length) onComplete();
     } else {
       if(isTarget(selected,v) && placed.has(k)) repeats++;   // repeated edge → point penalty
@@ -1991,7 +2323,7 @@
     document.getElementById('bannerScore').innerHTML = '';
     const L = LEVELS[i];
     PTS = screenPoints(L);   // keep hit-test points in sync with the loaded form from frame zero (draw() refreshes them)
-    rotActive = !!L.rot; rotTimer = 0; rotCount = 0; rotFlash = 0;
+    rotActive = !!L.rot; rotTimer = 0; rotCount = 0; rotFlash = 0; pulseImmuneUntil = 0;
     rotEnemies.length = 0; if(L.rot) initRotEnemies();
     corrupted.clear(); rewindReadyAt = 0; freezeReadyAt = 0; rotFrozenUntil = 0; timeFx = 0;
     updateRotWarn(); updateSkillUI(performance.now());
@@ -2004,6 +2336,12 @@
     document.getElementById('blurbText').innerHTML = L.fact;
     updateEdgeCount();
     markTree();
+    retuneDrone();
+    if(L.trait && !booting) narrate(L.trait);                 // the form introduces itself, Thomas-Was-Alone style
+    // the first time a fight verb is reachable, say how it works
+    if(!booting){
+      if(fightHas('strike') && !fightTaught.has('strike')){ fightTaught.add('strike'); narrate('planes of the Lattice drift in — tap one to shatter it before it freezes your work.', 'fight'); }
+    }
     if(!booting && !owJustPlayed && BEATS[i] && !beatsShown.has(i)){ beatsShown.add(i); showStoryBeat(BEATS[i].act, BEATS[i].text, null); }
   }
   function updateEdgeCount(){
@@ -2035,6 +2373,31 @@
     autoSpin = !autoSpin;
     spinBtn.classList.toggle('on', autoSpin);
   });
+  /* ---------- device-orientation (tilt to rotate the solid) ---------- */
+  const tiltBtn = document.getElementById('tiltBtn');
+  const hasOrient = (typeof window !== 'undefined') && ('DeviceOrientationEvent' in window) && coarse;
+  function onOrient(e){
+    if(!gyroOn || e.beta==null || e.gamma==null) return;
+    const L = LEVELS[cur]; if(!L.d3 || completed) return;
+    if(!gyroBase) gyroBase = { beta:e.beta, gamma:e.gamma };
+    userDragged = true;
+    rot.x = Math.max(-1.4, Math.min(1.4, (e.beta - gyroBase.beta) * 0.025));
+    rot.y += ((e.gamma - gyroBase.gamma) * 0.0016);
+  }
+  function enableGyro(){
+    const go = ()=>{ gyroOn = true; gyroBase = null; tiltBtn.classList.add('on');
+      window.addEventListener('deviceorientation', onOrient); narrate('tilt your device to turn the form.'); };
+    if(typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function'){
+      DeviceOrientationEvent.requestPermission().then(st=>{ if(st==='granted') go(); }).catch(()=>{});
+    } else go();
+  }
+  function disableGyro(){ gyroOn=false; tiltBtn.classList.remove('on'); window.removeEventListener('deviceorientation', onOrient); }
+  if(hasOrient){ tiltBtn.style.display='inline-flex';
+    tiltBtn.addEventListener('click', ()=>{ gyroOn ? disableGyro() : enableGyro(); }); }
+  /* ---------- lift-pen button (touch convenience for Esc) ---------- */
+  const penBtn = document.getElementById('penBtn');
+  if(coarse){ penBtn.style.display='inline-flex';
+    penBtn.addEventListener('click', ()=>{ selected=-1; }); }
   document.getElementById('skRewind').addEventListener('click', doRewind);
   document.getElementById('skFreeze').addEventListener('click', doFreeze);
   const soundBtn = document.getElementById('soundBtn');
@@ -2045,19 +2408,21 @@
   soundBtn.addEventListener('click', ()=>{
     soundOn = !soundOn;
     syncSoundBtn();
-    if(soundOn){ resumeAudio(); tone(rootFor(cur),0.14,'triangle',0.07); }
+    if(soundOn){ resumeAudio(); startDrone(); setDroneMute(false); tone(rootFor(cur),0.14,'triangle',0.07); }
+    else setDroneMute(true);
   });
   function resetScore(){ totalScore = 0; saveScore(0); const el=document.getElementById('scoreTotal'); if(el) el.textContent = 0; }
   document.getElementById('replayBtn').addEventListener('click', ()=>{
-    doneCount = 0; saveProgress(0); resetScore(); beatsShown.clear(); loadLevel(0);
+    doneCount = 0; saveProgress(0); resetScore(); beatsShown.clear(); fightTaught.clear(); loadLevel(0);
     window.scrollTo({top:0, behavior:'smooth'});
-    showPrologue(true);
+    startIntro(false);
   });
   document.getElementById('resetProgress').addEventListener('click', ()=>{
     doneCount = 0; saveProgress(0); resetScore(); beatsShown.clear(); loadLevel(0);
     showPrologue(true);
   });
   window.addEventListener('keydown', e=>{
+    if(intro){ if(e.key==='Enter'||e.key===' '||e.key==='Escape'){ e.preventDefault(); resumeAudio(); if(soundOn) startDrone(); endIntro(); } return; }
     if(smEl.classList.contains('show')){
       if(e.key==='Enter'||e.key===' '||e.key==='Escape'){ e.preventDefault(); tapBeat(); }
       return;
@@ -2208,8 +2573,7 @@
     if(embed) return;
     let seen=false; try{ seen=!!localStorage.getItem('geometree_seen'); }catch(e){}
     if(seen && !force) return;
-    try{ localStorage.setItem('geometree_seen','1'); }catch(e){}
-    setTimeout(()=>showStoryBeat(PROLOGUE.act, PROLOGUE.text, null), 400);
+    startIntro(true);   // the opening animation plays, then reveals the prologue and marks the game seen
   }
 
   /* ---------- boot ---------- */
@@ -2237,6 +2601,11 @@
   } else {
     window.addEventListener('resize', resize);
   }
+  window.addEventListener('orientationchange', ()=>{ setTimeout(resize, 250); });   // relayout after a phone turns
+  // click the title to replay the opening animation
+  (function(){ const h=document.querySelector('.topbar h1')||document.querySelector('h1');
+    if(h && !embed){ h.style.cursor='pointer'; h.title='Replay the opening';
+      h.addEventListener('click', ()=>{ resumeAudio(); if(soundOn) startDrone(); startIntro(false); window.scrollTo({top:0,behavior:'smooth'}); }); } })();
   function reportHeight(){
     try{
       const h = document.querySelector('.wrap').scrollHeight + 24;
