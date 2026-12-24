@@ -12,18 +12,17 @@ Bundle (`.aab`)** for new apps, which Gradle produces directly.
 
 - **Package / applicationId:** `games.aileron.dnachess`
 - **Launches:** `https://aileron.games/dna-chess.html?source=apk`
-- **minSdk 21, targetSdk 34**, portrait, no third-party dependencies.
+- **minSdk 21, targetSdk 36**, portrait, no third-party dependencies.
 
 ## Prerequisites
 
-- **JDK 17** (`java -version` → 17).
-- **Android SDK** with an Android 34 platform + build-tools. Easiest via
+- **JDK 17 or later**.
+- **Android SDK** with an Android 36 platform + build-tools. Easiest via
   **Android Studio** (it also installs the right SDK bits automatically).
-- First build downloads Gradle 8.7 (via the committed wrapper) and the Android
+- First build downloads Gradle 8.11.1 (via the committed wrapper) and the Android
   Gradle Plugin from Google's Maven — needs network access.
 
-> Heads-up: this repo's CI sandbox has no Android SDK and blocks Google's
-> Maven/SDK hosts, so the app is **built on your machine**, not in CI.
+> Google Play needs API level 36 for new phone apps since 31 August 2026.
 
 ## Quick start (Android Studio — recommended)
 
@@ -50,37 +49,38 @@ From `android-dna-chess/`:
 
 ### Signing a release
 
-Create an **upload keystore once** (keep it safe and secret — losing it means
-you can't update the app):
+Build the bundle without a key, then sign it on your own machine:
 
 ```bash
-keytool -genkeypair -v -keystore dnachess-upload.jks \
-  -alias dnachess -keyalg RSA -keysize 2048 -validity 10000
+bash tools/sign-bundle.sh app/build/outputs/bundle/release/app-release.aab
 ```
 
-Then pass the credentials at build time (never commit the keystore). Add to
-`~/.gradle/gradle.properties` (outside the repo):
+The first run makes your **upload key** in `~/.aileron-keys/`. Back up that file
+and its passphrase, and never commit them. The script needs only a JDK.
+
+To sign inside Gradle instead, put these values in `~/.gradle/gradle.properties`
+(outside the repo). `app/build.gradle` uses them for the `release` build type.
 
 ```properties
 DNACHESS_STORE_FILE=/absolute/path/to/dnachess-upload.jks
-DNACHESS_STORE_PASSWORD=••••••
+DNACHESS_STORE_PASSWORD=...
 DNACHESS_KEY_ALIAS=dnachess
-DNACHESS_KEY_PASSWORD=••••••
+DNACHESS_KEY_PASSWORD=...
 ```
 
-`app/build.gradle` picks these up automatically for the `release` build type.
 With **Play App Signing** (recommended), you upload this bundle and Google
-manages the final release signing key.
+manages the final release signing key. If you lose the upload key, Google can
+reset it.
 
 ## Publishing to Google Play
 
 1. Create the app in the [Play Console](https://play.google.com/console)
    (name **DNA Chess**, category Games).
-2. Upload `app-release.aab` to a testing track first (Internal testing).
+2. Upload `app-release-signed.aab` to a testing track first (Internal testing).
 3. Fill the store listing. Assets in `store-assets/`:
    - `play-store-icon-512.png` — 512×512 app icon.
-   - You'll also need a feature graphic (1024×500) and a few phone
-     screenshots — grab those from the running app / the site.
+   - `feature-graphic-1024x500.png` and `screenshots/`.
+   - `listing.md`: the text to paste.
 4. Complete the Data safety form (the app collects nothing itself; it loads a
    website), content rating, and target audience, then roll out.
 
