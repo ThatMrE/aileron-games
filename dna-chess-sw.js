@@ -4,10 +4,11 @@
    The fetch handler only touches the DNA Chess app shell, and cache cleanup
    only evicts "dnachess-" caches, so a neighbouring app is never affected.
    Bump CACHE_VERSION whenever the precached assets change. */
-const CACHE_VERSION = 'dnachess-v1';
+const CACHE_VERSION = 'dnachess-v2';
 const PRECACHE = [
   '/dna-chess.html',
   '/dna-chess.webmanifest',
+  '/assets/fonts/orbitron-latin-800.woff2',
   '/icons/dnachess-192.png',
   '/icons/dnachess-512.png',
   '/icons/dnachess-192-maskable.png',
@@ -19,7 +20,7 @@ const PRECACHE = [
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_VERSION)
-      .then((cache) => cache.addAll(PRECACHE))
+      .then((cache) => cache.addAll(PRECACHE.map((u) => new Request(u, { cache: 'reload' }))))
       .then(() => self.skipWaiting())
   );
 });
@@ -44,8 +45,23 @@ self.addEventListener('fetch', (event) => {
   const p = url.pathname;
   const mine = p === '/dna-chess.html'
     || p === '/dna-chess.webmanifest'
+    || p === '/assets/fonts/orbitron-latin-800.woff2'
     || p.startsWith('/icons/dnachess-');
   if (!mine) return;
+  // The page itself: network first, so a new version shows at once. Use the
+  // cached copy when the player is offline.
+  if (p === '/dna-chess.html') {
+    event.respondWith(
+      fetch(event.request).then((resp) => {
+        if (resp.ok) {
+          const copy = resp.clone();
+          event.waitUntil(caches.open(CACHE_VERSION).then((c) => c.put('/dna-chess.html', copy)));
+        }
+        return resp;
+      }).catch(() => caches.match('/dna-chess.html'))
+    );
+    return;
+  }
   event.respondWith(
     caches.match(event.request, { ignoreSearch: true }).then((cached) =>
       cached || fetch(event.request).then((resp) => {

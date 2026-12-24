@@ -1,5 +1,8 @@
 # DNA Chess — Playtest Protocol 01 & v0.1 Break Analysis
 
+> **History.** This page describes an earlier version of the game. The current
+> rules are in [dna-chess-rules.md](dna-chess-rules.md).
+
 > **Purpose:** a runnable first playtest of the v0.1 rules, plus a predicted list
 > of what breaks, what's degenerate, and what will confuse players — derived by
 > playing the opening out on paper and chasing the board geometry. Read this

@@ -1,5 +1,8 @@
 # DNA Chess — Game Design Document (v0.1)
 
+> **History.** This page describes an earlier version of the game. The current
+> rules are in [dna-chess-rules.md](dna-chess-rules.md).
+
 > **One-line pitch:** A two-player abstract strategy game where you run the
 > Central Dogma — DNA → RNA → protein — as a war machine, and win by mutating
 > more than half of your opponent's genome until they get cancer.
