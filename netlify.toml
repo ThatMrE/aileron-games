@@ -43,6 +43,19 @@
   to = "/godsplice.html"
   status = 200
 
+# Polygenik moved to its own home at polygenik.com. Forward the old draft URL.
+[[redirects]]
+  from = "/polygenik.html"
+  to = "https://polygenik.com"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/polygenik"
+  to = "https://polygenik.com"
+  status = 301
+  force = true
+
 # /planning/ held internal campaign docs. The rule did its job - the path 404s
 # - but the repository itself is public, so the files were readable on GitHub
 # whether or not the site served them, and they have been removed. The rule
