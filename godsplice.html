@@ -3625,7 +3625,7 @@ document.addEventListener("click", e => { const cv = e.target.closest("canvas.wa
 document.addEventListener("change", e => { const el = e.target.closest && e.target.closest("select[data-act]"); if (el) dispatch(el.dataset.act, el.dataset.arg + ":" + el.value); });
 document.addEventListener("keydown", e => { if (S && S.screen === "battle" && /^[1-9]$/.test(e.key) && !e.target.matches("input, select, textarea")) { const b = document.querySelectorAll("#btwin .ffcmd .ffbtn:not([disabled])")[+e.key - 1]; if (b) { e.preventDefault(); b.click(); } } });
 /* hotkeys: faster menus. ? shows the list. */
-const HOTKEYS = [["H","Villa Delirium"],["M","City map"],["P","Party"],["B","Notebook"],["C","Cast"],["X","Codex"],["K","Key"],["N","Next step on the plan"],["1–9","Pick a choice, a ride or a room"],["?","Show or hide this list"],
+const HOTKEYS = [["H","Villa Delirium"],["M","City map"],["P","Party"],["B","Notebook"],["C","Cast"],["X","Codex"],["K","Key"],["Space","Advance the story: turn the page, go on, or take the next step"],["N","Next step on the plan"],["1–9","Pick a choice, a ride or a room"],["?","Show or hide this list"],
   ["",""],["FIGHTS",""],["1–9","Pick a command"],["Enter / Space","The highlighted command, or Continue"],["↑ ↓  W S","Move between commands"],["Esc / X","Back"],["Q","Auto on / off"]];
 function hotHelp(show) { let el = document.getElementById("hothelp"); if (!show) { if (el) el.remove(); return; }
   if (el) return; el = document.createElement("div"); el.id = "hothelp"; el.className = "ffwin"; el.setAttribute("role", "dialog"); el.setAttribute("aria-label", "Hotkeys");
@@ -3655,6 +3655,12 @@ document.addEventListener("keydown", e => { if (!document.querySelector("canvas.
   if (KMAP[k]) { KEYS[KMAP[k]] = true; e.preventDefault(); return; }
   const onCanvas = e.target === document.body || e.target.matches("canvas.walk");
   if ((k === "e" || ((k === " " || k === "enter") && onCanvas)) && !e.repeat && !PL.moving) { e.preventDefault(); interact(); } });
+/* Space advances the story: with no dialogue box, battle or walking map open, it presses the one button that moves the plot on. */
+const ADVANCE = ['[data-act="intronext"]', '[data-act="nextissue"]', '[data-act="begin"]', '[data-act="next"]'];
+document.addEventListener("keydown", e => {
+  if (e.key !== " " || e.repeat || !S || BOOT || e.ctrlKey || e.metaKey || e.altKey || S.screen === "battle" || dlgOpen() || document.querySelector("canvas.walk") || document.getElementById("hothelp")) return;
+  if (e.target.closest("button, a, input, select, textarea, g[data-act]")) return;
+  for (const sel of ADVANCE) { const b = [...document.querySelectorAll(sel)].find(x => !x.disabled && x.offsetParent); if (b) { e.preventDefault(); b.click(); return; } } });
 document.addEventListener("keyup", e => { const k = e.key.toLowerCase(); if (k === "shift") KEYS.run = false; if (KMAP[k]) KEYS[KMAP[k]] = false; });
 window.addEventListener("blur", () => { for (const k in KEYS) KEYS[k] = false; });
 document.addEventListener("pointerdown", e => { const b = e.target.closest("[data-pad]"); if (!b) return; e.preventDefault(); if (b.dataset.pad === "a") interact(); else KEYS[b.dataset.pad] = true; });
