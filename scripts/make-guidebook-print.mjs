@@ -180,9 +180,8 @@ body {
   position: fixed; inset: 0;
   background:
     repeating-linear-gradient(to bottom,
-      rgba(51,36,26,.055) 0, rgba(51,36,26,.055) .18mm,
-      transparent .18mm, transparent 1.97mm),
-    ${P.paper};
+      #E3D9C9 0, #E3D9C9 .18mm,
+      ${P.paper} .18mm, ${P.paper} 1.97mm);
   z-index: 0;
 }
 .body { position: relative; z-index: 1;
@@ -200,7 +199,7 @@ h1 { font-family: "Bodoni Moda", Georgia, serif; font-weight: 700;
 h1 + p { text-align: center; font-size: 8.4pt; font-style: italic; color: ${P.mid};
          margin-bottom: 6mm; }
 h2 { font-family: "Bodoni Moda", Georgia, serif; font-weight: 700; font-size: 11.4pt;
-     margin: 0 0 3mm; padding-bottom: 1.4mm; border-bottom: .22mm solid rgba(51,36,26,.45);
+     margin: 0 0 3mm; padding-bottom: 1.4mm; border-bottom: .22mm solid #998E80;
      break-before: page; break-after: avoid; }
 h2.first { break-before: auto; }
 h3 { font-family: "Bodoni Moda", Georgia, serif; font-weight: 700; font-size: 8.4pt;
@@ -224,7 +223,7 @@ li { font-size: 7.4pt; line-height: 1.38; margin-bottom: .5mm; }
 .trow .mname strong { font-family: "Bodoni Moda", Georgia, serif; font-weight: 700;
                       font-size: 8pt; color: ${P.struck}; }
 
-hr { border: 0; border-top: .18mm solid rgba(51,36,26,.4); margin: 4mm auto; width: 28mm; }
+hr { border: 0; border-top: .18mm solid #A39789; margin: 4mm auto; width: 28mm; }
 
 /* An entry is one indivisible block: name, keywords, upright, reversed. */
 .entry { break-inside: avoid; }
