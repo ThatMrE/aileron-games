@@ -12,7 +12,7 @@
  * happened to open decided what the card looked like. Everything that builds a
  * prompt now comes through here.
  */
-import { STYLE, GROUND, HALO, ASCENT, MAJOR_SPEC, SCENE } from './recraft-scenes.mjs';
+import { STYLE, GROUND, SUIT_GROUND, HALO, ASCENT, MAJOR_SPEC, SCENE } from './recraft-scenes.mjs';
 import { SCENE_MINORS, SUIT_ARRANGEMENT, SUIT_PROP, SUIT_MOTIF, COURT_TIER, FIGURELESS }
   from './recraft-scenes-minors.mjs';
 import { suitKey, idxOf, isCourt, paletteClause } from './palette.mjs';
@@ -24,7 +24,11 @@ export const SCENES = { ...SCENE, ...SCENE_MINORS };
 function groundFor(r) {
   if (r.arcana === 'major') return GROUND.gold;
   if (idxOf(r) >= 10) return GROUND.silver;
-  return GROUND.paper.replace('a colony lattice of linked cells', SUIT_MOTIF[suitKey(r)]);
+  const g = SUIT_GROUND[suitKey(r)];
+  return GROUND.paper
+    .replace('a colony lattice of linked cells', SUIT_MOTIF[suitKey(r)])
+    .replace('__TINT__', g.tint)
+    .replace('__HEX__', g.hex);
 }
 
 /** Nimbus grade. Numbered minors carry none: labour makes no claim. */
@@ -40,9 +44,12 @@ function parityFor(r) {
   const n = idxOf(r) + 1;                    // Ace is 1
   const arrangement = SUIT_ARRANGEMENT[suitKey(r)];
   if (n === 1) return arrangement;
-  return n % 2 === 0
+  const hard = ` EXACTLY ${n}, no more and no fewer. The number IS the card: ${n + 1} or ${n - 1} of them ` +
+    `makes this a different card and is a defect, so count the finished objects and correct the number ` +
+    `before the drawing is done.`;
+  return (n % 2 === 0
     ? `${arrangement} There are ${n} of them and the count is even, so they close into a complete symmetrical arrangement.`
-    : `${arrangement} There are ${n} of them and the count is odd, so ${n - 1} close into a symmetrical arrangement and one more stands fully rendered upright through the centre, breaking the symmetry so the count stays readable at a glance.`;
+    : `${arrangement} There are ${n} of them and the count is odd, so ${n - 1} close into a symmetrical arrangement and one more stands fully rendered upright through the centre, breaking the symmetry so the count stays readable at a glance.`) + hard;
 }
 
 /* Staging. Numbered minors are stage pictures; courts and majors are not. */

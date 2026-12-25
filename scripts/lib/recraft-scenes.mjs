@@ -68,6 +68,12 @@ export const STYLE = [
   'Stylised anatomy and clinical restraint — reverent and iconic, never gore, never photographic.',
   'All figures are clothed.',
   // ---- wetware: the rule that makes this deck itself ----
+  'DNA HANDEDNESS. Every double helix, coil, supercoil, plasmid loop and nucleic-acid strand in this deck',
+  'is RIGHT-HANDED B-form DNA. Drawn upright, the strand nearest the viewer always runs from LOWER-LEFT up',
+  'to UPPER-RIGHT across the face of the helix, and the two backbones cross in that direction every time,',
+  'at every crossing, on every card. A left-handed helix — front strand running from lower-right to',
+  'upper-left — is a factual error and is always wrong. Where a loop closes into a ring, its supercoiling',
+  'twists the same right-handed way.',
   'ORNAMENT IS BIOLOGY. An icon decorates every surface, and in this world the decoration is living',
   'material. Gold diapering is a hexagonal membrane lattice. A robe hem is a bacterial colony border with',
   'its scalloped edge. A throne is grown rather than carved, in bone, chitin and cartilage. A column is a',
@@ -85,34 +91,49 @@ export const STYLE = [
 ].join(' ');
 
 /* ---- ground classes. Metal means a person, paper means a count. ---- */
+/* One exact ground per suit and per arcana. Pinned because P5, F1 and T5 came
+ * back on pure white while their suits sat on cream, and on press a white card
+ * next to a cream one reads as a different stock. All four suit grounds stay
+ * under 18% saturation, so check-art-style.mjs treats them as neutral and the
+ * hue bands are unaffected. */
+export const SUIT_GROUND = {
+  plasmids: { tint: 'warm ivory with a faint red-earth cast', hex: '#F3E6D2' },
+  flasks:   { tint: 'cool pale ivory with a faint blue-grey cast', hex: '#E7EBEA' },
+  pipettes: { tint: 'pale green-earth ivory', hex: '#E6E8DA' },
+  colonies: { tint: 'soft green-cream', hex: '#EDEEDA' }
+};
+
 export const GROUND = {
-  gold: 'Tooled gold ground: flat ochre leaf filling the field edge to edge, warm red-brown bole showing ' +
-        'through at the worn edges, with incised lines and diapering drawn across it.',
-  silver: 'Silver ground: flat pale grey leaf filling the field edge to edge, with a cool brown bole showing ' +
-          'at the worn edges and fine incised lines across it. Lower in rank than the gold of the trumps.',
-  paper: 'Paper ground: a flat even cream field carrying a small repeating motif — a colony lattice of ' +
-         'linked cells — drawn in one flat tone, tonally quiet so the counted objects read against it.'
+  gold: 'Tooled gold ground: flat ochre leaf at exactly #C8A64B filling the field edge to edge, with warm ' +
+        'red-brown bole at #8B4A2B showing through at the worn edges and abrasion points, and incised ' +
+        'lines and diapering drawn across it. This exact pair of values is the gold on every trump: no ' +
+        'gradient, no vignette, no second ground colour, and no lightening toward the centre.',
+  silver: 'Silver ground: flat pale grey leaf at exactly #C9CBC6 filling the field edge to edge, with a cool ' +
+          'brown bole at #6E6A62 showing at the worn edges and fine incised lines across it. Lower in rank ' +
+          'than the gold of the trumps. This exact pair is the silver on every court card, with no gradient ' +
+          'and no second ground colour.',
+  paper: 'Paper ground: a flat even field of __TINT__ at exactly __HEX__, filling the picture edge to edge, ' +
+         'carrying a small repeating motif — a colony lattice of linked cells — drawn in one flat tone a ' +
+         'little darker than the ground itself. This exact ground colour is identical on every numbered ' +
+         'card of this suit: no gradient, no vignette, no lightening toward the sky or the centre, and no ' +
+         'second background colour anywhere. It is NEVER white, never near-white, never pure grey, and ' +
+         'never left as blank unprinted paper.'
 };
 
 /* ---- the nimbus grades. The grade is the claim the card makes. ---- */
+const GOLD_SQUARE =
+  'Nimbus: a GOLD LEAF SQUARE behind the head. A flat square panel of tooled gold leaf, set square to the ' +
+  'card with its sides parallel to the edges of the picture, large enough that the whole head sits well ' +
+  'inside it. It is real leaf: a flat ochre field with warm red-brown bole showing through at its worn ' +
+  'edges and abrasion points, incised with fine lines, diapered, and burnished in small circles so the ' +
+  'tooling radiates across the panel. It is NEVER a disc, never a circle, never a ring or open arc, never ' +
+  'rayed, never an unfilled outline, never a mandorla and never dark. Every haloed figure in this deck ' +
+  'carries this same gold leaf square, at the same grade, with no variation between cards.';
+
 export const HALO = {
-  none:     'No nimbus. This figure makes no claim.',
-  unclosed: 'An unclosed nimbus: a single struck ring drawn as an open arc that does not meet itself. ' +
-            'A halo not yet earned.',
-  square:   'A square nimbus — a rectangular gold panel behind the head rather than a disc. In this grammar ' +
-            'the square is earth and the circle is heaven, so this marks someone living and honoured but ' +
-            'explicitly not sainted.',
-  outlined: 'An outlined-only nimbus: a drawn gold contour enclosing nothing, the disc left unfilled. ' +
-            'Rank without sanctity.',
-  plain:    'A plain round nimbus of filled gold, incised with fine lines and diapered, burnished in circles ' +
-            'so the tooling radiates. An achieved state.',
-  rayed:    'A rayed nimbus: a filled gold disc with long hard-edged wedges radiating from its rim at ' +
-            'alternating lengths. The in-between grade — honoured but not yet arrived.',
-  mandorla: 'A mandorla enclosing the whole body, a vesica of concentric bands that DARKEN inward to the ' +
-            'deepest value on the card at its core, crossed by knife-sharp gold rays. The darkness at the ' +
-            'centre is the subject: this marks a transcendent event rather than a person.',
-  black:    'A black nimbus: the disc filled solid dark against the ground. The grade reserved for the ' +
-            'condemned.'
+  none:     'No nimbus at all. This figure makes no claim and carries nothing behind the head.',
+  unclosed: GOLD_SQUARE, square:   GOLD_SQUARE, outlined: GOLD_SQUARE, plain: GOLD_SQUARE,
+  rayed:    GOLD_SQUARE, mandorla: GOLD_SQUARE, black:    GOLD_SQUARE
 };
 
 /* The six ascent devices. A major takes exactly one, never two. */
@@ -171,8 +192,9 @@ export const SCENE = {
 M0: `A single standing figure, centred and frontal, filling most of the height, in a plain technician's coat
 with the collar open. Both arms hang loose and the hands are empty, palms turned forward in the open orans
 gesture of someone not yet given anything to hold. At the feet the ground opens into a shallow culture plate
-seen flat from above, a perfect circle, entirely empty. Down the right edge runs a vertical column of sequence
-ticks. A small accent-coloured moth rests on the shoulder. The gold ground is broken open behind the figure's
+seen flat from above, a perfect circle, entirely empty. The ground runs unbroken to both side edges: there is NO vertical strip, column, ruler, measuring scale,
+ladder or band of ticks down the left or right edge of the picture, and nothing stands apart from the scene
+along an edge. A small accent-coloured moth rests on the shoulder. The gold ground is broken open behind the figure's
 head, and the figure stands in the opening.`,
 
 M1: `A masked technician stands frontal and still behind a flat bench that runs the full width of the frame,
@@ -192,7 +214,7 @@ M3: `A crowned figure reclines in a broad vessel filling the lower half, one arm
 swell of the abdomen. The vessel is a bioreactor drawn as a flat shape, its surface crowded with small rising
 circles. Behind, a dense field of wheat drawn as repeated strokes. The field behind is stacked into horizontal
 registers, darkest at the foot and lightest at the head, so the card reads as rising through them. A single
-heavy cable runs from the vessel's base out of the bottom of the frame.`,
+heavy cable runs from the vessel's base out of the bottom of the frame. ANATOMY: this figure has exactly TWO arms and exactly TWO hands, one hand at the end of each arm, and no third hand, spare hand, extra arm or disembodied hand appears anywhere on the card.`,
 
 M4: `A figure seated square and rigid on a heavy block throne, frontal, knees apart, filling the centre. Both
 hands grip the arms of the throne. The throne's face is incised with a patent diagram, a grid of claim boxes.
@@ -211,7 +233,7 @@ M6: `Two figures stand apart and frontal, one in each half of the frame, robed. 
 the top third, a single large winged figure with arms outstretched over both, wings drawn as rows of flat
 feathers, drawn markedly larger than the two it presides over and visibly lifting them. Behind the left figure a
 tree of flat leaves; behind the right, a tree whose fruit are cells in mid-division. Each lower figure carries a
-small square nimbus; the accent colour appears only in the dividing cells.`,
+small square nimbus; the accent colour appears only in the dividing cells. THE TWO LOVERS ARE ONE BODY. They are not standing side by side: they are grafted and spliced together into a single merged figure, two heads and two faces on one shared torso, their ribcages opened and interleaved, their vasculature and nerve trees running continuously out of one and into the other so no seam can be found. Limbs pass through each other and resolve as shared limbs. Both faces are lifted in open-mouthed ECSTASY, eyes closed, heads tipped back — rapture rather than distress. The splice is the subject of the card, and the merge is total: nowhere can the viewer say where one lover ends and the other begins.`,
 
 M7: `A figure stands rigid and frontal in a low chariot filling the bottom third, holding no reins. The chariot
 is a flat faceted capsid. Drawing it are two couchant beasts, one filled and one in outline, facing outward in
@@ -238,7 +260,7 @@ each band a stage of the turn.`,
 M11: `A seated figure, frontal and upright, centred, an upright pipette in the right hand and a balance in
 the left. The balance's two pans hang exactly level and each holds a single strand of sequence, identical, so the
 eye checks one against the other. Crowned and robed, one foot just visible beneath the hem. Behind, two plain
-columns and a drawn veil. The throne sits on a flat stepped platform.`,
+columns and a drawn veil. The throne sits on a flat stepped platform. ANATOMY: this figure has exactly TWO legs and exactly TWO feet, both feet fully drawn and both visible, planted on the platform. Neither foot is hidden, cropped, merged into the robe or omitted.`,
 
 M12: `A single figure suspended upside down by one ankle, centred, filling the full height, arms folded behind
 the back and the free leg crossed behind the straight one, hanging from a horizontal bar spanning the frame. The
@@ -291,19 +313,19 @@ alternating all the way round — the largest nimbus in the deck, belonging to t
 and the one full-frame sunburst permitted, placed here because no identifiable individual sits at its hub.
 Beneath it a single small child figure sits frontal astride a pale horse, arms open, with a plain round nimbus of
 their own. Behind, a low wall with four tall flowers, each a flat chloroplast disc on a stem. The ground is
-rendered as horizontal bands from dark at the foot to light below the sun.`,
+rendered as horizontal bands from dark at the foot to light below the sun. ANATOMY: the horse has exactly FOUR legs in total — one front left, one front right, one back left and one back right. There is exactly ONE back left leg. No fifth leg, no doubled or ghosted hind leg, and no spare hoof appears anywhere.`,
 
 M20: `A figure rises frontal and central from an open vessel in the lower half, arms raised, head tilted back. To
 either side two further figures rise from their own vessels, smaller, also with arms raised. Above them all a
 great winged figure fills the top third, sounding a long horn, drawn markedly larger than the three it summons
 and visibly lifting them; from the horn's mouth issues a read-out trace of hard peaks. The three vessels are open
-culture vessels, not graves. The mandorla's core sits over the central rising figure, darkest at its centre.`,
+culture vessels, not graves. The mandorla's core sits over the central rising figure, darkest at its centre. SCROLLS: open scrolls are central to this card and must be plainly visible. Long unrolled sheets of written sequence, their ends curling into tight rolls, are held, unfurled and draped across the composition — at least three of them, one held open in the hands and read from, the others hanging or spilling down the card — their surfaces ruled with rows of sequence characters drawn as flat marks.`,
 
 M21: `A single figure at the exact centre, frontal, a short veil crossing the body, a short rod in each hand.
 Around the figure runs a closed wreath of small linked cells forming a complete circuit with no gap. At the four
 corners sit four creatures — a winged human, an eagle, a bull, a lion — each a flat shape with a small plain
 nimbus. The mandorla and the wreath are one: the concentric bands darken inward to the deepest value at the
-figure's centre. The gold ground is open behind the wreath and the figure stands within the opening.`
+figure's centre. The gold ground is open behind the wreath and the figure stands within the opening. THE FOUR LIVING CREATURES: the four corners carry the four winged creatures, each with its own gold leaf square behind the head — and the fourth, in place of the man, is an INSECT: a winged insect with clear antennae and compound eyes, haloed exactly like the other three, matching the haloed insect that appears on the Centrifuge card so the two cards agree. BACKGROUND: behind the central figure the field is built as an EARTH motif — the curve of a whole planet seen from outside, its limb drawn as a hard-edged arc across the card, continents laid in as flat shapes of colony growth with a membrane ocean between them, and a thin drawn atmosphere band following the curve. The earth reads as the ground the figure is set against.`
 
 };
 
@@ -352,4 +374,4 @@ export function inBand(hue, [lo, hi]) {
   return lo <= hi ? h >= lo && h <= hi : h >= lo || h <= hi;
 }
 
-export default { STYLE, PIGMENT, GROUND_BAND, inBand, GROUND, HALO, ASCENT, MAJOR_ACCENT, MAJOR_SPEC, SCENE };
+export default { STYLE, SUIT_GROUND, PIGMENT, GROUND_BAND, inBand, GROUND, HALO, ASCENT, MAJOR_ACCENT, MAJOR_SPEC, SCENE };
