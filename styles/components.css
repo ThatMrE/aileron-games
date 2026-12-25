@@ -273,18 +273,38 @@ img, svg { display: block; max-width: 100%; }
 /* ---------- Floating Aero spheres (decorative, bounded) ---------- */
 .spheres { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
 .sphere {
+  /* --fx/--fy = horizontal/vertical wander amplitude, --fr = tilt; overridden per-sphere */
+  --fx: 20px; --fy: 20px; --fr: 4deg;
   position: absolute; border-radius: 50%;
   background:
     radial-gradient(38% 34% at 32% 26%, rgba(255,255,255,0.92), rgba(255,255,255,0) 60%),
     radial-gradient(120% 120% at 70% 78%, rgba(12,113,198,0.22), transparent 70%),
     var(--tint, rgba(116,228,255,0.5));
   box-shadow: inset 0 -8px 20px rgba(12,60,110,0.25), var(--shadow-md);
-  animation: drift 18s ease-in-out infinite alternate;
+  /* the circles themselves catch the cursor; the container stays click-through */
+  pointer-events: auto;
+  scale: 1;
+  /* float drives translate + rotate; bounce drives scale — different properties, so they compose */
+  animation: float 18s ease-in-out infinite;
+  transition: scale 0.5s cubic-bezier(0.34, 1.64, 0.5, 1), filter 0.4s ease, box-shadow 0.4s ease;
 }
-@keyframes drift { from { transform: translateY(0) translateX(0); } to { transform: translateY(-26px) translateX(14px); } }
+/* poke a bubble: it springs up with an overshoot, brightens, and lifts off the sky */
+.sphere:hover {
+  scale: 1.24;
+  filter: brightness(1.07) saturate(1.12);
+  box-shadow: inset 0 -8px 20px rgba(12,60,110,0.28), 0 16px 38px rgba(12,113,198,0.36);
+}
+@keyframes float {
+  0%   { translate: 0 0;                                     rotate: 0deg; }
+  25%  { translate: var(--fx) calc(var(--fy) * -1.35);       rotate: var(--fr); }
+  50%  { translate: calc(var(--fx) * 1.7) calc(var(--fy) * -0.4); rotate: calc(var(--fr) * -0.7); }
+  75%  { translate: calc(var(--fx) * 0.4) calc(var(--fy) * -1.7); rotate: calc(var(--fr) * 0.6); }
+  100% { translate: 0 0;                                     rotate: 0deg; }
+}
 
 @media (prefers-reduced-motion: reduce) {
-  .sphere { animation: none; }
+  .sphere { animation: none; translate: none; rotate: none; transition: none; }
+  .sphere:hover { scale: 1; filter: none; }
   .gel:hover::after { animation: none; }
   .gel:hover, .dorfic:hover { transform: none; }
   html { scroll-behavior: auto; }
