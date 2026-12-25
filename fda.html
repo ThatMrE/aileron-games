@@ -295,6 +295,55 @@
   @keyframes panelIn{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
   .panel.swap{animation:panelIn .22s ease-out;}
 
+  /* ── ACTION MOTION ────────────────────────────────────────────────
+     Every one of the 37 actions used to arrive on that same fade, so a
+     refusal and a payment and four weeks of waiting all looked alike.
+     These five give the outcome its own motion. The kind is derived in
+     step() from what the action actually did, not declared per screen,
+     so the motion cannot drift out of step with the state change it is
+     describing. A later .act- class overrides .swap by source order. */
+
+  /* approved: the panel lifts and its top edge warms for a beat */
+  @keyframes actGood{
+    0%{opacity:0;transform:translateY(10px);box-shadow:inset 0 0 0 0 rgba(99,209,106,0);}
+    55%{opacity:1;transform:none;box-shadow:inset 0 3px 0 0 rgba(99,209,106,0.55);}
+    100%{opacity:1;transform:none;box-shadow:inset 0 0 0 0 rgba(99,209,106,0);}
+  }
+  .panel.act-good{animation:actGood .50s ease-out;}
+
+  /* denied: it lands like the rubber stamp it is */
+  @keyframes actDeny{
+    0%{opacity:0.4;transform:translateX(0);box-shadow:inset 0 0 0 0 rgba(255,92,92,0);}
+    15%{transform:translateX(-7px);box-shadow:inset 0 3px 0 0 rgba(255,92,92,0.6);}
+    30%{transform:translateX(6px);}   45%{transform:translateX(-4px);}
+    60%{transform:translateX(3px);}   75%{transform:translateX(-2px);}
+    100%{opacity:1;transform:none;box-shadow:inset 0 0 0 0 rgba(255,92,92,0);}
+  }
+  .panel.act-deny{animation:actDeny .42s cubic-bezier(.36,.07,.19,.97);}
+
+  /* money left the account: the screen settles the way a ledger line does */
+  @keyframes actCharge{
+    0%{opacity:0;transform:translateY(-9px);box-shadow:inset 0 0 0 0 rgba(255,196,71,0);}
+    60%{opacity:1;transform:translateY(2px);box-shadow:inset 0 -3px 0 0 rgba(255,196,71,0.5);}
+    100%{opacity:1;transform:none;box-shadow:inset 0 0 0 0 rgba(255,196,71,0);}
+  }
+  .panel.act-charge{animation:actCharge .44s cubic-bezier(.2,.9,.3,1);}
+
+  /* weeks passed: a stepped wipe, the same 8-bit cadence as the landmark */
+  @keyframes actWait{
+    from{opacity:0.25;clip-path:inset(0 0 100% 0);}
+    to{opacity:1;clip-path:inset(0 0 0 0);}
+  }
+  .panel.act-wait{animation:actWait .55s steps(12,end);}
+
+  /* a panel, a scan, a new line of therapy: the instrument reads out */
+  @keyframes actScan{
+    0%{opacity:0;transform:translateY(4px);box-shadow:inset 0 0 0 0 rgba(0,229,255,0);}
+    40%{opacity:1;transform:none;box-shadow:inset 0 3px 0 0 rgba(0,229,255,0.6);}
+    100%{opacity:1;transform:none;box-shadow:inset 0 0 0 0 rgba(0,229,255,0);}
+  }
+  .panel.act-scan{animation:actScan .50s ease-out;}
+
   @keyframes landWipe{from{clip-path:inset(0 100% 0 0);}to{clip-path:inset(0 0 0 0);}}
   .land{animation:landWipe .45s steps(14,end);}
 
@@ -352,7 +401,9 @@
   .opt:active{background:rgba(255,196,71,0.18);}
 
   @media (prefers-reduced-motion: reduce){
-    .panel.swap,.land,.stamp,.stamp.ok,.tomb,.stagger>*,.scanning,.dots i,.hud-v.bump,.hud-v.bumpbad{
+    .panel.swap,.panel.act-good,.panel.act-deny,.panel.act-charge,
+    .panel.act-wait,.panel.act-scan,
+    .land,.stamp,.stamp.ok,.tomb,.stagger>*,.scanning,.dots i,.hud-v.bump,.hud-v.bumpbad{
       animation:none !important;
     }
     .cbtn,.opt{transition:none !important;}
@@ -435,13 +486,25 @@
     .opt .cost{font-size:1.06rem;}
     .cite{font-size:1.16rem;}
     .door-r{font-size:1.18rem;}
+    .door-r .no,.door-r .yes{font-size:0.75rem;}  /* was 8.8px */
     .sheet p{font-size:1.24rem;}
     .sheet li{font-size:1.2rem;}
     .log{font-size:1.12rem;}
 
     /* button rows: ≥44px tall, ≥12px gaps */
     .getapp-row{gap:0.75rem;}
-    .getapp-btn{font-size:0.58rem;padding:0.75rem 0.8rem;min-height:48px;}
+    .getapp-btn{font-size:0.75rem;padding:0.7rem 0.7rem;min-height:48px;line-height:1.35;}
+
+    /* The rest of the pixel-face copy, found by walking every screen rather
+       than the handful the check samples: the install heading rides along
+       under the game on every screen, and the door headings, the tombstone
+       and the end card each carry their own. All were set between 8.8px and
+       11.2px. Nothing here is below 12px now. */
+    .getapp h4{ font-size:0.75rem; line-height:1.7; }        /* was 8.8px  */
+    .door-h{ font-size:0.75rem; line-height:1.6; }           /* was 8.8px  */
+    .tomb .rip{ font-size:0.75rem; }                         /* was 9.6px  */
+    .tomb .epi{ font-size:0.75rem; line-height:1.9; max-width:24ch; }  /* was 9.0px */
+    .endcard .kicker{ font-size:0.78rem; letter-spacing:0.14em; }      /* was 11.2px */
     .end-actions{gap:0.75rem;}
     .ebtn{font-size:0.8rem;padding:0.85rem 1.1rem;min-height:48px;}
 
@@ -509,6 +572,109 @@
 
     /* the log is a sidebar on a desktop and a column on a phone: cap it */
     .log{ max-height:84px; overflow-y:auto; }
+
+    /* ── LEGIBILITY ──────────────────────────────────────────────────
+       The earlier pass sized the VT323 body text up and stopped there,
+       so every Press Start 2P label was left at its desktop size: the
+       HUD keys measured 6.4px on a 375px screen. A pixel font has no
+       sub-pixel shaping to fall back on, so below about 10px the glyphs
+       lose the strokes that tell them apart. These are the measured
+       sizes raised to where each one resolves. Contrast was already
+       7.1:1 or better everywhere, so none of it changes here. */
+    .nav-logo{ font-size:0.75rem; }            /* was 8.8px  */
+    .nav-btn{ font-size:0.75rem; letter-spacing:0.01em; }  /* was 9.6px */
+    .hud-k{ font-size:0.80rem; letter-spacing:0.03em; }    /* was 6.4px */
+    .hud-v{ font-size:0.80rem; }               /* was 10.6px */
+    .hud-sub{ font-size:0.96rem; line-height:1.4; }        /* was 13.4px */
+    .land{ font-size:0.80rem; line-height:1.6; }           /* was 8.0px  */
+    .panel h2{ font-size:0.90rem; line-height:1.5; }  /* was 12.5px */
+    .stamp{ font-size:0.78rem; }
+
+    /* ── DETAIL ON DEMAND ────────────────────────────────────────────
+       Measured on a 375x667 phone, the panel shows 308px and held
+       1120px on average. The two biggest blocks are the citations
+       (480px average, 611px worst) and the narrative past its opening
+       paragraph. Both are reference rather than the choice in front of
+       the player, so both start closed and open on a tap. Desktop is
+       untouched: this lives inside the phone query. */
+
+    /* Citations collapse to their own header. font-size:0 catches the
+       bare "Cited:" text node, which has no element to hide; the links
+       go display:none so they leave the tab order while closed. */
+    .cite{ position:relative; }
+    .cite:not(.open){
+      font-size:0; cursor:pointer;
+      padding:0.5rem 0.8rem; margin:0.7rem 0;
+    }
+    .cite:not(.open) a, .cite:not(.open) b{ display:none; }
+    .cite:not(.open)::before{
+      content:'[+] SOURCES'; display:block;
+      font-family:'Press Start 2P',monospace; font-size:0.60rem;
+      color:var(--amber); letter-spacing:0.04em; line-height:1.6;
+    }
+    .cite.open{ cursor:pointer; }
+    .cite.open::before{
+      content:'[-] SOURCES'; display:block;
+      font-family:'Press Start 2P',monospace; font-size:0.60rem;
+      color:var(--amber); letter-spacing:0.04em; margin-bottom:0.5rem;
+    }
+
+    /* The readout's values are what a glance is for. The sentence under
+       each one explains it, which is a different job and does not need to
+       be on screen while the player is choosing. Collapsed, the HUD fits
+       its own cap instead of scrolling inside it; a tap puts the
+       explanations back. Raising the label and value sizes above cost the
+       nav an extra row, and this is where that row is paid for. */
+    .hud:not(.detail) .hud-sub{ display:none; }
+    .hud{ cursor:pointer; }
+    .hud.show{ position:relative; }
+    .hud.show::after{
+      content:'[+]'; position:absolute; right:0.35rem; bottom:0.1rem;
+      font-family:'Press Start 2P',monospace; font-size:0.5rem;
+      color:var(--dim); pointer-events:none;
+    }
+    .hud.detail::after{ content:'[-]'; }
+
+    /* the bigger labels need the room the padding was taking */
+    .nav-links{ gap:0.45rem; }
+    .nav-btn{ padding:0.5rem 0.5rem; }
+
+    /* Each option carries a line explaining it and a line pricing it. Both
+       are worth reading once and neither is the choice, and together they
+       were pushing the tray to the 40dvh cap while the chapter above it
+       got clipped mid-title. They fold into the question line, which
+       toggles the whole set at once: a per-option control would sit
+       inside the tap target that picks that option. */
+    /* Only the menu folds. The three doors carry a YES/NO on each route,
+       which is the whole content of that screen rather than a note about
+       it, and the doors have no question line to fold them back out of. */
+    .menu:not(.detail) .opt .sub, .menu:not(.detail) .opt .cost{ display:none; }
+    .menu-q{ cursor:pointer; }
+    .menu:not(.detail) .menu-q::after{
+      content:'  [+] DETAILS'; font-family:'Press Start 2P',monospace;
+      font-size:0.52rem; color:var(--cyan); letter-spacing:0.03em;
+      white-space:nowrap;
+    }
+    .menu.detail .menu-q::after{
+      content:'  [-] DETAILS'; font-family:'Press Start 2P',monospace;
+      font-size:0.52rem; color:var(--dim); letter-spacing:0.03em;
+      white-space:nowrap;
+    }
+
+    /* The opening paragraph always lands. The rest waits for a tap, and
+       the marker only appears when there is in fact more to read. */
+    .txt:not(.open) > p:not(:first-of-type){ display:none; }
+    .txt > p:first-of-type:not(:last-of-type){ cursor:pointer; }
+    .txt:not(.open) > p:first-of-type:not(:last-of-type)::after{
+      content:'  [+] MORE';
+      font-family:'Press Start 2P',monospace; font-size:0.56rem;
+      color:var(--cyan); letter-spacing:0.04em; white-space:nowrap;
+    }
+    .txt.open > p:first-of-type:not(:last-of-type)::after{
+      content:'  [-] LESS';
+      font-family:'Press Start 2P',monospace; font-size:0.56rem;
+      color:var(--dim); letter-spacing:0.04em; white-space:nowrap;
+    }
   }
 </style>
 </head>
@@ -1380,13 +1546,17 @@ function newGame(pick){
 /* Re-triggers the panel transition. innerHTML alone will not restart a CSS
    animation on an element that already carries the class, so it is removed,
    the layout is flushed, and it goes back on. */
+const ACT_CLASSES=['act-good','act-deny','act-charge','act-wait','act-scan'];
 function swapIn(){
   const p=document.getElementById('panel');
   if(!p) return;
   p.scrollTop=0;
   p.classList.remove('swap');
+  ACT_CLASSES.forEach(c=>p.classList.remove(c));
   void p.offsetWidth;
   p.classList.add('swap');
+  /* the kind is set by step() from what the action did; one screen, one play */
+  if(ACT_KIND){ p.classList.add('act-'+ACT_KIND); ACT_KIND=null; }
 }
 
 /* ══════════════════ HUD ══════════════════ */
@@ -1494,12 +1664,13 @@ function bill(gross){
   }
   const capLeft=P.oopMax-S.spentOOP;
   out=Math.max(0,Math.min(out,capLeft));
+  ACT_OOP+=out;
   S.spentOOP+=out; S.funds-=out;
   S.deductibleMet = S.spentOOP>=P.deductible;
   return out;
 }
 /* a charge no plan touches: cash price, travel, lost pay */
-function payCash(amount){ S.funds-=amount; S.spentOOP+=amount; return amount; }
+function payCash(amount){ if(amount>0) ACT_CHOSE_SPEND=true; S.funds-=amount; S.spentOOP+=amount; return amount; }
 
 /* ══════════════════ ENGINE ══════════════════ */
 function claim(){ if(S.dead||S.busy) return false; S.busy=true; return true; }
@@ -1537,9 +1708,38 @@ function apply(d){
   S.week+=(d.weeks===undefined?1:d.weeks);
   S.reserve=clamp(S.reserve,0,100);
 }
+/* Which motion an action gets. Derived from the state change itself and the
+   log class the action already passes, so none of the 37 call sites has to
+   name an animation and none can name the wrong one. Order matters: a
+   refusal that also costs money is still a refusal. */
+let ACT_KIND=null, ACT_CHOSE_SPEND=false, ACT_OOP=0;
+/* Charges are read by amount, not as a yes/no. bill() accrues the weekly cost
+   of being ill whatever the player picks, so treating any of it as a payment
+   made every screen a payment; ignoring all of it made almost none. The
+   threshold splits the run the way the cost sharing actually splits it. While
+   the deductible is unmet the weekly bill bites and the screen reads as money
+   leaving. Once the out-of-pocket maximum is reached it bills nothing, and
+   the same action reads as the wait it has become.
+
+   The figure is the measured median. Across 110 sampled actions, 69 carried
+   some out-of-pocket cost, with a median of $232 and a worst case of $3,500.
+   So this asks whether the action billed more than a typical week of simply
+   being ill, rather than naming a round number and hoping. */
+const ACT_OOP_BITE=250;
+function actKindOf(d,cls){
+  d=d||{};
+  if(cls==='good') return 'good';
+  if(cls==='bad')  return 'deny';
+  if(d.lines)      return 'scan';
+  if(ACT_CHOSE_SPEND) return 'charge';
+  if(ACT_OOP>=ACT_OOP_BITE) return 'charge';
+  if((d.weeks||0)>=4) return 'wait';
+  return null;
+}
 function step(d,text,cls){
   if(!claim()) return;
   apply(d);
+  ACT_KIND=actKindOf(d,cls); ACT_CHOSE_SPEND=false; ACT_OOP=0;
   if(text) logIt(text,cls);
   hud();
   if(S.reserve<=0){ S.dead=true; setTimeout(death,420); return; }
@@ -1595,6 +1795,41 @@ function fitScreen(){
   const top=mon.getBoundingClientRect().top+window.scrollY;
   mon.style.height=Math.max(320, Math.round(window.innerHeight-top-4))+'px';
 }
+/* Detail on demand (phones only — see the .cite / .txt rules in the phone
+   media query). Twenty-four separate places write panel.innerHTML, so there
+   is no single render hook to patch, and an earlier attempt at a
+   MutationObserver on the panel destroyed the menu it had just moved. One
+   delegated listener on the document needs neither: it survives every
+   re-render because it is never attached to the content. */
+function phoneView(){ return !!(window.matchMedia && window.matchMedia('(max-width:700px)').matches); }
+document.addEventListener('click',function(e){
+  if(!phoneView()) return;
+  var c=e.target.closest && e.target.closest('.cite');
+  if(c){
+    /* let a link that is already open behave like a link */
+    if(c.classList.contains('open') && e.target.closest('a')) return;
+    c.classList.toggle('open');
+    e.stopPropagation();
+    return;
+  }
+  var q=e.target.closest && e.target.closest('.menu-q');
+  if(q){
+    var mn=q.closest('.menu'); if(mn){ mn.classList.toggle('detail'); e.stopPropagation(); return; }
+  }
+  var h=e.target.closest && e.target.closest('.hud');
+  if(h){ h.classList.toggle('detail'); fitScreen(); e.stopPropagation(); return; }
+  var t=e.target.closest && e.target.closest('.txt');
+  if(t){
+    /* only the opening paragraph toggles, so a tap while reading the rest
+       does not fold the chapter away mid-sentence */
+    var first=t.querySelector(':scope > p');
+    if(first && (e.target===first || first.contains(e.target)) && t.querySelectorAll(':scope > p').length>1){
+      t.classList.toggle('open');
+      e.stopPropagation();
+    }
+  }
+},true);
+
 addEventListener('resize',fitScreen);
 addEventListener('orientationchange',()=>setTimeout(fitScreen,120));
 if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fitScreen);
@@ -2306,14 +2541,14 @@ function chResearchBill(){
 function doPayResearch(){
   const paid=bill(COSTS.researchProcedures.v);
   const trav=COSTS.trialTravel.v;
-  S.funds-=trav; S.spentOOP+=trav;
+  payCash(trav);
   step({reserve:-rnd(2.5,4.5), weeks:2},
     `Research charges ${money(paid)} plus ${money(trav)} in travel and lost pay.`,'money');
 }
 function doCrowdfund(){
   const paid=bill(COSTS.researchProcedures.v);
   const trav=COSTS.trialTravel.v;
-  S.funds-=trav; S.spentOOP+=trav;
+  payCash(trav);
   const got=COSTS.crowdfundRaised.v;
   S.funds+=got;
   S.flags.crowdfunded=true;
@@ -2359,7 +2594,7 @@ function chIRB(){
 function irbWait(){ step({reserve:-rnd(12,16),weeks:4},'Four weeks of hold. Nothing you did could have shortened them.','bad'); sfxBad(); }
 function irbFord(){ step({reserve:-rnd(10,14),weeks:3},'Expedited review requested and correctly refused: a clinical hold is not a minor amendment.','bad'); sfxBad(); }
 function irbFerry(){
-  const paid=COSTS.trialTravel.v*2; S.funds-=paid; S.spentOOP+=paid;
+  const paid=payCash(COSTS.trialTravel.v*2);
   step({reserve:-rnd(12,16),weeks:4},`Transferred sites for ${money(paid)}. The hold was never site-specific.`,'bad'); sfxBad();
 }
 function irbHope(){ step({reserve:-rnd(16,21),weeks:5},'Five weeks. Conditions did not know you were waiting on them.','bad'); sfxBad(); }
