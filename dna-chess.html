@@ -17,7 +17,7 @@
 <meta property="og:image:alt" content="Aileron Games — Science. Play. Discovery.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="DNA Chess · Aileron Games">
-<meta name="twitter:description" content="Run the Central Dogma as a war machine. Build enzymes from RNA and mutate 5 of 8 genes. Play the AI or a friend.">
+<meta name="twitter:description" content="Run the Central Dogma as a war machine. Build enzymes from RNA and mutate 5 of 9 genes. Play the AI or a friend.">
 <meta name="twitter:image" content="https://aileron.games/assets/brand/og-aileron-games.jpg">
 <meta name="twitter:image:alt" content="Aileron Games — Science. Play. Discovery.">
 <!-- PWA: installable Android/iOS app (namespaced so it coexists with the site's other apps) -->
@@ -85,7 +85,7 @@
   .plate.warn{background:var(--hit)}
   .board{position:relative;aspect-ratio:1;width:100%;border-radius:10px;overflow:hidden;background:var(--sq-b)}
   .board svg{position:absolute;inset:0;width:100%;height:100%;display:block}
-  #cells{position:absolute;inset:0;display:grid;grid-template:repeat(8,1fr)/repeat(8,1fr)}
+  #cells{position:absolute;inset:0;display:grid;grid-template:repeat(9,1fr)/repeat(9,1fr)}
   #cells button{background:none;border:0;border-radius:6px;min-width:0;min-height:0}
   #cells button:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
   @media(hover:hover){#cells button.go:hover{background:rgba(134,231,80,.38)}}
@@ -97,7 +97,12 @@
   @keyframes shake{20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
   .p use{transform-box:fill-box;transform-origin:center}
 
-  .say{grid-area:say;min-height:46px;padding:2px 8px;font-size:1rem;line-height:1.35;display:flex;align-items:center}
+  .say{grid-area:say;min-height:46px;padding:2px 8px;font-size:1rem;line-height:1.35;display:flex;align-items:center;gap:12px}
+  #say{flex:1}
+  #clock{flex:none;font-size:.82rem;line-height:1.15;text-align:center;color:var(--soft);max-width:62px}
+  #clock b{display:block;font-size:1.15rem;color:var(--ink)}
+  #clock.over b{font-size:.82rem}
+  #clock.low b{color:var(--hit-deep)}
   .dock{grid-area:dock;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
   .dock button{display:grid;grid-template-columns:40px minmax(0,1fr);align-items:center;column-gap:4px;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:5px 6px;min-height:62px}
   .dock svg{width:40px;height:40px;grid-row:1/3}
@@ -150,6 +155,8 @@
   .opts input{accent-color:var(--lime-deep);width:20px;height:20px}
   .opts small{color:var(--soft);font-size:.9rem;display:block;line-height:1.25}
   .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  /* the rules can be taller than a small phone: keep Play in view */
+  #dHelp .btn{position:sticky;bottom:10px;box-shadow:0 0 0 10px #fff}
 
   .ref{max-width:1000px;margin:0 auto;padding:44px 18px 60px;display:grid;gap:44px}
   .ref h2{font-size:1.5rem;margin-bottom:14px}
@@ -181,12 +188,12 @@
   <div class="who" id="opp"><span class="dot"></span><b></b><span class="rna"></span><span class="hits"></span></div>
   <div class="plate" id="plate">
     <div class="board">
-      <svg id="art" viewBox="0 0 800 800" aria-hidden="true"></svg>
-      <div id="cells" role="group" aria-label="Board, 8 by 8. Use the arrow keys to move between squares."></div>
+      <svg id="art" viewBox="0 0 900 900" aria-hidden="true"></svg>
+      <div id="cells" role="group" aria-label="Board, 9 by 9. Use the arrow keys to move between squares."></div>
     </div>
   </div>
   <div class="who" id="you"><span class="dot"></span><b></b><span class="rna"></span><span class="hits"></span></div>
-  <p class="say" id="say" role="status"></p>
+  <div class="say"><p id="say" role="status"></p><p id="clock"></p></div>
   <div class="dock" id="dock" role="group" aria-label="Build an enzyme"></div>
   <div class="bar">
     <button type="button" id="undo">Undo</button>
@@ -211,13 +218,14 @@
 
 <dialog id="dHelp" aria-labelledby="dHelpT"><form method="dialog" class="d">
   <h2 id="dHelpT">Give the other cell cancer</h2>
-  <p>Your back row is your genome: <b>8 genes</b>. Mutate <b>5</b> of your opponent&rsquo;s genes before they mutate 5 of yours.</p>
-  <p>Each turn, one of your genes makes one <b>RNA</b> by itself. Then you take <b>one action</b>: build, move, or use an enzyme.</p>
-  <div class="row"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#s03"/></svg><p><b>RNA</b> blocks squares and pays for enzymes. It moves up to 3 squares in a straight line.</p></div>
-  <div class="row"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#s04"/></svg><p><b>Nuclease, 3 RNA.</b> Moves on diagonals. Mutates an enemy gene that it touches.</p></div>
+  <p>Your back row is your genome: <b>9 genes</b>. Mutate <b>5</b> of your opponent&rsquo;s genes before they mutate 5 of yours.</p>
+  <p>Each turn, one of your genes makes one <b>RNA</b> by itself. Then you take <b>one action</b>: build, move, capture, or use an enzyme.</p>
+  <div class="row"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#s03"/></svg><p><b>RNA</b> blocks squares and pays for enzymes. It moves 1 square straight.</p></div>
+  <div class="row"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#s04"/></svg><p><b>Nuclease, 2 RNA.</b> Moves on diagonals. Mutates an enemy gene that it touches.</p></div>
   <div class="row"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#s06"/></svg><p><b>Ligase, 2 RNA.</b> Moves 1 square. Repairs a gene that it touches. The repair uses it up.</p></div>
-  <div class="row"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#s05"/></svg><p><b>Helicase, 1 RNA.</b> Moves up to 3 squares straight. Pushes back an enemy enzyme that it touches.</p></div>
-  <p>Move onto enemy RNA to destroy it. Nothing can destroy an enzyme.</p>
+  <div class="row"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#s05"/></svg><p><b>Helicase, 4 RNA.</b> Moves any distance in a straight line. Hunts and guards.</p></div>
+  <p><b>Capture</b> as in chess: move onto an enemy molecule. You cannot capture genes.</p>
+  <p>After <b>36 turns</b> each, the cell with more mutated genes loses.</p>
   <button class="btn go" value="go">Play</button>
 </form></dialog>
 
@@ -231,8 +239,9 @@
     <h2>How a turn works</h2>
     <ol>
       <li><b>Transcribe.</b> One of your genes makes one RNA by itself. The green arrow shows which gene is next.</li>
-      <li><b>Take one action.</b> Build an enzyme from RNA, move one molecule, or use an enzyme on something it touches.</li>
-      <li><b>Win.</b> When 5 of a cell&rsquo;s 8 genes are mutated, that cell gets cancer and loses.</li>
+      <li><b>Take one action.</b> Build an enzyme from RNA, move or capture with one molecule, or use an enzyme on a gene that it touches.</li>
+      <li><b>Win.</b> When 5 of a cell&rsquo;s 9 genes are mutated, that cell gets cancer and loses.</li>
+      <li><b>Watch the clock.</b> After 36 turns each, genes stop making RNA and the cell with more mutated genes loses. If the two are level, the first lead wins. After 18 more turns each, the game is a draw.</li>
     </ol>
   </div>
   <div>
@@ -251,24 +260,30 @@
 <script id="engine">
 /* ============================================================
    RULES ENGINE  (no DOM, so it can run in Node for balance tests)
-   The board is 64 integers. 0 = empty, otherwise id*16 + side + type.
-   Side A (you) sits on row 7 and moves up. Side B sits on row 0.
+   The board is 81 integers. 0 = empty, otherwise id*16 + side + type.
+   Side A (you) sits on row 8 and moves up. Side B sits on row 0.
 
    A turn:  one gene transcribes one RNA by itself, then one action.
-   Win:     mutate 5 of the enemy's 8 genes.
+   Win:     mutate 5 of the enemy's 9 genes, or have fewer mutated genes
+            when the clock runs out.
    ============================================================ */
 const DNACHESS=(function(){
-  const N=8, WIN=5;
+  const N=9, SQ=N*N, WIN=5;
   const GENE=1, MUT=2, RNA=3, NUC=4, HEL=5, LIG=6;
-  const COST={[HEL]:1,[LIG]:2,[NUC]:3};
-  const START_RNA=[3,4,2], SHOVE=3;
+  const COST={[LIG]:2,[NUC]:2,[HEL]:4};
+  /* The clock: each cell reads its 9 genes 4 times, so 36 turns each. After
+     that genes make no RNA, and the first lead wins. Still level after 18 more
+     turns each: a draw (over = 2). */
+  const CLOCK=N*4*2, LIMIT=CLOCK+N*2*2;
+  const rowOf=new Uint8Array(SQ),colOf=new Uint8Array(SQ);for(let i=0;i<SQ;i++){rowOf[i]=i/N|0;colOf[i]=i%N;}
+  const START_RNA=[3,4,5];
   const ORTHO=[[-1,0],[1,0],[0,-1],[0,1]], DIAG=[[-1,-1],[-1,1],[1,-1],[1,1]], KING=ORTHO.concat(DIAG);
   const typ=v=>v&7, side=v=>(v>>3)&1, idOf=v=>v>>4;
   const inb=(r,c)=>r>=0&&r<N&&c>=0&&c<N;
   const home=s=>s?0:N-1, fwd=s=>s?1:-1;
 
   function start(){
-    const b=new Array(64).fill(0);let id=1;
+    const b=new Array(SQ).fill(0);let id=1;
     const put=(r,c,s,t)=>{b[r*N+c]=(id++<<4)|(s<<3)|t;};
     for(const s of [0,1])for(let c=0;c<N;c++)put(home(s),c,s,GENE);
     for(const s of [0,1])for(const c of START_RNA)put(home(s)+fwd(s),s?N-1-c:c,s,RNA);
@@ -287,7 +302,7 @@ const DNACHESS=(function(){
     return -1;
   }
   function transcribe(st){
-    const s=st.turn,c=nextGene(st,s);st.born=-1;
+    st.born=-1;if(st.n>CLOCK)return;const s=st.turn,c=nextGene(st,s);
     if(c<0)return;
     const sq=(home(s)+fwd(s))*N+c;
     st.b[sq]=(st.nid++<<4)|(s<<3)|RNA;st.rna[s]++;st.born=sq;
@@ -295,64 +310,72 @@ const DNACHESS=(function(){
   }
 
   function pieceActions(st,f,out){
-    const b=st.b,v=b[f],s=side(v),t=typ(v),r=f>>3,c=f&7;
+    const b=st.b,v=b[f],s=side(v),t=typ(v),r=rowOf[f],c=colOf[f];
     if(t===GENE||t===MUT)return;
-    const dirs=t===NUC?DIAG:t===LIG?KING:ORTHO, max=t===NUC?N:t===LIG?1:3;
+    const dirs=t===NUC?DIAG:t===LIG?KING:ORTHO, max=t===NUC||t===HEL?N:1;
     if(t>RNA)for(const [dr,dc] of KING){const y=r+dr,x=c+dc;if(!inb(y,x))continue;const o=b[y*N+x];
       if(t===NUC&&o&&side(o)!==s&&typ(o)===GENE)out.push({k:'mutate',f,t:y*N+x});
-      if(t===LIG&&o&&side(o)===s&&typ(o)===MUT)out.push({k:'repair',f,t:y*N+x});
-      if(t===HEL&&o&&side(o)!==s&&typ(o)>RNA){const d=fwd(side(o));let to=-1;
-        for(let k=1;k<=SHOVE;k++){const yy=y-d*k;if(!inb(yy,x)||b[yy*N+x])break;to=yy*N+x;}
-        if(to>=0)out.push({k:'shove',f,t:y*N+x,to});}}
+      if(t===LIG&&o&&side(o)===s&&typ(o)===MUT)out.push({k:'repair',f,t:y*N+x});}
     for(const [dr,dc] of dirs)for(let k=1;k<=max;k++){const y=r+dr*k,x=c+dc*k;if(!inb(y,x))break;
       const q=y*N+x,o=b[q];
       if(!o){out.push({k:'move',f,t:q});continue;}
-      if(side(o)!==s&&typ(o)===RNA)out.push({k:'take',f,t:q});
+      if(side(o)!==s&&typ(o)>MUT)out.push({k:'take',f,t:q});
       break;}
     if(t===RNA)for(const e of [NUC,HEL,LIG])if(st.rna[s]>=COST[e])out.push({k:'build',f,t:f,e});
   }
   function actions(st){const out=[];if(st.over>=0)return out;
-    for(let i=0;i<64;i++){const v=st.b[i];if(v&&side(v)===st.turn)pieceActions(st,i,out);}return out;}
+    for(let i=0;i<SQ;i++){const v=st.b[i];if(v&&side(v)===st.turn)pieceActions(st,i,out);}return out;}
 
   /* RNA spent on a build: the one you tapped, then the ones nearest to it. */
   function payment(st,f,e){
-    const s=side(st.b[f]),r=f>>3,c=f&7,l=[];
-    for(let i=0;i<64;i++){const v=st.b[i];if(i!==f&&v&&side(v)===s&&typ(v)===RNA)l.push([Math.max(Math.abs((i>>3)-r),Math.abs((i&7)-c))*64+i,i]);}
+    const s=side(st.b[f]),r=rowOf[f],c=colOf[f],l=[];
+    for(let i=0;i<SQ;i++){const v=st.b[i];if(i!==f&&v&&side(v)===s&&typ(v)===RNA)l.push([Math.max(Math.abs(rowOf[i]-r),Math.abs(colOf[i]-c))*SQ+i,i]);}
     l.sort((a,z)=>a[0]-z[0]);return l.slice(0,COST[e]-1).map(x=>x[1]);
   }
 
   function apply(prev,a){
     const st=clone(prev),b=st.b,s=st.turn,o=1-s;
     if(a.k==='move'){b[a.t]=b[a.f];b[a.f]=0;}
-    else if(a.k==='take'){b[a.t]=b[a.f];b[a.f]=0;st.rna[o]--;}
-    else if(a.k==='shove'){b[a.to]=b[a.t];b[a.t]=0;}
+    else if(a.k==='take'){if(typ(b[a.t])===RNA)st.rna[o]--;b[a.t]=b[a.f];b[a.f]=0;}
     else if(a.k==='mutate'){b[a.t]=(b[a.t]&~7)|MUT;if(++st.mut[o]>=WIN){st.over=o;st.born=-1;return st;}}
     else if(a.k==='repair'){b[a.t]=(b[a.t]&~7)|GENE;st.mut[s]--;b[a.f]=0;}
     else if(a.k==='build'){for(const i of payment(st,a.f,a.e))b[i]=0;b[a.f]=(b[a.f]&~7)|a.e;st.rna[s]-=COST[a.e];}
-    st.turn=o;st.n++;transcribe(st);
+    st.turn=o;st.n++;
+    if(st.n>CLOCK&&(st.mut[0]!==st.mut[1]||st.n>LIMIT)){st.over=st.mut[0]>st.mut[1]?0:st.mut[0]<st.mut[1]?1:2;st.born=-1;return st;}
+    transcribe(st);
     return st;
   }
 
   /* ---------- AI: alpha-beta search over one-action turns ---------- */
+  const WORTH=[0,0,0,9,34,50,17];
+  /* Can side `s` capture on square q at once? */
+  function hits(b,q,s){const r=rowOf[q],c=colOf[q];
+    for(let k=0;k<8;k++){const dr=KING[k][0],dc=KING[k][1],diag=k>3;
+      for(let d=1;;d++){const y=r+dr*d,x=c+dc*d;if(!inb(y,x))break;const v=b[y*N+x];if(!v)continue;
+        if(side(v)===s){const t=typ(v);if(t===LIG?d===1:diag?t===NUC:t===HEL||(t===RNA&&d===1))return true;}
+        break;}}
+    return false;}
   function evalFor(st,me){
+    if(st.over===2)return 0;
     if(st.over>=0)return st.over===me?-1e5+st.n:1e5-st.n;
-    const b=st.b;let sc=[0,0];const nuc=[[],[]],lig=[[],[]];let nn=[0,0],hh=[0,0],ll=[0,0];
-    for(let i=0;i<64;i++){const v=b[i];if(!v)continue;const t=typ(v),s=side(v);
-      if(t===NUC){nuc[s].push(i);nn[s]++;}else if(t===LIG){lig[s].push(i);ll[s]++;}else if(t===HEL)hh[s]++;
-      else if(t===RNA){const adv=s?(i>>3):7-(i>>3);sc[s]+=9+adv*0.7;}}
-    for(const s of [0,1]){const o=1-s,H=home(o)*N,m=st.mut[o];
-      sc[s]+=m*100+(m>=3?60:0)+(m>=4?90:0);
-      nn[s]&&(sc[s]+=[0,44,72,84][Math.min(3,nn[s])]);hh[s]&&(sc[s]+=20);ll[s]&&(sc[s]+=[0,14,18][Math.min(2,ll[s])]);
-      const hit=new Set();
-      for(const i of nuc[s]){let near=9;for(let c=0;c<N;c++)if(typ(b[H+c])===GENE){const d=Math.max(Math.abs((i>>3)-home(o)),Math.abs((i&7)-c));if(d<near)near=d;if(d===1)hit.add(c);}
-        sc[s]+=(8-near)*4;}
-      sc[s]+=Math.min(4,hit.size)*17;
-      for(const i of lig[s]){let near=9;const h=home(s)*N;for(let c=0;c<N;c++)if(typ(b[h+c])===MUT){const d=Math.max(Math.abs((i>>3)-home(s)),Math.abs((i&7)-c));if(d<near)near=d;}
-        if(near<9)sc[s]+=(8-near)*3;}
-    }
-    return sc[me]-sc[1-me]+(st.turn===me?14:-14);
+    const b=st.b,sc=[0,0],near=[9,9],hit=[0,0];
+    for(let i=0;i<SQ;i++){const v=b[i];if(!v)continue;const t=typ(v),s=side(v);if(t<RNA)continue;
+      const r=rowOf[i],c=colOf[i],o=1-s;let w=WORTH[t];
+      if(t===RNA)w+=(s?r:N-1-r)*.6;
+      else{
+        if(t===NUC){const h=home(o);w+=(N-Math.abs(r-h))*1.5;
+          let e=N,k=0;
+          for(let x=0;x<N;x++)if(typ(b[h*N+x])===GENE){const d=Math.max(Math.abs(r-h),Math.abs(x-c));if(d<e)e=d;if(d===1)k++;}
+          w+=(N-e)*2;
+          if(k){const safe=!hits(b,i,o);hit[s]+=st.turn===s?34:safe?20:6;}}
+        else if(t===LIG){let d=9;const h=home(s);for(let x=0;x<N;x++)if(typ(b[h*N+x])===MUT){const e=Math.max(Math.abs(r-h),Math.abs(x-c));if(e<d)d=e;}w+=d<9?(9-d)*4:0;}
+        if(hits(b,i,o))w-=(st.turn===o?.75:.12)*WORTH[t]*(hits(b,i,s)?.7:1);
+      }
+      sc[s]+=w;}
+    for(const s of [0,1]){const m=st.mut[1-s];sc[s]+=m*95*(st.n>CLOCK-20?1.6:1)+(m>=3?50:0)+(m>=4?80:0)+hit[s]*(m===4?2:1);}
+    return sc[me]-sc[1-me]+(st.turn===me?8:-8);
   }
-  const RANK={mutate:0,repair:1,shove:2,build:3,take:4,move:5};
+  const RANK={mutate:0,take:1,repair:2,build:3,move:4};
   let nodes=0,stopAt=0;
   function search(st,d,al,be,me){
     if(st.over>=0||d===0)return evalFor(st,me);
@@ -380,16 +403,16 @@ const DNACHESS=(function(){
     return best;
   }
   const key=st=>st.turn+':'+st.b.map(v=>v&15).join('');
-  return{N,WIN,GENE,MUT,RNA,NUC,HEL,LIG,COST,typ,side,idOf,home,start,clone,nextGene,pieceActions,actions,payment,apply,evalFor,choose,key};
+  return{N,SQ,WIN,CLOCK,rowOf,colOf,GENE,MUT,RNA,NUC,HEL,LIG,COST,typ,side,idOf,home,fwd,start,clone,nextGene,pieceActions,actions,payment,apply,evalFor,choose,key};
 })();
 </script>
 <script>
 (function(){
 'use strict';
-const E=DNACHESS,{N,WIN,GENE,MUT,RNA,NUC,HEL,LIG,COST,typ,side}=E;
+const E=DNACHESS,{N,SQ,WIN,CLOCK,rowOf,colOf,GENE,MUT,RNA,NUC,HEL,LIG,COST,typ,side}=E;
 const $=s=>document.querySelector(s), store={get(k,d){try{const v=localStorage.getItem('dnachess_'+k);return v===null?d:v;}catch(e){return d;}},set(k,v){try{localStorage.setItem('dnachess_'+k,v);}catch(e){}}};
 const NAME={[GENE]:'gene',[MUT]:'mutated gene',[RNA]:'RNA',[NUC]:'Nuclease',[HEL]:'Helicase',[LIG]:'Ligase'};
-const sq=i=>'abcdefgh'[i&7]+(8-(i>>3));
+const sq=i=>'abcdefghi'[colOf[i]]+(N-rowOf[i]);
 
 /* ============================================================
    MOLECULE ART, after David Goodsell: groups of round atoms, flat
@@ -437,12 +460,12 @@ const pic=(s,t)=>`<svg viewBox="0 0 100 100" aria-hidden="true"><use href="#s${s
 /* still parts of the board: squares, crowded cytoplasm, membranes */
 function ground(){
   let a=0x5eed;const R=()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
-  let o='<rect width="800" height="800" fill="var(--sq-b)"/>';
-  for(let i=0;i<64;i++)if(((i>>3)+(i&7))%2===0)o+=`<rect x="${(i&7)*100}" y="${(i>>3)*100}" width="100" height="100" fill="var(--sq-a)"/>`;
-  o+='<rect width="800" height="100" fill="#f0408f" opacity=".16"/><rect y="700" width="800" height="100" fill="#1f86dc" opacity=".16"/><g fill="#5fb4dc" opacity=".17">';
-  for(let k=0;k<46;k++){const x=R()*800,y=110+R()*580,n=3+Math.floor(R()*5),r=5+R()*6;for(let j=0;j<n;j++)o+=ci(x+(R()-.5)*r*4,y+(R()-.5)*r*4,r.toFixed(1),'inherit').replace(' fill="inherit"','');}
+  let o='<rect width="900" height="900" fill="var(--sq-b)"/>';
+  for(let i=0;i<SQ;i++)if((rowOf[i]+colOf[i])%2===0)o+=`<rect x="${colOf[i]*100}" y="${rowOf[i]*100}" width="100" height="100" fill="var(--sq-a)"/>`;
+  o+='<rect width="900" height="100" fill="#f0408f" opacity=".16"/><rect y="800" width="900" height="100" fill="#1f86dc" opacity=".16"/><g fill="#5fb4dc" opacity=".17">';
+  for(let k=0;k<58;k++){const x=R()*900,y=110+R()*680,n=3+Math.floor(R()*5),r=5+R()*6;for(let j=0;j<n;j++)o+=ci(x+(R()-.5)*r*4,y+(R()-.5)*r*4,r.toFixed(1),'inherit').replace(' fill="inherit"','');}
   o+='</g>';
-  for(const y of [100,700]){let m='';for(let x=8;x<800;x+=16)m+=ci(x,y-5,4.6,'#fff')+ci(x,y+5,4.6,'#fff');o+=`<g stroke="#4f93b5" stroke-width="1.6">${m}</g>`;}
+  for(const y of [100,800]){let m='';for(let x=8;x<900;x+=16)m+=ci(x,y-5,4.6,'#fff')+ci(x,y+5,4.6,'#fff');o+=`<g stroke="#4f93b5" stroke-width="1.6">${m}</g>`;}
   return o;
 }
 
@@ -453,24 +476,28 @@ const vsAI=()=>G.opp!=='2p', mine=()=>G.st.over<0&&!(vsAI()&&G.st.turn===1);
 const who=s=>vsAI()?(s?'The AI':'You'):(s?'Pink':'Blue');
 function newGame(){clearTimeout(timer);G={st:E.start(),hist:[],log:[],opp,last:null,done:false,born:true};sel=-1;want=0;hint='';save();draw();}
 function save(){store.set('game',JSON.stringify({st:G.st,opp:G.opp,log:G.log.slice(0,60),last:G.last,done:G.done,hist:G.hist.slice(-30)}));}
-function load(){try{const g=JSON.parse(store.get('game','null'));if(g&&g.st&&g.st.b.length===64&&g.st.over<0){G=g;return true;}}catch(e){}return false;}
+function load(){try{const g=JSON.parse(store.get('game','null'));if(g&&g.st&&g.st.b.length===SQ&&g.st.over<0){G=g;return true;}}catch(e){}return false;}
 
 function describe(s,a){const w=who(s),n=NAME[typ(G.st.b[a.f])];
-  return a.k==='move'?`${w} moved ${n} to ${sq(a.t)}`:a.k==='take'?`${w} destroyed RNA on ${sq(a.t)}`:a.k==='mutate'?`${w} mutated the gene on ${sq(a.t)}`:
-    a.k==='repair'?`${w} repaired the gene on ${sq(a.t)}`:a.k==='shove'?`${w} pushed a ${NAME[typ(G.st.b[a.t])]} back to ${sq(a.to)}`:a.k==='build'?`${w} built a ${NAME[a.e]} on ${sq(a.f)}`:`${w} had no move`;}
+  return a.k==='move'?`${w} moved ${n} to ${sq(a.t)}`:a.k==='take'?`${w} captured ${typ(G.st.b[a.t])===RNA?'RNA':'a '+NAME[typ(G.st.b[a.t])]} on ${sq(a.t)}`:a.k==='mutate'?`${w} mutated the gene on ${sq(a.t)}`:
+    a.k==='repair'?`${w} repaired the gene on ${sq(a.t)}`:a.k==='build'?`${w} built a ${NAME[a.e]} on ${sq(a.f)}`:`${w} had no move`;}
 function act(a){
   const s=G.st.turn;G.hist.push({st:G.st,last:G.last,n:G.log.length});if(G.hist.length>200)G.hist.shift();
   G.log.unshift(describe(s,a));G.last=a;G.st=E.apply(G.st,a);sel=-1;want=0;hint='';
-  const S={mutate:[170,.2,.12],repair:[620,.16,.08],build:[440,.14,.08],shove:[240,.12,.08],take:[210,.1,.08]}[a.k]||[330,.07,.05];beep(...S);
+  const S={mutate:[170,.2,.12],repair:[620,.16,.08],build:[440,.14,.08],take:[210,.1,.08]}[a.k]||[330,.07,.05];beep(...S);
   if(G.st.over>=0)finish();
   save();draw();
 }
 function finish(){
-  if(vsAI()&&!G.done){const r=record();G.st.over===1?r.w++:r.l++;store.set('record',JSON.stringify(r));}
-  G.done=true;const w=1-G.st.over,youWin=vsAI()&&w===0,built=G.log.filter(l=>l.startsWith(who(w)+' built')).length;
-  $('#endT').textContent=vsAI()?(youWin?'You win':'You lose'):who(w)+' wins';
-  $('#endP').textContent=`${vsAI()?(youWin?'The AI’s cell has cancer.':'Your cell has cancer.'):who(1-w)+' has cancer.'} The last gene fell on turn ${Math.ceil(G.st.n/2)}. ${who(w)} built ${built} enzyme${built===1?'':'s'} and had ${G.st.mut[w]} of ${WIN} mutations.`;
-  if(youWin||!vsAI())[523,659,784,1047].forEach((f,i)=>setTimeout(()=>beep(f,.16,.09),i*110+250));
+  const st=G.st,L=st.over,tie=L===2,w=1-L,youWin=vsAI()&&w===0,cap=l=>l[0].toUpperCase()+l.slice(1);
+  if(vsAI()&&!G.done&&!tie){const r=record();youWin?r.w++:r.l++;store.set('record',JSON.stringify(r));}
+  G.done=true;
+  $('#endT').textContent=tie?'A draw':vsAI()?(youWin?'You win':'You lose'):who(w)+' wins';
+  if(tie)$('#endP').textContent=`Time ran out with ${st.mut[0]} mutated genes on each side.`;
+  else{const cell=vsAI()?(youWin?'the AI’s cell':'your cell'):who(L)+'’s cell',mine=l=>G.log.filter(x=>x.startsWith(who(w)+' '+l)).length,b=mine('built'),c=mine('captured');
+    $('#endP').textContent=(st.mut[L]>=WIN?`${cap(cell)} has ${WIN} mutated genes, and that is cancer.`:`Time ran out, and ${cell} has more mutated genes: ${st.mut[L]} against ${st.mut[w]}. That is cancer.`)+
+      ` ${who(w)} built ${b} enzyme${b===1?'':'s'} and made ${c} capture${c===1?'':'s'}.`;}
+  if(youWin||(!vsAI()&&!tie))[523,659,784,1047].forEach((f,i)=>setTimeout(()=>beep(f,.16,.09),i*110+250));
   setTimeout(()=>{if(G.st.over>=0&&!$('#dEnd').open)$('#dEnd').showModal();},900);
 }
 function undo(){
@@ -487,10 +514,10 @@ function think(){
 /* ---------- input ---------- */
 let hint='';
 const reach=i=>{const o=[];if(i>=0&&G.st.b[i])E.pieceActions(G.st,i,o);return o;};
-const INFO={[RNA]:'RNA moves up to 3 squares straight. Or pick an enzyme below to build it here.',
-  [NUC]:'Nuclease moves on diagonals. It mutates an enemy gene that it touches.',
-  [HEL]:'Helicase moves up to 3 squares straight. It pushes back an enemy enzyme that it touches.',
-  [LIG]:'Ligase moves 1 square. It repairs a mutated gene that it touches, and is used up.'};
+const INFO={[RNA]:'RNA: moves 1 square straight. Or pick an enzyme to build here.',
+  [NUC]:'Nuclease: moves on diagonals and mutates enemy genes it touches.',
+  [HEL]:'Helicase: moves and captures any distance in a straight line.',
+  [LIG]:'Ligase: moves 1 square. Repairs one mutated gene it touches.'};
 function tap(i){
   if(G.st.over>=0)return;
   const v=G.st.b[i],mineP=v&&side(v)===G.st.turn&&mine(),t=typ(v);
@@ -514,52 +541,54 @@ function pick(e){
 const art=$('#art'),cells=$('#cells');
 art.innerHTML=`<defs>${symbols()}<radialGradient id="hot"><stop offset=".35" stop-color="#FF5E14" stop-opacity=".75"/><stop offset="1" stop-color="#FF5E14" stop-opacity=".12"/></radialGradient></defs>${ground()}<g id="under"></g><g id="pieces"></g><g id="over"></g>`;
 const under=$('#under'),over=$('#over'),pg=$('#pieces'),live=new Map(),btns=[];
-for(let i=0;i<64;i++){const b=document.createElement('button');b.type='button';b.tabIndex=i===56?0:-1;b.addEventListener('click',()=>{roam(i);tap(i);});cells.appendChild(b);btns.push(b);}
-let at=56;function roam(i,focus){btns[at].tabIndex=-1;at=i;btns[i].tabIndex=0;if(focus)btns[i].focus();}
-cells.addEventListener('keydown',e=>{const d={ArrowUp:-8,ArrowDown:8,ArrowLeft:-1,ArrowRight:1}[e.key];if(!d)return;const n=at+d;if(n<0||n>63||(Math.abs(d)===1&&n>>3!==at>>3))return;e.preventDefault();roam(n,true);});
-const XY=i=>[(i&7)*100,(i>>3)*100], put=(g,i)=>{const [x,y]=XY(i);g.style.transform=`translate(${x}px,${y}px)`;};
-$('#dock').innerHTML=[[NUC,'mutates'],[LIG,'repairs'],[HEL,'pushes']].map(([e,w])=>`<button type="button" data-e="${e}"><svg viewBox="0 0 100 100" aria-hidden="true"><use/></svg><b>${NAME[e]}</b><small>${COST[e]} RNA, ${w}</small></button>`).join('');
+for(let i=0;i<SQ;i++){const b=document.createElement('button');b.type='button';b.tabIndex=i===SQ-N?0:-1;b.addEventListener('click',()=>{roam(i);tap(i);});cells.appendChild(b);btns.push(b);}
+let at=SQ-N;function roam(i,focus){btns[at].tabIndex=-1;at=i;btns[i].tabIndex=0;if(focus)btns[i].focus();}
+cells.addEventListener('keydown',e=>{const d={ArrowUp:-N,ArrowDown:N,ArrowLeft:-1,ArrowRight:1}[e.key];if(!d)return;const n=at+d;if(n<0||n>=SQ||(Math.abs(d)===1&&rowOf[n]!==rowOf[at]))return;e.preventDefault();roam(n,true);});
+const XY=i=>[colOf[i]*100,rowOf[i]*100], put=(g,i)=>{const [x,y]=XY(i);g.style.transform=`translate(${x}px,${y}px)`;};
+$('#dock').innerHTML=[[NUC,'mutates'],[LIG,'repairs'],[HEL,'hunts']].map(([e,w])=>`<button type="button" data-e="${e}"><svg viewBox="0 0 100 100" aria-hidden="true"><use/></svg><b>${NAME[e]}</b><small>${COST[e]} RNA, ${w}</small></button>`).join('');
 const docks=[...$('#dock').children];docks.forEach(b=>b.addEventListener('click',()=>pick(+b.dataset.e)));
 
 function draw(){
   const st=G.st,b=st.b,L=sel>=0?reach(sel):[],own=sel>=0&&side(b[sel])===st.turn&&mine();
   /* pieces keep their identity, so a move slides */
   const ids=new Set();
-  for(let i=0;i<64;i++){const v=b[i];if(!v)continue;const id=v>>4,s=side(v),t=typ(v);ids.add(id);let p=live.get(id);
+  for(let i=0;i<SQ;i++){const v=b[i];if(!v)continue;const id=v>>4,s=side(v),t=typ(v);ids.add(id);let p=live.get(id);
     if(!p){const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('class','p');g.innerHTML='<use x="4" y="4" width="92" height="92"/>';pg.appendChild(g);p={g,u:g.firstChild,t:0,i};live.set(id,p);
-      if(i===st.born){put(g,E.home(s)*8+(i&7));g.style.opacity=0;g.getBoundingClientRect();g.style.opacity=1;}}
+      if(i===st.born){put(g,E.home(s)*N+colOf[i]);g.style.opacity=0;g.getBoundingClientRect();g.style.opacity=1;}}
     if(p.t!==t){const was=p.t;p.t=t;p.u.setAttribute('href',`#s${s}${t}`);p.g.classList.remove('pop','hitfx');
       if(was){p.g.getBoundingClientRect();p.g.classList.add(t===MUT?'hitfx':'pop');}}
     put(p.g,i);p.i=i;}
   for(const [id,p] of live)if(!ids.has(id)){live.delete(id);p.g.style.opacity=0;setTimeout(()=>p.g.remove(),260);}
 
   let u='',o='';const box=(i,f)=>{const [x,y]=XY(i);u+=`<rect x="${x}" y="${y}" width="100" height="100" fill="${f}"/>`;};
-  if(G.last&&G.last.k!=='pass'){for(const i of new Set([G.last.f,G.last.t,G.last.to]))if(i>=0)box(i,'rgba(255,200,61,.5)');}
-  for(let i=0;i<64;i++)if(typ(b[i])===NUC)for(let j=0;j<64;j++)if(typ(b[j])===GENE&&side(b[j])!==side(b[i])&&Math.abs((i>>3)-(j>>3))<2&&Math.abs((i&7)-(j&7))<2)box(j,'url(#hot)');
+  if(G.last&&G.last.k!=='pass'){for(const i of new Set([G.last.f,G.last.t]))box(i,'rgba(255,200,61,.5)');}
+  for(let i=0;i<SQ;i++)if(typ(b[i])===NUC)for(let j=0;j<SQ;j++)if(typ(b[j])===GENE&&side(b[j])!==side(b[i])&&Math.abs(rowOf[i]-rowOf[j])<2&&Math.abs(colOf[i]-colOf[j])<2)box(j,'url(#hot)');
   if(sel>=0){const [x,y]=XY(sel);u+=`<rect x="${x+3}" y="${y+3}" width="94" height="94" rx="10" fill="rgba(134,231,80,.65)" stroke="${INK}" stroke-width="5"/>`;}
   for(const a of L){const [x,y]=XY(a.t);
     if(a.k==='move')u+=`<circle cx="${x+50}" cy="${y+50}" r="15" fill="${own?'#86E750':'#fff'}" stroke="${INK}" stroke-width="4"/>`;
-    else if(a.k!=='build')o+=`<circle cx="${x+50}" cy="${y+50}" r="44" fill="none" stroke="${INK}" stroke-width="13"/><circle cx="${x+50}" cy="${y+50}" r="44" fill="none" stroke="${a.k==='repair'?'#86E750':a.k==='shove'?AMBER:'#FF5E14'}" stroke-width="7"/>`;}
-  if(want&&mine())for(let i=0;i<64;i++)if(typ(b[i])===RNA&&side(b[i])===st.turn){const [x,y]=XY(i);u+=`<rect x="${x+4}" y="${y+4}" width="92" height="92" rx="10" fill="rgba(134,231,80,.6)" stroke="${INK}" stroke-width="4"/>`;}
+    else if(a.k!=='build')o+=`<circle cx="${x+50}" cy="${y+50}" r="44" fill="none" stroke="${INK}" stroke-width="13"/><circle cx="${x+50}" cy="${y+50}" r="44" fill="none" stroke="${a.k==='repair'?'#86E750':'#FF5E14'}" stroke-width="7"/>`;}
+  if(want&&mine())for(let i=0;i<SQ;i++)if(typ(b[i])===RNA&&side(b[i])===st.turn){const [x,y]=XY(i);u+=`<rect x="${x+4}" y="${y+4}" width="92" height="92" rx="10" fill="rgba(134,231,80,.6)" stroke="${INK}" stroke-width="4"/>`;}
   /* the gene that makes RNA next */
-  if(st.over<0)for(const s of [0,1]){const c=E.nextGene(st,s);if(c<0)continue;const x=c*100+50,y=s?108:692,d=s?1:-1;o+=`<path d="M${x-13} ${y}h26l-13 ${d*17}z" fill="#86E750" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>`;}
+  if(st.over<0)for(const s of [0,1]){if(st.n+(s===st.turn?2:1)>CLOCK)continue;const c=E.nextGene(st,s);if(c<0)continue;const x=c*100+50,y=s?108:792,d=s?1:-1;o+=`<path d="M${x-13} ${y}h26l-13 ${d*17}z" fill="#86E750" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>`;}
   const f='font-size="17" font-weight="700" fill="#33536b" font-family="system-ui,sans-serif"';
-  for(let k=0;k<8;k++)u+=`<text x="5" y="${k*100+20}" ${f}>${8-k}</text><text x="${k*100+94}" y="794" text-anchor="end" ${f}>${'abcdefgh'[k]}</text>`;
+  for(let k=0;k<N;k++)u+=`<text x="5" y="${k*100+20}" ${f}>${N-k}</text><text x="${k*100+94}" y="894" text-anchor="end" ${f}>${'abcdefghi'[k]}</text>`;
   under.innerHTML=u;over.innerHTML=o;
 
   const go=new Map(L.filter(a=>own&&a.k!=='build').map(a=>[a.t,a.k]));
   btns.forEach((el,i)=>{const v=b[i],g=go.get(i);el.className=g||(want&&typ(v)===RNA&&side(v)===st.turn)?'go':'';
-    el.setAttribute('aria-label',sq(i)+', '+(v?(side(v)?(vsAI()?'AI ':'pink '):(vsAI()?'your ':'blue '))+NAME[typ(v)]:'empty')+(g?', you can '+({move:'move here',take:'destroy this',mutate:'mutate this',repair:'repair this',shove:'push this back'})[g]:'')+(i===sel?', selected':''));});
+    el.setAttribute('aria-label',sq(i)+', '+(v?(side(v)?(vsAI()?'AI ':'pink '):(vsAI()?'your ':'blue '))+NAME[typ(v)]:'empty')+(g?', you can '+({move:'move here',take:'capture this',mutate:'mutate this',repair:'repair this'})[g]:'')+(i===sel?', selected':''));});
 
   for(const s of [0,1]){const el=$(s?'#opp':'#you');el.classList.toggle('on',st.over<0&&st.turn===s);
     el.children[1].textContent=vsAI()?(s?'AI, '+G.opp:'You'):(s?'Pink':'Blue');el.children[2].textContent=st.rna[s]+' RNA';
     el.children[3].innerHTML=`<span>Mutated</span>`+Array.from({length:WIN},(_,k)=>`<i class="${k<st.mut[s]?'x':''}"></i>`).join('');el.children[3].setAttribute('role','img');el.children[3].setAttribute('aria-label',`${st.mut[s]} of ${WIN} genes mutated`);}
   const near=st.over<0&&st.mut[vsAI()?0:st.turn]===WIN-1;$('#plate').classList.toggle('warn',near);
   const last=G.log[0];
-  $('#say').textContent=st.over>=0?`${who(1-st.over)} ${who(1-st.over)==='You'?'win':'wins'}. Start a new game to play again.`:hint?hint:
+  $('#say').textContent=st.over===2?'A draw. Start a new game to play again.':st.over>=0?`${who(1-st.over)} ${who(1-st.over)==='You'?'win':'wins'}. Start a new game to play again.`:hint?hint:
     !mine()?(last?last+'. ':'')+'The AI is thinking.':
-    !last?`${vsAI()?'You go':'Blue goes'} first. Pick an enzyme to build, or tap one of your molecules.`:
+    !last?`${vsAI()?'You go':'Blue goes'} first. Build an enzyme or tap a molecule.`:
     `${last}. ${near?'One more mutation and '+(vsAI()?'you lose':'this cell loses')+'.':vsAI()?'Your turn.':who(st.turn)+' to play.'}`;
+  const left=Math.ceil((CLOCK-st.n+1)/2),ck=$('#clock');ck.hidden=st.over>=0;ck.classList.toggle('low',left<=5);ck.classList.toggle('over',left<1);
+  ck.innerHTML=left>0?`<b>${left}</b> turn${left===1?'':'s'} left`:'<b>Overtime</b>';
   const ds=vsAI()?0:st.turn;docks.forEach(d=>{const e=+d.dataset.e;d.classList.toggle('no',!mine()||st.rna[ds]<COST[e]);d.setAttribute('aria-pressed',want===e);d.querySelector('use').setAttribute('href',`#s${ds}${e}`);});
   $('#undo').disabled=!G.hist.length;$('#snd').textContent=quiet()?'Sound off':'Sound on';
   $('#log').innerHTML=G.log.slice(0,40).map(l=>`<li>${l}</li>`).join('');
@@ -576,21 +605,21 @@ const dNew=$('#dNew'),dHelp=$('#dHelp'),dEnd=$('#dEnd');
 function askNew(){dNew.querySelector(`[value="${opp}"]`).checked=true;const r=record();$('#rec').textContent=r.w+r.l?`Your record against the AI: ${r.w} won, ${r.l} lost.`:'';$('#rec').hidden=!(r.w+r.l);dNew.returnValue='';dNew.showModal();}
 dNew.addEventListener('close',()=>{if(dNew.returnValue!=='go')return;opp=dNew.querySelector('[name=o]:checked').value;store.set('opp',opp);newGame();});
 dEnd.addEventListener('close',()=>{if(dEnd.returnValue==='again')newGame();dEnd.returnValue='';});
-dHelp.addEventListener('close',()=>store.set('rules_seen','4'));
+dHelp.addEventListener('close',()=>store.set('rules_seen','5'));
 $('#undo').addEventListener('click',undo);$('#new').addEventListener('click',askNew);$('#help').addEventListener('click',()=>{dHelp.showModal();dHelp.scrollTop=0;});
 $('#snd').addEventListener('click',()=>{store.set('sound',quiet()?'on':'off');beep(660,.1,.08);$('#snd').textContent=quiet()?'Sound off':'Sound on';});
 
-$('#mol').innerHTML=[[GENE,'Gene','8 per side. Genes do not move. Each turn, one healthy gene makes one RNA in the square in front of it.'],
+$('#mol').innerHTML=[[GENE,'Gene','9 per side. Genes do not move. Each turn, one healthy gene makes one RNA in the square in front of it.'],
   [MUT,'Mutated gene','It makes no RNA. It counts toward the 5 that lose the game. A Ligase can repair it.'],
-  [RNA,'RNA','Moves up to 3 squares in a straight line. It blocks squares and pays for enzymes.'],
-  [NUC,'Nuclease, 3 RNA','Moves any distance on diagonals. It mutates one enemy gene that it touches.'],
+  [RNA,'RNA','Moves 1 square in a straight line. It blocks squares and pays for enzymes.'],
+  [NUC,'Nuclease, 2 RNA','Moves any distance on diagonals. It mutates one enemy gene that it touches.'],
   [LIG,'Ligase, 2 RNA','Moves 1 square in any direction. It repairs one of your genes that it touches, and is used up.'],
-  [HEL,'Helicase, 1 RNA','Moves up to 3 squares in a straight line. It pushes an enemy enzyme that it touches up to 3 squares back toward its own side.']]
+  [HEL,'Helicase, 4 RNA','Moves any distance in a straight line. It is the strongest molecule for capturing and for guarding.']]
   .map(([t,h,p])=>`<div>${pic(0,t)}<span><h3>${h}</h3><p>${p}</p></span></div>`).join('');
 
 window.__dnachess={state:()=>G.st,tap,pick,undo,engine:E,set(st,o,log){clearTimeout(timer);G={st,hist:[],log:log||[],opp:o||opp,last:null,done:false};sel=-1;want=0;hint='';draw();}};
 if(load())draw();else newGame();
-if(!window.__IFRAME_EMBED__&&store.get('rules_seen','')!=='4')dHelp.showModal();
+if(!window.__IFRAME_EMBED__&&store.get('rules_seen','')!=='5')dHelp.showModal();
 })();
 </script>
 <script>

@@ -1,7 +1,7 @@
 {
   "name": "DNA Chess",
   "short_name": "DNA Chess",
-  "description": "Your genome is your back row. Build enzymes from RNA and mutate 5 of your opponent's 8 genes. Play the AI or a friend.",
+  "description": "Your genome is your back row. Build enzymes from RNA and mutate 5 of your opponent's 9 genes. Play the AI or a friend.",
   "id": "/dna-chess.html",
   "start_url": "/dna-chess.html?source=pwa",
   "scope": "/dna-chess.html",

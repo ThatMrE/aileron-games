@@ -4,7 +4,7 @@
    The fetch handler only touches the DNA Chess app shell, and cache cleanup
    only evicts "dnachess-" caches, so a neighbouring app is never affected.
    Bump CACHE_VERSION whenever the precached assets change. */
-const CACHE_VERSION = 'dnachess-v2';
+const CACHE_VERSION = 'dnachess-v3';
 const PRECACHE = [
   '/dna-chess.html',
   '/dna-chess.webmanifest',
