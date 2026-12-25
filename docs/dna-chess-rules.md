@@ -38,6 +38,18 @@ gets the same setup, turned around. Blue goes first.
   from your nearest other RNA.
 - If you have no legal action, your turn passes.
 
+## Gene states
+
+| State | Look | Effect |
+|---|---|---|
+| Healthy | whole strand in the color of the side | makes RNA |
+| Under attack | orange glow | an enemy enzyme can mutate it next turn |
+| Mutated | broken gray strand with an orange tumor | makes no RNA, and counts toward 5 |
+| Repaired | healthy strand with a green patch | makes RNA, and does not count |
+
+Enzymes and RNA have no states. A capture removes them from the board, and they
+appear in the tray of the side that captured them.
+
 ## The clock
 
 The clock is 45 turns for each player. After that, genes make no more RNA.
@@ -74,11 +86,12 @@ Blue, the side that moves first.
 
 | Test | Games | First won | Second won | Draws |
 |---|---|---|---|---|
-| Normal, the 100-game run | 100 | 47 | 53 | 0 |
-| Normal, large run | 450 | 223 | 226 | 1 |
-| Hard | 112 | 52 | 60 | 0 |
+| Normal | 1393 | 657 | 733 | 3 |
+| Hard | 345 | 162 | 183 | 0 |
 
-In the large run:
+The second side has a small advantage: it won about 53% of the games.
+
+In a run of 450 Normal games:
 
 - 284 games ended with 5 mutated genes, 141 on the clock and 24 in overtime.
 - A game had about 74 moves, 8 mutations, 1 repair and 22 captures.

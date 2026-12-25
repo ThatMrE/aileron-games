@@ -63,7 +63,7 @@
 
   /* ---------- the game: phone first ---------- */
   .game{max-width:560px;margin:0 auto;padding:0 6px 12px;display:grid;gap:6px;grid-template-columns:minmax(0,1fr);
-    grid-template-areas:"opp" "board" "you" "say" "dock" "bar"}
+    grid-template-areas:"opp" "capb" "board" "capa" "you" "say" "dock" "bar"}
   .who{display:flex;align-items:center;gap:8px;padding:0 8px;min-height:34px;font-size:.95rem}
   .who b{font-weight:700}
   .who b,.who .rna{white-space:nowrap}
@@ -78,6 +78,14 @@
   @media (max-width:345px){.hits span{display:none}}
   #opp{grid-area:opp;--c:var(--opp)} #you{grid-area:you;--c:var(--you)}
   #opp .dot{background:var(--opp)} #you .dot{background:var(--you)}
+
+  /* captured pieces, next to the player who took them */
+  .cap{display:flex;align-items:center;gap:7px;height:24px;padding:0 8px;overflow:hidden}
+  .cap span{display:flex;align-items:center;flex:none}
+  .cap svg{width:24px;height:24px}
+  .cap i{font-style:normal;font-weight:700;font-size:.84rem;margin-left:1px}
+  .cap:empty::before{content:"No captures yet";font-size:.84rem;color:var(--soft)}
+  #capB{grid-area:capb} #capA{grid-area:capa}
 
   .plate{grid-area:board;position:relative;padding:6px;background:#fff;
     clip-path:polygon(var(--cut) 0,calc(100% - var(--cut)) 0,100% var(--cut),100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,var(--cut) 100%,0 calc(100% - var(--cut)),0 var(--cut))}
@@ -94,9 +102,9 @@
 
   .p{transition:transform .3s cubic-bezier(.22,.8,.3,1),opacity .25s}
   .p.pop use{animation:pop .4s cubic-bezier(.2,.9,.3,1)}
-  .p.hitfx use{animation:shake .45s linear}
+  .p.hitfx use{animation:hurt .7s cubic-bezier(.3,.7,.4,1)}
+  @keyframes hurt{0%{transform:scale(1)}18%{transform:scale(1.5) rotate(-10deg)}34%{transform:scale(.85) rotate(8deg)}52%{transform:scale(1.18) rotate(-5deg)}72%{transform:scale(.97) rotate(2deg)}}
   @keyframes pop{from{transform:scale(.45)}}
-  @keyframes shake{20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
   .p use{transform-box:fill-box;transform-origin:center}
 
   .say{grid-area:say;min-height:46px;padding:2px 8px;font-size:1rem;line-height:1.35;display:flex;align-items:center;gap:12px}
@@ -122,24 +130,25 @@
 
   @media(max-width:380px){.dock{gap:4px}.dock b{font-size:.77rem}.dock small{font-size:.72rem}.bar button{font-size:.86rem}}
   @media(max-width:345px){.dock b{font-size:.68rem}.bar button{font-size:.8rem;padding:0 4px}}
-  @media(max-height:700px) and (max-width:899px){.say{min-height:40px;font-size:.95rem}.who{min-height:28px}.game{gap:4px}.dock button{min-height:52px;padding:2px}.dock svg{width:29px;height:29px}.top{padding-top:calc(4px + env(safe-area-inset-top));padding-bottom:0}}
+  @media(max-height:700px) and (max-width:899px){.say{min-height:40px;font-size:.95rem}.who{min-height:25px}.cap{height:19px}.cap svg{width:19px;height:19px}.bar button{min-height:42px}.game{gap:3px}.dock button{min-height:48px;padding:1px 2px}.dock svg{width:25px;height:25px}.top a{padding:4px 0}.top{padding-top:calc(4px + env(safe-area-inset-top));padding-bottom:0}}
 
   @media(min-width:900px){
     .game{--b:min(660px,calc(100vh - 110px));max-width:1080px;grid-template-columns:var(--b) 330px;justify-content:center;column-gap:34px;padding:10px 16px 30px;
-      grid-template-areas:"board opp" "board say" "board dock" "board bar" "board log" "board you";grid-template-rows:auto auto auto auto minmax(0,1fr) auto}
+      grid-template-areas:"board opp" "board capb" "board say" "board dock" "board bar" "board log" "board capa" "board you";grid-template-rows:auto auto auto auto auto minmax(0,1fr) auto auto}
+    .cap{height:36px;gap:10px}.cap svg{width:34px;height:34px}.cap i{font-size:.95rem}
     .plate{padding:14px;--cut:26px;align-self:start}
     .plate::before{background:linear-gradient(135deg,var(--lime) 58px,transparent 0),linear-gradient(225deg,var(--lime) 58px,transparent 0),linear-gradient(45deg,var(--lime) 58px,transparent 0),linear-gradient(315deg,var(--lime) 58px,transparent 0)}
     .say{font-size:1.15rem;min-height:84px}
-    .dock{grid-template-columns:1fr 1fr;gap:8px}.dock button{padding:8px 6px}.dock svg{width:46px;height:46px}.dock b{font-size:1.05rem}.dock small{font-size:.92rem}
-    .bar{grid-template-columns:1fr 1fr;margin-top:8px}
-    .log{grid-area:log;display:block;overflow:auto;min-height:0;font-size:.92rem;color:var(--soft);padding:8px;list-style:none;max-height:170px}
+    .dock{grid-template-columns:1fr 1fr;gap:8px}.dock button{padding:4px 8px;grid-template-columns:44px minmax(0,1fr);column-gap:6px;justify-items:start;text-align:left}.dock svg{width:44px;height:44px;grid-row:1/3}.dock b{font-size:.95rem;align-self:end}.dock small{font-size:.84rem;align-self:start}
+    .bar{margin-top:4px}.bar button{font-size:.86rem;padding:0 4px}
+    .log{grid-area:log;display:block;overflow:auto;height:0;min-height:100%;font-size:.92rem;color:var(--soft);padding:4px 8px;list-style:none}
     .log li{padding:2px 0}
   }
   /* phone on its side: board left, controls right */
   @media(orientation:landscape) and (max-height:520px){
     .top{display:none}
     .game{--b:calc(100vh - 12px);max-width:none;grid-template-columns:var(--b) minmax(0,1fr);column-gap:12px;padding:6px max(10px,env(safe-area-inset-right)) 6px max(6px,env(safe-area-inset-left));
-      grid-template-areas:"board opp" "board say" "board dock" "board bar" "board you";grid-template-rows:auto 1fr auto auto auto}
+      grid-template-areas:"board opp" "board capb" "board say" "board dock" "board bar" "board capa" "board you";grid-template-rows:auto auto 1fr auto auto auto auto}
     .plate{padding:6px;--cut:14px}.log{display:none}
     .dock button{padding:4px 2px}.dock svg{width:34px;height:34px}.dock small{font-size:.76rem}.dock b{font-size:.86rem}
     .bar{grid-template-columns:repeat(4,1fr);margin:0}.bar button{min-height:44px;font-size:.86rem}
@@ -191,12 +200,14 @@
 
 <main class="game" id="game">
   <div class="who" id="opp"><span class="dot"></span><b></b><span class="rna"></span><span class="hits"></span></div>
+  <div class="cap" id="capB" role="img"></div>
   <div class="plate" id="plate">
     <div class="board">
       <svg id="art" viewBox="0 0 900 900" aria-hidden="true"></svg>
       <div id="cells" role="group" aria-label="Board, 9 by 9. Use the arrow keys to move between squares."></div>
     </div>
   </div>
+  <div class="cap" id="capA" role="img"></div>
   <div class="who" id="you"><span class="dot"></span><b></b><span class="rna"></span><span class="hits"></span></div>
   <div class="say"><p id="say" role="status"></p><p id="clock"></p></div>
   <div class="dock" id="dock" role="group" aria-label="Build an enzyme"></div>
@@ -462,7 +473,9 @@ function helix(t,x0,amp,y0,y1,steps,mut){
 }
 const ART={
   [GENE]:t=>helix(t,50,21,11,89,14,false),
-  [MUT]:t=>helix(t,50,21,11,89,14,true)+`<path d="M14 58 34 41 45 57 58 40 68 57 87 42" fill="none" stroke="${INK}" stroke-width="15" stroke-linejoin="round" stroke-linecap="round"/><path d="M14 58 34 41 45 57 58 40 68 57 87 42" fill="none" stroke="#FF5E14" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>`,
+  /* the strand is broken, its color is gone, and a tumor grows in the gap */
+  [MUT]:t=>{const h=helix(t,50,21,11,89,14,true),half=(y,a)=>`<g transform="rotate(${a} 50 ${y})"><svg x="0" y="${y<50?0:62}" width="100" height="${y<50?38:38}" viewBox="0 ${y<50?0:62} 100 38" overflow="hidden">${h}</svg></g>`;
+    return half(20,-13)+half(80,-13)+sub([[24,52,10],[37,41,11],[53,38,10],[69,43,11],[78,55,10],[66,64,11],[50,66,10],[34,63,11]],['#c23a00','#FF5E14'])+sub([[44,52,11],[59,53,10]],['#ffb27a','#FF8A4C']);},
   /* one strand, bases on one side */
   [RNA]:t=>{const p=[],b=[];for(let i=0;i<9;i++){const u=i/8,y=18+64*u,x=50+Math.sin(u*Math.PI*2.1)*19;p.push([x,y,7.4]);if(i%2)b.push([x+(i%4===1?-13:13),y+1,4.6]);}
     return sub(b,AMBER,2.8)+sub(p,[t.c,t.a],3);},
@@ -484,7 +497,9 @@ const ART={
   [CAS]:t=>sub([[24,17,9],[50,10,10],[76,17,9]],AMBER)+sub([[25,38,14],[18,59,13],[30,78,13],[75,38,14],[82,59,13],[70,78,13]],[t.a,t.b])+sub([[50,33,14],[50,84,12]],t.b)+
       sub([[44,48,7],[53,55,7],[46,64,7],[54,71,7]],[TIP,AMBER],2.8)
 };
-function symbols(){let o='';for(const s of [0,1])for(const t of [GENE,MUT,RNA,NUC,HEL,LIG,TRN,CAS]){
+/* a repaired gene works again, and keeps a patch */
+const PATCH=`<g transform="rotate(-24 50 50)"><rect x="16" y="38" width="68" height="24" rx="11" fill="#86E750" stroke="${INK}" stroke-width="4"/><path d="M36 45v10M50 45v10M64 45v10" stroke="${INK}" stroke-width="4" stroke-linecap="round"/></g>`;
+function symbols(){let o='';for(const s of [0,1])o+=`<symbol id="s${s}fix" viewBox="0 0 100 100" overflow="visible">${ART[GENE](TONE[s])+PATCH}</symbol>`;for(const s of [0,1])for(const t of [GENE,MUT,RNA,NUC,HEL,LIG,TRN,CAS]){
   const g=ART[t](TONE[s]);o+=`<symbol id="s${s}${t}" viewBox="0 0 100 100" overflow="visible">${s&&(t===NUC||t===TRN)?`<g transform="rotate(180 50 50)">${g}</g>`:g}</symbol>`;}return o;}
 const pic=(s,t)=>`<svg viewBox="0 0 100 100" aria-hidden="true"><use href="#s${s}${t}"/></svg>`;
 
@@ -505,15 +520,18 @@ let G, opp=store.get('opp','normal'); if(!/^(easy|normal|hard|2p)$/.test(opp))op
 let sel=-1, want=0, timer=0;                       // chosen square, enzyme picked in the dock, AI timer
 const vsAI=()=>G.opp!=='2p', mine=()=>G.st.over<0&&!(vsAI()&&G.st.turn===1);
 const who=s=>vsAI()?(s?'The AI':'You'):(s?'Pink':'Blue');
-function newGame(){clearTimeout(timer);G={st:E.start(),hist:[],log:[],opp,last:null,done:false,born:true};sel=-1;want=0;hint='';save();draw();}
-function save(){store.set('game',JSON.stringify({v:2,st:G.st,opp:G.opp,log:G.log.slice(0,60),last:G.last,done:G.done,hist:G.hist.slice(-30)}));}
-function load(){try{const g=JSON.parse(store.get('game','null'));if(g&&g.v===2&&g.st&&g.st.b.length===SQ&&g.st.over<0){G=g;return true;}}catch(e){}return false;}
+const none=()=>[new Array(9).fill(0),new Array(9).fill(0)];   // captures: [side][type]
+function newGame(){clearTimeout(timer);G={cap:none(),fix:[],st:E.start(),hist:[],log:[],opp,last:null,done:false,born:true};sel=-1;want=0;hint='';save();draw();}
+function save(){store.set('game',JSON.stringify({v:2,cap:G.cap,fix:G.fix,st:G.st,opp:G.opp,log:G.log.slice(0,60),last:G.last,done:G.done,hist:G.hist.slice(-30)}));}
+function load(){try{const g=JSON.parse(store.get('game','null'));if(g&&g.v===2&&g.st&&g.st.b.length===SQ&&g.st.over<0){G=g;G.cap=G.cap||none();G.fix=G.fix||[];return true;}}catch(e){}return false;}
 
 function describe(s,a){const w=who(s),n=NAME[typ(G.st.b[a.f])];
   return a.k==='move'?`${w} moved ${n} to ${sq(a.t)}`:a.k==='take'?`${w} captured ${typ(G.st.b[a.t])===RNA?'RNA':'a '+NAME[typ(G.st.b[a.t])]} on ${sq(a.t)}`:a.k==='mutate'?`${w} mutated the gene on ${sq(a.t)}`:
     a.k==='repair'?`${w} repaired the gene on ${sq(a.t)}`:a.k==='build'?`${w} built a ${NAME[a.e]} on ${sq(a.f)}`:`${w} had no move`;}
 function act(a){
-  const s=G.st.turn;G.hist.push({st:G.st,last:G.last,n:G.log.length});if(G.hist.length>200)G.hist.shift();
+  const s=G.st.turn;G.hist.push({st:G.st,last:G.last,n:G.log.length,cap:G.cap,fix:G.fix});if(G.hist.length>200)G.hist.shift();
+  if(a.k==='take'){G.cap=G.cap.map(c=>c.slice());G.cap[s][typ(G.st.b[a.t])]++;}
+  if(a.k==='repair')G.fix=G.fix.concat(a.t);else if(a.k==='mutate')G.fix=G.fix.filter(i=>i!==a.t);
   G.log.unshift(describe(s,a));G.last=a;G.st=E.apply(G.st,a);sel=-1;want=0;hint='';
   const S={mutate:[170,.2,.12],repair:[620,.16,.08],build:[440,.14,.08],take:[210,.1,.08]}[a.k]||[330,.07,.05];beep(...S);
   if(G.st.over>=0)finish();
@@ -534,7 +552,7 @@ function finish(){
 function undo(){
   if(!G.hist.length)return;clearTimeout(timer);let h;
   do h=G.hist.pop();while(vsAI()&&h.st.turn===1&&G.hist.length);
-  G.log=G.log.slice(Math.max(0,G.log.length-h.n));G.st=h.st;G.last=h.last;sel=-1;want=0;hint='';save();draw();
+  G.log=G.log.slice(Math.max(0,G.log.length-h.n));G.st=h.st;G.last=h.last;G.cap=h.cap||none();G.fix=h.fix||[];sel=-1;want=0;hint='';save();draw();
 }
 function think(){
   const st=G.st;timer=setTimeout(()=>{if(G.st!==st)return;
@@ -559,7 +577,7 @@ function tap(i){
   want=0;
   if(!v||i===sel){sel=-1;hint='';}
   else if(t===GENE||t===MUT){sel=-1;const own=side(v)===(vsAI()?0:G.st.turn);
-    hint=t===MUT?(own?'This gene is mutated. Move a Ligase next to it to repair it.':'You mutated this gene. It counts toward 5.'):(own?'This is your gene. On every third turn, one of your genes makes one RNA.':'This is an enemy gene. Move a Nuclease or a Cas9 next to it to mutate it.');}
+    hint=t===MUT?(own?'This gene is mutated and makes no RNA. A Ligase can repair it.':'You mutated this gene. It counts toward 5.'):(own?'This is your gene. On every third turn, one of your genes makes one RNA.':'This is an enemy gene. Move a Nuclease or a Cas9 next to it to mutate it.');}
   else{sel=i;hint=mineP?INFO[t]:`${side(v)?(vsAI()?'The AI’s ':'Pink ') : (vsAI()?'Your ':'Blue ')}${INFO[t].replace(/ Or pick.*/,'')}`;}
   draw();
 }
@@ -585,7 +603,7 @@ function draw(){
   const st=G.st,b=st.b,L=sel>=0?reach(sel):[],own=sel>=0&&side(b[sel])===st.turn&&mine();
   /* pieces keep their identity, so a move slides */
   const ids=new Set();
-  for(let i=0;i<SQ;i++){const v=b[i];if(!v)continue;const id=E.idOf(v),s=side(v),t=typ(v);ids.add(id);let p=live.get(id);
+  for(let i=0;i<SQ;i++){const v=b[i];if(!v)continue;const id=E.idOf(v),s=side(v),t=typ(v)===GENE&&G.fix.includes(i)?'fix':typ(v);ids.add(id);let p=live.get(id);
     if(!p){const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('class','p');g.innerHTML='<use x="4" y="4" width="92" height="92"/>';pg.appendChild(g);p={g,u:g.firstChild,t:0,i};live.set(id,p);
       if(i===st.born){put(g,E.home(s)*N+colOf[i]);g.style.opacity=0;g.getBoundingClientRect();g.style.opacity=1;}}
     if(p.t!==t){const was=p.t;p.t=t;p.u.setAttribute('href',`#s${s}${t}`);p.g.classList.remove('pop','hitfx');
@@ -593,9 +611,9 @@ function draw(){
     put(p.g,i);p.i=i;}
   for(const [id,p] of live)if(!ids.has(id)){live.delete(id);p.g.style.opacity=0;setTimeout(()=>p.g.remove(),260);}
 
-  let u='',o='';const box=(i,f)=>{const [x,y]=XY(i);u+=`<rect x="${x}" y="${y}" width="100" height="100" fill="${f}"/>`;};
+  const hot=new Set();let u='',o='';const box=(i,f)=>{const [x,y]=XY(i);u+=`<rect x="${x}" y="${y}" width="100" height="100" fill="${f}"/>`;};
   if(G.last&&G.last.k!=='pass'){for(const i of new Set([G.last.f,G.last.t]))box(i,'rgba(255,200,61,.5)');}
-  {const hot=new Set();for(let i=0;i<SQ;i++)if(typ(b[i])>RNA)for(const a of reach(i))if(a.k==='mutate')hot.add(a.t);for(const j of hot)box(j,'url(#hot)');}
+  for(let i=0;i<SQ;i++)if(typ(b[i])>RNA)for(const a of reach(i))if(a.k==='mutate')hot.add(a.t);for(const j of hot)box(j,'url(#hot)');
   if(sel>=0){const [x,y]=XY(sel);u+=`<rect x="${x+3}" y="${y+3}" width="94" height="94" rx="10" fill="rgba(134,231,80,.65)" stroke="${INK}" stroke-width="5"/>`;}
   for(const a of L){const [x,y]=XY(a.t);
     if(a.k==='move')u+=`<circle cx="${x+50}" cy="${y+50}" r="15" fill="${own?'#86E750':'#fff'}" stroke="${INK}" stroke-width="4"/>`;
@@ -609,11 +627,14 @@ function draw(){
 
   const go=new Map(L.filter(a=>own&&a.k!=='build').map(a=>[a.t,a.k]));
   btns.forEach((el,i)=>{const v=b[i],g=go.get(i);el.className=g||(want&&typ(v)===RNA&&side(v)===st.turn)?'go':'';
-    el.setAttribute('aria-label',sq(i)+', '+(v?(side(v)?(vsAI()?'AI ':'pink '):(vsAI()?'your ':'blue '))+NAME[typ(v)]:'empty')+(g?', you can '+({move:'move here',take:'capture this',mutate:'mutate this',repair:'repair this'})[g]:'')+(i===sel?', selected':''));});
+    el.setAttribute('aria-label',sq(i)+', '+(v?(side(v)?(vsAI()?'AI ':'pink '):(vsAI()?'your ':'blue '))+(typ(v)===GENE&&G.fix.includes(i)?'repaired ':'')+NAME[typ(v)]+(hot.has(i)?', under attack':''):'empty')+(g?', you can '+({move:'move here',take:'capture this',mutate:'mutate this',repair:'repair this'})[g]:'')+(i===sel?', selected':''));});
 
   for(const s of [0,1]){const el=$(s?'#opp':'#you');el.classList.toggle('on',st.over<0&&st.turn===s);
     el.children[1].textContent=vsAI()?(s?'AI, '+G.opp:'You'):(s?'Pink':'Blue');const k=st.over<0?E.dueIn(st,s):0;el.children[2].textContent=`${st.rna[s]} RNA${k?`, +1 in ${k}`:''}`;
     el.children[3].innerHTML=`<span>Mutated</span>`+Array.from({length:WIN},(_,k)=>`<i class="${k<st.mut[s]?'x':''}"></i>`).join('');el.children[3].setAttribute('role','img');el.children[3].setAttribute('aria-label',`${st.mut[s]} of ${WIN} genes mutated`);}
+  for(const s of [0,1]){const c=G.cap[s],l=[CAS,HEL,NUC,TRN,LIG,RNA].filter(t=>c[t]),el=$(s?'#capB':'#capA');
+    const h=l.map(t=>`<span>${pic(1-s,t)}${c[t]>1?`<i>${c[t]}</i>`:''}</span>`).join('');if(el.dataset.h!==h){el.dataset.h=h;el.innerHTML=h;}
+    el.setAttribute('aria-label',`${who(s)} captured: ${l.map(t=>c[t]+' '+NAME[t]).join(', ')||'nothing'}`);}
   const near=st.over<0&&st.mut[vsAI()?0:st.turn]===WIN-1;$('#plate').classList.toggle('warn',near);
   const last=G.log[0];
   $('#say').textContent=st.over===2?'A draw. Start a new game to play again.':st.over>=0?`${who(1-st.over)} ${who(1-st.over)==='You'?'win':'wins'}. Start a new game to play again.`:hint?hint:
@@ -643,7 +664,8 @@ $('#undo').addEventListener('click',undo);$('#new').addEventListener('click',ask
 $('#snd').addEventListener('click',()=>{store.set('sound',quiet()?'on':'off');beep(660,.1,.08);$('#snd').textContent=quiet()?'Sound off':'Sound on';});
 
 $('#mol').innerHTML=[[GENE,'Gene','9 per side. Genes do not move. On every third turn, one healthy gene makes one RNA in the square in front of it.'],
-  [MUT,'Mutated gene','It makes no RNA. It counts toward the 5 that lose the game. A Ligase can repair it.'],
+  [MUT,'Mutated gene','The strand breaks, the color goes, and a tumor grows. It makes no RNA. It counts toward the 5 that lose the game.'],
+  ['fix','Repaired gene','A Ligase repaired it. It makes RNA again, and it no longer counts. The patch shows where the damage was.'],
   [RNA,'RNA','Moves 1 square in a straight line. It blocks squares and pays for enzymes.'],
   [NUC,'Nuclease, 2 RNA','Moves any distance on diagonals. It mutates one enemy gene that it touches.'],
   [LIG,'Ligase, 2 RNA','Moves 1 square in any direction. It repairs one of your genes that it touches, and is used up.'],
@@ -652,7 +674,7 @@ $('#mol').innerHTML=[[GENE,'Gene','9 per side. Genes do not move. On every third
   [CAS,'Cas9','Moves any distance in any direction. It mutates one enemy gene that it touches. You start with one, and you cannot build another.']]
   .map(([t,h,p])=>`<div>${pic(0,t)}<span><h3>${h}</h3><p>${p}</p></span></div>`).join('');
 
-window.__dnachess={state:()=>G.st,tap,pick,undo,engine:E,set(st,o,log){clearTimeout(timer);G={st,hist:[],log:log||[],opp:o||opp,last:null,done:false};sel=-1;want=0;hint='';draw();}};
+window.__dnachess={state:()=>G.st,cap:()=>G.cap,act,tap,pick,undo,engine:E,set(st,o,log,cap){clearTimeout(timer);G={cap:cap||none(),fix:[],st,hist:[],log:log||[],opp:o||opp,last:null,done:false};sel=-1;want=0;hint='';draw();}};
 if(load())draw();else newGame();
 if(!window.__IFRAME_EMBED__&&store.get('rules_seen','')!=='7')dHelp.showModal();
 })();
