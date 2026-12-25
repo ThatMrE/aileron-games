@@ -891,7 +891,7 @@ function hud() {
 }
 function tabs() {
   const busy = ["scene","showdown","prologue","title","intro","field","layout","morning","lock","final","ending","battle","santa"].includes(S.screen) || S.issue < 1, fight = S.screen === "battle";
-  const t = [["house","Villa Delirium", S.at === "house" && !busy], ["map","City map", !busy], ["party","Party", !fight && !["title","intro"].includes(S.screen)], ["notebook","Notebook", S.screen !== "title" && !fight], ["cast","Cast", !fight], ["key","Key", !fight]];
+  const t = [["house","Villa Delirium", S.at === "house" && !busy], ["map","City map", !busy], ["party","Party", !fight && !["title","intro"].includes(S.screen)], ["notebook","Notebook", S.screen !== "title" && !fight], ["cast","Cast", !fight], ["codex","Codex", !fight && !["title","intro"].includes(S.screen)], ["key","Key", !fight]];
   $("tabs").innerHTML = t.map(([id, n, ok]) => `<button class="tab" data-act="go" data-arg="${id}" ${S.screen === id ? 'aria-current="page"' : ""} ${ok ? "" : "disabled"}>${n.toUpperCase()}</button>`).join("") + `<button class="tab" data-act="restart" ${S.screen === "battle" ? "disabled" : ""}>NEW GAME</button>`;
 }
 function side() {
@@ -3489,6 +3489,32 @@ function scrNotebook() {
     <p class="note">Trust: ${Object.entries(S.trust).map(([k, v]) => `${C[k] ? C[k].n : "Wren"} ${v}`).join(" · ")}</p>
     <p class="note">Boons this Run: ${S.boons.join(", ") || "none"}.</p></div>`;
 }
+/* The Codex: Hell Rot's own entries on the things the game never stops to explain. Each unlocks when the story gets there. */
+const CODEX = [
+  { id:"index", t:"The Rothschild Index", at:0, sub:"Your unfinished measure of mind", p:[
+    "One number for how conscious a thing is. You disturb a system, then you score how complex and how joined-up its answer is. A rested brain answers with a long, rich ring. A brain under the gas answers with a click, and then nothing.",
+    "You never finished it. It was the last chapter of a dissertation you walked out on, and the lab put your name on the draft anyway. Now the Bay Area runs on it. The courts use it. Proposition F uses it. The Weave, the lab's artificial tissue, passes it, so the Weave counts as someone.",
+    "On the night you died in 2044 the monitor scored you. <b>ROTHSCHILD INDEX 0.00</b>, for four minutes. Nobody home. The score never says what it felt like to be nobody."] },
+  { id:"shulgin", t:"The Shulgin Scale", at:0, sub:"The first-person report", p:[
+    "The Index looks at a mind from outside. The scale is the other half: you describe what it was like from inside, and you rate it, the way your hero did in <i>PiHKAL</i>.",
+    "<b>−</b> nothing. <b>±</b> a hint. <b>+</b> you can feel it. <b>++</b> it is working. <b>+++</b> full effect. <b>++++</b> a state so complete it may happen once in a life.",
+    "Your notebook is full of these entries. Your rule: the Index measures the light, the scale measures the warmth, and you need both. A thing can score high on one and be empty on the other."] },
+  { id:"rot", t:"The Rot", at:1, sub:"What the gas took", p:[
+    "Years of nights in the anaesthesia suite, a bench full of xenon and nitrous, and an experiment that stopped being an experiment. Long nitrous misuse damages the nerves and the memory.",
+    "You have numb hands, gaps in the record, and words that will not come when you reach for them. You call all of it the Rot. Five years clean has not given any of it back."] },
+  { id:"spin", t:"Rothschild Index v2: the spin term", at:3, sub:"The part you never finished", p:[
+    "The test has a hole in it. General anaesthetics seem to change how electrons spin in living tissue. Xenon with a nuclear spin knocks a mouse out less well than xenon without one. If both are true, consciousness may leave a quantum signature that the Index cannot see.",
+    "Version 2 adds a spin term for it. Nobody has run it. On the Weave, which has no living chemistry, the spin term might read zero. Then the thing the courts call a person and the thing you call a person are different things.",
+    "That is the Spin Question. The City is going to ask it before the week is out, and your name is on the test."] }
+];
+function scrCodex() {
+  const open = CODEX.filter(e => S.issue >= e.at), sel = open.find(e => e.id === S.codexSel) || open[0];
+  const locked = CODEX.length - open.length;
+  return `<div class="pad"><h2>THE CODEX · ${open.length} OF ${CODEX.length} ENTRIES</h2>
+    <p class="note">Your own entries on the things nobody stops to explain. More open as the week goes on.</p>
+    <div class="chips">${open.map(e => `<button class="chip" style="--c:#f0bd3e" aria-pressed="${sel.id === e.id}" data-act="codexsel" data-arg="${e.id}">${esc(e.t.toUpperCase())}</button>`).join("")}${locked ? `<button class="chip" disabled style="--c:#8d8496">? ${locked} LOCKED</button>` : ""}</div>
+    <div class="frame pad" style="background:var(--panel-2)"><div class="eyebrow">${esc(sel.sub.toUpperCase())}</div><h2>${esc(sel.t.toUpperCase())}</h2>${sel.p.map(t => `<p>${t}</p>`).join("")}</div></div>`;
+}
 function scrCast() {
   const fs = ["all","house","church","theogen","order","machine","law","city","salon","norton"];
   const list = CAST.filter(c => S.castF === "all" || c.f === S.castF);
@@ -3517,7 +3543,7 @@ function render() {
   else if (s === "scene") { html = scrScene(); const sc = S.scene;
     if (sc.offer || sc.choice) html = html.replace(/data-act="spot"/g, 'data-act="spot" disabled'); }
   else if (s === "santa" && S.santa) html = scrSanta(); else if (s === "battle") html = scrBattle(); else if (s === "party") html = scrParty(); else if (s === "showdown") html = scrShowdown(); else if (s === "layout") html = scrLayout(); else if (s === "morning") html = scrMorning(); else if (s === "lock") html = scrLock();
-  else if (s === "final") html = scrFinal(); else if (s === "ending") html = scrEnding(); else if (s === "notebook") html = scrNotebook(); else if (s === "cast") html = scrCast(); else if (s === "key") html = scrKey();
+  else if (s === "final") html = scrFinal(); else if (s === "ending") html = scrEnding(); else if (s === "notebook") html = scrNotebook(); else if (s === "cast") html = scrCast(); else if (s === "codex") html = scrCodex(); else if (s === "key") html = scrKey();
   $("screen").innerHTML = html; typeOut(); const scr = $("screen"); if (LASTSCREEN !== s) { scr.classList.remove("enter"); void scr.offsetWidth; scr.classList.add("enter"); LASTSCREEN = s; clearTimeout(ENTER_T); ENTER_T = setTimeout(() => scr.classList.remove("enter"), 950); }
   if (s === "map" && !BOOT) drawMap();
   paintScenes(); paintPortraits(); save();
@@ -3525,7 +3551,7 @@ function render() {
 function paintScenes() { document.querySelectorAll("canvas[data-scene]").forEach(cv => drawScene(cv, BY[cv.dataset.scene] || { id: cv.dataset.scene, f: "theogen", k: "beach" }, FRAME)); }
 
 const ACT = {
-  go(a) { if (a === "house" && S.at !== "house") return; if (a === "party" && S.screen !== "party") S.partyRet = S.screen; if (a === "map") S.board = null; if (S.screen === "cast" || S.screen === "notebook") S.prev = S.prev || "house"; S.screen = a; if (a === "map") S.sel = S.sel || S.at; render(); },
+  go(a) { if (a === "house" && S.at !== "house") return; if (a === "party" && S.screen !== "party") S.partyRet = S.screen; if (a === "map") S.board = null; if (S.screen === "cast" || S.screen === "notebook" || S.screen === "codex") S.prev = S.prev || "house"; S.screen = a; if (a === "map") S.sel = S.sel || S.at; render(); },
   restart() { S = newState(); render(); },
   start(a) { if (a === "new") { if (S.issue > 0 && !confirm("Start a new game? Your current week is lost.")) return; S = newState(); } BOOT = false; START_T0 = null; render(); },
   lobe(a) { const [L, d] = a.split(":"); const spent = Object.values(S.lobes).reduce((x, y) => x + y, 0); const v = S.lobes[L] + (+d); if (v < 1 || v > 5 || (+d > 0 && spent >= 12)) return; S.lobes[L] = v; render(); },
@@ -3582,7 +3608,8 @@ const ACT = {
   moreau() { S.moreauUsed = true; useMode("moreau"); },
   finalpick(a) { finalPick(a); },
   castf(a) { S.castF = a; render(); },
-  castsel(a) { S.castSel = a; render(); }
+  castsel(a) { S.castSel = a; render(); },
+  codexsel(a) { S.codexSel = a; render(); }
 };
 Object.assign(ACT, RPG_ACT, DLG_ACT, SHOP_ACT, SANTA_ACT);
 MODEDEF.moreau = { c: "#f7a6c2", sk: null, strong: [], weak: [], fx: "" };
@@ -3598,7 +3625,7 @@ document.addEventListener("click", e => { const cv = e.target.closest("canvas.wa
 document.addEventListener("change", e => { const el = e.target.closest && e.target.closest("select[data-act]"); if (el) dispatch(el.dataset.act, el.dataset.arg + ":" + el.value); });
 document.addEventListener("keydown", e => { if (S && S.screen === "battle" && /^[1-9]$/.test(e.key) && !e.target.matches("input, select, textarea")) { const b = document.querySelectorAll("#btwin .ffcmd .ffbtn:not([disabled])")[+e.key - 1]; if (b) { e.preventDefault(); b.click(); } } });
 /* hotkeys: faster menus. ? shows the list. */
-const HOTKEYS = [["H","Villa Delirium"],["M","City map"],["P","Party"],["B","Notebook"],["C","Cast"],["K","Key"],["N","Next step on the plan"],["1–9","Pick a choice, a ride or a room"],["?","Show or hide this list"],
+const HOTKEYS = [["H","Villa Delirium"],["M","City map"],["P","Party"],["B","Notebook"],["C","Cast"],["X","Codex"],["K","Key"],["N","Next step on the plan"],["1–9","Pick a choice, a ride or a room"],["?","Show or hide this list"],
   ["",""],["FIGHTS",""],["1–9","Pick a command"],["Enter / Space","The highlighted command, or Continue"],["↑ ↓  W S","Move between commands"],["Esc / X","Back"],["Q","Auto on / off"]];
 function hotHelp(show) { let el = document.getElementById("hothelp"); if (!show) { if (el) el.remove(); return; }
   if (el) return; el = document.createElement("div"); el.id = "hothelp"; el.className = "ffwin"; el.setAttribute("role", "dialog"); el.setAttribute("aria-label", "Hotkeys");
@@ -3616,7 +3643,7 @@ document.addEventListener("keydown", e => {
     if ((k === "enter" || k === " ") && i < 0 && !e.repeat) { click("#btwin .ffbtn.hl:not([disabled])") || click('#btwin [data-arg="end"]') || (btns[0] && (e.preventDefault(), btns[0].click())); }
     return;
   }
-  const tab = { h: "house", m: "map", p: "party", b: "notebook", c: "cast", k: "key" }[k];
+  const tab = { h: "house", m: "map", p: "party", b: "notebook", c: "cast", x: "codex", k: "key" }[k];
   if (tab) { click(`#tabs [data-arg="${tab}"]`); return; }
   if (k === "n") { click('[data-act="next"]'); return; }
   if (/^[1-9]$/.test(k) && !document.querySelector("canvas.walk")) { const vis = sel => [...document.querySelectorAll(sel)].filter(x => !x.disabled && x.offsetParent), list = ['#screen .choices button', '#screen [data-act="travel"]', '#screen .rooms button'].map(vis).find(l => l.length) || [], b = list[+k - 1]; if (b) { e.preventDefault(); b.click(); } }
