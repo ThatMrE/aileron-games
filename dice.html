@@ -124,6 +124,12 @@
     .pcard:hover { transform:translateY(-3px); }
     .pcard.sel { filter:drop-shadow(0 0 8px var(--cyan)); transform:translateY(-4px); }
     .pcard.target { filter:drop-shadow(0 0 8px var(--gold)); }
+    .pcard.pass { outline:1px dashed rgba(232,240,255,0.35); outline-offset:3px; filter:saturate(0.5) brightness(0.7); }
+    .pcard.pass::after {
+      content:'no reaction'; position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+      font-family:'Space Mono',monospace; font-size:0.55rem; letter-spacing:0.04em; color:#e8f0ff; white-space:nowrap;
+      background:rgba(5,8,20,0.85); border:1px dashed rgba(232,240,255,0.4); border-radius:4px; padding:0.1rem 0.3rem;
+    }
     .pcard.target::after {
       content:'⇣ collide'; position:absolute; top:-1.1rem; left:50%; transform:translateX(-50%);
       font-family:'Space Mono',monospace; font-size:0.55rem; color:var(--gold); white-space:nowrap;
@@ -443,7 +449,7 @@
     <!-- Mahjong wall -->
     <div class="wall" id="wall">
       <div class="wall-head" onclick="document.getElementById('wall').classList.toggle('open')">
-        <span class="lane-title mid">&#x1F004; The Wall of Diagrams, every legal collision &amp; its odds<button class="help-dot" onclick="event.stopPropagation();explain('wall')" aria-label="Explain the Wall of Diagrams">?</button></span>
+        <span class="lane-title mid">&#x1F004; The Wall of Diagrams, every reaction &amp; its odds<button class="help-dot" onclick="event.stopPropagation();explain('wall')" aria-label="Explain the Wall of Diagrams">?</button></span>
         <span class="lane-title">tap to open/close</span>
       </div>
       <div class="wall-body" id="wallBody"></div>
@@ -577,10 +583,14 @@ function baryonOf(flavs){ // 3 matter flavors (or 3 anti)
   return {name, pts, tok};
 }
 
-/* collideOptions(handKey, stack) → {outcomes:[...]} | {illegal:"reason"}
+/* Every card may hit every object. A pair with no Standard-Model vertex
+   does not react: the card passes through and stays in the beam.
+   inert(why) is that outcome; .inert marks it for the UI and the AI.      */
+const inert = why => ({outcomes:[{p:100, kind:"none", why}], det:true, inert:true});
+/* collideOptions(handKey, stack) → {outcomes:[...], det?, inert?}
    stack: {type:'single'|'di'|'gluon', keys:[...], anti?:bool}                 */
 function collideOptions(hk, st){
-  if(st.type==="gluon") return {illegal:"Gluons only interact via FUSE (needs two)."};
+  if(st.type==="gluon") return inert("A lone gluon is fusion fuel. It reacts only through Fuse.");
   if(st.type==="di"){
     const anti = st.anti;
     if((anti && isAQ(hk)) || (!anti && isQ(hk))){
@@ -588,17 +598,17 @@ function collideOptions(hk, st){
       const b = baryonOf(flavs);
       return {outcomes:[{p:100, kind:"baryon", name:(anti?b.name+OL:b.name), pts:b.pts, tok:b.tok}], det:true};
     }
-    return {illegal:"A diquark binds only with a third "+(anti?"antiquark":"quark")+"."};
+    return inert("A diquark binds only a third "+(anti?"antiquark":"quark")+". Color cannot close.");
   }
   const tk = st.keys[0];
   // lepton pairs
   if(isL(hk) || isL(tk)){
     if(isL(hk)&&isL(tk)){
-      if(P[hk].flav!==P[tk].flav) return {illegal:"Lepton flavor is conserved: e and μ lines never meet at a vertex."};
-      if(P[hk].type===P[tk].type) return {illegal:"Same-charge leptons repel, no annihilation vertex."};
+      if(P[hk].flav!==P[tk].flav) return inert("Lepton flavor is conserved: e and μ lines never meet at a vertex.");
+      if(P[hk].type===P[tk].type) return inert("Same-charge leptons repel. There is no annihilation vertex.");
       return {outcomes:[ {p:55,kind:"boson",b:"gamma"}, {p:45,kind:"boson",b:"Z"} ]};
     }
-    return {illegal:"No low-energy quark–lepton vertex in this game (that's deep inelastic scattering, expansion pack)."};
+    return inert("No low-energy quark–lepton vertex (that's deep inelastic scattering, expansion pack).");
   }
   // quark-quark / anti-anti → diquark
   if(isQ(hk)&&isQ(tk))  return {outcomes:[{p:100,kind:"di"}], det:true};
@@ -612,7 +622,7 @@ function collideOptions(hk, st){
     return {outcomes:[ {p:55,kind:"boson",b:"g"},{p:25,kind:"boson",b:"gamma"},{p:20,kind:"boson",b:"Z"} ]};
   }
   const m = mesonOf(qk,ak);
-  if(!m) return {illegal:"No open channel for this pair."};
+  if(!m) return inert("No open channel for this pair.");
   if(Math.abs(m.charge)>0.5){
     const w = m.charge>0?"W+":"W-";
     return {outcomes:[ {p:75,kind:"meson",name:m.name,pts:m.pts}, {p:25,kind:"boson",b:w} ]};
@@ -723,7 +733,6 @@ function actCollide(who, handIdx, stackIdx, fixedIdx){
   const card=p.hand[handIdx], st=G.stacks[stackIdx];
   if(!card||!st) return false;
   const co=collideOptions(card.k, st);
-  if(co.illegal) return false;
   let oc;
   if(fixedIdx!=null && !co.det){
     if(p.tok<1) return false;
@@ -771,12 +780,19 @@ function ocLabel(oc){
   if(oc.kind==="meson"||oc.kind==="onium"||oc.kind==="baryon") return oc.name+" +"+oc.pts;
   if(oc.kind==="di") return "diquark";
   if(oc.kind==="higgs") return "H";
+  if(oc.kind==="none") return "no reaction";
   return "?";
 }
 function applyOutcome(who, oc, card, st, stackIdx){
   const p=pl(who), o=opp(who), whoNm=who==="you"?"You":"AI";
-  const inSyms = st.type==="di" ? [...st.keys, card.k] : [card.k, st.keys[0]];
+  const inSyms = st.type==="di" ? [...st.keys, card.k] : st.type==="gluon" ? [card.k,"g"] : [card.k, st.keys[0]];
   const ctx = Object.assign({who}, G.lastRoll||{}); G.lastRoll=null;
+  if(oc.kind==="none"){
+    G.stacks.push({type:"single", keys:[card.k], cards:[card]});
+    logMsg(who,whoNm+" fire"+(who==="you"?"":"s")+" "+P[card.k].sym+" at "+targetSym(st)+". No reaction: it passes through and stays in the beam.");
+    animate(inSyms,oc,P[card.k].sym+" + "+targetSym(st)+" → no reaction","",ctx);
+    return;
+  }
   if(oc.kind==="di"){
     G.stacks[stackIdx]={type:"di", anti:isAQ(card.k), keys:[st.keys[0],card.k], cards:[st.cards[0],card]};
     logMsg(who,whoNm+" bind"+(who==="you"?"":"s")+" "+P[st.keys[0]].sym+"+"+P[card.k].sym+" into a diquark. One more completes a baryon, for anyone.");
@@ -834,6 +850,7 @@ function applyOutcome(who, oc, card, st, stackIdx){
     reseed();
   }
 }
+function targetSym(st){ return st.type==="gluon"?"g":st.type==="di"?"("+st.keys.map(k=>P[k].sym).join("")+")":P[st.keys[0]].sym; }
 function collFormula(card,st,oc){
   const a=P[card.k].sym;
   const b=st.type==="di" ? "("+st.keys.map(k=>P[k].sym).join("")+")" : P[st.keys[0]].sym;
@@ -863,7 +880,7 @@ function aiLegalCollides(){
   G.ai.hand.forEach((c,hi)=>{
     G.stacks.forEach((s,si)=>{
       const co=collideOptions(c.k,s);
-      if(!co.illegal) out.push({hi,si,co,card:c,st:s});
+      out.push({hi,si,co,card:c,st:s});
     });
   });
   return out;
@@ -872,6 +889,7 @@ function ocValue(oc, who){
   const o=opp(who);
   if(oc.kind==="meson"||oc.kind==="onium"||oc.kind==="baryon") return oc.pts + (oc.tok?1.5:0);
   if(oc.kind==="di") return 1;
+  if(oc.kind==="none") return -0.3;   // feeds the opponent a target
   if(oc.kind==="boson"){
     if(oc.b==="g") return 1.6 + (o.hand.length>3?0.8:0);
     if(oc.b==="gamma") return 1.4;
@@ -975,19 +993,20 @@ function fract(v){
 }
 function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
 function stackHTML(s, i){
-  const target = G.sel!=null && G.turn==="you" && !G.over && !collideOptions(G.you.hand[G.sel].k, s).illegal;
+  const aim = G.sel!=null && G.turn==="you" && !G.over && !G.pending;
+  const target = aim ? (collideOptions(G.you.hand[G.sel].k, s).inert ? " pass" : " target") : "";
   if(s.type==="gluon"){
-    return '<div class="pcard'+(target?' target':'')+'" onclick="clickStack('+i+')" title="gluon, fusion fuel">'+
+    return '<div class="pcard'+target+'" onclick="clickStack('+i+')" title="gluon, fusion fuel">'+
       '<svg width="66" height="92" viewBox="0 0 66 92"><rect x="1.5" y="1.5" width="63" height="89" rx="7" fill="rgba(5,8,18,0.92)" stroke="rgba(255,209,102,0.6)" stroke-width="1.5"/>'+
       coilPath(10,34,56,34,"#ffd166",4)+
       '<text x="33" y="60" text-anchor="middle" font-family="Orbitron,monospace" font-weight="700" font-size="15" fill="#ffd166">g</text>'+
       '<text x="33" y="76" text-anchor="middle" font-family="Space Mono,monospace" font-size="6.5" fill="rgba(232,240,255,0.5)">gluon</text></svg></div>';
   }
   if(s.type==="di"){
-    return '<div class="pcard'+(target?' target':'')+'" onclick="clickStack('+i+')" title="diquark, one more quark makes a baryon" style="display:flex;">'+
+    return '<div class="pcard'+target+'" onclick="clickStack('+i+')" title="diquark, one more quark makes a baryon" style="display:flex;">'+
       '<div style="margin-right:-34px;">'+cardSVG(s.cards[0],true)+'</div>'+cardSVG(s.cards[1],true)+'</div>';
   }
-  return '<div class="pcard'+(target?' target':'')+'" onclick="clickStack('+i+')">'+cardSVG(s.cards[0],true)+'</div>';
+  return '<div class="pcard'+target+'" onclick="clickStack('+i+')">'+cardSVG(s.cards[0],true)+'</div>';
 }
 function render(){
   if(HEADLESS||typeof document==="undefined") return;
@@ -1028,7 +1047,7 @@ function renderChamber(){
   if(G.turn!=="you"){ el.innerHTML='<div class="chamber-hint">The Copenhagen AI is collapsing its wavefunction…</div>'; return; }
   if(!G.pending){
     el.innerHTML='<div class="chamber-hint">One action per turn: <b>collide</b> (card &rarr; collider target), <b>draw 2</b>, <b>salvage</b> the debris, or <b>fuse</b> two gluons.<br>'+
-      'Collisions always produce <i>something</i>. The dice only decide <i>what</i>. Unless you spend a <span style="color:var(--gold)">hidden variable</span> and choose.</div>';
+      'Any card can hit any object. Pairs with a vertex always react, and the dice only decide <i>what</i>, unless you spend a <span style="color:var(--gold)">hidden variable</span> and choose. Pairs with no vertex pass through.</div>';
     return;
   }
   const {handIdx,stackIdx,opts}=G.pending;
@@ -1039,7 +1058,7 @@ function renderChamber(){
               : 'Press <b>'+(opts.det?'Resolve':'Roll the dice')+'</b>. The odds below show what can happen.')+'</div>' : '')+
     '<div class="chamber-hint" style="padding-bottom:0.6rem;">'+esc(P[card.k].sym)+' &rarr; '+(st.type==="di"?"diquark":st.type==="gluon"?"gluon":esc(P[st.keys[0]].sym))+', possible outcomes:</div>'+
     opts.outcomes.map((oc,i)=>{
-      const fx = oc.kind==="boson"?BOSON[oc.b].fx : oc.kind==="di"?"Bound state parks in the collider, a third quark (anyone's) completes the baryon." : "";
+      const fx = oc.kind==="boson"?BOSON[oc.b].fx : oc.kind==="di"?"Bound state parks in the collider, a third quark (anyone's) completes the baryon." : oc.kind==="none" ? oc.why+" Your card passes through and stays in the collider." : "";
       return '<div class="outcome-row">'+
         '<span class="oc-name">'+ocLabel(oc)+'</span>'+
         '<span class="oc-meta">'+
@@ -1080,13 +1099,6 @@ function clickHand(i){
 function clickStack(i){
   if(G.over||G.turn!=="you"||G.sel==null||G.pending) return;
   const co=collideOptions(G.you.hand[G.sel].k, G.stacks[i]);
-  if(co.illegal){
-    logMsg("sys","⊘ "+co.illegal); render();
-    const st=G.stacks[i], hk=G.you.hand[G.sel].k;
-    const keys = st.type==="gluon" ? [hk,"g"] : st.type==="di" ? [...st.keys, hk] : [hk, st.keys[0]];
-    animate(keys,{kind:"forbid"},P[hk].sym+" + "+(st.type==="gluon"?"g":st.type==="di"?"("+st.keys.map(k=>P[k].sym).join("")+")":P[st.keys[0]].sym)+" ⊘",co.illegal,{who:"you"});
-    return;
-  }
   G.pending={handIdx:G.sel, stackIdx:i, opts:co};
   render();
   if(TOUR.coach) coachScroll("chamber");
@@ -1245,7 +1257,7 @@ function feynScene(keys, oc, ctx){
   const who = ctx.who==="ai" ? "ai" : "you", act=TAG[who], opp=TAG[who==="you"?"ai":"you"];
   const V=0.6, oppNm = who==="you" ? "the AI's" : "your";
   const ray=(col,t0,d,x1,y1,x2,y2)=>fRide(dotG(col),'M '+n2(x1)+' '+n2(y1)+' L '+n2(x2)+' '+n2(y2),t0,d,{hideAt:t0+d+0.1});
-  let s=fTags()+(oc.kind==="forbid"?"":fBadge(ctx)), sub="", dur=2.4;
+  let s=fTags()+(oc.kind==="none"?"":fBadge(ctx)), sub="", dur=2.4;
 
   if(oc.kind==="boson"){
     const b=oc.b, lep=keys.every(k=>P[k]&&isL(k));
@@ -1371,11 +1383,17 @@ function feynScene(keys, oc, ctx){
     sub="Pair production: the gluons make a charm quark and its antiquark. Both cards go to "+(who==="you"?"your":"the AI's")+" hand.";
     dur=2.6;
   }
-  else if(oc.kind==="forbid"){
-    s+=fArms(keys,keys.length===3?[0,1,2]:[0,1],0.05,0.5,{stop:0.82,bounce:true});
-    s+=fRing(VX,VY,6,30,"#ff5a5a",0.55,0.5)+fIn('<circle cx="'+VX+'" cy="'+VY+'" r="14" fill="none" stroke="#ff5a5a" stroke-width="2.5"/><line x1="'+(VX-10)+'" y1="'+(VY+10)+'" x2="'+(VX+10)+'" y2="'+(VY-10)+'" stroke="#ff5a5a" stroke-width="2.5" stroke-linecap="round"/>',0.55);
-    s+=fText(VX+28,VY+4,"NO VERTEX","#ff5a5a",11,0.75,"start",true);
-    dur=1.8;
+  else if(oc.kind==="none"){
+    // no vertex: the lines cross without touching and fly on; the card stays in the beam
+    const pos = keys.length===3 ? [[56,30],[56,60],[56,204]] : [[56,44],[56,196]];
+    const ends = pos.map(([x,y])=>({x:2*VX-x, y:2*VY-y+(y<VY?-30:30)}));   // each line misses the vertex
+    s+=fArms(keys,keys.length===3?[0,1,2]:[0,1],0.05,0.9,{ends});
+    s+=fIn('<circle cx="'+VX+'" cy="'+VY+'" r="16" fill="none" stroke="rgba(232,240,255,0.45)" stroke-dasharray="3 4"/>',0.45);
+    s+=fText(VX,VY+34,"no vertex","rgba(232,240,255,0.7)",9,0.6,"middle",true);
+    s+=ends.map((e,i)=>fIn('<rect x="'+(e.x+6)+'" y="'+(e.y-13)+'" width="26" height="26" rx="4" fill="none" stroke="rgba(255,209,102,0.55)" stroke-dasharray="3 3"/>',1.0+i*0.08)).join('');
+    s+=fText(OX-10,VY+6,"both stay in the beam","rgba(255,209,102,0.9)",10,1.15,"middle",true);
+    sub=(ctx.why||oc.why||"")+" Nothing reacts. The card passes through and stays in the collider.";
+    dur=2.1;
   }
   return {svg:s, sub, dur};
 }
@@ -1400,7 +1418,7 @@ function feynNext(){
     sc.svg+'</svg>';
   const sv=box.querySelector("svg"); if(sv && sv.setCurrentTime) sv.setCurrentTime(0);
   document.getElementById("feynCaption").textContent=job.caption;
-  document.getElementById("feynSub").textContent=(job.oc.kind==="forbid"?job.sub:sc.sub)||job.sub||"";
+  document.getElementById("feynSub").textContent=sc.sub||job.sub||"";
   ov.classList.add("show");
   FEYN.t=setTimeout(feynNext,(FRM?2.4:sc.dur+0.7)*1000);
 }
@@ -1413,7 +1431,7 @@ document.addEventListener&&document.addEventListener("keydown",e=>{
 });
 
 /* Wall of Diagrams demos: tile index -> scenes to play. "meson", "baryon"
-   and "forbid" are resolved through collideOptions, so names, points and
+   and "none" are resolved through collideOptions, so names, points and
    reasons always match the live rules.                                   */
 const WALL_DEMOS = [
   [[["u","ubar"],{kind:"boson",b:"g"}], [["d","dbar"],{kind:"boson",b:"gamma"}], [["s","sbar"],{kind:"boson",b:"Z"}]],
@@ -1429,14 +1447,16 @@ const WALL_DEMOS = [
   [[["ubar","dbar","ubar"],"baryon"]],
   [[["g","g"],{kind:"higgs"},{p:30}], [["g","g"],{kind:"pair"},{p:70}]],
   [[["g","g"],{kind:"higgs"},{chosen:true}]],
-  [[["e-","mu+"],"forbid"]],
-  [[["u","e+"],"forbid"]],
+  [[["e-","mu+"],"none"]],
+  [[["u","e+"],"none"]],
   [[["d","sbar"],"meson"]],
-  [[["u","d","ubar"],"forbid"]],
+  [[["u","d","ubar"],"none"]],
+  [[["u","g"],"none"]],
   [], []
 ];
 function demoCo(keys){
   if(keys.length===3) return collideOptions(keys[2],{type:"di",anti:!matter(keys[0]),keys:[keys[0],keys[1]]});
+  if(keys[1]==="g") return collideOptions(keys[0],{type:"gluon",keys:["g"],cards:[]});
   return collideOptions(keys[0],{type:"single",keys:[keys[1]]});
 }
 function playWallDemo(i){
@@ -1445,8 +1465,8 @@ function playWallDemo(i){
     const ctx=Object.assign({who:"you", demo:true}, d[2]||{});
     if(keys[0]!=="g"){
       const co=demoCo(keys);
-      if(oc==="forbid"){ oc={kind:"forbid"}; sub=co.illegal; }
-      else {
+      if(oc==="none") oc=co.outcomes[0];
+      {
         if(oc==="meson") oc=co.outcomes.find(o=>o.kind==="meson");
         else if(oc==="baryon") oc=co.outcomes[0];
         const m=co.outcomes.find(o=>o.kind===oc.kind && (o.b||o.name)===(oc.b||oc.name));
@@ -1454,8 +1474,8 @@ function playWallDemo(i){
       }
     }
     const lhs = keys.length===3 ? "("+P[keys[0]].sym+P[keys[1]].sym+") + "+P[keys[2]].sym : keys.map(k=>k==="g"?"g":P[k].sym).join(" + ");
-    const rhs = oc.kind==="forbid" ? "⊘" : oc.kind==="boson" ? BOSON[oc.b].sym : oc.kind==="di" ? "diquark" : oc.kind==="higgs" ? "H" : oc.kind==="pair" ? "c c"+OL : oc.name;
-    animate(keys, oc, lhs+(oc.kind==="forbid"?" ":" → ")+rhs, sub, ctx);
+    const rhs = oc.kind==="none" ? "no reaction" : oc.kind==="boson" ? BOSON[oc.b].sym : oc.kind==="di" ? "diquark" : oc.kind==="higgs" ? "H" : oc.kind==="pair" ? "c c"+OL : oc.name;
+    animate(keys, oc, lhs+" → "+rhs, sub, ctx);
   });
 }
 
@@ -1487,11 +1507,12 @@ function renderWall(){
     '</div><div class="wall-group">Gluon fusion, the endgame</div><div class="tiles">'+
     t("g + g → H | c c̅","<span class='pr'>30%</span> Higgs <span class='pt'>+20, ends run</span> / <span class='pr'>70%</span> pair to hand")+
     t("Determinist's Gambit","spend <span class='pt'>3 hidden variables</span>: skip the dice, take the Higgs")+
-    '</div><div class="wall-group">Forbidden vertices (real conservation laws)</div><div class="tiles">'+
+    '</div><div class="wall-group">No vertex, no reaction (real conservation laws): the card passes through and stays in the beam</div><div class="tiles">'+
     t("e + μ","lepton flavor is conserved, no vertex",1)+
     t("quark + lepton","no low-energy channel here",1)+
     t("q + q̅′ → Z","no flavor-changing neutral currents (the GIM mechanism), neutral cross-flavor pairs can only hadronize",1)+
     t("q̅ + diquark","color cannot close, baryons need 3 matching quarks",1)+
+    t("card + lone gluon","a gluon is fusion fuel, it reacts only through Fuse",1)+
     t("t (top quark)","not in the deck: decays in 5×10⁻²⁵ s, before it can hadronize",1)+
     t("graviton","gravity is not in the Standard Model, there is no card for it",1)+
     '</div>';
@@ -1510,7 +1531,7 @@ function showWin(){
     '<p>Final score '+G.you.score+' : '+G.ai.score+'. '+(w==="you"
       ?"You bent probability to your will. Determinism holds."
       :w==="ai"?"The Copenhagen interpretation collapses in its own favor. Bohr smiles.":"Neither player collapsed the advantage.")+'</p>'+
-    '<p style="font-size:0.8rem;color:rgba(232,240,255,0.45)">Every collision you resolved was a real Standard-Model vertex; every forbidden play was a real conservation law.</p>'+
+    '<p style="font-size:0.8rem;color:rgba(232,240,255,0.45)">Every reaction was a real Standard-Model vertex; every pass-through was a real conservation law.</p>'+
     '<div class="modal-close"><button class="btn btn-cyan" onclick="closeOverlay();newGame()">↻ Play Again</button> '+
     '<button class="btn btn-outline" onclick="closeOverlay()">Review Board</button></div>';
   document.getElementById("overlay").classList.add("show");
@@ -1529,7 +1550,7 @@ const RULES_HTML = `
     <li><b>Jettison</b>: put 1 card from your hand on the debris pile.</li>
   </ul>
   <h3>HOW COLLISIONS WORK</h3>
-  <p>Every legal collision makes something. The dice only choose which outcome. Spend 1 hidden variable before the roll to choose the outcome yourself. The Wall of Diagrams lists every legal pair, each outcome, and its odds.</p>
+  <p>Any card can hit any object. If the pair has a vertex, it always reacts, and the dice only choose which outcome. Spend 1 hidden variable before the roll to choose the outcome yourself. If the pair has no vertex, nothing reacts: your card passes through and stays in the collider for anyone to hit. The Wall of Diagrams lists every reaction, each outcome, and its odds.</p>
   <p>You gain hidden variables 4 ways: a Z-boson measurement, a famous discovery (J/ψ, Υ, Ω⁻), winning the coin toss, and the underdog measurement (each enemy score that opens a lead of 8 or more points gives you 1).</p>
   <h3>THE 4 BOSONS DO THINGS</h3>
   <ul>
@@ -1585,7 +1606,7 @@ const TOUR_STEPS = [
              '<p>Gluons stay here as fuel for a Higgs. A <b>diquark</b> stays here until a third quark makes it a baryon. Careful: the AI can finish your diquark and take the points.</p>' },
   { key:"chamber", sel:"#chamber", title:"The Collision Chamber",
     body:()=>'<p>Pick a card and a target, and the chamber lists every possible outcome with its odds.</p>'+
-             '<p>Then you <b>roll the dice</b>. Or you spend 1 hidden variable and <b>choose</b> the outcome yourself. Every legal collision makes something. The dice only decide what.</p>' },
+             '<p>Then you <b>roll the dice</b>. Or you spend 1 hidden variable and <b>choose</b> the outcome yourself. Pairs with no vertex do not react. The card passes through and stays in the beam.</p>' },
   { key:"controls", sel:"#controls", title:"Your actions",
     body:()=>'<p>Each turn is <b>one action</b>. Colliding is the main one. The buttons give you the rest:</p>'+
              '<p><b>Draw 2</b> takes 2 cards from the deck. <b>Salvage</b> takes the top debris card. <b>Fuse</b> turns 2 gluons into a Higgs or a charm pair. <b>Jettison</b> discards the card you selected.</p>' },
@@ -1593,14 +1614,14 @@ const TOUR_STEPS = [
     body:()=>'<p>These are your fermions: quarks and leptons. The name and mass are on each card. The dots show how heavy the particle is.</p>'+
              '<p>Antimatter cards have an inverted print. A bar over the symbol, like u̅, also marks antimatter. You hold <b>8 cards</b> at most.</p>' },
   { key:"wall", sel:"#wall .wall-head", title:"The Wall of Diagrams",
-    body:()=>'<p>This is the cheat sheet. It lists every legal collision, each outcome, and its odds. Tap its header to open it, then tap a tile to watch that collision play out.</p>'+
+    body:()=>'<p>This is the cheat sheet. It lists every reaction, each outcome, and its odds. Tap its header to open it, then tap a tile to watch that collision play out.</p>'+
              '<p>A particle plus its own antiparticle makes a boson. Two different flavors make a meson. A quark into a diquark makes a baryon, and baryons score the most.</p>' },
   { key:"piles", sel:"#pilesLog", title:"Score piles and the log",
     body:()=>'<p>Each hadron you make goes to your score pile, with its points.</p>'+
              '<p>The log records each move and each roll for both players. If a turn surprises you, read the log.</p>' },
   { key:"go", sel:null, title:"Your first move",
     body:()=>(G.turn==="ai" && !G.over ? '<p>The AI won the toss, so it moves first. Watch the log. Then it is your turn.</p>' : '')+
-             '<p>Cards with a <b>cyan pulse</b> have a legal target. Tap one. Then tap a <b>gold</b> object in the collider. Then roll or choose.</p>'+
+             '<p>Any card can hit any object. Cards with a <b>cyan pulse</b> react with something. Tap one. Then tap a <b>gold</b> object in the collider. Then roll or choose.</p>'+
              '<p>I stay with you for that first collision. Replay this tour any time with the <b>? Tour</b> button.</p>' }
 ];
 const $t = id => document.getElementById(id);
@@ -1695,7 +1716,7 @@ function endTour(start){
   if(TOUR.aiWait){ TOUR.aiWait = false; setTimeout(aiAct, 600); }
 }
 function coachOn(){ return TOUR.coach && !TOUR.open && !G.over && G.turn==="you" && !G.pending; }
-function hasTarget(c){ return G.stacks.some(s=>!collideOptions(c.k, s).illegal); }
+function hasTarget(c){ return G.stacks.some(s=>!collideOptions(c.k, s).inert); }   // reacts with something
 function renderCoach(){
   const h=$t("coachHand"), c=$t("coachCol");
   if(!h||!c) return;
@@ -1713,12 +1734,12 @@ function coachScroll(id){
 function coachHTML(){
   if(G.sel==null){
     if(!G.you.hand.some(hasTarget))
-      return '<span class="n">1 / 3</span>No card in your hand has a legal target right now. Press <b>Draw 2</b> for new cards. That uses your turn.';
-    return '<span class="n">1 / 3</span>Tap a card in your hand with a <b>cyan pulse</b>. Those cards have a legal target in the collider, above.';
+      return '<span class="n">1 / 3</span>No card in your hand reacts with the collider right now. Press <b>Draw 2</b> for new cards, or play any card: it passes through and stays in the beam.';
+    return '<span class="n">1 / 3</span>Tap a card in your hand with a <b>cyan pulse</b>. Those cards react with something in the collider, above.';
   }
   if(!hasTarget(G.you.hand[G.sel]))
-    return '<span class="n">2 / 3</span>That card has no legal target right now. Tap it again to put it back, then pick a card with a pulse.';
-  return '<span class="n">2 / 3</span>Now tap a collider object with a <b>gold glow</b>. Each one is a legal target for your card.';
+    return '<span class="n">2 / 3</span>That card reacts with nothing here. Tap any object and it passes through, or tap the card again and pick one with a pulse.';
+  return '<span class="n">2 / 3</span>Now tap a collider object with a <b>gold glow</b>. Gold objects react with your card. Dashed ones let it pass through.';
 }
 if(typeof window!=="undefined" && !HEADLESS){
   window.addEventListener("resize", tourPlace);
