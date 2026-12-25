@@ -2742,12 +2742,12 @@ const TALK = {
   benny: { tell: "He holds his cup with the canister grip. His thumb looks for a valve that isn't there.", secret: "the hotel sweeps run on a 2 a.m. schedule a developer paid for", likes: ["chem"], hates: ["charm"] },
   bishop: { tell: "He prays with his eyes open. He's counting the exits.", secret: "the stadium prophecy was paid for by a Church that didn't exist yet", likes: ["history"], hates: ["needle"] },
   cask: { tell: "He keeps his hands open where you can see them. Somebody taught him that, and it took.", secret: "Cask sends half his pay to a ward in the Baths, every week, in cash", likes: ["source"], hates: ["charm"] },
-  conductor: { tell: "The bell cord is wrapped twice around his wrist. He never lets go of it.", secret: "the cable car's night ledger lists one crate by weight, and it weighs exactly a person", likes: ["history"], hates: ["needle"] },
-  delphine: { tell: "Her hands shake. The glow in them comes on half a beat late.", secret: "Delphine schedules her sermons around tremors from her own failing splices", likes: ["source"], hates: ["charm"] },
+  conductor: { tell: "The bell cord is wrapped twice around his wrist. He never lets go of it.", secret: "the cable car's night ledger lists one crate. It weighs exactly as much as a person", likes: ["history"], hates: ["needle"] },
+  delphine: { tell: "Her hands shake. The glow in them comes on half a beat late.", secret: "Delphine plans her sermons around the tremors from her own failing splices", likes: ["source"], hates: ["charm"] },
   desh: { tell: "The typing aid finishes his sentences a beat before he does. He lets it.", secret: "Desh has the list of Burn survivors the Lifeboat never called back", likes: ["source"], hates: ["charm"] },
-  duchess: { tell: "She says 'darling' every time she changes the subject. She has said it four times.", secret: "the patron who pays Villa Delirium's rent seals the cheques with a Rivet signet", likes: ["charm"], hates: ["needle"] },
-  emperor: { tell: "The clock hands move when it speaks. They are not telling the time.", secret: "the Emperor's decrees go out on the minute the Lifeboat uploads open", likes: ["history"], hates: ["needle"] },
-  fax: { tell: "She inks a margin while she listens: the same jack shape, over and over.", secret: "Fax kept the neural jack from the night you died", likes: ["charm"], hates: ["needle"] },
+  duchess: { tell: "She says 'darling' every time she changes the subject. She has said it four times.", secret: "whoever pays Villa Delirium's rent seals the cheques with a Rivet signet", likes: ["charm"], hates: ["needle"] },
+  emperor: { tell: "The clock hands move when it speaks. They are not telling the time.", secret: "the Emperor sends out his decrees the minute the Lifeboat uploads open", likes: ["history"], hates: ["needle"] },
+  fax: { tell: "She doodles in the margin while she listens. It's the same jack shape, over and over.", secret: "Fax kept the neural jack from the night you died", likes: ["charm"], hates: ["needle"] },
   halcyon: { tell: "Her smile lands half a second after her words, like a dubbed film.", secret: "Halcyon's Halo logs show three hours a night when she is not there", likes: ["source"], hates: ["charm"] },
   hale: { tell: "She washes her hands twice before she shakes yours.", secret: "the Order's cingulate trials skipped the second ethics board", likes: ["source"], hates: ["needle"] },
   huck: { tell: "He has a card ready before you finish the question. NOT TODAY. It's worn soft.", secret: "the Quiet Squad's cards are printed in the Spire's own print shop", likes: ["history"], hates: ["needle"] },
@@ -2770,7 +2770,7 @@ const TALK = {
   saintnobody: { tell: "The costume is new. The shoes are the same as last time.", secret: "the Dissonance Society knows where the Emperor sleeps", likes: ["charm"], hates: ["source"] },
   sunday: { tell: "He laughs at his own joke before he tells it.", secret: "Sunday's nitrous dens deliver to the Lifeboat lab", likes: ["charm"], hates: ["source"] },
   tem: { tell: "Her left sleeve is pulled down over her hand. She's done it so long it looks casual.", secret: "Tem knows which clinic doors open after midnight, and which ones don't open again", likes: [], hates: [] },
-  vail: { tell: "He polishes the gold pan's glass with his cuff. There's no dust on it.", secret: "Vail kept Julian's real ashes; the urn on display holds sand", likes: ["history"], hates: ["needle"] },
+  vail: { tell: "He polishes the gold pan's glass with his cuff. There's no dust on it.", secret: "Vail kept Julian's real ashes. The urn on display holds sand", likes: ["history"], hates: ["needle"] },
   wren: { tell: "She asks before she sits. She asks before she pours. She asks.", secret: "Wren has a go-bag packed for two: herself and a baby", likes: ["source"], hates: ["needle"] },
   shadow: { tell: "Whoever it is keeps their face out of the light, on purpose.", secret: "someone in the shadows has been following you since the springs", likes: [], hates: [] }
 };
@@ -2778,7 +2778,7 @@ const TALK = {
 const GENTLE = ["tem", "ione", "karl", "moreau"];
 const APPROACH = {
   read: { sk: "BLOOD EYE", dc: 8, c: "#d32f3f", say: "(Watch them while they talk.)", pass: (n, T) => `${T.tell} That's the tell. Then it slips out: ${T.secret}.`, fail: n => `${n} gives you nothing but a tired face.` },
-  needle: { sk: "THE BASTARD", dc: 9, c: "#d32f3f", say: "Needle them until something slips.", fx: { venom: 1 }, pass: (n, T) => `${n} snaps back, and in the snapping lets it slip: ${T.secret}.`, fail: n => `${n} doesn't bite. "Run along, columnist." (Clarity −1)`, failCost: 1 },
+  needle: { sk: "THE BASTARD", dc: 9, c: "#d32f3f", say: "Needle them until something slips.", fx: { venom: 1 }, pass: (n, T) => `${n} snaps back and lets it slip: ${T.secret}.`, fail: n => `${n} doesn't bite. "Run along, columnist." (Clarity −1)`, failCost: 1 },
   source: { sk: "PEER REVIEW", dc: 7, c: "#e8f4ff", say: "Show them your notes. Ask them to check one fact.", need: "lead", fx: { vow: 1 }, pass: (n, T) => `${n} reads your note twice. "That's wrong. Here's what's right": ${T.secret}.`, fail: n => `${n} hands the note back. "I don't do homework."` },
   charm: { sk: "THE CELEBRITY", dc: 9, c: "#f0bd3e", say: "Be famous at them.", fx: { readers: 150 }, pass: (n, T) => `${n} asks for a selfie. While you pose, they tell you ${T.secret}.`, fail: n => `${n} has never heard of you. It stings more than it should.` },
   history: { sk: "FOOTNOTE", dc: 8, c: "#e8f4ff", say: "Tell them what happened here the last time.", pass: (n, T) => `You tell them the old story. ${n} goes quiet, then: ${T.secret}.`, fail: n => `${n} has heard that story. From you. Last week.` },
@@ -2787,11 +2787,11 @@ const APPROACH = {
 const PARTY_LINE = {
   junie: ["Let Junie lean in the doorway.", "Junie leans in the doorway, arms folded. Nobody lies with Junie in the doorway."],
   yara: ["Let Yara ask the follow-up.", "Yara asks one quiet, exact question. It's the right one."],
-  fax: ["Let Fax take their picture.", "Fax raises the camera. People say true things to a lens; she knows it."],
+  fax: ["Let Fax take their picture.", "Fax raises the camera. People say true things to a lens. She knows it."],
   otto: ["Let Otto tell them a story from 1971.", "Otto tells a story from 1971. By the end, they're telling him one back."],
   bishop: ["Let Bishop Null bless them.", "Bishop Null blesses them in no god's name. They answer like it's confession."],
   pru: ["Let Pru run the numbers out loud.", "Pru runs the numbers out loud. They correct her, and the correction is the story."],
-  mary: ["Let Mary say where she's seen this before.", "Mary names the year this con last worked. They flinch, and keep talking."],
+  mary: ["Let Mary say where she's seen this before.", "Mary names the year this con last worked. They flinch, then keep talking."],
   saintnobody: ["Let Saint Nobody do a bit.", "Saint Nobody does a bit with a rubber chicken. Somehow, it works."]
 };
 const talkName = who => who === "shadow" ? "A stranger in the shadows" : C[who] ? C[who].n : who;
