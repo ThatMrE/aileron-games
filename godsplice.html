@@ -1869,17 +1869,17 @@ const BX = (() => {
     paleeye: { n: "Pale Eye", cost: 14, kind: "buff", stats: { eva: 1.3 }, turns: 3, tgt: "allies", d: "See the good path: party evasion up." },
     bodycheck: { n: "Body Check", cost: 3, kind: "dmg", stat: "atk", pow: 1.55, tag: "phys", tgt: "enemy", d: "Derby rules." },
     cover: { n: "Cover", cost: 4, kind: "buff", stats: { taunt: 1, def: 1.3 }, turns: 2, tgt: "self", d: "Draw every hit for 2 turns, DEF up." },
-    crucifix: { n: "Crucifix", cost: 6, kind: "heal", flat: 28, perLv: 4, tgt: "ally", d: "A prayer she doesn't believe, and a bandage she does." },
+    crucifix: { n: "Crucifix", cost: 6, kind: "heal", flat: 28, perLv: 4, tgt: "ally", d: "She doesn't believe the prayer. She does believe the bandage." },
     vanram: { n: "Van Ram", cost: 10, kind: "dmg", stat: "atk", pow: 1.2, tag: "phys", tgt: "enemies", d: "The Mondo 3000 van, through all of them." },
     punk: { n: "Punk Volume", cost: 10, kind: "buff", stats: { atk: 1.25, mag: 1.25 }, turns: 3, tgt: "allies", d: "Party ATK and MAG +25%." },
     factcheck: { n: "Fact Check", cost: 4, kind: "dmg", stat: "mag", pow: 1.3, tag: "truth", tgt: "enemy", dispel: true, d: "Truth damage, and it strips their buffs." },
-    errorbars: { n: "Error Bars", cost: 5, kind: "status", st: "blind", chance: .8, turns: 3, tgt: "enemy", d: "Their aim gets error bars: blind." },
-    correction: { n: "Correction", cost: 14, kind: "revive", frac: .4, tgt: "ally-ko", d: "Print a correction: revive an ally at 40%." },
+    errorbars: { n: "Error Bars", cost: 5, kind: "status", st: "blind", chance: .8, turns: 3, tgt: "enemy", d: "Error bars on their aim: blind." },
+    correction: { n: "Correction", cost: 14, kind: "revive", frac: .4, tgt: "ally-ko", d: "Print a correction. Revive an ally at 40%." },
     footnotes: { n: "Footnote Storm", cost: 12, kind: "dmg", stat: "mag", pow: 1.05, tag: "truth", tgt: "enemies", d: "Truth damage to all of them." },
     retraction: { n: "Retraction", cost: 16, kind: "dmg", stat: "mag", pow: 2.5, tag: "truth", tgt: "enemy", d: "A front-page retraction. Huge truth damage." },
     coverline: { n: "Cover Line", cost: 6, kind: "dmg", stat: "mag", pow: .95, tag: "noise", tgt: "enemies", d: "A headline that hits all of them." },
     jam: { n: "Jam Halos", cost: 5, kind: "status", st: "silence", chance: .85, turns: 2, tgt: "enemy", d: "Jam their signal: no skills." },
-    collage: { n: "Collage", cost: 6, kind: "buff", random: true, turns: 3, tgt: "allies", d: "A random party buff, cut and pasted." },
+    collage: { n: "Collage", cost: 6, kind: "buff", random: true, turns: 3, tgt: "allies", d: "A random party buff, cut and pasted in." },
     halftone: { n: "Halftone", cost: 10, kind: "dmg", stat: "mag", pow: 2.1, tag: "chem", tgt: "enemy", d: "Printer's acid. Big chem damage." },
     spread: { n: "Double Spread", cost: 18, kind: "dmg", stat: "mag", pow: 1.55, tag: "noise", tgt: "enemies", d: "The whole magazine, at all of them." },
     reagent: { n: "Reagent", cost: 5, kind: "heal", stat: "mag", pow: 1.5, flat: 14, tgt: "ally", d: "Heal one." },
@@ -1896,8 +1896,8 @@ const BX = (() => {
     shortsell: { n: "Short Sell", cost: 4, kind: "debuff", stats: { atk: .7 }, turns: 3, tgt: "enemy", d: "Their ATK −30%." },
     margincall: { n: "Margin Call", cost: 6, kind: "dmg", stat: "atk", pow: 1.5, tag: "phys", tgt: "enemy", cashScale: true, d: "Phys damage that grows with the cash in your pocket." },
     takeover: { n: "Hostile Takeover", cost: 10, kind: "dmg", stat: "atk", pow: 1.15, tag: "phys", tgt: "enemies", d: "Phys damage to all of them." },
-    liquidate: { n: "Liquidate", cost: 12, kind: "dmg", stat: "atk", pow: 1.6, tag: "phys", tgt: "enemy", execute: .25, d: "Under 25% HP, a non-boss stands down at once." },
-    archive: { n: "Archive", cost: 2, kind: "scan", tgt: "enemies", d: "Look them up: weaknesses hit harder all battle." },
+    liquidate: { n: "Liquidate", cost: 12, kind: "dmg", stat: "atk", pow: 1.6, tag: "phys", tgt: "enemy", execute: .25, d: "A non-boss under 25% HP stands down at once." },
+    archive: { n: "Archive", cost: 2, kind: "scan", tgt: "enemies", d: "Look them up. Weak points hit harder all battle." },
     longmemory: { n: "Long Memory", cost: 8, kind: "buff", stats: { regen: .09 }, turns: 3, tgt: "allies", d: "The party heals 9% each turn." },
     precedent: { n: "Precedent", cost: 8, kind: "debuff", stats: { mag: .7, atk: .85 }, turns: 3, tgt: "enemies", d: "All of them: MAG −30%, ATK −15%." },
     recall: { n: "Recall", cost: 4, kind: "sp", flat: 14, perLv: 1.2, tgt: "ally", d: "Restore an ally's SP." },
@@ -2033,7 +2033,7 @@ const BX = (() => {
   const DIFF = {
     easy: { n: "Easy", stat: .82, dmg: .95, hp: .85, skill: .3, smart: 0, focus: 0, rate: .6, xp: 1, d: "Enemies hit softer, pick targets at random and rarely use skills. Fewer random fights." },
     normal: { n: "Normal", stat: 1, dmg: 1.2, hp: 1, skill: .5, smart: .5, focus: .5, rate: 1, xp: 1, d: "Enemies use their skills, often go for whoever is weakest, and heal each other when hurt." },
-    hard: { n: "Hard", stat: 1.15, dmg: 1.35, hp: 1.25, skill: .7, smart: 1, focus: 1, rate: 1.35, xp: 1.2, d: "Enemies are tougher, focus your healers and your weakest, dispel your buffs, heal and buff on time. More random fights, +20% XP." }
+    hard: { n: "Hard", stat: 1.15, dmg: 1.35, hp: 1.25, skill: .7, smart: 1, focus: 1, rate: 1.35, xp: 1.2, d: "Enemies are tougher. They go for your healers and your weakest, strip your buffs, and heal and buff on time. More random fights, +20% XP." }
   };
 
   /* ---- encounter tables: place → enemy groups ---- */
