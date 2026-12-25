@@ -1,12 +1,21 @@
 /* Weji PWA service worker.
-   Registered with scope "/weji.html" so it coexists with the site's
+   Registered with scope "/weji" so it coexists with the site's
    other app service workers (e.g. dice-sw.js at scope "/"): the most
-   specific scope controls the Weji page, and cache cleanup below only
+   specific scope controls the Weji pages, and cache cleanup below only
    touches "weji-" caches so a neighbor's cache is never evicted.
    Bump CACHE_VERSION whenever the precached assets change. */
-const CACHE_VERSION = 'weji-v1';
+const CACHE_VERSION = 'weji-v2';
 const PRECACHE = [
   '/weji.html',
+  '/weji-play.html',
+  '/weji-gallery.html',
+  '/weji-rites.html',
+  '/weji-making.html',
+  '/styles/weji.css',
+  '/scripts/weji-board.js',
+  '/scripts/weji-launch.js',
+  '/scripts/weji-gallery.js',
+  '/scripts/weji-register-sw.js',
   '/weji.webmanifest',
   '/photos/weji-1.jpg',
   '/photos/weji-2.jpg',
@@ -49,10 +58,14 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   const sameOrigin = url.origin === self.location.origin;
 
-  // App shell: serve the cached board for navigations when offline.
+  // App shell: network-first for navigations; offline, serve the exact
+  // cached page, falling back to the landing.
   if (req.mode === 'navigate') {
     event.respondWith(
-      fetch(req).catch(() => caches.match('/weji.html', { ignoreSearch: true }))
+      fetch(req).catch(() =>
+        caches.match(req, { ignoreSearch: true })
+          .then((c) => c || caches.match('/weji.html', { ignoreSearch: true }))
+      )
     );
     return;
   }
