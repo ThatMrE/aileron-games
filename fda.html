@@ -561,8 +561,19 @@
       position:sticky; bottom:0; z-index:5;
       /* Must stay under the panel's own height or sticky has nowhere to
          pin it and the tray hangs past the fold. On the shortest phone
-         this targets (667px) the panel is ~300px, so 40dvh clears it. */
-      max-height:40dvh; overflow-y:auto; overscroll-behavior:contain;
+         this targets (667px) the panel is ~300px, so 40dvh cleared it.
+
+         Folding the per-option explanation and price away dropped the
+         tray's content from 719px to about 325px, which left the cap
+         holding room the choices no longer needed. Measured across 169
+         screens at six caps, 30dvh is where the narrative gains most
+         without the choices losing: against 40dvh it gives the prose
+         132px -> 171px, and leaves slightly MORE of the options
+         reachable (2.87 -> 3.00 per screen), because a shorter tray
+         hangs past the fold less often. What it costs is options fully
+         on screen at once, 2.49 -> 1.98. Below 30dvh that cost turns
+         into a cliff: 28dvh drops it to 1.28. */
+      max-height:30dvh; overflow-y:auto; overscroll-behavior:contain;
       background:#0a0c11; border-top:2px solid var(--line);
       margin:0.7rem calc(-1 * var(--pad)) 0;
       padding:0.5rem var(--pad) 0.55rem;
