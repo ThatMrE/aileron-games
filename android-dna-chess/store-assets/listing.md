@@ -22,18 +22,21 @@ Chess meets molecular biology: mutate your rival's genes to give them cancer.
 Your back row is not kings and rooks. It is your GENOME: nine genes. Mutate five of your opponent's genes before they mutate five of yours, and their cell gets cancer.
 
 ONE SHORT RULESET
-• You start with a full row of RNA. On every third turn, one of your genes makes one more.
+• You start with a row of RNA and one of each enzyme, in a new order each game.
+• On every third turn, one of your genes makes one more RNA.
 • Then you take one action: build an enzyme, move, capture, or use an enzyme.
 • Move onto an enemy molecule to capture it, as in chess.
 • RNA is your army and your money. It blocks squares, and it pays for enzymes.
 
-THREE ENZYMES
+FIVE ENZYMES
 • Nuclease (2 RNA) moves on diagonals and mutates an enemy gene that it touches.
 • Ligase (2 RNA) repairs one of your genes, and is used up.
+• Transposase (2 RNA) jumps like a knight and mutates an enemy gene one jump away.
+• Cas9 moves like a queen and mutates an enemy gene that it touches. You get only one.
 • Helicase (3 RNA) moves any distance in a straight line, to hunt and to guard.
 
 A GAME THAT ENDS
-• After 36 turns each, the cell with more mutated genes loses.
+• After 45 turns each, the cell with more mutated genes loses.
 
 PLAY THE AI ON YOUR PHONE
 • Three levels: Easy, Normal and Hard.
