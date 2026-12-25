@@ -177,9 +177,59 @@ export function checkCard(rec, file) {
   }
   const off = offBins.map((c, i) => ({ i, v: chroma ? c / chroma : 0 }))
     .filter(x => x.v > 0);
-  return { bins, bands, off,
+  return { bins, bands, off, h,
            offShare: chroma ? coherent / chroma : 0,
            looseShare: chroma ? loose / chroma : 0 };
+}
+
+/* ---- the trump palette ----
+ *
+ * Opening the majors to the whole deck palette took away the only check that
+ * could catch drift on a trump: with bands [[0,360]] nothing is ever off
+ * palette, so the measurement that caught M16's teal no longer applies to the
+ * cards it was written for. This is the replacement, and it tests the rule
+ * that was actually asked for rather than the one it replaced: a trump must
+ * USE the palette, not merely stay inside it, and it must carry real black.
+ *
+ * Four groups, because the deck's pigments overlap in hue and only four are
+ * separable by eye. The gold ground alone supplies warm red and ochre on
+ * every trump, so in practice this asks whether green and blue are there too.
+ *
+ * Black is measured as painted area, not as hue: contour line is black
+ * everywhere in the deck and would pass any hue test. Before this change the
+ * deck's median plate carried 0.9% true black and most carried almost none,
+ * which is what "including black" was asking to fix.
+ */
+const TRUMP_GROUPS = [
+  ['warm red', [330,  40]],
+  ['ochre',    [ 40,  75]],
+  ['green',    [ 75, 170]],
+  ['blue',     [170, 250]]
+];
+const TRUMP_GROUP_MIN = 0.005;   // each group, as a share of the card's chroma
+const TRUMP_BLACK_MIN = 0.01;    // true black, as a share of the whole plate
+
+/** Share of the plate painted at luminance below 15 of 255. */
+function blackShare(file) {
+  const out = execFileSync('convert',
+    [file, '-colorspace', 'Gray', '-threshold', '6%', '-negate',
+     '-format', '%[fx:mean]', 'info:'], { encoding: 'utf8' });
+  return parseFloat(out) || 0;
+}
+
+function trumpPalette(file, h) {
+  let chroma = 0;
+  const hits = TRUMP_GROUPS.map(() => 0);
+  for (let p = 0; p < h.length; p++) {
+    if (h[p] < 0) continue;
+    chroma++;
+    for (let i = 0; i < TRUMP_GROUPS.length; i++)
+      if (inBand(h[p], TRUMP_GROUPS[i][1])) hits[i]++;
+  }
+  const groups = TRUMP_GROUPS.map(([name], i) =>
+    ({ name, v: chroma ? hits[i] / chroma : 0 }));
+  return { groups, black: blackShare(file),
+           missing: groups.filter(g => g.v < TRUMP_GROUP_MIN).map(g => g.name) };
 }
 
 /* 2% of the chroma may stray in coherent regions. The original M16, whose teal
@@ -188,6 +238,7 @@ const TOLERANCE = 0.02;
 
 const args = process.argv.slice(2);
 const verbose = args.includes('--verbose');
+const noTrumps = args.includes('--no-trumps');
 /* --file takes a value, so that value is not a card id. */
 const fileIdx = args.indexOf('--file');
 const want = args.filter((a, i) =>
@@ -248,16 +299,19 @@ if (!todo.length) {
   process.exit(0);
 }
 
-let failed = 0;
+let failed = 0, trumpsSeen = 0, trumpsOk = 0;
 for (const r of todo) {
   const file = fileOf(r);
-  const { offShare, looseShare, off, bands } = checkCard(r, file);
+  const { offShare, looseShare, off, bands, h } = checkCard(r, file);
   const border = borderScore(file);
   const blank = emptiness(file);
   const flat = flatness(file);
   const framed = border.score > BORDER_MAX;
   const isBlank = blank < BLANK_MAX;
-  const bad = offShare > TOLERANCE || framed || isBlank;
+  const trump = (r.arcana === 'major' && !noTrumps) ? trumpPalette(file, h) : null;
+  const trumpBad = !!trump && (trump.missing.length > 0 || trump.black < TRUMP_BLACK_MIN);
+  if (trump) { trumpsSeen++; if (!trumpBad) trumpsOk++; }
+  const bad = offShare > TOLERANCE || framed || isBlank || trumpBad;
   if (bad) failed++;
   const band = bands.map(([a, b]) => `${a}-${b}`).join(' u ');
   console.log(`${bad ? 'FAIL' : 'ok  '} ${r.id.padEnd(4)} ${r.name.padEnd(22)} ` +
@@ -268,6 +322,19 @@ for (const r of todo) {
   if (isBlank)
     console.log(`        BLANK PLATE: the whole image is one flat tone (stddev ` +
       `${blank.toFixed(3)}). The generator returned an empty canvas.`);
+  if (trump)
+    console.log(`        trump palette: ` +
+      trump.groups.map(g => `${g.name} ${(g.v * 100).toFixed(1)}%`).join('  ') +
+      `  black ${(trump.black * 100).toFixed(1)}%` +
+      (trumpBad ? '' : '  — meets the rule'));
+  if (trumpBad) {
+    if (trump.missing.length)
+      console.log(`        TRUMP PALETTE: missing ${trump.missing.join(', ')}. A trump must use the ` +
+        `whole deck palette, and each group needs at least ${TRUMP_GROUP_MIN * 100}% of the card's chroma.`);
+    if (trump.black < TRUMP_BLACK_MIN)
+      console.log(`        TRUMP BLACK: ${(trump.black * 100).toFixed(1)}% of the plate is true black, ` +
+        `under the ${TRUMP_BLACK_MIN * 100}% floor. Black must be a painted mass here, not only contour.`);
+  }
   if (framed)
     console.log(`        drew a frame: a contour runs all four edges at inset ${border.inset}. ` +
                 `The contract forbids a border; the page draws the card furniture.`);
@@ -278,8 +345,13 @@ for (const r of todo) {
     for (const x of off.filter(x => x.v >= 0.004).sort((a, b) => b.v - a.v))
       console.log(`        ${String(x.i * 15).padStart(3)}-${String(x.i * 15 + 15).padEnd(3)}deg ` +
         `${NAME[x.i].padEnd(11)} ${(x.v * 100).toFixed(1)}%`);
-    if (bad) console.log(`        this card forbids: ${forbiddenFor(r).join(', ')}`);
+    const forbids = forbiddenFor(r);
+    if (bad && forbids.length)
+      console.log(`        this card forbids: ${forbids.join(', ')}`);
   }
 }
 console.log(`\n${todo.length - failed}/${todo.length} pass (palette within ${TOLERANCE * 100}%, no drawn frame)`);
+if (trumpsSeen)
+  console.log(`${trumpsOk}/${trumpsSeen} trumps use the whole palette and carry true black` +
+    (trumpsOk < trumpsSeen ? ' — the rest have not been re-cut against the open palette yet' : ''));
 process.exit(failed ? 1 : 0);
