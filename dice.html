@@ -201,6 +201,18 @@
     .feyn-label { opacity:0; animation:feynFade 0.3s ease forwards; }
     .feyn-label.in { animation-delay:0.1s; }
     .feyn-label.out { animation-delay:0.95s; }
+    /* scene engine: draw-on paths (pathLength=1), fade-ins, fade-outs */
+    .fd { stroke-dasharray:1; stroke-dashoffset:1; animation:feynDraw 0.5s ease forwards; }
+    .ff { opacity:0; animation:feynFade 0.3s ease forwards; }
+    .fo { animation:feynOut 0.3s ease forwards; }
+    @keyframes feynOut { to { opacity:0; } }
+    .feyn-overlay { cursor:pointer; }
+    .feyn-skip { font-family:'Space Mono',monospace; font-size:0.7rem; color:rgba(232,240,255,0.4); margin-top:0.5rem; letter-spacing:0.06em; }
+    .feyn-sub { max-width:520px; margin-left:auto; margin-right:auto; line-height:1.55; }
+    .tile.demo { cursor:pointer; transition:border-color 0.15s, background 0.15s; }
+    .tile.demo:hover, .tile.demo:focus-visible { border-color:rgba(0,229,255,0.55); background:rgba(0,229,255,0.05); outline:none; }
+    .tile.demo .tile-f::after { content:' ▶'; color:var(--cyan); font-size:0.75em; }
+    .wall-hint { font-family:'Space Mono',monospace; font-size:0.75rem; color:rgba(232,240,255,0.6); margin:0 0 0.6rem; }
 
     /* ── MAHJONG WALL (collision reference) ── */
     .wall { border:1px solid var(--border); border-radius:6px; background:rgba(9,13,31,0.6); margin-bottom:0.9rem; overflow:hidden; }
@@ -361,6 +373,9 @@
     @media (prefers-reduced-motion: reduce){
       .pcard.coach { animation:none; filter:drop-shadow(0 0 8px rgba(0,229,255,0.8)); }
       .tour-spot { transition:none; }
+      .fd { stroke-dashoffset:0; animation:none; }
+      .ff { opacity:1; animation:none; }
+      .fo { opacity:0; animation:none; }
     }
   </style>
 </head>
@@ -459,6 +474,7 @@
       <div id="feynSvg"></div>
       <div class="feyn-caption" id="feynCaption"></div>
       <div class="feyn-sub" id="feynSub"></div>
+      <div class="feyn-skip">tap to skip</div>
     </div>
   </div>
 
@@ -716,6 +732,7 @@ function actCollide(who, handIdx, stackIdx, fixedIdx){
   } else {
     oc=roll(co.outcomes);
   }
+  G.lastRoll={ chosen: fixedIdx!=null && !co.det, det: !!co.det, p: oc.p };
   p.hand.splice(handIdx,1);
   applyOutcome(who, oc, card, st, stackIdx);
   if(!G.over) endTurn();
@@ -725,8 +742,9 @@ function actFuse(who, useTok){
   const p=pl(who);
   const gi=G.stacks.map((s,i)=>s.type==="gluon"?i:-1).filter(i=>i>=0);
   if(gi.length<2) return false;
-  let oc;
+  let oc, chosen=false;
   if(useTok && p.tok>=FUSE.tokCost){
+    chosen=true;
     p.tok-=FUSE.tokCost; oc=FUSE.outcomes[0];
     logMsg("fx",(who==="you"?"You spend":"AI spends")+" 3 hidden variables, Determinist's Gambit. The Higgs is chosen, not rolled.");
   } else oc=roll(FUSE.outcomes);
@@ -735,14 +753,14 @@ function actFuse(who, useTok){
   if(oc.kind==="higgs"){
     p.score+=20; p.pile.push({name:"H",pts:20});
     logMsg("win","★ g + g → H, the Higgs boson! +20 to "+(who==="you"?"you":"the AI")+".");
-    animate(["g","g"],{kind:"higgs"},"g + g → H","Gluon fusion, the boson that gives mass");
+    animate(["g","g"],{kind:"higgs"},"g + g → H","",{who, chosen, p:oc.p});
     finishGame();
   } else {
     const c1=mkCard("c"), c2=mkCard("cbar");
     if(p.hand.length<8) p.hand.push(c1); else G.discard.push(c1);
     if(p.hand.length<8) p.hand.push(c2); else G.discard.push(c2);
     logMsg(who,(who==="you"?"You fuse":"AI fuses")+" gluons → c c̅ pair production. Both cards to hand.");
-    animate(["g","g"],{kind:"pair"},"g + g → c c̅","Pair production");
+    animate(["g","g"],{kind:"pair"},"g + g → c c̅","",{who, p:oc.p});
     reseed();
     endTurn();
   }
@@ -757,11 +775,12 @@ function ocLabel(oc){
 }
 function applyOutcome(who, oc, card, st, stackIdx){
   const p=pl(who), o=opp(who), whoNm=who==="you"?"You":"AI";
-  const inSyms=[card.k, st.type==="di"?"di:"+st.keys.map(k=>P[k].sym).join(""):st.keys[0]];
+  const inSyms = st.type==="di" ? [...st.keys, card.k] : [card.k, st.keys[0]];
+  const ctx = Object.assign({who}, G.lastRoll||{}); G.lastRoll=null;
   if(oc.kind==="di"){
     G.stacks[stackIdx]={type:"di", anti:isAQ(card.k), keys:[st.keys[0],card.k], cards:[st.cards[0],card]};
     logMsg(who,whoNm+" bind"+(who==="you"?"":"s")+" "+P[st.keys[0]].sym+"+"+P[card.k].sym+" into a diquark. One more completes a baryon, for anyone.");
-    animate(inSyms,{kind:"di"},P[st.keys[0]].sym+" + "+P[card.k].sym+" → diquark","Strong force, gluon binding");
+    animate(inSyms,{kind:"di"},P[st.keys[0]].sym+" + "+P[card.k].sym+" → diquark","",ctx);
     return;
   }
   if(oc.kind==="meson"||oc.kind==="onium"||oc.kind==="baryon"){
@@ -776,7 +795,7 @@ function applyOutcome(who, oc, card, st, stackIdx){
     G.removed.push(card, ...st.cards);
     G.stacks.splice(stackIdx,1);
     logMsg("ok","✔ "+whoNm+": "+ocLabel(oc)+" pts, "+(oc.kind==="baryon"?"baryon assembled":oc.kind==="onium"?"bound state":"hadronization")+".");
-    animate(inSyms,oc,collFormula(card,st,oc),oc.kind==="baryon"?"Confinement, three quarks, one hadron":"Hadronization");
+    animate(inSyms,oc,collFormula(card,st,oc),"",ctx);
     reseed();
     checkWin();
     return;
@@ -786,7 +805,7 @@ function applyOutcome(who, oc, card, st, stackIdx){
     G.stacks.splice(stackIdx,1);
     const B=BOSON[oc.b];
     logMsg(who,whoNm+" annihilate"+(who==="you"?"":"s")+": "+collFormula(card,st,oc)+".");
-    animate(inSyms,oc,collFormula(card,st,oc),B.force+" force");
+    animate(inSyms,oc,collFormula(card,st,oc),"",ctx);
     // effects
     if(oc.b==="g"){
       G.stacks.push({type:"gluon", keys:["g"], cards:[]});
@@ -864,6 +883,7 @@ function ocValue(oc, who){
 function aiAct(){
   if(G.over||G.turn!=="ai") return;
   if(TOUR.open){ TOUR.aiWait=true; return; }   // the AI waits while you read
+  if(FEYN.busy){ clearTimeout(aiAct._t); aiAct._t=setTimeout(aiAct, 300); return; }   // and while a diagram plays
   const ai=G.ai;
   // 1) fuse: guaranteed Higgs if it can, else roll when 2 gluons sit there
   const gl=G.stacks.filter(s=>s.type==="gluon").length;
@@ -1060,7 +1080,13 @@ function clickHand(i){
 function clickStack(i){
   if(G.over||G.turn!=="you"||G.sel==null||G.pending) return;
   const co=collideOptions(G.you.hand[G.sel].k, G.stacks[i]);
-  if(co.illegal){ logMsg("sys","⊘ "+co.illegal); render(); return; }
+  if(co.illegal){
+    logMsg("sys","⊘ "+co.illegal); render();
+    const st=G.stacks[i], hk=G.you.hand[G.sel].k;
+    const keys = st.type==="gluon" ? [hk,"g"] : st.type==="di" ? [...st.keys, hk] : [hk, st.keys[0]];
+    animate(keys,{kind:"forbid"},P[hk].sym+" + "+(st.type==="gluon"?"g":st.type==="di"?"("+st.keys.map(k=>P[k].sym).join("")+")":P[st.keys[0]].sym)+" ⊘",co.illegal,{who:"you"});
+    return;
+  }
   G.pending={handIdx:G.sel, stackIdx:i, opts:co};
   render();
   if(TOUR.coach) coachScroll("chamber");
@@ -1103,59 +1129,347 @@ function fermLine(x1,y1,x2,y2,rev,cls){
   return '<path class="feyn-line '+(cls||"")+'" d="M '+x1+' '+y1+' L '+x2+' '+y2+'" stroke="#e8f0ff" stroke-width="2.2" fill="none"/>'+
     '<path class="feyn-label '+(cls||"in")+'" d="M '+a1x+' '+a1y+' L '+mx+' '+my+' L '+a2x+' '+a2y+'" stroke="#e8f0ff" stroke-width="2" fill="none"/>';
 }
-function animate(inKeys, oc, caption, sub){
-  if(HEADLESS||typeof document==="undefined") return;
-  const W=520,H=210,vx=200,vy=H/2;
-  const symOf=k=>k.startsWith("di:")?k.slice(3):(P[k]?P[k].sym:k);
-  const revA=P[inKeys[0]]&&!matter(inKeys[0]);
-  const revB=P[inKeys[1]]&&!matter(inKeys[1]);
-  let svg='<svg width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'">';
-  svg+=fermLine(30,30,vx,vy,revA,"")+fermLine(30,H-30,vx,vy,revB,"");
-  svg+='<text class="feyn-label in" x="18" y="26" font-family="Orbitron" font-size="15" fill="#00e5ff">'+esc(symOf(inKeys[0]))+'</text>';
-  svg+='<text class="feyn-label in" x="18" y="'+(H-12)+'" font-family="Orbitron" font-size="15" fill="#00e5ff">'+esc(symOf(inKeys[1]))+'</text>';
-  svg+='<circle class="feyn-label in" cx="'+vx+'" cy="'+vy+'" r="4" fill="#ffd166"/>';
-  let outLabel="", outCol="#ffd166";
-  if(oc.kind==="boson"){
-    const b=oc.b;
-    if(b==="g"){ svg+=coilPath(vx,vy,W-40,"#ffd166",5); outLabel="g"; }
-    else { outCol = b==="gamma"?"#ffd166":(b==="Z"?"#a78bfa":"#ff9f43");
-           svg+=wavyPath(vx,vy,W-40,outCol,9); outLabel=BOSON[b].sym; }
-  } else if(oc.kind==="higgs"){
-    svg+='<path class="feyn-line out" d="M '+vx+' '+vy+' L '+(W-40)+' '+vy+'" stroke="#fff" stroke-width="2.6" stroke-dasharray="9,7" fill="none"/>';
-    outLabel="H"; outCol="#fff";
-  } else if(oc.kind==="pair"){
-    svg+=fermLine(vx,vy,W-40,30,false,"out")+fermLine(vx,vy,W-40,H-30,true,"out");
-    outLabel="c c̅"; outCol="#00e5ff";
-  } else { // hadron / diquark: bundled parallel lines
-    const n=oc.kind==="baryon"?3:2;
-    for(let i=0;i<n;i++){
-      const off=(i-(n-1)/2)*7;
-      svg+='<path class="feyn-line out" d="M '+vx+' '+vy+' L '+(W-40)+' '+(vy+off)+'" stroke="#4ade80" stroke-width="2" fill="none"/>';
-    }
-    outLabel=oc.kind==="di"?"qq":oc.name; outCol="#4ade80";
+/* ---------- FEYNMAN SCENES ----------
+   One animated diagram per physical process (12 scenes). Lines draw on with
+   CSS (pathLength=1); particles ride the lines with SMIL animateMotion.
+   Scenes queue: a move never cuts off the one before it, and the AI waits
+   for the queue to empty. Reduced motion gets the final frame, held still. */
+const FW=560, FH=240, VX=215, VY=120, OX=455;
+const TAG={ ai:{x:528,y:34}, you:{x:528,y:206} };
+const FEYN={ q:[], busy:false, t:null };
+let FRM=false;
+const n2=v=>(+v).toFixed(1), t2=v=>(+v).toFixed(2);
+
+function fPath(d,col,w,t0,dur,extra){
+  return '<path d="'+d+'" pathLength="1" class="fd" fill="none" stroke="'+col+'" stroke-width="'+(w||2.2)+'" stroke-linecap="round" style="animation-delay:'+t2(t0)+'s;animation-duration:'+t2(dur||0.5)+'s"'+(extra||'')+'/>';
+}
+function fIn(inner,t0,dur){ return '<g class="ff" style="animation-delay:'+t2(t0)+'s;animation-duration:'+t2(dur||0.3)+'s">'+inner+'</g>'; }
+function fGone(inner,t0){ return '<g class="fo" style="animation-delay:'+t2(t0)+'s">'+inner+'</g>'; }
+function fText(x,y,str,col,size,t0,anchor,mono){
+  return fIn('<text x="'+n2(x)+'" y="'+n2(y)+'" font-family="'+(mono?"Space Mono":"Orbitron")+',monospace" font-size="'+size+'" fill="'+col+'" text-anchor="'+(anchor||"start")+'">'+esc(str)+'</text>',t0);
+}
+/* something that travels along an absolute path (SMIL). Reduced motion: drawn at the end point. */
+function fRide(inner,path,t0,dur,o){
+  o=o||{};
+  if(FRM){
+    if(o.hideAt!=null && !o.rmKeep) return '';
+    const m=path.trim().split(/[\s,]+/);
+    return '<g transform="translate('+m[m.length-2]+' '+m[m.length-1]+')">'+inner+'</g>';
   }
-  svg+='<text class="feyn-label out" x="'+(W-34)+'" y="'+(vy+5)+'" font-family="Orbitron" font-size="16" fill="'+outCol+'">'+esc(outLabel)+'</text>';
-  svg+='</svg>';
-  document.getElementById("feynSvg").innerHTML=svg;
-  document.getElementById("feynCaption").textContent=caption;
-  document.getElementById("feynSub").textContent=sub||"";
+  return '<g opacity="0"><set attributeName="opacity" to="1" begin="'+t2(t0)+'s" fill="freeze"/>'+
+    (o.hideAt!=null?'<set attributeName="opacity" to="0" begin="'+t2(o.hideAt)+'s" fill="freeze"/>':'')+
+    '<animateMotion path="'+path+'" begin="'+t2(t0)+'s" dur="'+t2(dur)+'s" fill="freeze"'+
+    (o.kp?' keyPoints="'+o.kp+'" keyTimes="'+o.kt+'" calcMode="linear"':'')+'/>'+inner+'</g>';
+}
+function fRing(cx,cy,r0,r1,col,t0,dur,w,peak){
+  if(FRM) return '';
+  return '<circle cx="'+n2(cx)+'" cy="'+n2(cy)+'" r="'+r0+'" fill="none" stroke="'+col+'" stroke-width="'+(w||2)+'" opacity="0">'+
+    '<animate attributeName="r" from="'+r0+'" to="'+r1+'" begin="'+t2(t0)+'s" dur="'+t2(dur)+'s" fill="freeze"/>'+
+    '<animate attributeName="opacity" values="'+(peak||0.9)+';0" begin="'+t2(t0)+'s" dur="'+t2(dur)+'s" fill="freeze"/></circle>';
+}
+function arrowD(x1,y1,x2,y2,rev){
+  const mx=(x1+x2)/2, my=(y1+y2)/2, a=Math.atan2(y2-y1,x2-x1)+(rev?Math.PI:0);
+  return 'M '+n2(mx-7*Math.cos(a-0.45))+' '+n2(my-7*Math.sin(a-0.45))+' L '+n2(mx)+' '+n2(my)+' L '+n2(mx-7*Math.cos(a+0.45))+' '+n2(my-7*Math.sin(a+0.45));
+}
+function fFerm(x1,y1,x2,y2,rev,t0,dur,col){
+  col=col||"#e8f0ff";
+  return fPath('M '+n2(x1)+' '+n2(y1)+' L '+n2(x2)+' '+n2(y2),col,2.2,t0,dur)+
+    fIn('<path d="'+arrowD(x1,y1,x2,y2,rev)+'" stroke="'+col+'" stroke-width="2" fill="none"/>',t0+dur*0.5);
+}
+function fSeg(x1,y1,x2,y2,make){
+  const L=Math.hypot(x2-x1,y2-y1), a=Math.atan2(y2-y1,x2-x1)*180/Math.PI;
+  return '<g transform="translate('+n2(x1)+' '+n2(y1)+') rotate('+a.toFixed(2)+')">'+make(L)+'</g>';
+}
+function coilD(L,r){ const n=Math.max(3,Math.round(L/(r*2.2))), dx=L/n; let d='M 0 0'; for(let i=0;i<n;i++) d+=' a '+r+' '+r+' 0 1 1 '+n2(dx)+' 0'; return d; }
+function waveD(L,amp){ const n=Math.max(4,Math.round(L/24)), dx=L/n; let d='M 0 0'; for(let i=0;i<n;i++) d+=' q '+n2(dx/2)+' '+(i%2?amp:-amp)+' '+n2(dx)+' 0'; return d; }
+function fCoil(x1,y1,x2,y2,col,t0,dur,r){ return fSeg(x1,y1,x2,y2,L=>fPath(coilD(L,r||5),col,2,t0,dur)); }
+function fWave(x1,y1,x2,y2,col,t0,dur,amp,w,extra){ return fSeg(x1,y1,x2,y2,L=>fPath(waveD(L,amp||9),col,w||2.4,t0,dur,extra)); }
+const dotG = col => '<circle r="4.5" fill="'+col+'" filter="url(#fglow)"/>';
+function cardG(lbl,col){
+  col=col||"#00e5ff";
+  return '<rect x="-9" y="-12" width="18" height="24" rx="3" fill="#0b1226" stroke="'+col+'" stroke-width="1.4"/>'+
+    (lbl?'<text y="4" text-anchor="middle" font-family="Orbitron,monospace" font-size="9" fill="'+col+'">'+esc(lbl)+'</text>':'');
+}
+function fTags(){
+  return ["ai","you"].map(k=>{ const t=TAG[k];
+    return '<rect x="'+(t.x-15)+'" y="'+(t.y-15)+'" width="30" height="30" rx="4" fill="none" stroke="rgba(232,240,255,0.18)" stroke-dasharray="3 3"/>'+
+      '<text x="'+t.x+'" y="'+(k==="ai"?t.y-20:t.y+28)+'" text-anchor="middle" font-family="Space Mono,monospace" font-size="9" fill="rgba(232,240,255,0.5)">'+(k==="ai"?"AI HAND":"YOUR HAND")+'</text>'; }).join('');
+}
+/* a score or hidden-variable token that flies to a hand */
+function fPop(str,col,from,to,t0){
+  return fRide('<text text-anchor="middle" y="4" font-family="Orbitron,monospace" font-size="13" font-weight="700" fill="'+col+'">'+esc(str)+'</text>',
+    'M '+n2(from.x)+' '+n2(from.y)+' Q '+n2((from.x+to.x)/2)+' '+n2(Math.min(from.y,to.y)-12)+' '+n2(to.x)+' '+n2(to.y),t0,0.7,{hideAt:t0+0.95,rmKeep:true})+
+    fRing(to.x,to.y,8,28,col,t0+0.65,0.5,2);
+}
+function fVertex(t){ return fRing(VX,VY,4,28,"#ffd166",t,0.5,2)+fIn('<circle cx="'+VX+'" cy="'+VY+'" r="4.5" fill="#ffd166"/>',t,0.15); }
+function armCol(k,slot){ if(k==="g") return "#ffd166"; if(isL(k)) return "#e8f0ff"; return matter(k)?QCOL[slot]:AQCOL[slot]; }
+function fArm(k,x,y,slot,t0,dur,o){
+  o=o||{};
+  const end=o.end||{x:VX,y:VY}, f=o.stop||1, ex=x+(end.x-x)*f, ey=y+(end.y-y)*f, col=armCol(k,slot);
+  let s = k==="g" ? fCoil(x,y,ex,ey,"#ffd166",t0,dur,4.5) : fFerm(x,y,ex,ey,!matter(k),t0,dur);
+  s += fText(x-8,y+5,k==="g"?"g":P[k].sym,"#00e5ff",15,t0,"end");
+  s += fRide(dotG(col),'M '+x+' '+y+' L '+n2(ex)+' '+n2(ey),t0,o.bounce?0.9:dur,
+             o.bounce?{kp:"0;1;0.3",kt:"0;0.6;1",hideAt:t0+1.05}:{hideAt:t0+dur+0.12});
+  return s;
+}
+function fArms(keys,slots,t0,dur,o){
+  o=o||{};
+  const pos = keys.length===3 ? [[56,30],[56,60],[56,204]] : [[56,44],[56,196]];
+  return keys.map((k,i)=>fArm(k,pos[i][0],pos[i][1],slots[i],t0,dur,{stop:o.stop,bounce:o.bounce,end:o.ends&&o.ends[i]})).join('');
+}
+function fRungs(xs,y1,y2,t0){ return xs.map((x,i)=>fCoil(x,y1,x,y2,"#ffd166",t0+i*0.1,0.25,2.2)).join(''); }
+function fBadge(ctx){
+  if(ctx.p==null && !ctx.chosen) return '';
+  const x=292,y=20; let icon, txt, col;
+  if(ctx.chosen){
+    col="#ffd166"; txt="CHOSEN, NOT ROLLED";
+    icon='<rect x="-6" y="-2" width="12" height="9" rx="2" fill="'+col+'"/><path d="M -3.5 -2 v -3 a 3.5 3.5 0 0 1 7 0 v 3" fill="none" stroke="'+col+'" stroke-width="1.8"/>';
+  } else if(ctx.det){
+    col="rgba(232,240,255,0.65)"; txt="CERTAIN, 100%";
+    icon='<circle r="6" fill="none" stroke="'+col+'" stroke-width="1.6"/><circle r="2" fill="'+col+'"/>';
+  } else {
+    col="#00e5ff"; txt=(ctx.demo?"ODDS ":"ROLLED, ")+ctx.p+"%";
+    icon='<g>'+(FRM?'':'<animateTransform attributeName="transform" type="rotate" from="0" to="360" begin="0s" dur="0.5s" fill="freeze"/>')+
+      '<rect x="-7" y="-7" width="14" height="14" rx="3" fill="none" stroke="'+col+'" stroke-width="1.6"/>'+
+      '<circle cx="-3" cy="-3" r="1.3" fill="'+col+'"/><circle r="1.3" fill="'+col+'"/><circle cx="3" cy="3" r="1.3" fill="'+col+'"/></g>';
+  }
+  return fIn('<g transform="translate('+x+' '+y+')">'+icon+'</g><text x="'+(x+14)+'" y="'+(y+4)+'" font-family="Space Mono,monospace" font-size="10" fill="'+col+'">'+txt+'</text>',0);
+}
+function deckG(x,y){
+  return '<g transform="translate('+x+' '+y+')"><rect x="-8" y="-10" width="18" height="24" rx="3" fill="#0b1226" stroke="rgba(232,240,255,0.35)"/>'+
+    '<rect x="-10" y="-12" width="18" height="24" rx="3" fill="#0b1226" stroke="rgba(232,240,255,0.5)"/>'+
+    '<text y="26" text-anchor="middle" font-family="Space Mono,monospace" font-size="9" fill="rgba(232,240,255,0.5)">DECK</text></g>';
+}
+
+function feynScene(keys, oc, ctx){
+  const who = ctx.who==="ai" ? "ai" : "you", act=TAG[who], opp=TAG[who==="you"?"ai":"you"];
+  const V=0.6, oppNm = who==="you" ? "the AI's" : "your";
+  const ray=(col,t0,d,x1,y1,x2,y2)=>fRide(dotG(col),'M '+n2(x1)+' '+n2(y1)+' L '+n2(x2)+' '+n2(y2),t0,d,{hideAt:t0+d+0.1});
+  let s=fTags()+(oc.kind==="forbid"?"":fBadge(ctx)), sub="", dur=2.4;
+
+  if(oc.kind==="boson"){
+    const b=oc.b, lep=keys.every(k=>P[k]&&isL(k));
+    s+=fArms(keys,[0,0],0.05,0.55)+fVertex(V);
+    const lead = lep ? "Lepton annihilation. " : "";
+    if(b==="g"){
+      s+=fCoil(VX,VY,OX,VY,"#ffd166",0.65,0.55,5)+ray("#ffd166",0.65,0.55,VX,VY,OX,VY);
+      s+=fText(OX+10,VY+6,"g","#ffd166",17,1.0);
+      s+=fRide(cardG("?","#f0abfc"),'M '+opp.x+' '+opp.y+' Q '+(OX+15)+' '+VY+' '+act.x+' '+act.y,1.3,0.8);
+      s+=fRing(act.x,act.y,8,28,"#00e5ff",2.05,0.5);
+      s+=fText(OX-10,VY+34,"stays as fusion fuel","rgba(255,209,102,0.85)",9,1.5,"middle",true);
+      sub="Strong force. The gluon pulls 1 card out of "+oppNm+" hand, then stays in the collider as fusion fuel.";
+      dur=2.5;
+    } else if(b==="gamma"){
+      s+=fWave(VX,VY,OX,VY,"#ffd166",0.65,0.55,9)+ray("#ffd166",0.65,0.55,VX,VY,OX,VY);
+      s+=fText(OX+10,VY+6,"γ","#ffd166",17,1.0);
+      s+=fRing(OX,VY,6,64,"#ffd166",1.15,0.7)+fRing(OX,VY,6,64,"#ffd166",1.4,0.7)+fRing(OX,VY,6,64,"#ffd166",1.65,0.7);
+      s+=fIn(deckG(360,204),1.1);
+      s+=fRide(cardG("?","#f0abfc"),'M '+opp.x+' '+opp.y+' Q '+(OX+20)+' '+(VY+20)+' 360 204',1.35,0.75,{hideAt:2.15});
+      s+=fRing(360,204,6,26,"#ffd166",2.05,0.45);
+      sub=lead+"Electromagnetic force. The photon knocks 1 card from "+oppNm+" hand to the bottom of the deck.";
+      dur=2.5;
+    } else if(b==="Z"){
+      s+=fWave(VX,VY,OX,VY,"#a78bfa",0.65,0.75,12,2.8)+ray("#a78bfa",0.65,0.75,VX,VY,OX,VY);
+      s+=fText(OX+10,VY+6,"Z","#a78bfa",17,1.2);
+      s+=fRing(opp.x,opp.y,6,36,"#a78bfa",1.45,0.6)+fRing(opp.x,opp.y,6,36,"#a78bfa",1.7,0.6);
+      if(who==="you") s+=fText(opp.x-22,opp.y+4,"hand seen","#a78bfa",9,1.6,"end",true);
+      s+=fPop("+1 hv","#ffd166",{x:OX,y:VY-20},act,1.75);
+      sub=lead+"Weak neutral current, a measurement. "+(who==="you"?"You gain 1 hidden variable and see the AI's hand.":"The AI gains 1 hidden variable.");
+      dur=2.7;
+    } else { // W+ / W-
+      const sym=BOSON[b].sym;
+      s+=fWave(VX,VY,OX,VY,"#ff9f43",0.65,0.6,10)+ray("#ff9f43",0.65,0.6,VX,VY,OX,VY);
+      s+=fText(OX+10,VY+6,sym,"#ff9f43",17,1.05);
+      s+=fRide(cardG("","#00e5ff"),'M '+act.x+' '+act.y+' Q '+(OX+5)+' '+VY+' '+opp.x+' '+opp.y,1.35,0.8);
+      s+=fRide(cardG("","#f0abfc"),'M '+opp.x+' '+opp.y+' Q 556 '+VY+' '+act.x+' '+act.y,1.35,0.8);
+      s+=fText(OX-30,VY+34,"flavor exchange","rgba(255,159,67,0.9)",9,1.4,"middle",true);
+      sub="Weak charged current. The "+sym+" carries the charge away, and 1 card swaps between the hands.";
+      dur=2.5;
+    }
+  }
+  else if(oc.kind==="onium"){
+    const C={x:VX+150,y:VY};
+    s+=fArms(keys,[0,0],0.05,0.55)+fVertex(V);
+    s+=fFerm(VX,VY-4,C.x-26,C.y-4,false,0.65,0.4,QCOL[0])+fFerm(VX,VY+4,C.x-26,C.y+4,true,0.65,0.4,AQCOL[0]);
+    s+=fIn('<circle cx="'+C.x+'" cy="'+C.y+'" r="24" fill="none" stroke="rgba(232,240,255,0.3)" stroke-dasharray="3 4"/>',1.0);
+    s+=fIn('<g>'+(FRM?'':'<animateTransform attributeName="transform" type="rotate" from="0 '+C.x+' '+C.y+'" to="720 '+C.x+' '+C.y+'" begin="1.0s" dur="1.4s" fill="freeze"/>')+
+      '<circle cx="'+(C.x-24)+'" cy="'+C.y+'" r="6" fill="'+QCOL[0]+'" filter="url(#fglow)"/><circle cx="'+(C.x+24)+'" cy="'+C.y+'" r="6" fill="'+AQCOL[0]+'" filter="url(#fglow)"/></g>',1.0);
+    s+=fRing(C.x,C.y,24,46,"#4ade80",2.3,0.5);
+    s+=fText(C.x,C.y-36,oc.name,"#4ade80",16,1.15,"middle");
+    s+=fPop("+"+oc.pts,"#4ade80",{x:C.x,y:C.y-30},act,2.0)+(oc.tok?fPop("+1 hv","#ffd166",{x:C.x,y:C.y+34},act,2.25):"");
+    sub=(oc.name==="J/ψ"?"Charmonium: a charm quark orbits its own antiquark. Found in 1974, so it pays":"Bottomonium: a bottom quark orbits its own antiquark. Found in 1977, so it pays")+" a hidden variable.";
+    dur=3.0;
+  }
+  else if(oc.kind==="meson"){
+    const qk=keys.find(k=>isQ(k)), ak=keys.find(k=>isAQ(k));
+    const neutral=Math.abs(P[qk].chg+P[ak].chg)<0.5;
+    s+=fArms(keys,[0,0],0.05,0.55)+fVertex(V);
+    s+=fFerm(VX,VY-5,OX,VY-5,false,0.65,0.55,QCOL[0])+fFerm(VX,VY+5,OX,VY+5,true,0.65,0.55,AQCOL[0]);
+    s+=fRungs([VX+70,VX+140,VX+210],VY-5,VY+5,1.0);
+    s+=fText(OX+10,VY+6,oc.name,"#4ade80",16,1.2);
+    s+=fPop("+"+oc.pts,"#4ade80",{x:OX+22,y:VY-14},act,1.65);
+    if(neutral){
+      s+=fWave(VX,VY,VX+120,30,"#a78bfa",0.65,0.4,7,2,' opacity="0.45"');
+      s+=fIn('<line x1="'+(VX+42)+'" y1="'+(VY-62)+'" x2="'+(VX+78)+'" y2="'+(VY-38)+'" stroke="#ff5a5a" stroke-width="3" stroke-linecap="round"/>',1.1);
+      s+=fText(VX+128,34,"no Z (GIM)","#ff5a5a",9,1.15,"start",true);
+      sub="Neutral pair. No Z can carry it off (no flavor-changing neutral currents, the GIM mechanism), so it always makes a "+oc.name+".";
+    } else {
+      sub="Hadronization: gluons bind the quark and its antiquark into a "+oc.name+". A charged pair makes a W 25% of the time instead.";
+    }
+    dur=2.4;
+  }
+  else if(oc.kind==="di"){
+    const anti=!matter(keys[0]), cs=anti?AQCOL:QCOL, end=OX-40;
+    s+=fArms(keys,[0,1],0.05,0.55)+fVertex(V);
+    s+=fFerm(VX,VY-5,end,VY-5,anti,0.65,0.5,cs[0])+fFerm(VX,VY+5,end,VY+5,anti,0.65,0.5,cs[1]);
+    s+=fRungs([VX+70,VX+140],VY-5,VY+5,1.0);
+    s+=fIn('<rect x="'+(end)+'" y="'+(VY-22)+'" width="44" height="44" rx="6" fill="none" stroke="rgba(255,209,102,0.6)" stroke-dasharray="4 3"/>',1.05);
+    s+=fRing(end+22,VY,10,34,"#ffd166",1.4,0.6);
+    s+=fText(OX+10,VY+6,P[keys[0]].sym+P[keys[1]].sym,"#4ade80",16,1.15);
+    s+=fText(end+22,VY+40,"waits for a third "+(anti?"antiquark":"quark"),"rgba(255,209,102,0.85)",9,1.35,"middle",true);
+    sub="Gluons bind 2 "+(anti?"antiquarks":"quarks")+" into a diquark. It waits in the collider, and any player can add the third.";
+    dur=2.2;
+  }
+  else if(oc.kind==="baryon"){
+    const anti=!matter(keys[2]), cs=anti?AQCOL:QCOL, C={x:VX+150,y:VY};
+    s+=fArms(keys,[0,1,2],0.05,0.55)+fVertex(V);
+    s+=[-6,0,6].map((o,i)=>fPath('M '+VX+' '+(VY+o)+' L '+(C.x-30)+' '+(C.y+o),cs[i],2,0.65,0.35)).join('');
+    let tri='';
+    for(let i=0;i<3;i++){
+      const a=(-90+120*i)*Math.PI/180, px=C.x+26*Math.cos(a), py=C.y+26*Math.sin(a);
+      tri+='<g transform="translate('+C.x+' '+C.y+') rotate('+(-90+120*i)+')"><path d="'+coilD(26,2.4)+'" fill="none" stroke="#ffd166" stroke-width="1.6"/></g>'+
+        '<circle cx="'+n2(px)+'" cy="'+n2(py)+'" r="6" fill="'+cs[i]+'" filter="url(#fglow)"/>';
+    }
+    s+=fIn('<g>'+(FRM?'':'<animateTransform attributeName="transform" type="rotate" from="0 '+C.x+' '+C.y+'" to="240 '+C.x+' '+C.y+'" begin="1.0s" dur="1.2s" fill="freeze"/>')+tri+'</g>',1.0);
+    s+=fRing(C.x,C.y,10,48,"#ffffff",2.2,0.6)+fIn('<circle cx="'+C.x+'" cy="'+C.y+'" r="34" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.65)"/>',2.25);
+    s+=fText(C.x,C.y-44,oc.name,"#4ade80",16,1.15,"middle");
+    s+=fText(C.x,C.y+52,(anti?"antired + antigreen + antiblue":"red + green + blue")+" = white","rgba(232,240,255,0.75)",9,2.25,"middle",true);
+    s+=fPop("+"+oc.pts,"#4ade80",{x:C.x+40,y:C.y-40},act,2.1)+(oc.tok?fPop("+1 hv","#ffd166",{x:C.x+40,y:C.y+30},act,2.35):"");
+    sub="Confinement: three "+(anti?"antiquarks":"quarks")+", one of each color, close into a color-neutral "+(anti?"antibaryon":"baryon")+".";
+    dur=3.0;
+  }
+  else if(oc.kind==="higgs"){
+    const A={x:VX,y:VY-16}, B={x:VX,y:VY+16}, T={x:VX+30,y:VY};
+    s+=fArms(["g","g"],[0,0],0.05,0.55,{ends:[A,B]});
+    s+=fPath('M '+A.x+' '+A.y+' L '+B.x+' '+B.y+' L '+T.x+' '+T.y+' Z',"#e8f0ff",2,0.6,0.35);
+    s+=fText(VX+9,VY+4,"t","#e8f0ff",10,0.8,"start",true)+fRing(T.x,T.y,4,26,"#ffffff",0.9,0.5);
+    for(let x=T.x+4, i=0; x<OX; x+=16, i++) s+=fIn('<line x1="'+x+'" y1="'+VY+'" x2="'+Math.min(x+9,OX)+'" y2="'+VY+'" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/>',0.95+i*0.035,0.12);
+    s+=fText(OX+10,VY+7,"H","#ffffff",20,1.45);
+    s+=fRing(OX-40,VY,10,300,"#ffffff",1.5,1.1,1.5,0.45)+fRing(OX-40,VY,10,300,"#ffffff",1.8,1.1,1.5,0.35)+fRing(OX-40,VY,10,300,"#ffffff",2.1,1.1,1.5,0.25);
+    s+=fPop("+20","#ffffff",{x:OX+18,y:VY-22},act,2.0);
+    s+=fText(OX-20,VY+38,"the run ends","rgba(255,209,102,0.9)",9,2.1,"middle",true);
+    sub="Gluon fusion through a top-quark loop makes the Higgs, the boson of the field that gives mass. +20, and the run ends.";
+    dur=3.1;
+  }
+  else if(oc.kind==="pair"){
+    s+=fArms(["g","g"],[0,0],0.05,0.55)+fVertex(V);
+    s+=fFerm(VX,VY,OX,46,false,0.65,0.55,QCOL[0])+fFerm(VX,VY,OX,194,true,0.65,0.55,AQCOL[0]);
+    s+=ray(QCOL[0],0.65,0.55,VX,VY,OX,46)+ray(AQCOL[0],0.65,0.55,VX,VY,OX,194);
+    s+=fText(OX+10,52,"c","#00e5ff",15,1.0)+fText(OX+10,200,"c"+OL,"#00e5ff",15,1.0);
+    s+=fRide(cardG("c"),'M '+OX+' 46 Q 500 '+VY+' '+act.x+' '+act.y,1.3,0.7)+fRide(cardG("c"+OL),'M '+OX+' 194 Q 500 '+VY+' '+act.x+' '+act.y,1.45,0.7);
+    s+=fRing(act.x,act.y,8,28,"#00e5ff",2.1,0.5);
+    sub="Pair production: the gluons make a charm quark and its antiquark. Both cards go to "+(who==="you"?"your":"the AI's")+" hand.";
+    dur=2.6;
+  }
+  else if(oc.kind==="forbid"){
+    s+=fArms(keys,keys.length===3?[0,1,2]:[0,1],0.05,0.5,{stop:0.82,bounce:true});
+    s+=fRing(VX,VY,6,30,"#ff5a5a",0.55,0.5)+fIn('<circle cx="'+VX+'" cy="'+VY+'" r="14" fill="none" stroke="#ff5a5a" stroke-width="2.5"/><line x1="'+(VX-10)+'" y1="'+(VY+10)+'" x2="'+(VX+10)+'" y2="'+(VY-10)+'" stroke="#ff5a5a" stroke-width="2.5" stroke-linecap="round"/>',0.55);
+    s+=fText(VX+28,VY+4,"NO VERTEX","#ff5a5a",11,0.75,"start",true);
+    dur=1.8;
+  }
+  return {svg:s, sub, dur};
+}
+
+function animate(inKeys, oc, caption, sub, ctx){
+  if(HEADLESS||typeof document==="undefined") return;
+  if(FEYN.q.length>=6) FEYN.q.shift();
+  FEYN.q.push({inKeys, oc, caption, sub, ctx:ctx||{}});
+  if(!FEYN.busy) feynNext();
+}
+function feynNext(){
+  clearTimeout(FEYN.t);
   const ov=document.getElementById("feynOverlay");
+  const job=FEYN.q.shift();
+  if(!job){ FEYN.busy=false; ov.classList.remove("show"); render(); return; }
+  FEYN.busy=true;
+  FRM=reducedMotion();
+  const sc=feynScene(job.inKeys, job.oc, job.ctx);
+  const box=document.getElementById("feynSvg");
+  box.innerHTML='<svg width="'+FW+'" height="'+FH+'" viewBox="0 0 '+FW+' '+FH+'" role="img" aria-label="'+esc(job.caption)+'">'+
+    '<defs><filter id="fglow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>'+
+    sc.svg+'</svg>';
+  const sv=box.querySelector("svg"); if(sv && sv.setCurrentTime) sv.setCurrentTime(0);
+  document.getElementById("feynCaption").textContent=job.caption;
+  document.getElementById("feynSub").textContent=(job.oc.kind==="forbid"?job.sub:sc.sub)||job.sub||"";
   ov.classList.add("show");
-  clearTimeout(animate._t);
-  animate._t=setTimeout(()=>{ ov.classList.remove("show"); render(); },1500);
+  FEYN.t=setTimeout(feynNext,(FRM?2.4:sc.dur+0.7)*1000);
 }
 document.addEventListener&&document.addEventListener("click",e=>{
-  if(e.target.id==="feynOverlay") e.target.classList.remove("show");
+  if(e.target.closest && e.target.closest("#feynOverlay")){ if(FEYN.busy) feynNext(); else e.target.closest("#feynOverlay").classList.remove("show"); return; }
   if(e.target.id==="overlay") e.target.classList.remove("show");
 });
+document.addEventListener&&document.addEventListener("keydown",e=>{
+  if(FEYN.busy && e.key==="Escape" && !TOUR.open){ e.preventDefault(); feynNext(); }
+});
+
+/* Wall of Diagrams demos: tile index -> scenes to play. "meson", "baryon"
+   and "forbid" are resolved through collideOptions, so names, points and
+   reasons always match the live rules.                                   */
+const WALL_DEMOS = [
+  [[["u","ubar"],{kind:"boson",b:"g"}], [["d","dbar"],{kind:"boson",b:"gamma"}], [["s","sbar"],{kind:"boson",b:"Z"}]],
+  [[["c","cbar"],{kind:"onium",name:"J/ψ",pts:4,tok:1}], [["c","cbar"],{kind:"boson",b:"g"}]],
+  [[["b","bbar"],{kind:"onium",name:"Υ",pts:5,tok:1}]],
+  [[["e-","e+"],{kind:"boson",b:"gamma"}], [["mu-","mu+"],{kind:"boson",b:"Z"}]],
+  [[["u","dbar"],"meson"], [["u","dbar"],{kind:"boson",b:"W+"}]],
+  [[["u","sbar"],"meson"], [["d","sbar"],"meson"]],
+  [[["c","dbar"],"meson"], [["c","ubar"],"meson"]],
+  [[["b","ubar"],"meson"], [["b","cbar"],"meson"]],
+  [[["u","d"],{kind:"di"}]],
+  [[["u","d","u"],"baryon"], [["s","s","s"],"baryon"]],
+  [[["ubar","dbar","ubar"],"baryon"]],
+  [[["g","g"],{kind:"higgs"},{p:30}], [["g","g"],{kind:"pair"},{p:70}]],
+  [[["g","g"],{kind:"higgs"},{chosen:true}]],
+  [[["e-","mu+"],"forbid"]],
+  [[["u","e+"],"forbid"]],
+  [[["d","sbar"],"meson"]],
+  [[["u","d","ubar"],"forbid"]],
+  [], []
+];
+function demoCo(keys){
+  if(keys.length===3) return collideOptions(keys[2],{type:"di",anti:!matter(keys[0]),keys:[keys[0],keys[1]]});
+  return collideOptions(keys[0],{type:"single",keys:[keys[1]]});
+}
+function playWallDemo(i){
+  (WALL_DEMOS[i]||[]).forEach(d=>{
+    const keys=d[0]; let oc=d[1], sub="";
+    const ctx=Object.assign({who:"you", demo:true}, d[2]||{});
+    if(keys[0]!=="g"){
+      const co=demoCo(keys);
+      if(oc==="forbid"){ oc={kind:"forbid"}; sub=co.illegal; }
+      else {
+        if(oc==="meson") oc=co.outcomes.find(o=>o.kind==="meson");
+        else if(oc==="baryon") oc=co.outcomes[0];
+        const m=co.outcomes.find(o=>o.kind===oc.kind && (o.b||o.name)===(oc.b||oc.name));
+        if(m){ ctx.p=m.p; ctx.det=!!co.det; }
+      }
+    }
+    const lhs = keys.length===3 ? "("+P[keys[0]].sym+P[keys[1]].sym+") + "+P[keys[2]].sym : keys.map(k=>k==="g"?"g":P[k].sym).join(" + ");
+    const rhs = oc.kind==="forbid" ? "⊘" : oc.kind==="boson" ? BOSON[oc.b].sym : oc.kind==="di" ? "diquark" : oc.kind==="higgs" ? "H" : oc.kind==="pair" ? "c c"+OL : oc.name;
+    animate(keys, oc, lhs+(oc.kind==="forbid"?" ":" → ")+rhs, sub, ctx);
+  });
+}
+
 
 /* ---------- MAHJONG WALL ---------- */
 function renderWall(){
   const el=document.getElementById("wallBody");
   if(!el||el.dataset.done) return;
   el.dataset.done=1;
-  const t=(f,d,forbid)=>'<div class="tile'+(forbid?' forbid':'')+'"><div class="tile-f">'+f+'</div><div class="tile-d">'+d+'</div></div>';
+  let ti=0;
+  const t=(f,d,forbid)=>{ const i=ti++, demo=WALL_DEMOS[i]&&WALL_DEMOS[i].length;
+    return '<div class="tile'+(forbid?' forbid':'')+(demo?' demo" role="button" tabindex="0" aria-label="Play the diagram: '+esc(f)+'" onclick="playWallDemo('+i+')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();playWallDemo('+i+')}':'')+'"><div class="tile-f">'+f+'</div><div class="tile-d">'+d+'</div></div>'; };
   el.innerHTML =
+    '<p class="wall-hint">Tap a tile with ▶ to watch its Feynman diagram.</p>'+
     '<div class="wall-group">Annihilation (same flavor), boson factory</div><div class="tiles">'+
     t("q + q̅ → g | γ | Z","<span class='pr'>55/25/20%</span>, u,d,s pairs")+
     t("c + c̅ → g|γ|Z | J/ψ","<span class='pr'>35/15/15/35%</span>, J/ψ <span class='pt'>4 pts +1 hv</span>")+
@@ -1279,7 +1593,7 @@ const TOUR_STEPS = [
     body:()=>'<p>These are your fermions: quarks and leptons. The name and mass are on each card. The dots show how heavy the particle is.</p>'+
              '<p>Antimatter cards have an inverted print. A bar over the symbol, like u̅, also marks antimatter. You hold <b>8 cards</b> at most.</p>' },
   { key:"wall", sel:"#wall .wall-head", title:"The Wall of Diagrams",
-    body:()=>'<p>This is the cheat sheet. It lists every legal collision, each outcome, and its odds. Tap its header to open or close it.</p>'+
+    body:()=>'<p>This is the cheat sheet. It lists every legal collision, each outcome, and its odds. Tap its header to open it, then tap a tile to watch that collision play out.</p>'+
              '<p>A particle plus its own antiparticle makes a boson. Two different flavors make a meson. A quark into a diquark makes a baryon, and baryons score the most.</p>' },
   { key:"piles", sel:"#pilesLog", title:"Score piles and the log",
     body:()=>'<p>Each hadron you make goes to your score pile, with its points.</p>'+
