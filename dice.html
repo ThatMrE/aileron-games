@@ -4,13 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>God Does Not Play Dice &middot; A Standard Model Card Duel | Aileron Games</title>
-  <meta name="description" content="God Does Not Play Dice: collide quarks and leptons at real Feynman vertices, harvest gauge bosons, assemble hadrons, and spend hidden variables to overrule quantum probability. Formerly HIGGS.">
+  <meta name="description" content="God Does Not Play Dice: collide quarks at real Feynman vertices, harvest gauge bosons, assemble hadrons, and spend hidden variables to overrule quantum probability. Formerly HIGGS.">
   <link rel="canonical" href="https://aileron.games/dice.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Aileron Games">
   <meta property="og:url" content="https://aileron.games/dice.html">
   <meta property="og:title" content="God Does Not Play Dice · A Standard Model Card Duel">
-  <meta property="og:description" content="God Does Not Play Dice: collide quarks and leptons at real Feynman vertices, harvest gauge bosons, assemble hadrons, and spend hidden variables to overrule quantum probability. Formerly HIGGS.">
+  <meta property="og:description" content="God Does Not Play Dice: collide quarks at real Feynman vertices, harvest gauge bosons, assemble hadrons, and spend hidden variables to overrule quantum probability. Formerly HIGGS.">
   <meta property="og:image" content="https://aileron.games/assets/brand/og-aileron-games.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -509,26 +509,21 @@ const P = {
   d:   {sym:"d",      nm:"down",      type:"q",  flav:"d", chg:-1/3, mass:"4.7 MeV",  gen:1, tier:0},
   s:   {sym:"s",      nm:"strange",   type:"q",  flav:"s", chg:-1/3, mass:"95 MeV",   gen:2, tier:1},
   c:   {sym:"c",      nm:"charm",     type:"q",  flav:"c", chg: 2/3, mass:"1.27 GeV", gen:2, tier:2},
-  b:   {sym:"b",      nm:"bottom",    type:"q",  flav:"b", chg:-1/3, mass:"4.18 GeV", gen:3, tier:3},
   ubar:{sym:"u"+OL,   nm:"anti-up",   type:"aq", flav:"u", chg:-2/3, mass:"2.2 MeV",  gen:1, tier:0},
   dbar:{sym:"d"+OL,   nm:"anti-down", type:"aq", flav:"d", chg: 1/3, mass:"4.7 MeV",  gen:1, tier:0},
   sbar:{sym:"s"+OL,   nm:"anti-strange",type:"aq",flav:"s",chg: 1/3, mass:"95 MeV",   gen:2, tier:1},
-  cbar:{sym:"c"+OL,   nm:"anti-charm",type:"aq", flav:"c", chg:-2/3, mass:"1.27 GeV", gen:2, tier:2},
-  bbar:{sym:"b"+OL,   nm:"anti-bottom",type:"aq",flav:"b", chg: 1/3, mass:"4.18 GeV", gen:3, tier:3},
-  "e-":{sym:"e⁻",nm:"electron",  type:"l",  flav:"e", chg:-1,   mass:"511 keV",  gen:1, tier:0},
-  "e+":{sym:"e⁺",nm:"positron",  type:"al", flav:"e", chg: 1,   mass:"511 keV",  gen:1, tier:0},
-  "mu-":{sym:"μ⁻",nm:"muon",type:"l",  flav:"mu",chg:-1,   mass:"106 MeV",  gen:2, tier:1},
-  "mu+":{sym:"μ⁺",nm:"anti-muon",type:"al",flav:"mu",chg:1,mass:"106 MeV",  gen:2, tier:1}
+  cbar:{sym:"c"+OL,   nm:"anti-charm",type:"aq", flav:"c", chg:-2/3, mass:"1.27 GeV", gen:2, tier:2}
 };
-// Note: NO top quark. It decays in 5×10⁻²⁵ s — before it can hadronize.
+// Four flavors only, to keep the rules small. No bottom quark and no leptons.
+// NO top quark either. It decays in 5×10⁻²⁵ s — before it can hadronize.
 const isQ  = k => P[k].type==="q";
 const isAQ = k => P[k].type==="aq";
 const isL  = k => P[k].type==="l" || P[k].type==="al";
 const matter = k => P[k].type==="q" || P[k].type==="l";
 
-/* 60-card deck: generation-weighted fermions */
+/* 60-card deck: 10 card types, generation-weighted, matter-heavy so baryons can form */
 function deckList(){
-  const spec = { u:8, d:8, ubar:6, dbar:6, s:4, sbar:3, c:4, cbar:3, b:3, bbar:3, "e-":4, "e+":4, "mu-":2, "mu+":2 };
+  const spec = { u:11, d:11, ubar:8, dbar:8, s:6, sbar:5, c:6, cbar:5 };
   const out=[];
   for(const k in spec) for(let i=0;i<spec[k];i++) out.push(k);
   return out;
@@ -551,19 +546,15 @@ const BOSON = {
 };
 const MESON = { // key: sorted flavor pair (quark+antiquark, different flavors)
   "d,u":["π",2], "s,u":["K",3], "d,s":["K",3],
-  "c,u":["D",4], "c,d":["D",4], "c,s":["Dₛ",4],
-  "b,u":["B",5], "b,d":["B",5], "b,s":["Bₛ",5], "b,c":["Bᴄ",6]
+  "c,u":["D",4], "c,d":["D",4], "c,s":["Dₛ",4]
 };
-// Keys MUST be alphabetically sorted flavor triples (b<c<d<s<u) to match the lookup.
+// Keys MUST be alphabetically sorted flavor triples (c<d<s<u) to match the lookup.
 const BARYON_NAMES = {
   "d,u,u":"p", "d,d,u":"n", "u,u,u":"Δ⁺⁺", "d,d,d":"Δ⁻", "s,u,u":"Σ⁺", "d,s,u":"Λ⁰", "d,d,s":"Σ⁻",
   "s,s,u":"Ξ⁰", "d,s,s":"Ξ⁻", "s,s,s":"Ω⁻",
   "c,d,u":"Λᴄ⁺", "c,u,u":"Σᴄ⁺⁺", "c,d,d":"Σᴄ⁰", "c,s,u":"Ξᴄ⁺", "c,d,s":"Ξᴄ⁰", "c,s,s":"Ωᴄ⁰",
-  "b,d,u":"Λᵇ⁰", "b,u,u":"Σᵇ⁺", "b,d,d":"Σᵇ⁻", "b,s,u":"Ξᵇ⁰", "b,d,s":"Ξᵇ⁻", "b,s,s":"Ωᵇ⁻",
   "c,c,u":"Ξᴄᴄ⁺⁺", "c,c,d":"Ξᴄᴄ⁺", "c,c,s":"Ωᴄᴄ⁺",
-  "b,c,u":"Ξᵇᴄ⁺", "b,c,d":"Ξᵇᴄ⁰", "b,c,s":"Ωᵇᴄ⁰",
-  "b,b,u":"Ξᵇᵇ⁰", "b,b,d":"Ξᵇᵇ⁻", "b,b,s":"Ωᵇᵇ⁻",
-  "c,c,c":"Ωᴄᴄᴄ", "b,b,c":"Ωᵇᵇᴄ", "b,c,c":"Ωᵇᴄᴄ", "b,b,b":"Ωᵇᵇᵇ"
+  "c,c,c":"Ωᴄᴄᴄ"
 };
 function chargeSup(q){ if(Math.abs(q-1)<0.01)return "⁺"; if(Math.abs(q+1)<0.01)return "⁻"; if(Math.abs(q)<0.01)return "⁰"; return ""; }
 function mesonOf(k1,k2){ // one quark + one antiquark, different flavors
@@ -574,11 +565,11 @@ function mesonOf(k1,k2){ // one quark + one antiquark, different flavors
 }
 function baryonOf(flavs){ // 3 matter flavors (or 3 anti)
   const key = flavs.slice().sort().join(",");
-  const tiers = flavs.map(f=>({u:0,d:0,s:1,c:2,b:3}[f]));
+  const tiers = flavs.map(f=>({u:0,d:0,s:1,c:2}[f]));
   let pts = 6 + tiers.reduce((a,b)=>a+b,0);
   let tok = 0;
   if(key==="s,s,s"){ pts+=1; tok=1; }                       // Ω⁻ discovery bonus
-  if(Math.min.apply(null,tiers)>=2){ pts+=2; tok=1; }       // triple-heavy exotics
+  if(Math.min.apply(null,tiers)>=2){ pts+=2; tok=1; }       // Ωᴄᴄᴄ, triple-charm discovery
   const name = BARYON_NAMES[key] || ("["+flavs.sort().join("")+"]");
   return {name, pts, tok};
 }
@@ -601,15 +592,6 @@ function collideOptions(hk, st){
     return inert("A diquark binds only a third "+(anti?"antiquark":"quark")+". Color cannot close.");
   }
   const tk = st.keys[0];
-  // lepton pairs
-  if(isL(hk) || isL(tk)){
-    if(isL(hk)&&isL(tk)){
-      if(P[hk].flav!==P[tk].flav) return inert("Lepton flavor is conserved: e and μ lines never meet at a vertex.");
-      if(P[hk].type===P[tk].type) return inert("Same-charge leptons repel. There is no annihilation vertex.");
-      return {outcomes:[ {p:55,kind:"boson",b:"gamma"}, {p:45,kind:"boson",b:"Z"} ]};
-    }
-    return inert("No low-energy quark–lepton vertex (that's deep inelastic scattering, expansion pack).");
-  }
   // quark-quark / anti-anti → diquark
   if(isQ(hk)&&isQ(tk))  return {outcomes:[{p:100,kind:"di"}], det:true};
   if(isAQ(hk)&&isAQ(tk))return {outcomes:[{p:100,kind:"di"}], det:true};
@@ -618,7 +600,6 @@ function collideOptions(hk, st){
   if(P[qk].flav===P[ak].flav){ // same-flavor annihilation
     const f=P[qk].flav;
     if(f==="c") return {outcomes:[ {p:35,kind:"boson",b:"g"},{p:15,kind:"boson",b:"gamma"},{p:15,kind:"boson",b:"Z"},{p:35,kind:"onium",name:"J/ψ",pts:4,tok:1} ]};
-    if(f==="b") return {outcomes:[ {p:30,kind:"boson",b:"g"},{p:15,kind:"boson",b:"gamma"},{p:15,kind:"boson",b:"Z"},{p:40,kind:"onium",name:"Υ",pts:5,tok:1} ]};
     return {outcomes:[ {p:55,kind:"boson",b:"g"},{p:25,kind:"boson",b:"gamma"},{p:20,kind:"boson",b:"Z"} ]};
   }
   const m = mesonOf(qk,ak);
@@ -635,7 +616,7 @@ function collideOptions(hk, st){
 const FUSE = {outcomes:[ {p:30,kind:"higgs",pts:20}, {p:70,kind:"pair"} ], tokCost:3};
 
 /* ---------- GAME STATE ---------- */
-const TARGET = 20;
+const TARGET = 30;
 let G;
 function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
 function mkCard(k){
@@ -661,9 +642,7 @@ function newGame(){
   reseed();
   const heads = Math.random()<0.5;
   G.turn = heads ? "you" : "ai";
-  (heads?G.you:G.ai).tok += 1;   // the opener gets a hidden variable: the shared collider favors the reactive seat
-  G.toss = heads ? "Heads, you open the beam and pocket a hidden variable." :
-                   "Tails, the AI opens the beam and pockets a hidden variable.";
+  G.toss = heads ? "Heads, you open the beam." : "Tails, the AI opens the beam.";
   logMsg("sys","A new run. First to "+TARGET+" points, or detect the Higgs.");
   logMsg("sys",G.toss);
   render();
@@ -711,22 +690,6 @@ function actDraw(who){
   logMsg(who,(who==="you"?"You draw ":"AI draws ")+n+" card"+(n===1?"":"s")+".");
   if(G.deck.length===0) endByDeck();
   endTurn();
-}
-function actSalvage(who){
-  const p=pl(who);
-  if(G.discard.length===0 || p.hand.length>=8) return false;
-  const c=G.discard.pop();
-  p.hand.push(c);
-  logMsg(who,(who==="you"?"You salvage ":"AI salvages ")+P[c.k].sym+" from the debris.");
-  endTurn(); return true;
-}
-function actJettison(who, idx){
-  const p=pl(who);
-  if(!p.hand[idx]) return false;
-  const c=p.hand.splice(idx,1)[0];
-  G.discard.push(c);
-  logMsg(who,(who==="you"?"You jettison ":"AI jettisons ")+P[c.k].sym+" into the debris (beam dump).");
-  endTurn(); return true;
 }
 function actCollide(who, handIdx, stackIdx, fixedIdx){
   const p=pl(who);
@@ -802,12 +765,6 @@ function applyOutcome(who, oc, card, st, stackIdx){
   if(oc.kind==="meson"||oc.kind==="onium"||oc.kind==="baryon"){
     p.score+=oc.pts; p.pile.push({name:oc.name,pts:oc.pts});
     if(oc.tok){ p.tok+=oc.tok; logMsg("fx",whoNm+" gain"+(who==="you"?"":"s")+" a hidden variable ("+oc.name+")."); }
-    // Catch-up valve: falling 8+ behind sharpens the underdog's resolve —
-    // each scoring play that opens (or deepens) such a lead grants the trailer a hidden variable.
-    if(p.score - o.score >= 8 && p.score < TARGET){
-      o.tok += 1;
-      logMsg("fx","Underdog measurement: trailing by "+(p.score-o.score)+", "+(who==="you"?"the AI gains":"you gain")+" a hidden variable.");
-    }
     G.removed.push(card, ...st.cards);
     G.stacks.splice(stackIdx,1);
     logMsg("ok","✔ "+whoNm+": "+ocLabel(oc)+" pts, "+(oc.kind==="baryon"?"baryon assembled":oc.kind==="onium"?"bound state":"hadronization")+".");
@@ -933,21 +890,10 @@ function aiAct(){
     }
     actCollide("ai",best.hi,best.si,fixed); return;
   }
-  // 3) salvage a heavy card
-  if(G.discard.length && ai.hand.length<8){
-    const top=G.discard[G.discard.length-1];
-    if(P[top.k].tier>=2){ actSalvage("ai"); return; }
-  }
-  // 4) draw
+  // 3) draw
   if(G.deck.length>0 && ai.hand.length<8){ actDraw("ai"); return; }
-  // 5) forced: any move at all
+  // 4) forced: any play is legal, even one that only passes through
   if(best){ actCollide("ai",best.hi,best.si,null); return; }
-  if(actSalvage("ai")) return;
-  // 6) hand-locked (full hand, nothing collides): beam-dump the weakest card
-  if(ai.hand.length){
-    let ji=0; ai.hand.forEach((c,i)=>{ if(P[c.k].tier<P[ai.hand[ji].k].tier) ji=i; });
-    if(actJettison("ai",ji)) return;
-  }
   actDraw("ai");
 }
 
@@ -1015,7 +961,7 @@ function render(){
     '<div class="hud-chip"><b>YOU</b> '+y.score+' pts &middot; <span class="hv">'+y.tok+' hidden var'+(y.tok===1?'':'s')+'</span></div>'+
     '<div class="hud-chip">'+(G.over?'RUN COMPLETE':(G.turn==="you"?'&#x25B6; YOUR TURN':'&#x231B; AI TURN'))+' &middot; first to '+TARGET+'</div>'+
     '<div class="hud-chip ai"><b>AI</b> '+a.score+' pts &middot; <span class="hv">'+a.tok+' hv</span></div>'+
-    '<div class="hud-chip">deck '+G.deck.length+' &middot; debris '+G.discard.length+'</div>'+
+    '<div class="hud-chip">deck '+G.deck.length+'</div>'+
     '<button class="help-dot" onclick="explain(\'hud\')" aria-label="Explain the scoreboard">?</button>';
   document.getElementById("tossBanner").textContent = G.toss||"";
   document.getElementById("aiInfo").textContent = a.hand.length+" cards";
@@ -1030,7 +976,7 @@ function render(){
   const pulse = coachOn() && G.sel==null;
   document.getElementById("youHand").innerHTML = y.hand.map((c,i)=>
     '<div class="pcard'+(G.sel===i?' sel':'')+(pulse&&hasTarget(c)?' coach':'')+'" onclick="clickHand('+i+')">'+cardSVG(c,false)+'</div>'
-  ).join("") || '<span class="empty-hint">empty hand, draw or salvage</span>';
+  ).join("") || '<span class="empty-hint">empty hand, draw 2</span>';
   renderChamber(); renderControls(); renderPiles(); renderWall(); renderCoach();
   const lg=document.getElementById("log");
   lg.innerHTML=G.log.map(l=>'<div class="log-line '+l.kind+'">'+l.text+'</div>').join("");
@@ -1046,7 +992,7 @@ function renderChamber(){
   if(G.over){ el.innerHTML='<div class="chamber-hint">Run complete, '+G.you.score+' : '+G.ai.score+'. Press NEW RUN.</div>'; return; }
   if(G.turn!=="you"){ el.innerHTML='<div class="chamber-hint">The Copenhagen AI is collapsing its wavefunction…</div>'; return; }
   if(!G.pending){
-    el.innerHTML='<div class="chamber-hint">One action per turn: <b>collide</b> (card &rarr; collider target), <b>draw 2</b>, <b>salvage</b> the debris, or <b>fuse</b> two gluons.<br>'+
+    el.innerHTML='<div class="chamber-hint">One action per turn: <b>collide</b> (card &rarr; collider object), <b>draw 2</b>, or <b>fuse</b> two gluons.<br>'+
       'Any card can hit any object. Pairs with a vertex always react, and the dice only decide <i>what</i>, unless you spend a <span style="color:var(--gold)">hidden variable</span> and choose. Pairs with no vertex pass through.</div>';
     return;
   }
@@ -1083,9 +1029,7 @@ function renderControls(){
   const gl=G.stacks.filter(s=>s.type==="gluon").length;
   c.innerHTML =
     '<button class="btn btn-cyan" onclick="actDraw(\'you\')" '+(my&&G.deck.length&&G.you.hand.length<8?'':'disabled')+' aria-label="Draw 2 cards">Draw 2</button>'+
-    '<button class="btn btn-outline" onclick="actSalvage(\'you\')" '+(my&&G.discard.length&&G.you.hand.length<8?'':'disabled')+' aria-label="Salvage top debris card">Salvage'+(G.discard.length?' ('+P[G.discard[G.discard.length-1].k].sym+')':'')+'</button>'+
     '<button class="btn btn-gold" onclick="tryFuse()" '+(my&&gl>=2?'':'disabled')+' aria-label="Fuse two gluons">Fuse '+(gl>=2?'('+gl+' g)':'')+'</button>'+
-    '<button class="btn btn-outline" onclick="actJettison(\'you\',G.sel)" '+(my&&G.sel!=null?'':'disabled')+' aria-label="Jettison selected card">Jettison</button>'+
     '<button class="btn btn-outline" onclick="openRules()" aria-label="How to play">&#x2139; Rules</button>'+
     '<button class="btn btn-outline" onclick="startTour()" aria-label="Take the guided tour">? Tour</button>'+
     '<button class="btn btn-outline" onclick="newGame()" aria-label="New run">&#x21BB; New</button>';
@@ -1436,23 +1380,18 @@ document.addEventListener&&document.addEventListener("keydown",e=>{
 const WALL_DEMOS = [
   [[["u","ubar"],{kind:"boson",b:"g"}], [["d","dbar"],{kind:"boson",b:"gamma"}], [["s","sbar"],{kind:"boson",b:"Z"}]],
   [[["c","cbar"],{kind:"onium",name:"J/ψ",pts:4,tok:1}], [["c","cbar"],{kind:"boson",b:"g"}]],
-  [[["b","bbar"],{kind:"onium",name:"Υ",pts:5,tok:1}]],
-  [[["e-","e+"],{kind:"boson",b:"gamma"}], [["mu-","mu+"],{kind:"boson",b:"Z"}]],
   [[["u","dbar"],"meson"], [["u","dbar"],{kind:"boson",b:"W+"}]],
   [[["u","sbar"],"meson"], [["d","sbar"],"meson"]],
   [[["c","dbar"],"meson"], [["c","ubar"],"meson"]],
-  [[["b","ubar"],"meson"], [["b","cbar"],"meson"]],
   [[["u","d"],{kind:"di"}]],
-  [[["u","d","u"],"baryon"], [["s","s","s"],"baryon"]],
+  [[["u","d","u"],"baryon"], [["s","s","s"],"baryon"], [["c","c","c"],"baryon"]],
   [[["ubar","dbar","ubar"],"baryon"]],
   [[["g","g"],{kind:"higgs"},{p:30}], [["g","g"],{kind:"pair"},{p:70}]],
   [[["g","g"],{kind:"higgs"},{chosen:true}]],
-  [[["e-","mu+"],"none"]],
-  [[["u","e+"],"none"]],
   [[["d","sbar"],"meson"]],
   [[["u","d","ubar"],"none"]],
   [[["u","g"],"none"]],
-  [], []
+  [], [], []
 ];
 function demoCo(keys){
   if(keys.length===3) return collideOptions(keys[2],{type:"di",anti:!matter(keys[0]),keys:[keys[0],keys[1]]});
@@ -1493,26 +1432,22 @@ function renderWall(){
     '<div class="wall-group">Annihilation (same flavor), boson factory</div><div class="tiles">'+
     t("q + q̅ → g | γ | Z","<span class='pr'>55/25/20%</span>, u,d,s pairs")+
     t("c + c̅ → g|γ|Z | J/ψ","<span class='pr'>35/15/15/35%</span>, J/ψ <span class='pt'>4 pts +1 hv</span>")+
-    t("b + b̅ → g|γ|Z | Υ","<span class='pr'>30/15/15/40%</span>, Υ <span class='pt'>5 pts +1 hv</span>")+
-    t("e⁻ + e⁺ → γ | Z","<span class='pr'>55/45%</span>, same for μ⁻μ⁺")+
     '</div><div class="wall-group">Hadronization (different flavors), mesons</div><div class="tiles">'+
     t("u + d̅ → π⁺ | W⁺","<span class='pr'>75/25%</span>, π <span class='pt'>2 pts</span>; charged pairs risk a W")+
     t("u/d + s̅ → K | W","<span class='pr'>75–100%</span>, K <span class='pt'>3 pts</span>; neutral pairs always hadronize")+
     t("c + u̅/d̅/s̅ → D | W","<span class='pr'>75–100%</span>, D <span class='pt'>4 pts</span>")+
-    t("b + u̅/d̅/s̅ → B | W","<span class='pr'>75–100%</span>, B <span class='pt'>5 pts</span> &middot; Bᴄ <span class='pt'>6</span>")+
     '</div><div class="wall-group">Baryon assembly, the strong force always binds</div><div class="tiles">'+
     t("q + q → diquark","<span class='pr'>100%</span>, parks in the collider; anyone may finish it")+
-    t("diquark + q → baryon","<span class='pr'>100%</span>, p/n <span class='pt'>6</span>, Σ/Λ <span class='pt'>7</span>, Ξ <span class='pt'>8</span>, Ω⁻ <span class='pt'>10 +1 hv</span>")+
+    t("diquark + q → baryon","<span class='pr'>100%</span>, p/n <span class='pt'>6</span>, Σ/Λ <span class='pt'>7</span>, Ξ <span class='pt'>8</span>, Ω⁻ <span class='pt'>10 +1 hv</span>, up to Ωᴄᴄᴄ <span class='pt'>14 +1 hv</span>")+
     t("3 antiquarks → antibaryon","same table, antimatter pays the same")+
     '</div><div class="wall-group">Gluon fusion, the endgame</div><div class="tiles">'+
     t("g + g → H | c c̅","<span class='pr'>30%</span> Higgs <span class='pt'>+20, ends run</span> / <span class='pr'>70%</span> pair to hand")+
     t("Determinist's Gambit","spend <span class='pt'>3 hidden variables</span>: skip the dice, take the Higgs")+
     '</div><div class="wall-group">No vertex, no reaction (real conservation laws): the card passes through and stays in the beam</div><div class="tiles">'+
-    t("e + μ","lepton flavor is conserved, no vertex",1)+
-    t("quark + lepton","no low-energy channel here",1)+
     t("q + q̅′ → Z","no flavor-changing neutral currents (the GIM mechanism), neutral cross-flavor pairs can only hadronize",1)+
     t("q̅ + diquark","color cannot close, baryons need 3 matching quarks",1)+
     t("card + lone gluon","a gluon is fusion fuel, it reacts only through Fuse",1)+
+    t("b quark, leptons","left out of this deck to keep the rules small",1)+
     t("t (top quark)","not in the deck: decays in 5×10⁻²⁵ s, before it can hadronize",1)+
     t("graviton","gravity is not in the Standard Model, there is no card for it",1)+
     '</div>';
@@ -1540,18 +1475,16 @@ const RULES_HTML = `
   <h2>⚄ HOW TO PLAY</h2>
   <p><b>Classical determinism versus quantum mechanics.</b> This game is that argument, played out in cards: every collision rolls real quantum odds, and <span style="color:var(--gold)">hidden variables</span> let you drag determinism back in. I built the physics to be honest and the dice to be negotiable. The physical deck reaches Kickstarter on May 30, 2028.</p>
   <h3>THE GOAL</h3>
-  <p>Score 20 points of hadrons before the AI does. A Higgs boson scores 20 points and ends the run immediately.</p>
-  <h3>YOUR TURN IS ONE ACTION</h3>
+  <p>Score 30 points of hadrons before the AI does. A Higgs boson scores 20 points and ends the run immediately. Then the higher score wins.</p>
+  <h3>YOUR TURN IS ONE OF 3 ACTIONS</h3>
   <ul>
     <li><b>Collide</b>: play 1 card from your hand onto 1 object in the collider.</li>
     <li><b>Draw</b>: take 2 cards from the deck. Your hand holds 8 cards maximum.</li>
-    <li><b>Salvage</b>: take the top card of the debris pile.</li>
     <li><b>Fuse</b>: if the collider holds 2 gluons, fuse them. The result is a Higgs (30%) or a c c̅ pair to your hand (70%). Or spend 3 hidden variables to choose the Higgs: Determinist's Gambit.</li>
-    <li><b>Jettison</b>: put 1 card from your hand on the debris pile.</li>
   </ul>
   <h3>HOW COLLISIONS WORK</h3>
   <p>Any card can hit any object. If the pair has a vertex, it always reacts, and the dice only choose which outcome. Spend 1 hidden variable before the roll to choose the outcome yourself. If the pair has no vertex, nothing reacts: your card passes through and stays in the collider for anyone to hit. The Wall of Diagrams lists every reaction, each outcome, and its odds.</p>
-  <p>You gain hidden variables 4 ways: a Z-boson measurement, a famous discovery (J/ψ, Υ, Ω⁻), winning the coin toss, and the underdog measurement (each enemy score that opens a lead of 8 or more points gives you 1).</p>
+  <p>You gain hidden variables 2 ways: a Z-boson measurement, and a famous discovery (J/ψ, Ω⁻, Ωᴄᴄᴄ).</p>
   <h3>THE 4 BOSONS DO THINGS</h3>
   <ul>
     <li><b>g gluon (strong force)</b>: take 1 random card from the AI's hand. The gluon stays in the collider as fusion fuel.</li>
@@ -1561,7 +1494,7 @@ const RULES_HTML = `
   </ul>
   <p style="font-size:0.8rem;color:rgba(232,240,255,0.45)">(There is no graviton card. Gravity is not in the Standard Model. The universe shipped incomplete. We know the feeling.)</p>
   <h3>SCORING</h3>
-  <p>Mesons score 2 to 6 points, by mass: π, then K, then D, then B. Baryons score 6 to 12. To build a baryon: collide 2 quarks to make a diquark, then collide a third quark into it. Plot twist: the collider is shared, so the AI can finish your diquark and take the points. Scored cards leave the game. When the deck runs out, each player gets 1 last turn, and the highest score wins.</p>
+  <p>Mesons score 2 to 4 points, by mass: π, then K, then D. Baryons score 6 to 14. To build a baryon: collide 2 quarks to make a diquark, then collide a third quark into it. Plot twist: the collider is shared, so the AI can finish your diquark and take the points. Scored cards leave the game. When the deck runs out, each player gets 1 last turn, and the highest score wins.</p>
   <p style="font-size:0.8rem;color:rgba(232,240,255,0.45)">The card art is one engraving per flavor. Antimatter is the same engraving, inverted. Matter is the night print, antimatter the day print.</p>
   <div class="modal-close"><button class="btn btn-cyan" onclick="closeOverlay()">Now go collapse something</button> <button class="btn btn-outline" onclick="closeOverlay();startTour()">Take the tour</button></div>
 `;
@@ -1594,10 +1527,10 @@ const TOUR_STEPS = [
              '<p>You play <b>determinism</b>. The Copenhagen AI plays the dice. This tour shows each part of the board in about a minute. Then I coach you through your first move.</p>' },
   { key:"hud", sel:"#hud", title:"The scoreboard",
     body:()=>'<p>Your points and <b>hidden variables</b> are on the left. The AI has the same on the right. The middle chip shows whose turn it is.</p>'+
-             '<p>First to <b>'+TARGET+' points</b> wins. A Higgs boson wins on the spot. <b>Deck</b> counts the cards left to draw. <b>Debris</b> is the discard pile. When the deck is empty, each player gets 1 last turn.</p>' },
+             '<p>First to <b>'+TARGET+' points</b> wins. A Higgs boson wins on the spot. <b>Deck</b> counts the cards left to draw. When the deck is empty, each player gets 1 last turn.</p>' },
   { key:"toss", sel:"#tossBanner", title:"The coin toss",
-    body:()=>'<p>A coin toss picks who opens. The opener gets 1 hidden variable.</p>'+
-             '<p>A hidden variable is how you beat the dice. Spend 1 before a roll and you pick the outcome. Quantum mechanics hates this. That is the point.</p>' },
+    body:()=>'<p>A coin toss picks who opens.</p>'+
+             '<p>A hidden variable is how you beat the dice. Spend 1 before a roll and you pick the outcome. You earn them from a Z boson and from famous discoveries. Quantum mechanics hates this. That is the point.</p>' },
   { key:"ai", sel:"#aiLane", title:"The AI's hand",
     body:()=>'<p>The AI keeps its cards face down. You see only the count.</p>'+
              '<p>Bosons let you act on this hand. A <b>gluon</b> steals a card. A <b>photon</b> sends one to the bottom of the deck. A <b>W</b> swaps one for yours. A <b>Z</b> shows you the whole hand.</p>' },
@@ -1608,10 +1541,10 @@ const TOUR_STEPS = [
     body:()=>'<p>Pick a card and a target, and the chamber lists every possible outcome with its odds.</p>'+
              '<p>Then you <b>roll the dice</b>. Or you spend 1 hidden variable and <b>choose</b> the outcome yourself. Pairs with no vertex do not react. The card passes through and stays in the beam.</p>' },
   { key:"controls", sel:"#controls", title:"Your actions",
-    body:()=>'<p>Each turn is <b>one action</b>. Colliding is the main one. The buttons give you the rest:</p>'+
-             '<p><b>Draw 2</b> takes 2 cards from the deck. <b>Salvage</b> takes the top debris card. <b>Fuse</b> turns 2 gluons into a Higgs or a charm pair. <b>Jettison</b> discards the card you selected.</p>' },
+    body:()=>'<p>Each turn is <b>one of 3 actions</b>. Colliding is the main one. The buttons give you the other 2:</p>'+
+             '<p><b>Draw 2</b> takes 2 cards from the deck. <b>Fuse</b> turns 2 gluons into a Higgs or a charm pair.</p>' },
   { key:"hand", sel:"#youLane", title:"Your hand",
-    body:()=>'<p>These are your fermions: quarks and leptons. The name and mass are on each card. The dots show how heavy the particle is.</p>'+
+    body:()=>'<p>These are your quarks. There are 4 flavors, u, d, s and c, and their antiquarks. The name and mass are on each card. The dots show how heavy the particle is.</p>'+
              '<p>Antimatter cards have an inverted print. A bar over the symbol, like u̅, also marks antimatter. You hold <b>8 cards</b> at most.</p>' },
   { key:"wall", sel:"#wall .wall-head", title:"The Wall of Diagrams",
     body:()=>'<p>This is the cheat sheet. It lists every reaction, each outcome, and its odds. Tap its header to open it, then tap a tile to watch that collision play out.</p>'+
