@@ -30,6 +30,8 @@ export const groundKey = r =>
 
 /** The hue bands this card may occupy: its ground, and its one accent. */
 export function bandsFor(r) {
+  /* The trumps carry the whole deck palette, so every hue is in-band for them. */
+  if (r.arcana === 'major') return [[0, 360]];
   const accent = accentFor(r);
   const pig = PIGMENT[accent];
   if (!pig) throw new Error(`no PIGMENT entry for accent "${accent}" (card ${r.id})`);
@@ -50,6 +52,7 @@ export const FAMILY = [
 
 /** The families this card is forbidden, by name. */
 export const forbiddenFor = r => {
+  if (r.arcana === 'major') return [];
   const bands = bandsFor(r);
   return FAMILY.filter(([h]) => !bands.some(b => inBand(h, b))).map(([, n]) => n);
 };
@@ -62,6 +65,17 @@ export const forbiddenFor = r => {
  * difference was that one of them stayed inside its palette. */
 export function paletteClause(r) {
   const em = '—';
+  if (r.arcana === 'major') {
+    return `Palette: this card is a trump, and the WHOLE deck palette is open on it ${em} the tooled gold ` +
+      `ground, cinnabar vermilion, azurite blue, malachite green, orpiment yellow, green earth and steel ` +
+      `grey-white ${em} together with TRUE BLACK as a painted value in its own right, and reserved unprinted ` +
+      `paper. Use all of them somewhere on the card. ${accentFor(r)} leads this card and holds the largest ` +
+      `chromatic area, and the other pigments appear as smaller secondary notes so the composition stays ` +
+      `organised around its own accent rather than becoming a patchwork. BLACK IS A REAL MASS here and not ` +
+      `merely the contour line: at least one substantial passage of flat, hard-edged solid black carries its ` +
+      `own weight in the design. Every colour is flat and saturated under a heavy dark contour, and no colour ` +
+      `is blended, graded or shaded into another.`;
+  }
   return `Accent pigment: ${accentFor(r)} ${em} flat and saturated, and the only chromatic ` +
     `colour on the card besides the ${groundKey(r)} ground itself. The palette is closed: ` +
     `ground, accent, the black of the contour, and reserved unprinted paper, and nothing else. ` +
