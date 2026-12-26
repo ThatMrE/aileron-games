@@ -2758,10 +2758,10 @@ const TALK = {
   laffingsal: { tell: "The laugh loops. On the fourth loop, one syllable is different.", secret: "Laffing Sal's laugh track carries a decree in Morse", likes: ["history"], hates: ["charm"] },
   magister: { tell: "He hands you a drink and watches which hand you take it with.", secret: "the Black House guest list names three Church deacons", likes: ["charm"], hates: ["source"] },
   mags: { tell: "She has the case citation ready before she has the coffee.", secret: "Proposition F was drafted on Lifeboat letterhead", likes: ["source"], hates: ["charm"] },
-  mamarue: { tell: "She pours your coffee before you sit. She's watching the window, not you.", secret: "every eviction notice in the Loin names the same shell company", likes: ["history"], hates: ["needle"] },
+  mamarue: { tell: "Coffee's poured before you sit. She watches the window, not you.", secret: "every eviction notice in the Loin names the same shell company", likes: ["history"], hates: ["needle"] },
   marisol: { tell: "She answers fast, looks at the door, then answers again, slower.", secret: "the Game kept Marisol's file and still bills her mother for it", likes: ["source"], hates: ["needle"] },
   moreau: { tell: "( . )", secret: "Moreau has regrown a gill you didn't know he'd lost", likes: [], hates: [] },
-  olddee: { tell: "He touches the feed earpiece when he lies. He touches it a lot.", secret: "Old Dee is back on the feed he built the cure for", likes: ["needle"], hates: ["charm"] },
+  olddee: { tell: "He taps his feed earpiece when he lies. He taps it a lot.", secret: "Old Dee is back on the feed he built the cure for", likes: ["needle"], hates: ["charm"] },
   otto: { tell: "He checks his own pulse while he talks. An old chemist's habit.", secret: "Otto kept a sample of the original Brandvold reagent", likes: ["chem"], hates: ["charm"] },
   pell: { tell: "His handshake lasts one beat too long. He's measuring your grip.", secret: "Pell's recall campaign is paid for through the Lodge", likes: ["needle"], hates: ["source"] },
   pip: { tell: "He writes a card, crosses it out, writes it again.", secret: "Pip saw Old Dee at the snake's den the night it moved", likes: ["history"], hates: ["needle"] },
@@ -2769,8 +2769,8 @@ const TALK = {
   rosa: { tell: "She checks her phone face-down. Twice.", secret: "Sunday's Lifeboat test list has a second, shorter list stapled behind it", likes: ["source"], hates: ["needle"] },
   saintnobody: { tell: "The costume is new. The shoes are the same as last time.", secret: "the Dissonance Society knows where the Emperor sleeps", likes: ["charm"], hates: ["source"] },
   sunday: { tell: "He laughs at his own joke before he tells it.", secret: "Sunday's nitrous dens deliver to the Lifeboat lab", likes: ["charm"], hates: ["source"] },
-  tem: { tell: "Her left sleeve is pulled down over her hand. She's done it so long it looks casual.", secret: "Tem knows which clinic doors open after midnight, and which ones don't open again", likes: [], hates: [] },
-  vail: { tell: "He polishes the gold pan's glass with his cuff. There's no dust on it.", secret: "Vail kept Julian's real ashes. The urn on display holds sand", likes: ["history"], hates: ["needle"] },
+  tem: { tell: "Her left sleeve hangs over her hand. She's done it so long it looks casual.", secret: "Tem knows which clinic doors open after midnight, and which ones don't open again", likes: [], hates: [] },
+  vail: { tell: "He rubs the gold pan's glass with his cuff. There's no dust on it.", secret: "Vail kept Julian's real ashes. The urn on display holds sand", likes: ["history"], hates: ["needle"] },
   wren: { tell: "She asks before she sits. She asks before she pours. She asks.", secret: "Wren has a go-bag packed for two: herself and a baby", likes: ["source"], hates: ["needle"] },
   shadow: { tell: "Whoever it is keeps their face out of the light, on purpose.", secret: "someone in the shadows has been following you since the springs", likes: [], hates: [] }
 };
@@ -2785,13 +2785,13 @@ const APPROACH = {
   chem: { sk: "THE CHEMIST", dc: 8, c: "#e33f9c", say: "Talk shop about what they're on.", pass: (n, T) => `Two chemists, one secret: ${T.secret}.`, fail: n => `${n} isn't on anything. They resent the question.` }
 };
 const PARTY_LINE = {
-  junie: ["Let Junie lean in the doorway.", "Junie leans in the doorway, arms folded. Nobody lies with Junie in the doorway."],
+  junie: ["Let Junie lean in the doorway.", "Junie leans in the doorway, arms folded. Nobody lies with her there."],
   yara: ["Let Yara ask the follow-up.", "Yara asks one quiet, exact question. It's the right one."],
-  fax: ["Let Fax take their picture.", "Fax raises the camera. People say true things to a lens. She knows it."],
-  otto: ["Let Otto tell them a story from 1971.", "Otto tells a story from 1971. By the end, they're telling him one back."],
-  bishop: ["Let Bishop Null bless them.", "Bishop Null blesses them in no god's name. They answer like it's confession."],
-  pru: ["Let Pru run the numbers out loud.", "Pru runs the numbers out loud. They correct her, and the correction is the story."],
-  mary: ["Let Mary say where she's seen this before.", "Mary names the year this con last worked. They flinch, then keep talking."],
+  fax: ["Let Fax take their picture.", "Fax lifts the camera. A lens makes people honest. She knows it."],
+  otto: ["Let Otto tell them a story from 1971.", "Otto tells a story from 1971. Soon they're telling him one back."],
+  bishop: ["Let Bishop Null bless them.", "Bishop Null blesses them in no god's name. They talk like it's confession."],
+  pru: ["Let Pru run the numbers out loud.", "Pru reads the numbers out loud. They correct her. That's the story."],
+  mary: ["Let Mary say where she's seen this before.", "Mary names the year this con last worked. They flinch, then talk."],
   saintnobody: ["Let Saint Nobody do a bit.", "Saint Nobody does a bit with a rubber chicken. Somehow, it works."]
 };
 const talkName = who => who === "shadow" ? "A stranger in the shadows" : C[who] ? C[who].n : who;
@@ -2941,7 +2941,7 @@ function drawEmotes(g) {
 // stock: [item, first Issue it is on sale]
 const MERCHANTS = {
   otto: { n: "Otto's pharmacy", who: "otto", greet: "Everything here is legal in at least one decade. Cash, please.", stock: BX.SHOP.otto.map(it => [it, 0]), pays: .5 },
-  mary: { n: "Mary's stall", who: "mary", greet: "Lost property from the Archive. Nobody's come back for any of it since 1999.", stock: BX.SHOP.mary.map(it => [it, 0]), pays: .5 },
+  mary: { n: "Mary's stall", who: "mary", greet: "Lost property from the Archive. Nobody's come back for it since 1999.", stock: BX.SHOP.mary.map(it => [it, 0]), pays: .5 },
   mamarue: { n: "The Ghost Diner counter", who: "mamarue", greet: "Honey, cash only. The card machine believes in the Twin.", stock: [["coffee", 0], ["burrito", 0], ["soup", 0], ["antacid", 0], ["gum", 0], ["tonic", 2]], pays: .5 },
   conductor: { n: "The night car", who: "conductor", greet: "Ding ding. Exact change, or a secret. Tonight, I'll take change.", pays: .6,
     stock: [["knuckles", 1], ["salts", 1], ["tonic", 1], ["fogbottle", 1], ["glowstick", 2], ["haloshard", 2], ["syringe", 2], ["presspass", 2], ["cufflinks", 3], ["waistcoat", 3], ["tireiron", 3], ["gelastic2", 4], ["kevlar", 4], ["mood", 4], ["axocharm", 5]] }
@@ -2969,7 +2969,7 @@ function shopDlg() {
   if (sh.tab === "buy") rows = M.stock.map(([it, iss], k) => { const I = BX.ITEMS[it], soon = S.issue < iss, poor = S.cash < I.price;
     return `<button class="dlgopt shoprow" data-act="shopbuy" data-arg="${it}" data-item="${it}" ${soon || poor ? "disabled" : ""}><span class="k">${k + 1}</span><span class="nm">${esc(I.n)}</span><span class="pr">${soon ? `Issue ${iss}` : "$" + I.price}</span><span class="own">${S.inv[it] ? "×" + S.inv[it] : ""}</span></button>`; }).join("");
   else { const mine = Object.entries(S.inv).filter(([it, n]) => n > 0 && BX.ITEMS[it] && BX.ITEMS[it].price > 0);
-    rows = mine.map(([it, n], k) => `<button class="dlgopt shoprow" data-act="shopsell" data-arg="${it}" data-item="${it}"><span class="k">${k + 1}</span><span class="nm">${esc(BX.ITEMS[it].n)}</span><span class="pr">$${sellPrice(sh.m, it)}</span><span class="own">×${n}</span></button>`).join("") || `<p class="dim" style="padding:4px 14px">Nothing to sell. Gear you're wearing stays on. Take it off on the Party tab first.</p>`; }
+    rows = mine.map(([it, n], k) => `<button class="dlgopt shoprow" data-act="shopsell" data-arg="${it}" data-item="${it}"><span class="k">${k + 1}</span><span class="nm">${esc(BX.ITEMS[it].n)}</span><span class="pr">$${sellPrice(sh.m, it)}</span><span class="own">×${n}</span></button>`).join("") || `<p class="dim" style="padding:4px 14px">Nothing to sell. Worn gear stays on. Take it off on the Party tab first.</p>`; }
   return `<div class="dlg shop"><div class="dlgopts shoplist" role="menu" aria-label="${esc(M.n)}">
       <div class="shophead"><button class="shoptab" data-act="shoptab" data-arg="buy" aria-pressed="${sh.tab === "buy"}">BUY</button><button class="shoptab" data-act="shoptab" data-arg="sell" aria-pressed="${sh.tab === "sell"}">SELL</button><span class="cash">$${S.cash}${fx}</span></div>
       ${rows}<button class="dlgopt" data-act="shopleave" data-arg="bye"><span class="k">0</span><span>Leave</span></button></div>
@@ -3004,41 +3004,41 @@ function drawStall(g, x, y, frame) {
 const pairKey = ps => ps.slice().sort().join("+");
 // [joint approach, what happens, [first line, reply]]
 const PAIRS = {
-  "fax+junie": ["Fax shoots; Junie blocks the door.", "Junie fills the doorway. Fax's flash goes off. Nobody leaves until the picture is right.", [["junie", "If you photograph my van again, I'm billing you."], ["fax", "It's the only honest thing in the City."]]],
-  "junie+yara": ["Junie asks nicely. Yara asks exactly.", "Junie asks the friendly question. Yara asks the same one again, with the date in it.", [["yara", "You drive like you fact-check."], ["junie", "Fast and never wrong?"], ["yara", "Neither."]]],
-  "junie+otto": ["Otto talks chemistry; Junie keeps the room calm.", "Otto lectures on reagents. Junie keeps a hand on the door frame, like a clamp.", [["otto", "In 1971 I'd have married you."], ["junie", "In 1971 you'd have crashed my van."]]],
-  "bishop+junie": ["Junie holds the crucifix; Bishop Null holds the silence.", "Junie turns the crucifix in her fingers. Bishop Null says nothing at all, for a long time. They crack first.", [["bishop", "You carry a cross you don't believe in."], ["junie", "It's a bottle opener too."]]],
-  "junie+pru": ["Pru names the price; Junie names the consequences.", "Pru names a number. Junie names what happens if they don't take it. They take it.", [["pru", "You're a cost centre, Junie."], ["junie", "I'm the reason you still have a centre."]]],
-  "junie+mary": ["Mary remembers their record; Junie remembers their face.", "Mary recites their last arrest, date and docket. Junie adds what they were wearing.", [["mary", "I filed you under 'reliable' in 2041."], ["junie", "What was I filed under before that?"], ["mary", "Don't ask."]]],
-  "junie+saintnobody": ["Good cop, clown cop.", "Saint Nobody is the good cop. Saint Nobody is dressed as a lobster. Junie doesn't have to say a word.", [["saintnobody", "I'll be the good cop."], ["junie", "You're dressed as a lobster."]]],
-  "fax+yara": ["Fax lays the photos out; Yara circles the lie.", "Fax deals photos onto the table like cards. Yara circles one face in red.", [["fax", "Your corrections ruin my layouts."], ["yara", "Your layouts ruin my corrections."]]],
-  "otto+yara": ["Two scientists, one lab report.", "Otto asks for the method. Yara asks for the raw data. There's nowhere to hide.", [["otto", "Peer review in my day was a fistfight."], ["yara", "It still is."]]],
-  "bishop+yara": ["Faith and fact at the same table.", "Bishop Null asks what they believe. Yara asks what they can prove. The gap between the answers is the story.", [["bishop", "You'd fact-check the Sermon on the Mount."], ["yara", "Someone should have."]]],
-  "pru+yara": ["Yara checks the numbers; Pru checks who paid for them.", "Yara finds the wrong number. Pru finds who it was wrong for.", [["pru", "Your sources are a rounding error."], ["yara", "Your rounding errors are my sources."]]],
-  "mary+yara": ["Cross-check it against the Archive.", "Mary quotes the 1975 version of the same lie. Yara marks every word that changed.", [["mary", "I have the 1975 edition of that lie."], ["yara", "Of course you do."]]],
-  "saintnobody+yara": ["A prank, with footnotes.", "Saint Nobody pulls the prank. Yara footnotes it. The footnote is what makes them talk.", [["saintnobody", "Fact: glitter is forever."], ["yara", "…That one checks out."]]],
-  "fax+otto": ["Fax sketches; Otto names everything in the sketch.", "Fax sketches the back room from memory. Otto names every bottle on the shelf.", [["otto", "Draw me young."], ["fax", "I'm an art director, not a magician."]]],
-  "bishop+fax": ["A sermon and a cover shoot.", "Bishop Null preaches. Fax shoots the faces in the crowd. One face doesn't belong.", [["fax", "You'd make a great cover."], ["bishop", "I was one. 2045. It aged badly."]]],
-  "fax+pru": ["Pru prices the story; Fax prices the picture.", "Pru names what the story is worth. Fax names what the picture is worth. It's more.", [["pru", "Covers don't move units."], ["fax", "Mine move people."]]],
-  "fax+mary": ["The old photo and the new one, side by side.", "Mary lays down a photo from 1999. Fax lays down tonight's. Same room, same man, younger.", [["mary", "I have your first cover in the Archive."], ["fax", "Burn it."], ["mary", "Never."]]],
-  "fax+saintnobody": ["Stage the photo-op of their nightmares.", "Saint Nobody poses with them. Fax takes the picture. They'd do anything to stop it running.", [["saintnobody", "Shoot me from my good side."], ["fax", "Which costume is that?"]]],
-  "bishop+otto": ["Two old men who've seen the world end twice.", "Otto and Bishop Null compare apocalypses. The other person can't resist correcting them both.", [["otto", "Your Singularity was late."], ["bishop", "Your immortality was cancelled."]]],
-  "otto+pru": ["Otto knows the formula; Pru knows the invoice.", "Otto names the compound. Pru names the supplier who billed for it twice.", [["pru", "Your reagents cost us thirty a week."], ["otto", "And they've kept me alive for a century."]]],
-  "mary+otto": ["The two longest memories in the City.", "Otto remembers it one way. Mary remembers it another. Asked to settle it, the other person tells the truth.", [["mary", "You told me this story in 1999."], ["otto", "And you wrote it down wrong."]]],
-  "otto+saintnobody": ["Chemistry, and a whoopee cushion.", "Otto mixes something that fizzes. Saint Nobody sits on something that squeaks. In the confusion, the truth slips out.", [["saintnobody", "Can you make the glitter glow?"], ["otto", "I can make you glow. Briefly."]]],
-  "bishop+pru": ["Prophecy, with a spreadsheet.", "Bishop Null predicts what happens next. Pru shows what it will cost. They believe the cost.", [["pru", "Your stadium sold out at a loss."], ["bishop", "Salvation is a loss leader."]]],
-  "bishop+mary": ["Scripture and the record together.", "Bishop Null quotes the scripture. Mary quotes the minutes of the meeting where it was rewritten.", [["mary", "I kept the stadium programme."], ["bishop", "Please don't."]]],
-  "bishop+saintnobody": ["Two saints, one of them real.", "Two saints bless them at once, one on each side. Nobody knows which blessing took, least of all them.", [["saintnobody", "Saint to saint: your halo's crooked."], ["bishop", "I don't wear one."], ["saintnobody", "Exactly."]]],
-  "mary+pru": ["The ledger and the archive agree.", "Pru reads the ledger. Mary reads the archive. When the two agree, nobody argues.", [["pru", "Can we sell any of the Archive?"], ["mary", "Over my dead body. Which, at my age, is a real offer."]]],
-  "pru+saintnobody": ["An audit in a clown suit.", "Saint Nobody holds the clipboard. Pru reads the questions. It's the scariest audit of their life.", [["pru", "Your costume budget is unsustainable."], ["saintnobody", "So is capitalism."]]],
-  "mary+saintnobody": ["Read the Dissonance file aloud.", "Mary reads out a Dissonance Society file from 1978. Saint Nobody does the voices.", [["mary", "I have a file on every prank since 1978."], ["saintnobody", "Only the bad ones were mine."]]]
+  "fax+junie": ["Fax shoots. Junie blocks the door.", "Junie blocks the door. Fax fires the flash. Nobody leaves till it's right.", [["junie", "If you photograph my van again, I'm billing you."], ["fax", "It's the only honest thing in the City."]]],
+  "junie+yara": ["Junie asks nicely. Yara asks exactly.", "Junie asks the friendly question. Yara asks it again, with the date.", [["yara", "You drive like you fact-check."], ["junie", "Fast and never wrong?"], ["yara", "Neither."]]],
+  "junie+otto": ["Otto talks chemistry. Junie keeps the room calm.", "Otto lectures on reagents. Junie grips the door frame like a clamp.", [["otto", "In 1971 I'd have married you."], ["junie", "In 1971 you'd have crashed my van."]]],
+  "bishop+junie": ["Junie holds the crucifix. Bishop Null holds the silence.", "Junie turns the crucifix in her fingers. Bishop Null stays silent. They crack first.", [["bishop", "You carry a cross you don't believe in."], ["junie", "It's a bottle opener too."]]],
+  "junie+pru": ["Pru names the price. Junie names the consequences.", "Pru names a number. Junie says what happens if they refuse. They take it.", [["pru", "You're a cost centre, Junie."], ["junie", "I'm the reason you still have a centre."]]],
+  "junie+mary": ["Mary remembers their record. Junie remembers their face.", "Mary recites their last arrest, date and docket. Junie adds the outfit.", [["mary", "I filed you under 'reliable' in 2041."], ["junie", "What was I filed under before that?"], ["mary", "Don't ask."]]],
+  "junie+saintnobody": ["Good cop, clown cop.", "Saint Nobody plays good cop. Dressed as a lobster. Junie says nothing.", [["saintnobody", "I'll be the good cop."], ["junie", "You're dressed as a lobster."]]],
+  "fax+yara": ["Fax lays the photos out. Yara circles the lie.", "Fax deals photos like cards. Yara circles one face in red.", [["fax", "Your corrections ruin my layouts."], ["yara", "Your layouts ruin my corrections."]]],
+  "otto+yara": ["Two scientists, one lab report.", "Otto wants the method. Yara wants the raw data. Nowhere to hide.", [["otto", "Peer review in my day was a fistfight."], ["yara", "It still is."]]],
+  "bishop+yara": ["Faith and fact at the same table.", "Bishop Null asks what they believe. Yara asks what they can prove. The gap is the story.", [["bishop", "You'd fact-check the Sermon on the Mount."], ["yara", "Someone should have."]]],
+  "pru+yara": ["Yara checks the numbers. Pru checks who paid for them.", "Yara finds the wrong number. Pru finds who it was wrong for.", [["pru", "Your sources are a rounding error."], ["yara", "Your rounding errors are my sources."]]],
+  "mary+yara": ["Cross-check it against the Archive.", "Mary quotes the 1975 version of the same lie. Yara marks each changed word.", [["mary", "I have the 1975 edition of that lie."], ["yara", "Of course you do."]]],
+  "saintnobody+yara": ["A prank, with footnotes.", "Saint Nobody pulls a prank. Yara footnotes it. The footnote makes them talk.", [["saintnobody", "Fact: glitter is forever."], ["yara", "…That one checks out."]]],
+  "fax+otto": ["Fax sketches. Otto names everything in the sketch.", "Fax sketches the back room from memory. Otto names every bottle.", [["otto", "Draw me young."], ["fax", "I'm an art director, not a magician."]]],
+  "bishop+fax": ["A sermon and a cover shoot.", "Bishop Null preaches. Fax shoots the crowd. One face doesn't belong.", [["fax", "You'd make a great cover."], ["bishop", "I was one. 2045. It aged badly."]]],
+  "fax+pru": ["Pru prices the story. Fax prices the picture.", "Pru prices the story. Fax prices the picture. It's worth more.", [["pru", "Covers don't move units."], ["fax", "Mine move people."]]],
+  "fax+mary": ["The old photo and the new one, side by side.", "Mary lays down a 1999 photo. Fax lays down tonight's. Same room, same man, younger.", [["mary", "I have your first cover in the Archive."], ["fax", "Burn it."], ["mary", "Never."]]],
+  "fax+saintnobody": ["Stage the photo-op of their nightmares.", "Saint Nobody poses with them. Fax snaps it. They'd do anything to stop it running.", [["saintnobody", "Shoot me from my good side."], ["fax", "Which costume is that?"]]],
+  "bishop+otto": ["Two old men who've seen the world end twice.", "Otto and Bishop Null compare apocalypses. The other person can't help correcting them both.", [["otto", "Your Singularity was late."], ["bishop", "Your immortality was cancelled."]]],
+  "otto+pru": ["Otto knows the formula. Pru knows the invoice.", "Otto names the compound. Pru names the supplier who billed twice.", [["pru", "Your reagents cost us thirty a week."], ["otto", "And they've kept me alive for a century."]]],
+  "mary+otto": ["The two longest memories in the City.", "Otto remembers it one way. Mary remembers it another. The other person settles it with the truth.", [["mary", "You told me this story in 1999."], ["otto", "And you wrote it down wrong."]]],
+  "otto+saintnobody": ["Chemistry, and a whoopee cushion.", "Otto mixes something fizzy. Saint Nobody sits on something squeaky. In the mess, the truth slips out.", [["saintnobody", "Can you make the glitter glow?"], ["otto", "I can make you glow. Briefly."]]],
+  "bishop+pru": ["Prophecy, with a spreadsheet.", "Bishop Null predicts what's next. Pru shows what it'll cost. They believe the cost.", [["pru", "Your stadium sold out at a loss."], ["bishop", "Salvation is a loss leader."]]],
+  "bishop+mary": ["Scripture and the record together.", "Bishop Null quotes scripture. Mary quotes the minutes of the meeting that rewrote it.", [["mary", "I kept the stadium programme."], ["bishop", "Please don't."]]],
+  "bishop+saintnobody": ["Two saints, one of them real.", "Two saints bless them at once, one each side. Nobody knows whose blessing took. Least of all them.", [["saintnobody", "Saint to saint: your halo's crooked."], ["bishop", "I don't wear one."], ["saintnobody", "Exactly."]]],
+  "mary+pru": ["The ledger and the archive agree.", "Pru reads the ledger. Mary reads the archive. They agree, so nobody argues.", [["pru", "Can we sell any of the Archive?"], ["mary", "Over my dead body. Which, at my age, is a real offer."]]],
+  "pru+saintnobody": ["An audit in a clown suit.", "Saint Nobody holds the clipboard. Pru reads the questions. Scariest audit of their life.", [["pru", "Your costume budget is unsustainable."], ["saintnobody", "So is capitalism."]]],
+  "mary+saintnobody": ["Read the Dissonance file aloud.", "Mary reads a Dissonance Society file from 1978. Saint Nobody does the voices.", [["mary", "I have a file on every prank since 1978."], ["saintnobody", "Only the bad ones were mine."]]]
 };
 // people with history: [what Hell Rot proposes, what happens, an extra effect]
 const AFFINITY = {
-  tem: { junie: ["Let Junie tell Tem about roller derby.", "Junie talks about derby: falling down, getting up, falling down. Tem's sleeve rides up her wrist. For once, she lets it.", { clar: 1 }],
-    saintnobody: ["Let Saint Nobody find a coin behind Tem's ear.", "The coin comes out of Tem's ear, then out of her sleeve, then out of nowhere. Tem laughs before she can stop herself.", { clar: 1 }] },
-  benny: { junie: ["Let Junie stand next to Benny. Just stand.", "Benny sees Junie and puts both hands flat on the table. \"I'm not selling to him. I swear it.\"", { crave: -1 }] },
-  halcyon: { bishop: ["Let Bishop Null ask her about 2045.", "Halcyon's smile slips, for the first time. \"You filled a stadium. I filled a Church. Which of us lied?\"", { saint: -1 }] },
+  tem: { junie: ["Let Junie tell Tem about roller derby.", "Junie talks derby. Falling down, getting up, falling down. Tem's sleeve slides up her wrist. For once, she lets it.", { clar: 1 }],
+    saintnobody: ["Let Saint Nobody find a coin behind Tem's ear.", "The coin comes out of Tem's ear, then her sleeve, then nowhere. Tem laughs before she can stop it.", { clar: 1 }] },
+  benny: { junie: ["Let Junie stand next to Benny. Just stand.", "Benny sees Junie. Both hands go flat on the table. \"I'm not selling to him. I swear.\"", { crave: -1 }] },
+  halcyon: { bishop: ["Let Bishop Null ask her about 2045.", "Halcyon's smile slips for the first time. \"You filled a stadium. I filled a Church. Which of us lied?\"", { saint: -1 }] },
   delphine: { otto: ["Let Otto ask Delphine what she's on.", "Two chemists, ninety and a hundred and one. Delphine shows Otto her hands. He doesn't say anything kind, and she thanks him for it.", {}] },
   pell: { pru: ["Let Pru read Pell his own campaign filings.", "Pru reads the filings aloud, slowly. Pell's handshake hand goes into his pocket.", {}] },
   vail: { mary: ["Let Mary ask Vail about the 1906 ledgers.", "Mary names a ledger number. Vail stops polishing the glass. \"Nobody has asked for that one in forty years.\"", {}] },
