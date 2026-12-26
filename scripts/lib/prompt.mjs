@@ -47,9 +47,20 @@ function parityFor(r) {
   const hard = ` EXACTLY ${n}, no more and no fewer. The number IS the card: ${n + 1} or ${n - 1} of them ` +
     `makes this a different card and is a defect, so count the finished objects and correct the number ` +
     `before the drawing is done.`;
-  return (n % 2 === 0
-    ? `${arrangement} There are ${n} of them and the count is even, so they close into a complete symmetrical arrangement.`
-    : `${arrangement} There are ${n} of them and the count is odd, so ${n - 1} close into a symmetrical arrangement and one more stands fully rendered upright through the centre, breaking the symmetry so the count stays readable at a glance.`) + hard;
+  /* The layout is spelled out as two mirrored groups because "close into a
+     symmetrical arrangement" is not countable: asked for nine pipettes that
+     way, the generator returned an eleven-point star. A reader counts in
+     groups, and so does the thing drawing it. */
+  const half = n % 2 === 0 ? n / 2 : (n - 1) / 2;
+  const layout = n % 2 === 0
+    ? `There are ${n} of them and the count is even, so they divide into TWO EQUAL GROUPS OF ${half}: ` +
+      `${half} on the left of the card and ${half} on the right, mirroring each other. ` +
+      `${half} plus ${half} is ${n}.`
+    : `There are ${n} of them and the count is odd, so ${n - 1} divide into TWO EQUAL GROUPS OF ${half} — ` +
+      `${half} on the left of the card and ${half} on the right, mirroring each other — and exactly ONE more ` +
+      `stands fully rendered upright through the centre between the two groups, breaking the symmetry so the ` +
+      `count stays readable at a glance. ${half} plus ${half} plus 1 is ${n}.`;
+  return `${arrangement} ${layout}` + hard;
 }
 
 /* Staging. Numbered minors are stage pictures; courts and majors are not. */
