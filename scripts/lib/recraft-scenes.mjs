@@ -197,8 +197,7 @@ with the collar open. Both arms hang loose and the hands are empty, palms turned
 gesture of someone not yet given anything to hold. At the feet the ground opens into a shallow culture plate
 seen flat from above, a perfect circle, entirely empty. The ground runs unbroken to both side edges: there is NO vertical strip, column, ruler, measuring scale,
 ladder or band of ticks down the left or right edge of the picture, and nothing stands apart from the scene
-along an edge. A small accent-coloured moth rests on the shoulder. The gold ground is broken open behind the figure's
-head, and the figure stands in the opening.`,
+along an edge. A small accent-coloured moth rests on the shoulder. The gold ground is broken open LOW DOWN, at the level of the figure's knees and below, and the figure stands in that opening; the ground behind the HEAD stays whole gold so the gold leaf square nimbus reads clearly against it.`,
 
 M1: `A masked technician stands frontal and still behind a flat bench that runs the full width of the frame,
 seen straight on. The right hand is raised holding a single filament of double helix upright like a taper; the
