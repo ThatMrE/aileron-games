@@ -3567,7 +3567,7 @@ const ACT = {
   birth(a) { S.birth = a; let t = "";
     if (a === "help") { S.vow++; S.helix++; S.trust.wren = 1; S.talksD++; const r = check(S.lobes.BRAINSTEM >= S.lobes.LIMBIC ? "THE CHEMIST" : "BLOOD EYE", 9); S.ione = r.ok ? "stabilized" : "partly stabilized"; t = `The nurse hands you gloves without asking if you're qualified. "You've got the hands," Wren says. "Questions later." ${r.txt}. The child is ${S.ione}. Delphine calls you Father, as a title.`; }
     if (a === "refuse") { S.venom++; S.ione = "left to the cult"; t = "You climb out. Behind you the light patterns flicker wrong."; }
-    if (a === "record") { S.readers += 500; S.ione = "partly stabilized"; S.talksD++; t = "You record it. Delphine sees the lens and never quite forgives you."; }
+    if (a === "record") { S.readers += 500; S.ione = "partly stabilized"; S.talksD++; t = "You record it. Delphine sees the lens and never quite forgives it."; }
     if (a === "emergency") { S.saint++; S.ione = "stabilized"; t = "You call it in. The Twin logs the child within the hour. Somewhere in the fog, something notices."; }
     S.flags.birthText = t; S.flags.prologue = "fire"; render(); },
   temp(a) { S.temp = a; if (a === "manuscript") S.patience = 2; if (a === "gelastic") S.heat = 2; if (a === "canister") S.crave = 1; S.flags.prologue = "ride"; render(); },
