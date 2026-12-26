@@ -216,5 +216,46 @@
 
   <script src="/scripts/weji-launch.js"></script>
   <script src="/scripts/weji-register-sw.js"></script>
+<!-- Aileron FX — ambient drift bubbles + hidden '@' barrel roll (honors reduced-motion) -->
+<script>
+(function(){
+  var CFG={bubbles:true,light:false,opacity:.45,count:7,tints:['rgba(216,167,90,.24)','rgba(185,132,63,.22)','rgba(255,220,150,.14)']};
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!document.getElementById('ail-fx-css')){
+    var st=document.createElement('style');st.id='ail-fx-css';
+    st.textContent="@keyframes ailDrift{0%{translate:0 0}25%{translate:var(--mx) calc(var(--my)*-1)}50%{translate:calc(var(--mx)*-.6) calc(var(--my)*-.4)}75%{translate:calc(var(--mx)*.3) calc(var(--my)*-.9)}100%{translate:0 0}}.ail-bubbles{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:-1}.ail-bubble{position:absolute;border-radius:50%;will-change:transform;animation:ailDrift var(--d,20s) ease-in-out infinite;animation-delay:var(--dl,0s)}@keyframes ailRoll{to{transform:rotate(360deg)}}body.ail-rolling{animation:ailRoll 1s cubic-bezier(.3,.7,.3,1) both}@media (prefers-reduced-motion:reduce){.ail-bubble{animation:none}body.ail-rolling{animation:none}}";
+    document.head.appendChild(st);
+  }
+  function build(){
+    if(!CFG.bubbles)return;
+    var R=function(a,b){return a+Math.random()*(b-a)},L=document.createElement('div');
+    L.className='ail-bubbles';L.setAttribute('aria-hidden','true');
+    for(var i=0;i<CFG.count;i++){
+      var s=document.createElement('span'),r=Math.round(R(26,118)),t=CFG.tints[i%CFG.tints.length];
+      s.className='ail-bubble';
+      s.style.cssText='width:'+r+'px;height:'+r+'px;top:'+R(-4,90).toFixed(1)+'%;left:'+R(-4,94).toFixed(1)+'%;opacity:'+CFG.opacity;
+      s.style.setProperty('--mx',Math.round(R(16,40))+'px');s.style.setProperty('--my',Math.round(R(16,40))+'px');
+      s.style.setProperty('--d',Math.round(R(14,26))+'s');s.style.setProperty('--dl','-'+Math.round(R(0,16))+'s');
+      s.style.background=(CFG.light?'radial-gradient(42% 38% at 34% 28%,rgba(255,255,255,.72),rgba(255,255,255,0) 62%),':'radial-gradient(38% 34% at 32% 26%,rgba(255,255,255,.85),rgba(255,255,255,0) 60%),')+t;
+      s.style.boxShadow=CFG.light?'inset 0 -6px 16px rgba(20,40,70,.12),0 10px 24px rgba(20,40,70,.12)':'inset 0 -8px 18px rgba(0,0,0,.28),0 0 24px '+t;
+      L.appendChild(s);
+    }
+    document.body.appendChild(L);
+  }
+  build();
+  function editable(el){if(!el)return false;var t=(el.tagName||'').toLowerCase();return t==='input'||t==='textarea'||t==='select'||el.isContentEditable;}
+  document.addEventListener('keydown',function(e){
+    if(e.key!=='@'||e.metaKey||e.ctrlKey||e.altKey)return;
+    if(editable(e.target)||editable(document.activeElement))return;
+    if(reduce)return;
+    var b=document.body,h=document.documentElement;
+    if(!b||b.classList.contains('ail-rolling'))return;
+    b.style.transformOrigin='50% '+(window.scrollY+window.innerHeight/2)+'px';
+    var ox=h.style.overflow;h.style.overflow='hidden';
+    b.classList.add('ail-rolling');
+    b.addEventListener('animationend',function done(){b.classList.remove('ail-rolling');b.style.transformOrigin='';h.style.overflow=ox;b.removeEventListener('animationend',done);});
+  });
+})();
+</script>
 </body>
 </html>
