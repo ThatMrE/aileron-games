@@ -455,7 +455,10 @@
             <span class="cb-tick" id="bannerTick">&#10003; Complete</span>
             <span class="cb-score" id="bannerScore"></span>
             <span class="cb-fact" id="bannerFact"></span>
-            <button class="btn btn-cyan" id="growBtn">Grow &rarr;</button>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <button class="btn" id="retraceBtn" style="background:transparent;border:1px solid rgba(124,255,178,0.4);color:rgba(232,240,255,0.8);">Retrace &#8635;</button>
+              <button class="btn btn-cyan" id="growBtn">Grow &rarr;</button>
+            </div>
           </div>
         </div>
 
@@ -752,7 +755,8 @@
   // honour the OS "reduce motion" setting: static title, calm forms, no auto-spin
   let reducedMotion = (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) || false;
   if(window.matchMedia){ try{ window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', e=>{ reducedMotion = e.matches; }); }catch(e){} }
-  let autoSpin = !reducedMotion;
+  let autoSpin = false;          // ambient drift OFF by default: rotation is a player verb now (opt in via Spin)
+  const OCC = 0.4;               // vertices with normalized depth below this are back-facing → not clickable (rotate to reach)
   let introT0 = 0;               // level intro spin start
   let completed = false;
   let completeT0 = 0;
@@ -777,7 +781,16 @@
   let formStartT = 0;            // time of first click on the current form (0 = not started)
   let edgeSeq = [];              // edges in the order the player drew them: [a,b]
   let repeats = 0;              // repeated-edge attempts (penalised)
+  // ── skill expression: the trace is a small optimisation puzzle ──
+  let combo = 0;                // current pen-down streak (consecutive edges, no lift/miss)
+  let comboMax = 0;             // best streak this form → style points
+  let loopCount = 0;            // cycles closed this form → style points
+  let liftCount = 0;            // pen lifts this form (0 at finish + no repeats = one-stroke)
+  let hintUsed = false;         // Hint consulted this form (forfeits the one-stroke bonus)
+  let styleScore = 0;           // style points banked in-form (loops + strikes), capped later
+  const floats = [];            // floating score texts {x,y,vy,life,txt,hue,size}
   let totalScore = 0;           // running total across stages
+  let lastStageAdded = 0;       // stage just banked (so Retrace can refund it and let you re-earn)
   let reveal = null;            // active score-reveal animation
   let overworld = null;         // active World-Tree interstitial between levels
   let liftout = null;           // active lift-out sequence (the 2D → 3D threshold)
@@ -824,15 +837,30 @@
   function saveProgress(n){ if(embed) return; try{ localStorage.setItem(SAVE, String(n)); }catch(e){} }
   function loadScore(){ if(embed) return 0; try{ const n=parseInt(localStorage.getItem(SCORE)||'0',10); return isNaN(n)?0:Math.max(0,n); }catch(e){ return 0; } }
   function saveScore(n){ if(embed) return; try{ localStorage.setItem(SCORE, String(n)); }catch(e){} }
+  // per-form best stage score, for stars on the World-Tree and a reason to retrace
+  const BESTS = 'geometree_bests_v1';
+  let formBest = (function(){ if(embed) return {}; try{ return JSON.parse(localStorage.getItem(BESTS)||'{}')||{}; }catch(e){ return {}; } })();
+  function bestFor(i){ return formBest[i]||0; }
+  function saveBest(i, stage){ if(stage>bestFor(i)){ formBest[i]=stage; if(!embed){ try{ localStorage.setItem(BESTS, JSON.stringify(formBest)); }catch(e){} } } }
 
   /* ---------- scoring ---------- */
-  const STAGE_MAX = 1000, BASE_PTS = 500, TIME_MAX = 500, REPEAT_PENALTY = 50;
-  function computeScore(elapsedSec, edges, reps){
-    const target = Math.max(3, edges * 1.0);                                 // "par" pace, ~1s per edge
+  // stage = path (just finishing) + time + STYLE (loops, combo, one-stroke) − repeats.
+  // Style is the big term, so skill — not mouse speed — decides the grade.
+  const STAGE_MAX = 1000, BASE_PTS = 300, TIME_MAX = 250, STYLE_MAX = 450, REPEAT_PENALTY = 40;
+  function computeScore(elapsedSec, edges, reps, style){
+    const target = Math.max(3, edges * 1.1);                                 // a slightly gentler "par" pace
     const timeBonus = Math.min(TIME_MAX, Math.round(TIME_MAX * target / Math.max(target, elapsedSec||0.001)));
     const penalty = REPEAT_PENALTY * reps;
-    const stage = Math.max(0, Math.min(STAGE_MAX, BASE_PTS + timeBonus - penalty));
-    return { base:BASE_PTS, timeBonus, penalty, stage };
+    const styleBonus = Math.max(0, Math.min(STYLE_MAX, Math.round(style||0)));
+    const stage = Math.max(0, Math.min(STAGE_MAX, BASE_PTS + timeBonus + styleBonus - penalty));
+    return { base:BASE_PTS, timeBonus, styleBonus, penalty, stage };
+  }
+  // per-form grade from the stage score (no-fail: even a messy trace clears)
+  function gradeFor(stage, oneStroke){
+    if(stage>=950) return {stars:3, tag: oneStroke?'PERFECT':'★★★'};
+    if(stage>=800) return {stars:2, tag:'★★'};
+    if(stage>=600) return {stars:1, tag:'★'};
+    return {stars:0, tag:'—'};
   }
 
   /* ---------- audio: a rising, synesthetic soundtrack ---------- */
@@ -959,6 +987,22 @@
       ctx.arc(p.x, p.y, p.size*(0.35+0.65*p.life), 0, Math.PI*2); ctx.fill();
     }
     ctx.globalCompositeOperation = 'source-over';
+  }
+  // floating score text (loop bonus, combo, one-stroke) — rises and fades
+  function spawnFloat(x,y,txt,hue,size){ floats.push({x,y,vy:-0.55,life:1,txt,hue:(hue==null?curHue:hue),size:size||13}); }
+  function renderFloats(dt){
+    if(!floats.length) return;
+    ctx.save(); ctx.textAlign='center'; ctx.textBaseline='middle';
+    for(let i=floats.length-1;i>=0;i--){
+      const f=floats[i]; f.y+=f.vy; f.vy*=0.96; f.life-=dt/1.1;
+      if(f.life<=0){ floats.splice(i,1); continue; }
+      ctx.globalAlpha=Math.max(0,Math.min(1,f.life*1.3));
+      ctx.font='700 '+f.size+'px "Space Mono", monospace';
+      ctx.shadowColor='hsla('+f.hue+',100%,60%,0.9)'; ctx.shadowBlur=10;
+      ctx.fillStyle='hsla('+f.hue+',100%,80%,1)';
+      ctx.fillText(f.txt, f.x, f.y);
+    }
+    ctx.restore(); ctx.globalAlpha=1; ctx.shadowBlur=0;
   }
   // Tetris-Effect flourishes: an expanding ring of light, and a flowing cursor trail
   function spawnRing(x,y,hue,r0,r1,dur){ rings.push({x,y,hue,r0:r0||4,r1:r1||46,t:0,dur:dur||0.55}); }
@@ -1190,6 +1234,13 @@
         ctx.stroke();
       }
       ctx.shadowBlur=0;
+      // best-grade stars earned on this form, a quiet record of skill up the Tree
+      const bs = bestFor(i);
+      if(bs>0 && !rotting){ const st=gradeFor(bs,false).stars;
+        if(st>0){ ctx.save(); ctx.textAlign='center'; ctx.font='9px "Space Mono", monospace';
+          ctx.fillStyle='hsla('+hue+',100%,82%,'+Math.min(0.9,alpha+0.35)+')';
+          ctx.fillText('\u2605'.repeat(st), s.sx, s.sy + r + 10);
+          ctx.restore(); } }
     }
 
     // the "you" mote, ascending from branch to branch
@@ -1684,8 +1735,20 @@
     renderRingsTrail(dt);
 
     // vertices (hue-tinted, beat-pulsed; cursor + selection highlighted)
+    const occLevel = !!(L.d3||L.d4||L.d5);
     PTS.forEach((p,i)=>{
       const d = L.d3 ? p.depth : 1;
+      const backFace = occLevel && !completed && p.depth < OCC;   // on the far side: not clickable until rotated
+      if(backFace){
+        // "behind glass": a dim hollow ring + faint core, present but not reachable until rotated round
+        ctx.beginPath();
+        ctx.strokeStyle = 'hsla('+curHue+',55%,70%,0.28)'; ctx.lineWidth = 1.1;
+        ctx.arc(p.sx,p.sy, 3.4, 0, Math.PI*2); ctx.stroke();
+        ctx.beginPath();
+        ctx.fillStyle = 'hsla('+curHue+',55%,70%,0.14)';
+        ctx.arc(p.sx,p.sy, 1.6, 0, Math.PI*2); ctx.fill();
+        return;
+      }
       const base = 3.6 + (L.d3 ? 2.4*d : 1.4) + thump*0.8;
       let r = base, col='hsla('+curHue+',85%,'+(72+12*d)+'%,'+(0.5+0.4*d)+')', ring=false;
       if(i===cursorV){ r=base+2.2; col='hsl('+curHue+',100%,72%)'; }
@@ -1702,6 +1765,25 @@
       ctx.shadowBlur=0;
     });
 
+    // "rotate to reach" cue — shown only when no unplaced edge can be drawn from the front-facing set
+    if(occLevel && !completed && placed.size < L.edges.length){
+      let placeable=false;
+      for(const [i,j] of L.edges){
+        if(placed.has(key(i,j))) continue;
+        const fi=PTS[i].depth>=OCC, fj=PTS[j].depth>=OCC;
+        if((fi&&fj) || (selected===i&&fj) || (selected===j&&fi)){ placeable=true; break; }
+      }
+      if(!placeable){
+        const puls = 0.55 + 0.45*Math.sin(now/300);
+        ctx.save(); ctx.textAlign='center'; ctx.textBaseline='middle';
+        ctx.font='700 12px "Space Mono", monospace';
+        ctx.fillStyle='hsla('+curHue+',100%,80%,'+(0.5+0.4*puls)+')';
+        ctx.shadowColor='hsla('+curHue+',100%,55%,0.8)'; ctx.shadowBlur=8;
+        ctx.fillText('\u21bb  drag to rotate \u2014 the rest is on the far side', W/2, H-30);
+        ctx.restore(); ctx.shadowBlur=0;
+      }
+    }
+
     // a soft breathing ring on the keyboard cursor, so it reads as a living pointer
     if(inputMode==='key' && cursorV>=0 && !completed){
       const p=PTS[cursorV], cb=3.6+(L.d3?2.4*p.depth:1.4), pr=8+2.5*Math.sin(now/260);
@@ -1710,6 +1792,7 @@
     }
 
     renderParticles(dt);
+    renderFloats(dt);     // floating loop / combo / one-stroke score text
 
     // red flash when the Rot strikes
     if(rotFlash > 0){
@@ -1754,6 +1837,7 @@
     placed.delete(kk); corrupted.add(kk);
     edgeSeq = edgeSeq.filter(e => key(e[0],e[1]) !== kk);
     rotCount++; rotFlash = 1;
+    combo = 0;                 // the Lattice freezing an edge breaks your streak — the real (no-fail) cost of the Rot
     const [i,j] = kk.split('-').map(Number);
     if(PTS[i] && PTS[j]) spawnBurst((PTS[i].sx+PTS[j].sx)/2, (PTS[i].sy+PTS[j].sy)/2, 357, 20, 1.8);
     tone(90,0.28,'sawtooth',0.06); tone(60,0.34,'square',0.05);
@@ -1867,7 +1951,9 @@
     const en = rotEnemies[hit];
     spawnBurst(en.sx, en.sy, 198, 20, 1.9);
     spawnRing(en.sx, en.sy, 198, 3, 34, 0.5);
+    spawnFloat(en.sx, en.sy-16, '+15', 198, 12);
     tone(520,0.12,'triangle',0.05); tone(780,0.10,'sine',0.03);
+    styleScore += 15;                                 // a clean strike pays style and defends your streak
     rotTimer = Math.max(0, rotTimer - 1600);          // striking a plane buys time before the next strike
     // the plane re-forms elsewhere, a little later — the Lattice does not give up
     rotEnemies[hit] = { ang:Math.random()*Math.PI*2, rad:0.42+Math.random()*0.06,
@@ -2158,13 +2244,20 @@
   function finalizeReveal(){
     if(reveal.finalized) return;
     reveal.finalized = true; reveal.finalizeT = performance.now();
-    totalScore += reveal.stage; saveScore(totalScore);
+    totalScore += reveal.stage; lastStageAdded = reveal.stage; saveScore(totalScore);
     const el = document.getElementById('scoreTotal'); if(el) el.textContent = totalScore;
     const L = LEVELS[cur];
-    document.getElementById('bannerTick').innerHTML = '&#10003; '+L.name+' complete';
+    const g = reveal.grade || gradeFor(reveal.stage, reveal.oneStroke);
+    const stars = g.stars>0 ? '&#9733;'.repeat(g.stars)+'&#9734;'.repeat(3-g.stars) : '&#9734;&#9734;&#9734;';
+    document.getElementById('bannerTick').innerHTML = '&#10003; '+L.name+' complete'
+      + '<span style="color:hsl('+curHue+',100%,72%);margin-left:10px;letter-spacing:2px;">'+stars+'</span>'
+      + (reveal.oneStroke ? ' <span style="color:hsl(150,100%,70%);font-weight:700;font-size:0.8em;">ONE STROKE</span>' : '');
+    const bits = ['path +'+reveal.base, 'time +'+reveal.timeBonus];
+    if(reveal.styleBonus) bits.push('style +'+reveal.styleBonus
+      + (reveal.loops||reveal.comboMax ? ' ('+(reveal.loops?reveal.loops+(reveal.loops===1?' loop':' loops'):'')+(reveal.loops&&reveal.comboMax?', ':'')+(reveal.comboMax?reveal.comboMax+'\u00d7 combo':'')+')' : ''));
+    if(reveal.penalty) bits.push('repeats &minus;'+reveal.penalty);
     document.getElementById('bannerScore').innerHTML =
-      '&#9733; '+reveal.stage+' / 1000 &nbsp;<span style="color:rgba(232,240,255,0.5);font-weight:400;">path +'
-      +reveal.base+' · time +'+reveal.timeBonus+(reveal.penalty? ' · repeats &minus;'+reveal.penalty : '')+'</span>';
+      '&#9733; '+reveal.stage+' / 1000 &nbsp;<span style="color:rgba(232,240,255,0.5);font-weight:400;">'+bits.join(' · ')+'</span>';
     document.getElementById('bannerFact').innerHTML = L.fact;
     document.getElementById('growBtn').textContent = (cur===LEVELS.length-1) ? 'Finish →' : 'Grow →';
     document.getElementById('banner').classList.add('show');
@@ -2172,8 +2265,10 @@
 
   /* ---------- hit testing ---------- */
   function nearestVertex(x,y){
+    const L = LEVELS[cur], occ = !!(L.d3||L.d4||L.d5);
     let best=-1, bd=1e9;
     for(let i=0;i<PTS.length;i++){
+      if(occ && PTS[i].depth < OCC) continue;   // can't click a vertex on the far side — rotate to bring it round
       const dx=PTS[i].sx-x, dy=PTS[i].sy-y, d=dx*dx+dy*dy;
       if(d<bd){ bd=d; best=i; }
     }
@@ -2269,7 +2364,7 @@
       if(placed.size===0 && !formStartT) formStartT = performance.now();   // start the clock on first pick
       selected=v; tone(rootFor(cur),0.08,'sine',0.03); return;
     }
-    if(selected===v){ selected=-1; return; }
+    if(selected===v){ if(placed.size>0 && !completed) liftCount++; combo=0; selected=-1; return; }   // pen lifted: streak ends
     const k = key(selected,v);
     if(isTarget(selected,v) && !placed.has(k)){
       const a=PTS[selected], b=PTS[v];
@@ -2277,23 +2372,32 @@
       const loop = closesLoop(selected, v);            // this step may close a cycle
       placed.add(k); corrupted.delete(k);              // redrawing repairs a Rot-corrupted edge
       edgeSeq.push([selected, v]);                     // record trace order for the reveal
-      playEdgeNote(placed.size-1);                     // rising pentatonic as you trace
       placedT.set(k, performance.now());               // brief flare along the fresh edge
+      combo++; if(combo>comboMax) comboMax=combo;       // a clean, continuous stroke builds a streak
+      playEdgeNote(Math.min(11, placed.size-1 + Math.floor(combo/3)));  // pitch climbs with the streak
       if(a && b){
         const mx=(a.sx+b.sx)/2, my=(a.sy+b.sy)/2;
-        spawnBurst(mx,my, wasCorrupt?198:curHue, 14, 1.2);
+        spawnBurst(mx,my, wasCorrupt?198:curHue, 14+Math.min(18,combo*2), 1.2+Math.min(1.1,combo*0.1));
         spawnRing(mx,my, wasCorrupt?198:curHue, 4, 40, 0.5);  // a pulse of light at the join
         spawnRing(b.sx,b.sy, curHue, 2, 22, 0.4);      // and a smaller one where the pen lands
+        if(combo>=3) spawnFloat(mx, my-14, combo+'\u00d7', curHue, 12);  // streak feedback
       }
       if(wasCorrupt){ updateRotWarn(); tone(620,0.16,'sine',0.045);
         if(fightHas('purify') && !fightTaught.has('purified')){ fightTaught.add('purified'); narrate('re-trace what it froze, and the edge is yours again.', 'fight'); } }
       selected = v;                 // keep the pen down: the path continues from here until you click off
       hintEdge = null;
       updateEdgeCount();
-      if(loop) emitLoopPulse();                        // a closed loop pushes the Lattice back
+      if(loop){                                         // every closed cycle pays off — on every form
+        loopCount++; styleScore += 40;
+        if(a && b) spawnFloat((a.sx+b.sx)/2, (a.sy+b.sy)/2-30, '+40 LOOP', 150, 14);
+        spawnRing(W/2, H/2, 150, 8, Math.min(W,H)*0.4, 0.7);
+        tone(523,0.18,'triangle',0.045); tone(784,0.16,'sine',0.03);
+        emitLoopPulse();                                // on pulse levels, also shoves the Lattice back
+      }
       if(placed.size === LEVELS[cur].edges.length) onComplete();
     } else {
       if(isTarget(selected,v) && placed.has(k)) repeats++;   // repeated edge → point penalty
+      combo = 0;                                        // a misclick breaks the streak
       tone(150,0.10,'sawtooth',0.04);
       selected = v;
     }
@@ -2312,7 +2416,15 @@
     markTree();
     const L = LEVELS[cur];
     const elapsed = formStartT ? (completeT0 - formStartT)/1000 : 0;
-    const sc = computeScore(elapsed, L.edges.length, repeats);
+    // style = loops already banked + a streak bonus + a one-stroke bonus
+    const oneStroke = (liftCount===0 && repeats===0 && !hintUsed && L.edges.length>=3);
+    const comboPts = Math.min(150, comboMax*15);
+    const oneStrokePts = oneStroke ? 160 : 0;
+    const style = styleScore + comboPts + oneStrokePts;
+    const sc = computeScore(elapsed, L.edges.length, repeats, style);
+    const grade = gradeFor(sc.stage, oneStroke);
+    saveBest(cur, sc.stage);
+    if(oneStroke) spawnFloat(W/2, H*0.42, 'ONE STROKE', 150, 20);
     const startPts = PTS.map(p=>({sx:p.sx, sy:p.sy}));
     reveal = {
       startT0: performance.now(),
@@ -2320,7 +2432,8 @@
       start: startPts,
       flat: flatRing(startPts),
       seq: edgeSeq.slice(),
-      base: sc.base, timeBonus: sc.timeBonus, penalty: sc.penalty, stage: sc.stage,
+      base: sc.base, timeBonus: sc.timeBonus, styleBonus: sc.styleBonus, penalty: sc.penalty, stage: sc.stage,
+      loops: loopCount, comboMax: comboMax, oneStroke: oneStroke, grade: grade,
       lit: new Set(),
       finalized: false,
       pathDur: Math.min(2400, Math.max(650, edgeSeq.length*130))
@@ -2332,6 +2445,14 @@
     if(cur === 6){ enterLiftout(); return; }    // the 2D → 3D threshold: the lift-out
     if(cur === 11){ enterTesser(); return; }    // the 3D → 4D threshold: the turn through the fourth
     enterOverworld(cur, cur+1);   // climb the World-Tree between levels
+  });
+  // Retrace: replay this form for a better grade — refund the stage just banked, then reload
+  document.getElementById('retraceBtn').addEventListener('click', ()=>{
+    document.getElementById('banner').classList.remove('show');
+    totalScore = Math.max(0, totalScore - lastStageAdded); lastStageAdded = 0; saveScore(totalScore);
+    const el = document.getElementById('scoreTotal'); if(el) el.textContent = totalScore;
+    reveal = null; completed = false;
+    loadLevel(cur);
   });
 
   function showVictory(){
@@ -2349,6 +2470,7 @@
     userDragged=false;
     particles.length = 0; rings.length = 0; trail.length = 0; placedT.clear();
     formStartT = 0; edgeSeq = []; repeats = 0; reveal = null;
+    combo = 0; comboMax = 0; loopCount = 0; liftCount = 0; hintUsed = false; styleScore = 0; floats.length = 0;
     rot = {x:-0.42, y:0.7}; drawRot={x:-0.42,y:0.7};
     rot4 = 0.6; drawRot4 = 0.6; rot5 = 0.5; drawRot5 = 0.5;
     introT0 = performance.now();
@@ -2386,6 +2508,7 @@
   /* ---------- controls ---------- */
   document.getElementById('hintBtn').addEventListener('click', ()=>{
     if(completed) return;
+    hintUsed = true; combo = 0;              // a hint forfeits the one-stroke bonus and breaks the streak
     hintEdge = nextTargetEdge(); hintT0 = performance.now();
     setTimeout(()=>{ hintEdge=null; }, 2600);
   });
@@ -2393,6 +2516,7 @@
     placed = new Set(); selected=-1; completed=false; hintEdge=null;
     particles.length = 0;
     formStartT = 0; edgeSeq = []; repeats = 0; reveal = null;
+    combo = 0; comboMax = 0; loopCount = 0; liftCount = 0; hintUsed = false; styleScore = 0; floats.length = 0;
     const L = LEVELS[cur];
     rotActive = !!L.rot; rotTimer = 0; rotCount = 0; rotFlash = 0;
     rotEnemies.length = 0; if(L.rot) initRotEnemies();
