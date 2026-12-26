@@ -3159,7 +3159,7 @@ function scrSanta() {
   if (pg < pages.length) { const t = pages[pg]; dlg = dlgPage("", /^"/.test(t) ? "junie" : null, t, !S.santa.typed, null, pages.length - pg > 1 ? `<span class="dlgmore">${pages.length - pg - 1} more</span>` : ""); setTimeout(() => { if (S.santa) S.santa.typed = true; }, 0); }
   else if (done) dlg = dlgChoices("The van door slams. Alamo Square is twenty minutes away.", `<button class="dlgopt" data-act="santaend"><span class="k">1</span><span>▶ Into the van</span></button>`, "junie", "Junie Vasquez");
   else dlg = dlgChoices(`Lesson ${st + 1} of ${LESSONS.length}: ${LESSONS[st].title}`, `<button class="dlgopt" data-act="santafight"><span class="k">1</span><span class="dtag" style="--c:#d32f3f">[LESSON ${st + 1}]</span> <span>▶ ${esc(LESSONS[st].title[0] + LESSONS[st].title.slice(1).toLowerCase())}</span></button><button class="dlgopt" data-act="santaskip"><span class="k">2</span><span>Skip the fight tutorial</span> <em>straight to the van</em></button>`, null, "");
-  return `<div class="stage"><canvas class="scene-art" data-santa="${st}" width="256" height="144" aria-label="Geary Street, Christmas night: three thousand drunk Santas storm the Geary Cathedral."></canvas>${dlg}</div>
+  return `<div class="stage"><canvas class="scene-art" data-santa="${st}" width="256" height="144" aria-label="Geary Street, Christmas night. Three thousand drunk Santas storm the Geary Cathedral."></canvas>${dlg}</div>
     <div class="intbar"><span>PROLOGUE · SANTARCHY · GEARY STREET</span><span class="note">The fight tutorial: ${done ? "done" : `lesson ${Math.min(st + 1, LESSONS.length)} of ${LESSONS.length}`}. Space or Enter turns the page.</span></div>
     <div class="pad"><div class="row" style="gap:6px;flex-wrap:wrap">${LESSONS.map((L, i) => `<span class="lessonchip${i < st ? " done" : i === st ? " now" : ""}">${i < st ? "✓" : i + 1} ${esc(L.title)}</span>`).join("")}</div></div>`;
 }
@@ -3299,7 +3299,7 @@ function pressRun(n) {
   if (S.comp === "yara" && !(S.layout && S.layout.fab)) S.trust.yara = clamp(S.trust.yara + 1, 0, 5);
   S.scene = null; S.sd = null;
   S.morning.poll = [(S.morning.target === "sunday" ? -2 : 0) + Math.round(Math.random() * 6 - 3), (S.morning.angle === "Peer Review" ? -2 : 1) + Math.round(Math.random() * 6 - 3)];
-  S.screen = "morning"; S.morning.letters = [pick(["A reader in the Sunset: 'You made my mother cry, in a good way.'","A reader: 'Cancel my subscription. Then reinstate it.'"]), pick(["A Church congregant: 'He loves you. Why won't you let him?'","A Theogen nurse: 'We cite your footnotes. Do you?'","Marisol Reyes: 'Does anyone know where the Weekend Game volunteers went?'"]), pick(["Desh: 'I scored 31 on your test. I have opinions about your test.'","An unsigned page on Rivet stock: 'I said the cingulate work wasn't ready. Twice.'","Norton II, via a Nortonian scribe: 'WE READ YOU. WE LIKED THE SECOND PARAGRAPH.'"])];
+  S.screen = "morning"; S.morning.letters = [pick(["A reader in the Sunset: 'You made my mother cry. The good kind.'","A reader: 'Cancel my subscription. Then reinstate it.'"]), pick(["A Church congregant: 'He loves you. Why won't you let him?'","A Theogen nurse: 'We cite your footnotes. Do you?'","Marisol Reyes: 'Does anyone know where the Weekend Game volunteers went?'"]), pick(["Desh: 'I scored 31 on your test. I have opinions.'","An unsigned page on Rivet stock: 'I said the cingulate work wasn't ready. Twice.'","Norton II, via a Nortonian scribe: 'WE READ YOU. WE LIKED THE SECOND PARAGRAPH.'"])];
   render();
 }
 function scrMorning() {
@@ -3333,7 +3333,7 @@ function startIssue(n) {
 }
 function lockRoute() { S.route = predictRoute(); S.screen = "lock"; }
 function scrLock() {
-  const txt = { A:["HERESY","No gods. You build the Open Dataset: the Merge's real outcomes and every failed splice, counted."], B:["MERGE","The machine's saint. The Emperor gives you everything. The Halos write more of you every night."], C:["SPLICE","The flesh's father. Delphine treats you like a returning king. Your mind gets sharper."], D:["COMMUNION","Put the gods in a room. You make them debate each other, live, on New Year's Eve."] }[S.route];
+  const txt = { A:["HERESY","No gods. You build the Open Dataset. It counts the Merge's real outcomes and every failed splice."], B:["MERGE","The machine's saint. The Emperor gives you everything. The Halos write more of you each night."], C:["SPLICE","The flesh's father. Delphine treats you like a returning king. Your mind gets sharper."], D:["COMMUNION","Put the gods in a room. You make them debate, live, on New Year's Eve."] }[S.route];
   return `<div class="ending"><div class="num">ROUTE LOCK · END OF ISSUE 3</div><h2>ROUTE ${S.route}: ${txt[0]}</h2><p>${txt[1]}</p><p class="note">Sainthood ${S.saint} · Helix ${S.helix} · Vow ${S.vow} · Venom ${S.venom} · Yara Trust ${S.trust.yara} · private talks: Emperor ${S.talksE}, Delphine ${S.talksD}</p><button class="btn primary nextglow" data-act="afterlock"><span class="t">▶ CONTINUE</span></button></div>`;
 }
 
@@ -3467,8 +3467,8 @@ function toast(txt, c) { const box = $("toasts"); if (!box) return; const t = do
 function scrKey() {
   const k = (title, rows) => `<div><span class="h2" style="font-size:11px">${title}</span>${rows.map(([c, t]) => `<span class="note">${c ? `<i class="sw" style="--c:${c}"></i>` : ""}${t}</span>`).join("")}</div>`;
   return `<div class="pad"><h2>KEY · WHAT EVERYTHING MEANS</h2><div class="keygrid">
-    ${k("THE CLOCK", [["#1d2550","Night hours: 5 p.m. dusk to 6 a.m."],["#6a5a2a","Day hours: 6 a.m. to 5 p.m. Sleep, catch up, wait for dusk."],["#e33f9c","Pink line: the 6 a.m. press. File before then."],["#f0bd3e","Gold line: midnight on New Year's Eve."],["","White box: now. The calendar shows the week; P = Prologue, E = Epilogue."]])}
-    ${k("FIGHTS", [["#22308f","Blue windows: commands on the left, the party on the right. Keys 1–9 pick a command."],["#a6e23f","Green numbers: healing. White: damage. Pink: a weak point (×1.5). Gold: a critical hit."],["#d32f3f","Red Fight spots are story fights: no running. Boss spots are harder."],["#f7a6c2","Moreau: once per Issue, the whole party back to full."],["","Walking can start random fights (not at home, the meeting or the shelter). HP carries over. Sleep or go home to heal."],["","PSN poison · SLP sleep · STN stun · BLD blind · SIL silence · CNF confused."],["#f0bd3e","$ Cash: what fights pay. Spend it at merchants ($ stalls in the Loin and Chinatown, Otto and Mary at home). Ink is the magazine's money, for upgrades and gifts."]])}
+    ${k("THE CLOCK", [["#1d2550","Night hours: 5 p.m. dusk to 6 a.m."],["#6a5a2a","Day hours: 6 a.m. to 5 p.m. Sleep, catch up, wait for dusk."],["#e33f9c","Pink line: the 6 a.m. press. File before then."],["#f0bd3e","Gold line: midnight on New Year's Eve."],["","White box: now. The calendar shows the week. P = Prologue, E = Epilogue."]])}
+    ${k("FIGHTS", [["#22308f","Blue windows: commands on the left, the party on the right. Keys 1–9 pick a command."],["#a6e23f","Green numbers: healing. White: damage. Pink: a weak point (×1.5). Gold: a critical hit."],["#d32f3f","Red Fight spots are story fights: no running. Boss spots are harder."],["#f7a6c2","Moreau: once per Issue, the whole party back to full."],["","Walking can start random fights (not at home, the meeting or the shelter). HP carries over. Sleep or go home to heal."],["","PSN poison · SLP sleep · STN stun · BLD blind · SIL silence · CNF confused."],["#f0bd3e","$ Cash: what fights pay. Spend it at merchants: $ stalls in the Loin and Chinatown, plus Otto and Mary at home. Ink is the magazine's money, for upgrades and gifts."]])}
     ${k("AWAKE AND DELIRIUM", [["#a6e23f","Green: rested."],["#f29b3a","Orange at 36h: delirium is close."],["#d32f3f","Red at 48h: DELIRIUM. Every ride except home is closed. Sleep 6 hours in the Tower Room."]])}
     ${k("THE METERS", [["#f0bd3e","Sainthood: how much the Church worships you. Smooth gold."],["#3fe3d4","Helix: how much the Theogens worship you. It always pulses."],["#e8f4ff","Clarity: your health on a Run. At 0 you black out."],["#d32f3f","Heat and Venom appear when they matter (3+)."],["#e33f9c","Craving: at 4+ the gas starts calling to you."],["","Pop-up tags in the corner show every change: +1 SAINTHOOD, −1 CLARITY…"]])}
     ${k("THE PLAN", [["#f29b3a","▶ = your next step. ✓ = done. ○ = still to do. · = optional."],["#f29b3a","Anything glowing orange is the next thing to click."],["","Press ▶ NEXT and the game takes you there."]])}
@@ -3492,20 +3492,20 @@ function scrNotebook() {
 /* The Codex: Hell Rot's own entries on the things the game never stops to explain. Each unlocks when the story gets there. */
 const CODEX = [
   { id:"index", t:"The Rothschild Index", at:0, sub:"Your unfinished measure of mind", p:[
-    "One number for how conscious a thing is. You poke a system, then score how complex and connected its response is. A rested brain answers with a long, rich ring. A brain under the gas gives one click, then nothing.",
-    "You never finished it. It was the last chapter of a dissertation you walked out on. The lab put your name on the draft anyway. Now the Bay Area runs on it. The courts use it. Proposition F uses it. The Weave, the lab's artificial tissue, passes it, so the Weave counts as someone.",
-    "On the night you died in 2044, the monitor scored you. <b>ROTHSCHILD INDEX 0.00</b>, for four minutes. Nobody home. The score doesn't say what it felt like to be nobody."] },
+    "One number for how conscious a thing is. You poke a system and score how it answers. A rested brain rings long and rich. A brain under the gas gives one click, then nothing.",
+    "You never finished it. It was the last chapter of a dissertation you walked out on. The lab put your name on the draft anyway. Now the Bay Area runs on it. The courts use it. So does Proposition F. The Weave, the lab's artificial tissue, passes it. So the Weave counts as someone.",
+    "The night you died in 2044, the monitor scored you. <b>ROTHSCHILD INDEX 0.00</b>, for four minutes. Nobody home. The score doesn't say what being nobody felt like."] },
   { id:"shulgin", t:"The Shulgin Scale", at:0, sub:"The first-person report", p:[
-    "The Index looks at a mind from outside. The scale is the other half. You describe what it was like from inside and rate it, the way your hero did in <i>PiHKAL</i>.",
-    "<b>−</b> nothing. <b>±</b> a hint. <b>+</b> you can feel it. <b>++</b> it is working. <b>+++</b> full effect. <b>++++</b> so complete it may happen once in a life.",
-    "Your notebook is full of these. Your rule: the Index measures the light, the scale measures the warmth, and you need both. A thing can score high on one and be empty on the other."] },
+    "The Index looks at a mind from outside. The scale is the other half. You say what it felt like from inside and rate it, like your hero did in <i>PiHKAL</i>.",
+    "<b>−</b> nothing. <b>±</b> a hint. <b>+</b> you can feel it. <b>++</b> it is working. <b>+++</b> full effect. <b>++++</b> so complete you get it once in a life.",
+    "Your notebook is full of these. Your rule: the Index measures the light, the scale measures the warmth. You need both. A thing can ace one and be empty on the other."] },
   { id:"rot", t:"The Rot", at:1, sub:"What the gas took", p:[
-    "Years of nights in the anaesthesia suite, a bench full of xenon and nitrous, and an experiment that stopped being an experiment. Long nitrous misuse damages nerves and memory.",
-    "You have numb hands, gaps in your memory, and words that won't come when you reach for them. You call all of it the Rot. Five years clean hasn't brought any of it back."] },
+    "You spent years of nights in the gas suite. Xenon on the bench, nitrous in your lungs. The experiment stopped being an experiment. Too much nitrous wrecks nerves and memory.",
+    "Your hands are numb. Your memory has holes. Words won't come when you reach for them. You call all of it the Rot. Five years clean hasn't fixed any of it."] },
   { id:"spin", t:"Rothschild Index v2: the spin term", at:3, sub:"The part you never finished", p:[
-    "The test has a hole in it. General anaesthetics seem to change how electrons spin in living tissue. Xenon with a nuclear spin knocks a mouse out less well than xenon without one. If both are true, consciousness may leave a quantum signature the Index can't see.",
-    "Version 2 adds a spin term for it. Nobody has run it. The Weave has no living chemistry, so its spin term might read zero. Then what the courts call a person and what you call a person are two different things.",
-    "That's the Spin Question. The City will ask it before the week is out, and your name is on the test."] }
+    "The test has a hole in it. Anaesthetics seem to change how electrons spin in living tissue. Xenon with a nuclear spin knocks a mouse out less well than xenon without one. If both are true, consciousness may leave a quantum mark the Index can't see.",
+    "Version 2 adds a spin term. Nobody has run it. The Weave has no living chemistry, so its spin term might read zero. Then the courts' idea of a person and yours are two different things.",
+    "That's the Spin Question. The City will ask it before the week is out. Your name is on the test."] }
 ];
 function scrCodex() {
   const open = CODEX.filter(e => S.issue >= e.at), sel = open.find(e => e.id === S.codexSel) || open[0];
@@ -3520,7 +3520,7 @@ function scrCast() {
   const list = CAST.filter(c => S.castF === "all" || c.f === S.castF);
   const sel = C[S.castSel] || CAST[0];
   return `<div class="pad"><h2>THE CAST · ${CAST.length} PORTRAITS</h2>
-    <p class="note">Every portrait is drawn live from a 24×24 pixel spec. The Church's ground is a smooth gold gradient, which the NES palette doesn't allow. Theogen glow cycles through colors. Hell Rot's portrait shows your meters.</p>
+    <p class="note">Every portrait is drawn live from a 24×24 pixel spec. The Church's gold ground is a smooth gradient. The NES palette doesn't allow that. Theogen glow cycles through colors. Hell Rot's portrait shows your meters.</p>
     <div class="chips">${fs.map(f => `<button class="chip" style="--c:${f === "all" ? "#efe7f0" : FAC[f]}" aria-pressed="${S.castF === f}" data-act="castf" data-arg="${f}">${f === "all" ? "EVERYONE" : FACNAME[f].toUpperCase()}</button>`).join("")}</div>
     <div class="frame pad" style="background:var(--panel-2)"><div class="detail">${portrait(sel.id, "", sel.n)}<div><div class="eyebrow">${FACNAME[sel.f].toUpperCase()} · AGE ${esc(sel.age)}</div><h2>${esc(sel.n).toUpperCase()}</h2><p class="note">${esc(sel.full)}</p><p>${esc(sel.role)}</p><p><b style="color:var(--sodium)">Design:</b> ${esc(sel.look)}</p><p class="voice">${esc(sel.q)}</p></div></div></div>
     <div class="castgrid">${list.map(c => `<button class="card" style="--c:${FAC[c.f]}" data-act="castsel" data-arg="${c.id}" aria-pressed="${S.castSel === c.id}">${portrait(c.id, "", c.n)}<span class="t">${esc(c.n).toUpperCase()}</span><span class="d">${esc(c.role.split(".")[0])}</span></button>`).join("")}</div></div>`;
@@ -3625,7 +3625,7 @@ document.addEventListener("click", e => { const cv = e.target.closest("canvas.wa
 document.addEventListener("change", e => { const el = e.target.closest && e.target.closest("select[data-act]"); if (el) dispatch(el.dataset.act, el.dataset.arg + ":" + el.value); });
 document.addEventListener("keydown", e => { if (S && S.screen === "battle" && /^[1-9]$/.test(e.key) && !e.target.matches("input, select, textarea")) { const b = document.querySelectorAll("#btwin .ffcmd .ffbtn:not([disabled])")[+e.key - 1]; if (b) { e.preventDefault(); b.click(); } } });
 /* hotkeys: faster menus. ? shows the list. */
-const HOTKEYS = [["H","Villa Delirium"],["M","City map"],["P","Party"],["B","Notebook"],["C","Cast"],["X","Codex"],["K","Key"],["Space","Advance the story: turn the page, go on, or take the next step"],["N","Next step on the plan"],["1–9","Pick a choice, a ride or a room"],["?","Show or hide this list"],
+const HOTKEYS = [["H","Villa Delirium"],["M","City map"],["P","Party"],["B","Notebook"],["C","Cast"],["X","Codex"],["K","Key"],["Space","Move the story on: turn the page or take the next step"],["N","Next step on the plan"],["1–9","Pick a choice, a ride or a room"],["?","Show or hide this list"],
   ["",""],["FIGHTS",""],["1–9","Pick a command"],["Enter / Space","The highlighted command, or Continue"],["↑ ↓  W S","Move between commands"],["Esc / X","Back"],["Q","Auto on / off"]];
 function hotHelp(show) { let el = document.getElementById("hothelp"); if (!show) { if (el) el.remove(); return; }
   if (el) return; el = document.createElement("div"); el.id = "hothelp"; el.className = "ffwin"; el.setAttribute("role", "dialog"); el.setAttribute("aria-label", "Hotkeys");
