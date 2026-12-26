@@ -126,7 +126,10 @@ const GOLD_SQUARE =
   'card with its sides parallel to the edges of the picture, large enough that the whole head sits well ' +
   'inside it. It is real leaf: a flat ochre field with warm red-brown bole showing through at its worn ' +
   'edges and abrasion points, incised with fine lines, diapered, and burnished in small circles so the ' +
-  'tooling radiates across the panel. It is NEVER a disc, never a circle, never a ring or open arc, never ' +
+  'tooling radiates across the panel. THE SQUARE MUST READ AGAINST THE GROUND: a gold square on a gold ' +
+  'field disappears, so the panel is bounded by a hard black contour on all four sides and its interior ' +
+  'diapering runs at a different scale and angle from the field around it, so the eye sees a distinct ' +
+  'square panel and not merely more ground. It is NEVER a disc, never a circle, never a ring or open arc, never ' +
   'rayed, never an unfilled outline, never a mandorla and never dark. Every haloed figure in this deck ' +
   'carries this same gold leaf square, at the same grade, with no variation between cards.';
 
@@ -194,8 +197,7 @@ with the collar open. Both arms hang loose and the hands are empty, palms turned
 gesture of someone not yet given anything to hold. At the feet the ground opens into a shallow culture plate
 seen flat from above, a perfect circle, entirely empty. The ground runs unbroken to both side edges: there is NO vertical strip, column, ruler, measuring scale,
 ladder or band of ticks down the left or right edge of the picture, and nothing stands apart from the scene
-along an edge. A small accent-coloured moth rests on the shoulder. The gold ground is broken open behind the figure's
-head, and the figure stands in the opening.`,
+along an edge. A small accent-coloured moth rests on the shoulder. The gold ground is broken open LOW DOWN, at the level of the figure's knees and below, and the figure stands in that opening; the ground behind the HEAD stays whole gold so the gold leaf square nimbus reads clearly against it.`,
 
 M1: `A masked technician stands frontal and still behind a flat bench that runs the full width of the frame,
 seen straight on. The right hand is raised holding a single filament of double helix upright like a taper; the
@@ -229,11 +231,12 @@ figures kneeling in profile below, one in each lower corner. The central figure 
 hand in benediction and holds a stamped approval form in the left. Two crossed keys hang behind the throne. The
 two kneeling figures have no nimbus at all and are pinned to the bottom edge as the register being left behind.`,
 
-M6: `Two figures stand apart and frontal, one in each half of the frame, robed. Between and above them, filling
-the top third, a single large winged figure with arms outstretched over both, wings drawn as rows of flat
-feathers, drawn markedly larger than the two it presides over and visibly lifting them. Behind the left figure a
-tree of flat leaves; behind the right, a tree whose fruit are cells in mid-division. Each lower figure carries a
-small square nimbus; the accent colour appears only in the dividing cells. THE TWO LOVERS ARE ONE BODY. They are not standing side by side: they are grafted and spliced together into a single merged figure, two heads and two faces on one shared torso, their ribcages opened and interleaved, their vasculature and nerve trees running continuously out of one and into the other so no seam can be found. Limbs pass through each other and resolve as shared limbs. Both faces are lifted in open-mouthed ECSTASY, eyes closed, heads tipped back — rapture rather than distress. The splice is the subject of the card, and the merge is total: nowhere can the viewer say where one lover ends and the other begins.`,
+M6: `A SINGLE merged figure stands frontal and centred, robed - two lovers spliced into one body, never two people standing side by side. Between and above them, filling
+the top third, a single large winged figure with arms outstretched over it, wings drawn as rows of flat
+feathers, drawn markedly larger than the merged figure it presides over and visibly lifting it. Behind it on the left a
+tree of flat leaves; behind it on the right, a tree whose fruit are cells in mid-division. The merged figure
+carries one gold leaf square nimbus behind EACH of its two heads; the accent colour appears only in the
+dividing cells. THE TWO LOVERS ARE ONE BODY. They are not standing side by side: they are grafted and spliced together into a single merged figure, two heads and two faces on one shared torso, their ribcages opened and interleaved, their vasculature and nerve trees running continuously out of one and into the other so no seam can be found. Limbs pass through each other and resolve as shared limbs. Both faces are lifted in open-mouthed ECSTASY, eyes closed, heads tipped back — rapture rather than distress. The splice is the subject of the card, and the merge is total: nowhere can the viewer say where one lover ends and the other begins.`,
 
 M7: `A figure stands rigid and frontal in a low chariot filling the bottom third, holding no reins. The chariot
 is a flat faceted capsid. Drawing it are two couchant beasts, one filled and one in outline, facing outward in
