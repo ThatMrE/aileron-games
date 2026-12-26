@@ -1172,11 +1172,11 @@ const INT = {
  union:{ st:"street", s:[["talk",44,"Karl in the fog","karl"],["story",88,"The dead in the windows","window"],["gold",132,"The returns line","gold"],["look",174,"A window ghost","window","A dead grandmother wishes you merry Christmas. She gets your name wrong. She was never yours."],["fight",214,"An usher","usher"]] },
  coit:{ st:"overlook", s:[["talk",44,"Huck Baptiste","huck"],["story",92,"The Lifeboat rig","machine"],["look",140,"1930s murals","mural","Workers, 1934. Someone painted a Halo onto one. Someone else scratched it off."],["talk",186,"Pip Okada","pip"],["fight",224,"Sunday's beat cop","cop"]] },
  park:{ st:"park", s:[["talk",44,"Rosa Quint","rosa"],["story",92,"The donor dinner","table"],["look",140,"The bison","lion","The bison have Halos. They don't care."],["gold",184,"The Game's table","gold"],["fight",224,"An usher","usher"]] },
- ferry:{ st:"pier", s:[["talk",44,"The clock face","emperor"],["story",92,"The Nortonians","sign"],["dis",140,"A pillow fight","dis"],["look",188,"The bay lights","rail","The Bay Lights spell a decree, one bulb at a time. It's a recipe for sourdough."]] },
+ ferry:{ st:"pier", s:[["talk",44,"The clock face","emperor"],["story",92,"The Nortonians","sign"],["dis",140,"A pillow fight","dis"],["look",188,"The bay lights","rail","The Bay Lights spell out a decree, one bulb at a time. It's a sourdough recipe."]] },
  rock:{ st:"cellhouse", s:[["talk",44,"The Duchess","duchess"],["story",94,"The cryonics vault","door"],["look",140,"Cell clinics","cabinet","Each cell is a clinic. Each clinic has a waiting list."],["fight",186,"A Gilder","gilder"],["look",226,"Return ferry","sign","The ferry back to the Wharf is free."]] },
  treasure:{ st:"fab", s:[["talk",44,"Cornelius Vail","vail"],["story",92,"The supply floor","machine"],["gold",140,"The Church line","gold"],["cyan",180,"The Theogen line","cyan"],["fight",220,"A Gilder","gilder"]] },
- mountain:{ st:"shack", s:[["talk",56,"Moreau","moreau"],["look",126,"The burned shack","pile","Where Hell Rot was found in 2044. The ash still smells of xenon."],["rest",196,"Pine needles","cot"]] },
- tomales:{ st:"farm", s:[["talk",44,"Old Dee","olddee"],["story",90,"The circle","chairs"],["boss",136,"Old Dee and the circle","olddee"],["talk",184,"Ana in the circle","ana"],["look",226,"The gate","sign","Six shaved heads at the gate. They wave. You wave back. That's the first mistake."]] },
+ mountain:{ st:"shack", s:[["talk",56,"Moreau","moreau"],["look",126,"The burned shack","pile","Where Hell Rot was found in 2044. The ash still smells like xenon."],["rest",196,"Pine needles","cot"]] },
+ tomales:{ st:"farm", s:[["talk",44,"Old Dee","olddee"],["story",90,"The circle","chairs"],["boss",136,"Old Dee and the circle","olddee"],["talk",184,"Ana in the circle","ana"],["look",226,"The gate","sign","Six shaved heads at the gate. They wave. You wave back. That's your first mistake."]] },
  berkeley:{ st:"lab", s:[["talk",44,"Fax","fax"],["look",100,"Brandvold's lab","cabinet","Your old bench. Your initials are still under the drawer."],["cyan",160,"An old splicer","cyan"],["rest",214,"Your old desk","cot"]] }
 };
 const foeFor = node => node.f === "church" ? "usher" : node.f === "theogen" || node.f === "salon" ? "runner" : node.f === "order" ? "gilder" : node.f === "machine" || node.id === "fill" ? "cop" : pick(["heckler","cop"]);
@@ -1202,7 +1202,7 @@ function enterScene(id) {
   S.screen = "scene"; S.flags.belovedUsed = false;
 }
 function voice(node) {
-  const pool = [["FOOTNOTE","Fun fact: this exact con worked in 1975, three blocks from here.","#e8f4ff"],["THE ROT","You've been here before. You don't remember. I do.","#a487dd"],["BLOOD EYE","She isn't happy. She is relieved. And she's lying about the second thing.","#d32f3f"],["KARL","WE WERE HERE BEFORE THE GOD.","#b9b4c4"],["THE BASTARD","Make him cry. On camera. You'll feel better.","#d32f3f"],["THE CHEMIST","That's not wine. That's a vector. Don't drink it. Okay, sip it.","#e33f9c"],["PALE EYE","The glowing one. Now. Don't ask me how I know.","#e8f4ff"]];
+  const pool = [["FOOTNOTE","Fun fact: this exact con worked in 1975, three blocks from here.","#e8f4ff"],["THE ROT","You've been here before. You don't remember. I do.","#a487dd"],["BLOOD EYE","She isn't happy. She's relieved. And she's lying about the second one.","#d32f3f"],["KARL","WE WERE HERE BEFORE THE GOD.","#b9b4c4"],["THE BASTARD","Make him cry. On camera. You'll feel better.","#d32f3f"],["THE CHEMIST","That's not wine. That's a vector. Don't drink it. Okay, sip it.","#e33f9c"],["PALE EYE","The glowing one. Now. Don't ask me how I know.","#e8f4ff"]];
   const [sk, line, c] = pick(pool); const r = check(sk, 9); if (r.ok) S.scene.lines.push({ voice: sk, txt: line, c });
 }
 function scrScene() {
@@ -1213,7 +1213,7 @@ function scrScene() {
   const btns = sps.map(sp => { const [n, c, why] = SPOT[sp.t]; const nx = sp.t === "story" && !sp.used && isNext("node", node.id);
     return `<button class="btn door spot${nx ? " nextglow" : ""}" style="--c:${sp.used ? "#4a4250" : c}" data-act="spot" data-arg="${sp.i}" data-t="${sp.t}" ${S.delirium || sp.used ? "disabled" : ""}><span class="t">${nx ? "▶ NEXT · " : ""}${sp.used ? "✓ " : ""}${esc(sp.label)}<em>${n}</em></span><span class="d">${sp.used ? "Done this Issue." : sp.t === "look" ? esc(why) : why}</span></button>`; }).join("");
   return `<div class="stage"><canvas class="scene-art interior walk" data-int="${node.id}" width="256" height="144" tabindex="0" aria-label="${esc(node.n)}. Walk with WASD or the arrow keys, press Space or E to use what you face, or click where to go. The buttons below do the same."></canvas>${sceneDlg()}</div>
-    <div class="intbar"><span>${esc(node.n).toUpperCase()} · ${clockStr(S.T)}</span><span class="note">WASD or arrows to walk · Space or E (A on a phone) to talk and use · or click where to go. Shift runs. The clock stops in here. Portals: ▼ the street door (every ride), lettered doors in the walls are stations (T Tube, C cable car, F ferry…).</span></div>${dpad()}
+    <div class="intbar"><span>${esc(node.n).toUpperCase()} · ${clockStr(S.T)}</span><span class="note">WASD or arrows to walk · Space or E (A on a phone) to talk and use · or click where to go. Shift runs. The clock stops in here. Portals: ▼ is the street door (every ride). Lettered doors in the walls are stations (T Tube, C cable car, F ferry…).</span></div>${dpad()}
     <div class="textbox">${portrait(npc.id)}<div class="say"><div class="speaker">${esc(npc.n).toUpperCase()}</div>${lines}</div></div>
     <div class="choices">${btns}
       ${SAFE_PLACES.includes(node.id) ? "" : `<button class="btn" style="--c:#d32f3f" data-act="patrol" ${S.delirium ? "disabled" : ""}><span class="t">Look for trouble<em>a random fight</em></span><span class="d">XP, Ink and loot. Walking around starts fights too.</span></button>`}
@@ -1233,8 +1233,8 @@ function resolveSpot(i) {
   else if (sp.t === "boss") { S.done.push(sc.node + "-boss"); return startStoryFight(sp.who, node, true); }
   else if (sp.t === "gold" || sp.t === "cyan") { const set = sp.t === "gold" ? BLESSINGS : SPLICES; const avail = set.filter(b => !S.boons.includes(b[0])); sc.offer = { k: sp.t, items: avail.sort(() => Math.random() - .5).slice(0, 3) }; L(sp.t === "gold" ? "A gold door. A warm voice offers you a Blessing." : "A cyan door. A glowing nurse offers you a Splice."); }
   else if (sp.t === "rest") { S.clar = clamp(S.clar + 3, 0, maxClar()); restoreParty(.5); L(node.id === "chinatown" ? "The Tonga Room. Every thirty minutes it rains indoors. Clarity +3." : "You sit. You breathe. Clarity +3."); }
-  else if (sp.t === "dis") { S.clar -= 1; remember({ kind:"frag", text:`${node.n}: a prank's leftover (Dissonance)` }); remember({ kind:"frag", text:`${node.n}: what the prank revealed` }); L("The Dissonance Society hands you a Santa suit. Nobody takes you seriously for an hour (Clarity −1). Then a stranger in a wedding gown gives you two fragments."); }
-  else if (sp.t === "gas") { S.clar = maxClar(); S.crave = clamp(S.crave + 2, 0, 5); S.flags.relapses = (S.flags.relapses || 0) + 1; S.flags["used" + S.issue] = true; S.sight += 1; L("You use. It's as good as you remember, and that's the problem. Clarity refills. Craving +2. (Junie will know.)", { who: "THE CHEMIST" }); }
+  else if (sp.t === "dis") { S.clar -= 1; remember({ kind:"frag", text:`${node.n}: a prank's leftover (Dissonance)` }); remember({ kind:"frag", text:`${node.n}: what the prank revealed` }); L("The Dissonance Society hands you a Santa suit. For an hour, nobody takes you seriously (Clarity −1). Then a stranger in a wedding gown hands you two fragments."); }
+  else if (sp.t === "gas") { S.clar = maxClar(); S.crave = clamp(S.crave + 2, 0, 5); S.flags.relapses = (S.flags.relapses || 0) + 1; S.flags["used" + S.issue] = true; S.sight += 1; L("You use. It's as good as you remember. That's the problem. Clarity refills. Craving +2. (Junie will know.)", { who: "THE CHEMIST" }); }
   else if (sp.t === "meet") { S.crave = clamp(S.crave - 2, 0, 5); S.flags.meeting = true; L("Folding chairs on pallets. You say your real name. Craving −2."); }
   afterAction();
 }
@@ -1625,29 +1625,29 @@ const FIELDS = {
   cabin: { name: "The shack, Mount Tamalpais", spawn: [3, 3, "down"], style: "cabin",
     map: ["################", "#..............#", "#..............#", "#..............#", "#..............#", "#..............#", "#..............#", "#..............#", "#######D########"],
     things: [
-      { c: 2, r: 1, kind: "bed", label: "Your cot", text: "The blanket still has your shape in it. Five winters on this cot, and it's never once been warm." },
-      { c: 2, r: 2, kind: "bed", label: "Your cot", text: "The blanket still has your shape in it. Five winters on this cot, and it's never once been warm." },
-      { c: 5, r: 1, kind: "desk", label: "Your desk and the Shulgin notebook", text: "The last entry, in your own cramped hand: \"Day 1,826. Clean. ++ The fog sounded like a choir tonight. Write that down before you forget it.\" You don't remember writing it." },
-      { c: 9, r: 1, kind: "stove", label: "The wood stove", text: "Cold. You let it go out at noon. There's a mug on top with a skin of coffee on it." },
-      { c: 12, r: 1, kind: "shelf", label: "The shelf of lab notebooks", text: "Nine Brandvold lab notebooks, stolen the day you left. The spines say 2041 to 2044. The last one has a burn mark shaped like a thumb." },
+      { c: 2, r: 1, kind: "bed", label: "Your cot", text: "The blanket still holds your shape. Five winters on this cot. It's never once been warm." },
+      { c: 2, r: 2, kind: "bed", label: "Your cot", text: "The blanket still holds your shape. Five winters on this cot. It's never once been warm." },
+      { c: 5, r: 1, kind: "desk", label: "Your desk and the Shulgin notebook", text: "The last entry, in your cramped handwriting: \"Day 1,826. Clean. ++ The fog sounded like a choir tonight. Write that down before you forget it.\" You don't remember writing it." },
+      { c: 9, r: 1, kind: "stove", label: "The wood stove", text: "Cold. You let it die at noon. A mug sits on top, the coffee gone to skin." },
+      { c: 12, r: 1, kind: "shelf", label: "The shelf of lab notebooks", text: "Nine Brandvold lab notebooks. You stole them the day you left. The spines say 2041 to 2044. The last has a burn mark shaped like a thumb." },
       { c: 13, r: 3, kind: "jar", label: "Moreau, in his jar on the windowsill", act: "moreau", text: "Moreau presses one small pink hand to the glass. You pick up the jar. You never go anywhere without him." },
-      { c: 4, r: 5, kind: "cabinet", label: "The old tackle box", text: "Five years ago this held canisters. Now it's fishhooks and a photo of the lab with your face scratched out. You close it." }
+      { c: 4, r: 5, kind: "cabinet", label: "The old tackle box", text: "Five years ago this held canisters. Now it holds fishhooks and a lab photo with your face scratched out. You close it." }
     ],
     portals: [{ c: 7, r: 8, to: "trail", tc: 7, tr: 1, dir: "down", label: "The door: out to the trail", need: "moreau", needMsg: "You never leave without Moreau. His jar's on the windowsill." }] },
   trail: { name: "Steep Ravine Trail", spawn: [7, 1, "down"], style: "forest",
     map: ["TTTTTTTDTTTTTTTT", "T,,,,,,::,,,,,TT", "T,,T,,,:,,,,T,,T", "T,,,,,::,,,,,,,T", "T,r,,,:,,,,,,r,T", "T,,,,,::::::,,,T", "TT,,,,,,,,,:,,,T", "T,,,T,,,,,,:,,TT", "TTTTTTTTTTTDTTTT"],
     things: [
       { c: 9, r: 1, kind: "sign", label: "Trail sign", text: "STEEP RAVINE TRAIL ↓  DIPSEA →. Under it, scratched into the wood: WATCH THE FOG. IT WATCHES BACK." },
-      { c: 3, r: 5, kind: "rail", label: "The lookout", text: "Far below, the City glows across the water. A bank of fog crosses the bay against the wind. Fog doesn't do that." },
-      { c: 12, r: 3, kind: "pile", label: "A dead delivery drone", text: "A delivery drone from the 2030s, crashed years ago. Wildflowers grow through the rotors. Somebody left a coin on it." }
+      { c: 3, r: 5, kind: "rail", label: "The lookout", text: "Far below, the City glows across the water. Fog crosses the bay against the wind. Fog doesn't do that." },
+      { c: 12, r: 3, kind: "pile", label: "A dead delivery drone", text: "A 2030s delivery drone, crashed years ago. Wildflowers grow through the rotors. Someone left a coin on it." }
     ],
     portals: [{ c: 7, r: 0, to: "cabin", tc: 7, tr: 7, dir: "up", label: "Back up to the shack" }, { c: 11, r: 8, to: "cliff", tc: 11, tr: 1, dir: "down", label: "Down the trail to the cliff stairs" }] },
   cliff: { name: "The cliff stairs above Steep Ravine", spawn: [11, 1, "down"], style: "cliff",
     map: ["TTTTTTTTTTTD~~~~", "T,,,,,,,,,,:,~~~", "T,,,r,,,,,=:,~~~", "T,,,,,,,,==,,~~~", "Tr,,,,,,==,,r~~~", "T,,,,,,==,,,,~~~", "T,,,,,==,,,,,~~~", "T,,,,==,,,,r,~~~", "TTTTTDTTTTTTT~~~"],
     things: [
       { c: 2, r: 1, kind: "sign", label: "A park sign", text: "STEEP RAVINE HOT SPRINGS. UNCOVERED AT LOW TIDE ONLY. TONIGHT: −1.9 FT." },
-      { c: 12, r: 3, kind: "lantern", label: "A blue light on the stairs", text: "Lights move down the stairs ahead of you, slow as a parade. Somebody below is singing in time with the waves." },
-      { c: 9, r: 6, kind: "lantern", label: "A blue light", text: "It's not a lantern. It's a woman's hand, glowing faintly from the inside. She doesn't look back." }
+      { c: 12, r: 3, kind: "lantern", label: "A blue light on the stairs", text: "Lights drift down the stairs ahead of you, slow as a parade. Somebody below sings in time with the waves." },
+      { c: 9, r: 6, kind: "lantern", label: "A blue light", text: "It's not a lantern. It's a woman's hand, glowing from the inside. She doesn't look back." }
     ],
     portals: [{ c: 11, r: 0, to: "trail", tc: 11, tr: 7, dir: "up", label: "Back up the trail" }, { c: 5, r: 8, to: "springs", tc: 5, tr: 1, dir: "down", label: "Down the last steps to the springs" }] },
   springs: { name: "The hot springs, Steep Ravine", spawn: [5, 1, "down"], style: "beach",
@@ -1657,7 +1657,7 @@ const FIELDS = {
       { c: 4, r: 3, kind: "none", label: "Your pool", act: "birth", text: "" },
       { c: 12, r: 4, kind: "person", who: "delphine", label: "A woman in labour in the far pool", act: "birth", text: "" },
       { c: 13, r: 4, kind: "person", who: "wren", label: "A young nurse with a glowing wrist", act: "birth", text: "" },
-      { c: 9, r: 1, kind: "lantern", label: "Singers with blue lights", text: "Forty people stand in a ring on the rocks. They glow faintly and sing a chant in time with the waves." }
+      { c: 9, r: 1, kind: "lantern", label: "Singers with blue lights", text: "Forty people stand in a ring on the rocks. They glow faintly. They chant in time with the waves." }
     ],
     portals: [{ c: 5, r: 0, to: "cliff", tc: 5, tr: 7, dir: "up", label: "Back up the cliff stairs" }] }
 };
@@ -1775,8 +1775,8 @@ function scrIntro() {
     <div class="choices"><button class="btn primary nextglow" data-act="intronext"><span class="t">${last ? "▶ WHO ARE YOU NOW?" : "▶ NEXT"}</span></button><button class="btn" data-act="introskip"><span class="t">Skip the intro</span></button></div>`;
 }
 
-const INTRO = ["Berkeley, 2044. Three in the morning in the anaesthesia suite. There's a bench of xenon tanks and a monitor that measures how conscious you are. You're a student with brown hair and brown eyes, and nobody looks at you twice. You built the measure. Now you're testing it on yourself. The number drops to zero and stays there for four minutes. So does your heart.", "Fax finds you on the floor and brings you back. When you can hold a pen, you write one line in the lab notebook: WENT TO HELL. IT ROTS. By breakfast the whole lab calls you Hell Rot. The face in the mirror isn't yours. Your hair has gone white to the roots, wild and spiked on one side, sleek on the other. The eye under the wild side is red, so dark it's almost black. The eye under the sleek side is almost white.", "A month later you walk out of the lab with an axolotl in a jar. You keep walking until the road runs out, at a shack nobody wants on the side of Mount Tamalpais. You quit the gas the hard way. Your hands go numb. Words go missing. You call it the Rot.", "Five years clean. You wrote three papers high at four in the morning and barely remember them. Now they're somebody's scripture. Tonight is Christmas, and the lowest tide of the year. Down at Steep Ravine the hot springs will be uncovered, and warm."];
-const FIELD_ENTER = {"cabin": "The shack is cold. The window rattles. Outside, the fog is climbing the mountain faster than fog should.", "trail": "Cold air, eucalyptus, and the sea somewhere below. The trail drops away under your boots.", "cliff": "The stairs are wet. The tide has pulled so far back that rocks you've never seen stand in the starlight. The moon set an hour ago.", "springs": "Steam rises from the pools. Forty people stand on the rocks, glowing faintly blue. In the far pool a woman grips the stone and breathes through her teeth."};
+const INTRO = ["Berkeley, 2044. Three in the morning in the gas suite. A bench of xenon tanks. A monitor that measures how conscious you are. You're a student with brown hair and brown eyes. Nobody looks at you twice. You built the measure. Now you're testing it on yourself. The number drops to zero. It stays there four minutes. So does your heart.", "Fax finds you on the floor and brings you back. When you can hold a pen, you write one line in the lab notebook: WENT TO HELL. IT ROTS. By breakfast the whole lab calls you Hell Rot. The face in the mirror isn't yours. Your hair has gone white to the roots, wild and spiked on one side, sleek on the other. The eye under the wild side is dark red, almost black. The eye under the sleek side is almost white.", "A month later you walk out of the lab with an axolotl in a jar. You walk until the road ends. It ends at a shack nobody wants, on the side of Mount Tamalpais. You quit the gas the hard way. Your hands go numb. Words go missing. You call it the Rot.", "Five years clean. You wrote three papers high at four in the morning. You barely remember them. Now they're somebody's scripture. Tonight is Christmas, and the lowest tide of the year. Down at Steep Ravine, the hot springs will be uncovered. And warm."];
+const FIELD_ENTER = {"cabin": "The shack is cold. The window rattles. Outside, fog climbs the mountain faster than fog should.", "trail": "Cold air. Eucalyptus. The sea somewhere below. The trail drops away under your boots.", "cliff": "The stairs are wet. The tide is so far out that rocks you've never seen stand in the starlight. The moon set an hour ago.", "springs": "Steam rises from the pools. Forty people stand on the rocks, glowing faintly blue. In the far pool, a woman grips the stone. She breathes through her teeth."};
 window.__spots = () => S && S.scene ? spotsFor(BY[S.scene.node]) : [];   // test hook
 window.__pl = () => Object.assign({ fade: FADE && FADE.phase, keys: JSON.stringify(KEYS) }, PL);                                                   // test hook
 window.__rpg = { bt: () => BT, S: () => S, startBattle: o => startBattle(o), bx: () => BX, sprite: (a, s) => foeSprite(a, s), hero: id => nesSprite(id, "left", 0) };   // test hook
