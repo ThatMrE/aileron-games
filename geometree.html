@@ -433,7 +433,7 @@
     <header class="mast">
       <p class="eyebrow">&#9652; Aileron Games &middot; A Flatland RPG</p>
       <h1><span class="g">Geome</span>Tree</h1>
-      <p class="tagline">A tree is crystallizing into perfection &mdash; climb, stay crooked, and grow</p>
+      <p class="tagline">The story of Peter the Point, who was a dot &mdash; and then, against all advice, was not</p>
     </header>
 
     <div class="game">
@@ -455,7 +455,10 @@
             <span class="cb-tick" id="bannerTick">&#10003; Complete</span>
             <span class="cb-score" id="bannerScore"></span>
             <span class="cb-fact" id="bannerFact"></span>
-            <button class="btn btn-cyan" id="growBtn">Grow &rarr;</button>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <button class="btn" id="retraceBtn" style="background:transparent;border:1px solid rgba(124,255,178,0.4);color:rgba(232,240,255,0.8);">Retrace &#8635;</button>
+              <button class="btn btn-cyan" id="growBtn">Grow &rarr;</button>
+            </div>
           </div>
         </div>
 
@@ -496,12 +499,13 @@
         </p>
 
         <div class="victory" id="victory">
-          <h3>&#127793; The seed climbs forever</h3>
+          <h3>&#127793; Peter climbs forever</h3>
           <p class="vic-score" id="vicScore"></p>
-          <p>You planted the living seed in the fifth dimension, where the 24-cell could not follow &mdash; and it did
+          <p>Peter planted the living seed in the fifth dimension, where the 24-cell could not follow &mdash; and it did
              not stop there. Three humble forms carried it up and up, dimension after dimension, crooked and alive and
-             never once finished. The perfect thing stayed behind in its flawless, frozen crown. You did not beat it
-             by becoming perfect. You beat it by refusing to be complete.</p>
+             never once finished. The perfect thing stayed behind in its flawless, frozen crown. Peter did not win by
+             becoming perfect. He won by refusing to be complete. I had my doubts about a point. I was
+             wrong, and I am glad of it.</p>
           <button class="btn btn-cyan" id="replayBtn">Begin again from the point &#8635;</button>
         </div>
       </div>
@@ -650,74 +654,74 @@
 
   /* ---------- the evolution ladder (each form is a branch / a dimension) ---------- */
   const LEVELS = [
-    { name:'Line', dim:'1D', d3:false, seed:'&#9679;', chapter:'I &middot; Lineland', trait:'a line. the whole universe, and it points one way. it is enough, for now.',
+    { name:'Line', dim:'1D', d3:false, seed:'&#9679;', chapter:'I &middot; Lineland', trait:'and peter becomes a line. he has been a point his whole life. he is, as you might expect, a little emotional.',
       verts:[[-1,0,0],[1,0,0]], edges:[[0,1]],
-      story:'The World-Tree has collapsed to a single point &mdash; dimensionless, finished, every direction folded shut. That is what killed it: it tried to be perfect and complete, and a complete thing has nowhere left to grow. So you begin where growth begins. Two points, a great deal of dark between them, and the first brave act of reaching: draw the edge that joins them &mdash; the <b>First Edge</b>, shy and straight &mdash; and length is invented, and so, quietly, are <b>you</b>.',
+      story:'And so it begins. There are two points in the dark &mdash; Peter, and somewhere out there another &mdash; and the whole of what comes next depends on joining them. Peter cannot do this himself. Pointing is the full extent of his talents, and he is not even good at that. So <b>you</b> will draw the <b>First Edge</b> for him, length will be invented, and Peter will become a <b>Line</b>. He will be insufferably proud. It is, I remind you, a line.',
       fact:'One dimension. The <b>shortest path between two points</b>, no width, no area, pure direction. To reach is to live, every shape that follows is made of lines like this one.' },
-    { name:'Triangle', dim:'2D', d3:false, chapter:'II &middot; Flatland', trait:'three sides, and quite sure of itself. nothing will ever bend it, and it knows.',
+    { name:'Triangle', dim:'2D', d3:false, chapter:'II &middot; Flatland', trait:'three sides and already certain of everything. nothing will bend peter now, and he knows it.',
       verts:regPoly(3), edges:ringEdges(3),
-      story:'The <b>Triangle</b> arrives with opinions. It decides, before it is even finished, that it will not be pushed around by anyone &mdash; and three edges later it turns out to be right: nothing can bend it. It is perfect, and it knows it. Hold onto that word, <i>perfect</i>. Up near the crown something perfect is coming for the whole Tree, and the Triangle is exactly the kind of flawless thing it wants on its side.',
+      story:'Peter closes three edges and promptly develops <i>opinions</i>. The <b>Triangle</b> has decided it cannot be bent by anyone &mdash; and, this is the galling part, it is correct. It is rigid, flawless, and extremely pleased about both. Remember that word: <i>perfect</i>. The thing killing the Tree is very fond of shapes like this one, and would dearly love to recruit it.',
       fact:'The first polygon, and the <b>only rigid one</b>. Push a triangle and it holds its shape, which is why bridges, roof trusses and cranes are built from them.' },
-    { name:'Square', dim:'2D', d3:false, chapter:'II &middot; Flatland', trait:'four right angles, all in agreement. it finds this deeply reassuring.',
+    { name:'Square', dim:'2D', d3:false, chapter:'II &middot; Flatland', trait:'four right angles, all in agreement. peter finds this reassuring, which ought to worry you.',
       verts:regPoly(4), edges:ringEdges(4),
-      story:'The <b>Square</b> likes things to be, well, square: four equal sides, four honest right angles, no nonsense. It would make the whole world regular if you let it &mdash; and that is the quiet danger of the regular shapes. They are beautiful, and they dream of a place where everything matches. Lay its four true edges; let it have its ninety degrees. Just remember that a Tree made only of squares is a crystal, and a crystal does not grow.',
+      story:'Next Peter squares off: four equal sides, four honest right angles, not a degree out of place. The <b>Square</b> would, if you let it, make the entire world this tidy &mdash; and that is the quiet danger of the regular shapes. They are lovely, and they dream of a place where everything matches. Lay its four true edges; let it have its ninety degrees. Just remember that a Tree made only of squares is a crystal, and a crystal does not grow.',
       fact:'Four equal sides, four right angles. Squares <b>tile the plane</b> with no gaps, the reason floors, pixels and graph paper are built on them.' },
-    { name:'Pentagon', dim:'2D', d3:false, chapter:'II &middot; Flatland', trait:'it keeps a golden secret folded in its diagonals, and will not tell.',
+    { name:'Pentagon', dim:'2D', d3:false, chapter:'II &middot; Flatland', trait:'peter is keeping a golden secret in his diagonals and will absolutely not tell you.',
       verts:regPoly(5), edges:ringEdges(5),
-      story:'The <b>Pentagon</b> keeps a secret folded along its diagonals &mdash; the golden ratio, which it is a little in love with and would never admit. That secret is why the Pentagon is not quite as rigid, not quite as tameable, as its cousins; the golden ratio never resolves, never finishes, never sits still. Trace its five edges and it glows, pleased to be seen. Remember its face; twelve of them build the crown, up where the real trouble waits.',
+      story:'The <b>Pentagon</b> arrives keeping a secret folded in its diagonals &mdash; the golden ratio, which it is quietly in love with and will deny to its last edge. That secret is why it is never quite as rigid, never quite as tameable, as its cousins; the golden ratio never resolves, never finishes, never sits still. Trace its five edges and watch it preen. And remember its face &mdash; twelve of them build the crown, up where the real trouble waits.',
       fact:'Five sides, with the <b>golden ratio &phi;</b> hidden in its diagonals. Remember this face, twelve pentagons build the finale of your tree.' },
-    { name:'Hexagon', dim:'2D', d3:false, chapter:'II &middot; Flatland', trait:'it misses the swarm. it was built to be one cell among thousands.',
+    { name:'Hexagon', dim:'2D', d3:false, chapter:'II &middot; Flatland', trait:'peter misses the swarm. he was built to be one of thousands, and the quiet gets to him.',
       verts:regPoly(6), edges:ringEdges(6),
-      story:'The <b>Hexagon</b> remembers the swarm. It was built long ago to be one cell among thousands, tiling without waste, and it misses the company. It is the last of the easy, regular shapes &mdash; the comfortable ones that tile forever and never surprise you. Re-weave the comb and the dead leaves stir faintly green. Then look ahead, to the branches that grew wrong, because those are the ones the Tree will need.',
+      story:'The <b>Hexagon</b> misses the swarm. It was built long ago to be one cell among thousands, tiling forever without waste, and it has been lonely ever since. It is the last of the comfortable, regular shapes &mdash; the ones that never surprise you. Re-weave the comb and the dead leaves stir faintly green. Then look ahead, Peter, to the branches that grew <i>wrong</i>, because those are the ones the Tree is going to need.',
       fact:'Nature&rsquo;s favourite shape. <b>Bees build honeycomb in hexagons</b> because they tile a surface using the least wall for the most space.' },
-    { name:'Irregular Pentagon', dim:'2D', d3:false, chapter:'II &middot; The Crooked', trait:'lopsided, and bracing for a scolding. it did nothing wrong.', rot:{interval:4200,damage:false}, fight:['strike'],
+    { name:'Irregular Pentagon', dim:'2D', d3:false, chapter:'II &middot; The Crooked', trait:'lopsided, and braced for a scolding. peter did nothing wrong. someone should tell him.', rot:{interval:4200,damage:false}, fight:['strike'],
       verts:irregularV, edges:ringEdges(5),
-      story:'Not everything the Tree grows comes out straight, and here is the first proof: a pentagon gone lopsided, no two sides agreeing, every angle insisting on its own measure, quietly sure it has done something wrong. It has not. It has done the one thing the regular shapes never can &mdash; it <i>varied</i>. A shape does not have to be perfect to hold, and only the imperfect ones can grow. Close it, and keep it close. The thing crystallizing the crown wants shapes exactly like this one gone.',
+      story:'Here is the first crooked thing, and here, too, is the Tree&rsquo;s first real enemy: a pentagon gone lopsided, no two sides agreeing, every angle convinced it has done something shameful. It has not. It has done the one thing the regular shapes never can &mdash; it <i>varied</i>. Those drifting planes are the <b>Lattice</b>, come to tidy it away; shatter one before it freezes your work. A shape need not be perfect to hold. Only the imperfect ones can grow.',
       fact:'An <b>irregular polygon</b>: same rules, no symmetry. Sides and angles all differ, yet it still closes into a loop. Life runs on variation like this, a field of identical, perfect things cannot evolve, and cannot grow.' },
-    { name:'Concave Dart', dim:'2D', d3:false, chapter:'II &middot; The Crooked', trait:'it dents inward where the others bulge. that dent is a direction.', rot:{interval:3800,damage:false}, fight:['strike'],
+    { name:'Concave Dart', dim:'2D', d3:false, chapter:'II &middot; The Crooked', trait:'peter dents inward where the others bulge. that dent, i am assured, is a direction.', rot:{interval:3800,damage:false}, fight:['strike'],
       verts:concaveV, edges:ringEdges(4),
-      story:'The <b>Dart</b> is the strange one, and knows it &mdash; an angle turned back on its own body, denting inward where the others bulge out. Perfection cannot stand it; it will try to push the Dart back out, to <i>correct</i> it into something regular and tidy and dead. Do not let it. The dent is not a flaw, it is a direction the Tree would never have found on its own. Close the Dart, and carry it with you. The crooked shapes are the ones that will still be alive at the end.',
+      story:'The <b>Dart</b> is the odd one, and knows it &mdash; an angle turned back on its own body, denting inward where everyone else bulges out. Perfection finds this intolerable and will try to push the dent back out, to <i>correct</i> Peter into something tidy and dead. Do not let it. The dent is not a flaw; it is a direction the Tree would never have found on its own. Keep swatting the planes, close the Dart, and carry the crook upward.',
       fact:'A <b>concave polygon</b> has a reflex angle (&gt; 180&deg;) that dents inward. The regular world calls that an error, evolution calls it a mutation, and mutation is the only reason anything has ever become more than a point.' },
-    { name:'Tetrahedron', dim:'3D', d3:true, chapter:'III &middot; Spaceland', trait:'the first of us with depth, and a little dizzy about it.', rot:{interval:3800,damage:false}, fight:['strike'],
+    { name:'Tetrahedron', dim:'3D', d3:true, chapter:'III &middot; Spaceland', trait:'peter has depth now, and a mild case of vertigo about the whole arrangement.', rot:{interval:3800,damage:false}, fight:['strike'],
       verts:tetraV, edges:autoEdges(tetraV),
-      story:'Then you do the unthinkable: you take a point and pull it <i>up</i>, along a direction that did not exist a breath ago, and the <b>Tetrahedron</b> is born mid-fall, giddy with vertigo. It is the first of you to have depth, the first to look back down on the plane it came from, and it never quite gets over it.',
+      story:'And now Peter does something reckless: he takes a point and pulls it <i>up</i>, along a direction that did not exist a breath ago. The <b>Tetrahedron</b> is born mid-fall, giddy and faintly nauseous. He is the first of Peter&rsquo;s forms to have <b>depth</b>, the first to look back down on the flat little world he came from &mdash; and, between us, he never really gets over it.',
       fact:'Your first <b>solid</b>: 4 triangular faces, 4 corners, 6 edges. It is the simplest of the five <b>Platonic solids</b>, geometry leaving the flat page.' },
-    { name:'Cube', dim:'3D', d3:true, chapter:'III &middot; Spaceland', trait:'dependable to a fault. it was made to shelter things.',
+    { name:'Cube', dim:'3D', d3:true, chapter:'III &middot; Spaceland', trait:'dependable to a fault. peter was made to shelter things, and he has always known it.',
       verts:cubeV, edges:autoEdges(cubeV),
-      story:'The <b>Cube</b> is dependable to a fault: six walls, eight corners, twelve edges, all balanced on a law it is rather smug about (V &minus; E + F = 2). It was made to shelter things. Raise the Keep and it stands over the branch as if built for exactly this &mdash; because it was.',
+      story:'The <b>Cube</b> is dependable to the point of smugness: six walls, eight corners, twelve edges, all balanced on a tidy law it will quote at you unprompted (V &minus; E + F = 2). It was made to shelter things. Raise the Keep and it settles over the branch as though built for exactly this moment &mdash; which, annoyingly, it was.',
       fact:'6 square faces, 8 corners, 12 edges. Notice <b>V &minus; E + F = 2</b> (8 &minus; 12 + 6): Euler&rsquo;s formula holds for every solid you build here.' },
-    { name:'Octahedron', dim:'3D', d3:true, chapter:'III &middot; Spaceland', trait:'the cube seen in a mirror. the last clean thing before the air changes.',
+    { name:'Octahedron', dim:'3D', d3:true, chapter:'III &middot; Spaceland', trait:'peter, mirrored. the last clean shape before the air up here changes.',
       verts:octaV, edges:autoEdges(octaV),
-      story:'The <b>Octahedron</b> is the Cube seen in a mirror that trades every corner for a face &mdash; its twin, its opposite, its closest friend. Where one has a wall, the other has a point. It is the last clean, symmetric thing before the air changes. Build it while you can; just past here the branches start to <b>crystallize</b>, and you will learn what has really been killing the Tree.',
+      story:'The <b>Octahedron</b> is the Cube seen in a mirror that swaps every corner for a face &mdash; its twin, its opposite, its closest friend. Where one has a wall, the other has a point. It is the last clean, symmetric thing before the air changes. Enjoy it, Peter. Just past here the branches begin to <b>crystallize</b>, and the two of you are about to learn what has really been killing the Tree.',
       fact:'8 triangular faces meeting at 6 points, the cube&rsquo;s <b>dual twin</b>. Swap every face of a cube for a corner and this is what you get.' },
-    { name:'Icosahedron', dim:'3D', d3:true, chapter:'IV &middot; The Lattice', rot:{interval:4000,count:1}, skills:true, fight:['strike','purify'], trait:'twenty faces to answer for. it does not panic; it keeps drawing.',
+    { name:'Icosahedron', dim:'3D', d3:true, chapter:'IV &middot; The Lattice', rot:{interval:4000,count:1}, skills:true, fight:['strike','purify'], trait:'twenty faces to defend and peter does not panic. he simply keeps drawing.',
       verts:icosaV, edges:autoEdges(icosaV),
-      story:'Now you meet it: the <b>Lattice</b>, the reach of the perfect thing above. It slides <b>flawless planes</b> through your work and tries to <b>crystallize</b> the edges you draw &mdash; to freeze them regular and matching and dead. Twenty faces is a great many to answer for, and the <b>Icosahedron</b> feels every one, but it does not panic. It keeps drawing, crooked and alive, faster than the Lattice can perfect it.',
+      story:'Here it is at last: the <b>Lattice</b>, the long reach of the perfect thing above. It slides <b>flawless planes</b> straight through your work and tries to <b>crystallize</b> the edges you draw &mdash; and when it freezes one, re-trace that edge to win it back. Twenty faces is a great deal to defend, and the <b>Icosahedron</b> feels every one, but Peter does not panic. He just keeps drawing, crooked and alive, faster than the Lattice can perfect him.',
       fact:'20 triangular faces, 12 corners, 30 edges, the <b>most faces of any Platonic solid</b>, and the <b>dual of the dodecahedron</b> you build next. Many virus shells take exactly this shape.' },
-    { name:'Dodecahedron', dim:'3D', d3:true, chapter:'V &middot; The Crown', rot:{interval:3600,count:1}, skills:true, fight:['strike','purify','pulse'], trait:'the crown, carried the way last and finest things are.',
+    { name:'Dodecahedron', dim:'3D', d3:true, chapter:'V &middot; The Crown', rot:{interval:3600,count:1}, skills:true, fight:['strike','purify','pulse'], trait:'the crown. peter carries it the way one carries the last and finest of things.',
       verts:dodecaV, edges:autoEdges(dodecaV),
-      story:'The crown: twelve pentagons, each one keeping the old golden secret, assembled into the shape Plato handed the whole cosmos. The <b>Dodecahedron</b> carries it with a certain lonely grace, the way last and finest things do. Hold it against the Lattice &mdash; and feel, just past depth, a door you have no name for begin to open. Something is waiting on the far side of it. Something perfect, and patient, and very glad you came.',
+      story:'The crown: twelve pentagons, each one hoarding the old golden secret, assembled into the very shape Plato handed the cosmos. The <b>Dodecahedron</b> carries it with the lonely grace of last things. Hold it against the Lattice &mdash; and feel, just past depth, a door you have no name for easing open. Something waits on the far side of it. Something perfect, and patient, and very glad Peter came.',
       fact:'The crown, and the <b>last of the five Platonic solids</b>: 12 pentagons, 20 corners, 30 edges. Plato tied it to the cosmos itself, the whole tree grows toward this single form.' },
-    { name:'Tesseract', dim:'4D', d3:true, d4:true, chapter:'VI &middot; The Fourth', rot:{interval:3200,count:1}, skills:true, fight:['strike','purify','pulse'], trait:'a plain cube of cubes, turning inside-out. humble, and still climbing.',
+    { name:'Tesseract', dim:'4D', d3:true, d4:true, chapter:'VI &middot; The Fourth', rot:{interval:3200,count:1}, skills:true, fight:['strike','purify','pulse'], trait:'a plain cube of cubes, turning inside-out. humble peter, still climbing.',
       verts:tesseractV, edges:hypercubeEdges(tesseractV),
-      story:'You cross into the fourth dimension and finally see what has been killing the Tree: the <b>24-cell</b>. It was the Tree&rsquo;s own flower once, a bloom so perfect it refused to fall and scatter &mdash; so it closed on itself, dual to nothing but itself, and set about making all of creation as finished and flawless and dead as it is. It cannot abide a crooked thing. The <b>Tesseract</b> is your answer: humble, a plain cube of cubes, turning inside-out through a direction you can only lean into. Build it, because unlike the 24-cell it can keep climbing &mdash; and inside it, small and crooked and alive, is the <b>seed</b>.',
+      story:'Peter crosses into the fourth dimension and finally sees the culprit: the <b>24-cell</b>. It was the Tree&rsquo;s own flower once &mdash; a bloom so perfect it refused to fall and scatter, so it closed on itself, dual to nothing but itself, and set about making all of creation as finished and flawless and dead as it is. The <b>Tesseract</b> is Peter&rsquo;s answer: a humble cube of cubes, turning inside-out through a direction you can only lean into. Build it, because unlike the 24-cell it can keep climbing &mdash; and folded inside it, small and crooked and alive, is the <b>seed</b>.',
       fact:'The <b>tesseract</b> (4-cube): 16 corners, <b>32 edges</b>, 8 cubic cells. Four dimensions is the richest place in geometry, <b>six</b> regular forms live here and nowhere holds more, yet only the plain ones ever climb higher.' },
-    { name:'5-Simplex', dim:'5D', d3:true, d5:true, chapter:'VII &middot; The Fifth', trait:'six points, every pair joined. small enough to reach where perfection cannot.',
+    { name:'5-Simplex', dim:'5D', d3:true, d5:true, chapter:'VII &middot; The Fifth', trait:'six points, every pair joined. peter is small enough to reach where perfection cannot.',
       verts:simplex5V, edges:allEdges(simplex5V),
-      story:'You carry the living seed up one more direction &mdash; and the 24-cell cannot follow. In the fifth dimension its perfection simply does not exist; only <b>three</b> forms survive the climb, and every one of them is plain, open, and humble enough to go on forever. The first is the <b>5-Simplex</b>: six points, every pair joined, the smallest possible reach into a brand-new dimension. Draw it here, where perfection cannot reach, and plant the seed in ground the finished thing can never touch.',
+      story:'Peter carries the living seed up one last direction, and the 24-cell simply cannot follow. Up here its perfection does not exist; only <b>three</b> forms survive the climb, and every one of them is plain, open, and humble enough to go on forever. The first is the <b>5-Simplex</b>: six points, every pair joined, the smallest possible reach into a brand-new dimension. Draw it here, Peter, where perfection cannot reach, and plant the seed in ground the finished thing can never touch.',
       fact:'The <b>5-simplex</b> (hexateron): 6 corners, <b>15 edges</b>, the 5D kin of the triangle and tetrahedron. In 5D and every dimension above it, <b>forever</b>, only three regular forms remain, the simplex, the hypercube, and the cross-polytope. The humble inherit the infinite.' },
   ];
 
   // story beats shown as full-screen narration at act transitions
-  const PROLOGUE = { act:'The World-Tree is crystallizing',
-    text:'This is a story about shapes, and about a world that is held together by them.\n\nYou are a small living thing of length and width and nothing else, and you live, as every living thing does, somewhere in the vast branching body of the <b>World-Tree</b>, which threads every dimension at once and whose leaves are all that breathes.\n\nIt is dying &mdash; but not of rot, not of decay. It is dying of <b>perfection</b>. A flawless, regular thing is spreading through it, turning every living branch to matched, symmetric, finished crystal, and calling that a cure. It wants the Tree complete. And a complete thing has nowhere left to grow.\n\nSo you will climb, dimension by dimension, and at each branch you will build a shape to hold it &mdash; and you will learn the one truth the perfect thing cannot survive: <b>without irregularity, there is no growth</b>. Carry the crooked shapes upward. Reach the dimension where perfection cannot follow, and plant the seed there.' };
+  const PROLOGUE = { act:'In which we meet Peter',
+    text:'Ah. There you are. I will be narrating.\n\nThis is <b>Peter</b>. Peter is a point &mdash; no length, no width, no height, no anything. He sits at the very bottom of the <b>World-Tree</b>, the great branching thing that threads every dimension at once and holds, between its leaves, everything that is alive.\n\nThe Tree is dying. It is not rotting &mdash; that would at least be interesting. It is turning <b>perfect</b>: a flawless, impeccably regular thing is creeping down through it, freezing every crooked living branch into tidy matched crystal and calling that a cure. A finished thing, you understand, has nowhere left to grow.\n\nSo Peter is going to climb. Dimension by dimension he will become a line, a shape, a solid, and stranger things after that, and at each branch he will hold the perfect thing off the only way anyone can &mdash; by staying <b>crooked</b>. He cannot do a scrap of this himself. He is a point. The drawing falls to <b>you</b>. Do try to keep up.' };
   const BEATS = {
-    1: { act:'II &middot; Flatland', text:'The third edge closes and the plane opens around you like a held breath let go. You are two-dimensional again, home &mdash; and home is turning to crystal. Everything you raise in the Flat is a branch pulled back from a tidy, matching death.' },
-    5: { act:'II &middot; The Crooked', text:'The perfect thing does not only freeze. It <b>corrects</b>. The branches ahead grew crooked &mdash; lopsided, lurching, one caved right in on itself &mdash; and the Lattice wants them straightened into nothing. These are the shapes that matter most. Straightness was never the point; the <b>living, closed loop</b> is, and always was.' },
-    7: { act:'III &middot; Spaceland', text:'The plane runs out. You reach for a direction that did not exist a moment ago and pull a point up into it, and the world answers with <b>depth</b>. You are three-dimensional now, taller than your whole old universe &mdash; but the higher you climb, the closer you come to the flawless thing doing the killing.' },
-    10:{ act:'IV &middot; The Lattice', text:'You feel it before you see it: the <b>Lattice</b>, flawless planes standing square to every direction at once, and they <b>crystallize the edges you draw</b>, freezing them perfect and dead. You cannot out-perfect it; nothing can. But this high in the Tree <b>time itself goes thin</b>. <b>Rewind</b> the crystal, or <b>freeze</b> it mid-reach, and out-grow it while you still can.' },
-    12:{ act:'VI &middot; The Fourth', text:'Depth is not the top. A direction opens past it that you cannot point to, only turn through &mdash; and there it is at last, the thing itself: the <b>24-cell</b>, perfect and self-closed, the Tree&rsquo;s own flower that refused to fall. Build the humble tesseract beside it and take back the seed, because the plain shapes can still climb, and the perfect one cannot.' },
-    13:{ act:'VII &middot; The Fifth', text:'One more direction &mdash; and the 24-cell is gone. It cannot exist here. In the fifth dimension only three forms survive, all of them plain and open and endless, and the perfect thing is not among them. You have carried the living seed to the one place perfection can never reach. Plant it, and let it climb forever.' }
+    1: { act:'II &middot; Flatland', text:'Peter closes his third edge and the plane unfolds around him like a held breath let go. He is two-dimensional now &mdash; home &mdash; and home is turning to crystal. Everything the two of you raise down here is a branch pulled back from a tidy, matching death. No pressure.' },
+    5: { act:'II &middot; The Crooked', text:'A warning, since I would rather you were not caught off guard. The perfect thing does not only freeze; it <b>corrects</b>. The branches ahead grew crooked &mdash; lopsided, lurching, one caved right in on itself &mdash; and the Lattice wants them straightened into nothing. These are the shapes that matter most. Straightness was never the point; the <b>living, closed loop</b> was, and always will be.' },
+    7: { act:'III &middot; Spaceland', text:'The plane runs out. Peter reaches for a direction that was not there a moment ago, pulls a point up into it, and the world answers with <b>depth</b>. He is three-dimensional now, taller than his entire former universe &mdash; and every rung he climbs brings him closer to the flawless thing doing the killing. Upward remains, as ever, the only direction that matters.' },
+    10:{ act:'IV &middot; The Lattice', text:'You feel it before you see it: the <b>Lattice</b>, flawless planes standing square to every direction at once, freezing the edges Peter draws into perfect, dead crystal. You cannot out-perfect it; nobody can. But this high in the Tree <b>time itself goes thin</b>. <b>Rewind</b> the crystal, or <b>freeze</b> it mid-reach, and out-grow it while you still can.' },
+    12:{ act:'VI &middot; The Fourth', text:'Depth, it turns out, was not the top. A direction opens past it that Peter cannot point to, only turn through &mdash; and there it is at last, the thing itself: the <b>24-cell</b>, perfect and self-closed, the Tree&rsquo;s own flower that refused to fall. Build the humble tesseract beside it and take back the seed. The plain shapes can still climb. The perfect one cannot.' },
+    13:{ act:'VII &middot; The Fifth', text:'One more direction &mdash; and the 24-cell is simply gone. It cannot exist here. In the fifth dimension only three forms survive, all of them plain and open and endless, and the perfect thing is not among them. Peter has carried the living seed to the one place perfection can never reach. Plant it, and let it climb forever. He has earned this. So, I suppose, have you.' }
   };
   // the ending now lives in the finale captions and the victory card
 
@@ -748,7 +752,11 @@
   let rot = {x:-0.42, y:0.7};    // current 3D rotation
   let drawRot = {x:-0.42, y:0.7};
   let userDragged = false;
-  let autoSpin = true;
+  // honour the OS "reduce motion" setting: static title, calm forms, no auto-spin
+  let reducedMotion = (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) || false;
+  if(window.matchMedia){ try{ window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', e=>{ reducedMotion = e.matches; }); }catch(e){} }
+  let autoSpin = false;          // ambient drift OFF by default: rotation is a player verb now (opt in via Spin)
+  const OCC = 0.4;               // vertices with normalized depth below this are back-facing → not clickable (rotate to reach)
   let introT0 = 0;               // level intro spin start
   let completed = false;
   let completeT0 = 0;
@@ -773,7 +781,16 @@
   let formStartT = 0;            // time of first click on the current form (0 = not started)
   let edgeSeq = [];              // edges in the order the player drew them: [a,b]
   let repeats = 0;              // repeated-edge attempts (penalised)
+  // ── skill expression: the trace is a small optimisation puzzle ──
+  let combo = 0;                // current pen-down streak (consecutive edges, no lift/miss)
+  let comboMax = 0;             // best streak this form → style points
+  let loopCount = 0;            // cycles closed this form → style points
+  let liftCount = 0;            // pen lifts this form (0 at finish + no repeats = one-stroke)
+  let hintUsed = false;         // Hint consulted this form (forfeits the one-stroke bonus)
+  let styleScore = 0;           // style points banked in-form (loops + strikes), capped later
+  const floats = [];            // floating score texts {x,y,vy,life,txt,hue,size}
   let totalScore = 0;           // running total across stages
+  let lastStageAdded = 0;       // stage just banked (so Retrace can refund it and let you re-earn)
   let reveal = null;            // active score-reveal animation
   let overworld = null;         // active World-Tree interstitial between levels
   let liftout = null;           // active lift-out sequence (the 2D → 3D threshold)
@@ -820,15 +837,30 @@
   function saveProgress(n){ if(embed) return; try{ localStorage.setItem(SAVE, String(n)); }catch(e){} }
   function loadScore(){ if(embed) return 0; try{ const n=parseInt(localStorage.getItem(SCORE)||'0',10); return isNaN(n)?0:Math.max(0,n); }catch(e){ return 0; } }
   function saveScore(n){ if(embed) return; try{ localStorage.setItem(SCORE, String(n)); }catch(e){} }
+  // per-form best stage score, for stars on the World-Tree and a reason to retrace
+  const BESTS = 'geometree_bests_v1';
+  let formBest = (function(){ if(embed) return {}; try{ return JSON.parse(localStorage.getItem(BESTS)||'{}')||{}; }catch(e){ return {}; } })();
+  function bestFor(i){ return formBest[i]||0; }
+  function saveBest(i, stage){ if(stage>bestFor(i)){ formBest[i]=stage; if(!embed){ try{ localStorage.setItem(BESTS, JSON.stringify(formBest)); }catch(e){} } } }
 
   /* ---------- scoring ---------- */
-  const STAGE_MAX = 1000, BASE_PTS = 500, TIME_MAX = 500, REPEAT_PENALTY = 50;
-  function computeScore(elapsedSec, edges, reps){
-    const target = Math.max(3, edges * 1.0);                                 // "par" pace, ~1s per edge
+  // stage = path (just finishing) + time + STYLE (loops, combo, one-stroke) − repeats.
+  // Style is the big term, so skill — not mouse speed — decides the grade.
+  const STAGE_MAX = 1000, BASE_PTS = 300, TIME_MAX = 250, STYLE_MAX = 450, REPEAT_PENALTY = 40;
+  function computeScore(elapsedSec, edges, reps, style){
+    const target = Math.max(3, edges * 1.1);                                 // a slightly gentler "par" pace
     const timeBonus = Math.min(TIME_MAX, Math.round(TIME_MAX * target / Math.max(target, elapsedSec||0.001)));
     const penalty = REPEAT_PENALTY * reps;
-    const stage = Math.max(0, Math.min(STAGE_MAX, BASE_PTS + timeBonus - penalty));
-    return { base:BASE_PTS, timeBonus, penalty, stage };
+    const styleBonus = Math.max(0, Math.min(STYLE_MAX, Math.round(style||0)));
+    const stage = Math.max(0, Math.min(STAGE_MAX, BASE_PTS + timeBonus + styleBonus - penalty));
+    return { base:BASE_PTS, timeBonus, styleBonus, penalty, stage };
+  }
+  // per-form grade from the stage score (no-fail: even a messy trace clears)
+  function gradeFor(stage, oneStroke){
+    if(stage>=950) return {stars:3, tag: oneStroke?'PERFECT':'★★★'};
+    if(stage>=800) return {stars:2, tag:'★★'};
+    if(stage>=600) return {stars:1, tag:'★'};
+    return {stars:0, tag:'—'};
   }
 
   /* ---------- audio: a rising, synesthetic soundtrack ---------- */
@@ -955,6 +987,22 @@
       ctx.arc(p.x, p.y, p.size*(0.35+0.65*p.life), 0, Math.PI*2); ctx.fill();
     }
     ctx.globalCompositeOperation = 'source-over';
+  }
+  // floating score text (loop bonus, combo, one-stroke) — rises and fades
+  function spawnFloat(x,y,txt,hue,size){ floats.push({x,y,vy:-0.55,life:1,txt,hue:(hue==null?curHue:hue),size:size||13}); }
+  function renderFloats(dt){
+    if(!floats.length) return;
+    ctx.save(); ctx.textAlign='center'; ctx.textBaseline='middle';
+    for(let i=floats.length-1;i>=0;i--){
+      const f=floats[i]; f.y+=f.vy; f.vy*=0.96; f.life-=dt/1.1;
+      if(f.life<=0){ floats.splice(i,1); continue; }
+      ctx.globalAlpha=Math.max(0,Math.min(1,f.life*1.3));
+      ctx.font='700 '+f.size+'px "Space Mono", monospace';
+      ctx.shadowColor='hsla('+f.hue+',100%,60%,0.9)'; ctx.shadowBlur=10;
+      ctx.fillStyle='hsla('+f.hue+',100%,80%,1)';
+      ctx.fillText(f.txt, f.x, f.y);
+    }
+    ctx.restore(); ctx.globalAlpha=1; ctx.shadowBlur=0;
   }
   // Tetris-Effect flourishes: an expanding ring of light, and a flowing cursor trail
   function spawnRing(x,y,hue,r0,r1,dur){ rings.push({x,y,hue,r0:r0||4,r1:r1||46,t:0,dur:dur||0.55}); }
@@ -1098,19 +1146,19 @@
     lines.forEach((ln,k)=> ctx.fillText(ln, x, startY+k*lh));
   }
   const owNarr = {
-    1:'You wake into width. The Flat is already crystallizing.',
-    2:'A living mote hardens to perfect glass below.',
-    3:'The crystal climbs a branch behind you.',
-    4:'You rise. The world dims to make room.',
+    1:'Peter wakes into width. The Flat is already crystallizing.',
+    2:'A living mote hardens to perfect glass below him.',
+    3:'The crystal climbs a branch behind Peter.',
+    4:'Peter rises. The world dims to make room.',
     5:'The crooked branches — the living ones the crystal wants gone.',
-    6:'Even the broken shapes still close. Carry them up.',
-    7:'▲ Something lifts you out of the plane. You can turn now.',
-    8:'Depth is yours. The lower branches are only shadow.',
+    6:'Even the broken shapes still close for Peter. Carry them up.',
+    7:'▲ Something lifts Peter out of the plane. You can turn him now.',
+    8:'Depth belongs to Peter now. The lower branches are only shadow.',
     9:'Below, the Flat has frozen nearly solid.',
     10:'The Lattice presses through. Perfection is loudest here.',
     11:'The crown is close. Hold it against the glare.',
-    12:'▲ A door past depth. The perfect thing is waiting.',
-    13:'▲ One dimension higher — where perfection cannot follow.'
+    12:'▲ A door past depth. The perfect thing is waiting for Peter.',
+    13:'▲ One dimension higher — where perfection cannot follow Peter.'
   };
   function enterOverworld(from, to){
     overworld = { t0: performance.now(), from, to,
@@ -1186,6 +1234,13 @@
         ctx.stroke();
       }
       ctx.shadowBlur=0;
+      // best-grade stars earned on this form, a quiet record of skill up the Tree
+      const bs = bestFor(i);
+      if(bs>0 && !rotting){ const st=gradeFor(bs,false).stars;
+        if(st>0){ ctx.save(); ctx.textAlign='center'; ctx.font='9px "Space Mono", monospace';
+          ctx.fillStyle='hsla('+hue+',100%,82%,'+Math.min(0.9,alpha+0.35)+')';
+          ctx.fillText('\u2605'.repeat(st), s.sx, s.sy + r + 10);
+          ctx.restore(); } }
     }
 
     // the "you" mote, ascending from branch to branch
@@ -1298,10 +1353,10 @@
     ctx.fillStyle='rgba(232,240,255,0.5)'; ctx.font="700 11px 'Space Mono', monospace";
     ctx.fillText('THE THRESHOLD', W/2, 26);
     let cap, violet=false, bold=false;
-    if(t<0.14){ cap='The Flat. Length and width, and nothing else.'; }
+    if(t<0.14){ cap='The Flat. Peter has length and width, and nothing else.'; }
     else if(t<0.5){ cap='A circle — out of nowhere, impossible.'; violet=true; }
-    else if(t<0.82){ cap='It lifts you out of the plane.'; bold=true; }
-    else { cap='You see the Flat from above. Now you can turn.'; bold=true; }
+    else if(t<0.82){ cap='It lifts Peter clean out of the plane.'; bold=true; }
+    else { cap='Peter sees the Flat from above. Now you can turn him.'; bold=true; }
     ctx.globalAlpha=0.95;
     ctx.fillStyle = violet ? 'hsl(290,100%,82%)' : 'rgba(232,240,255,0.94)';
     ctx.font=(bold?'700 ':'400 ')+Math.round(Math.min(W,H)*0.037)+"px 'Inter', sans-serif";
@@ -1381,8 +1436,8 @@
     ctx.fillStyle='rgba(232,240,255,0.5)'; ctx.font="700 11px 'Space Mono', monospace";
     ctx.fillText('THE FOURTH DIRECTION', W/2, 26);
     let cap, violet=false, bold=false;
-    if(t<0.16){ cap='Depth is yours — length, width, height.'; }
-    else if(t<0.5){ cap='A direction remains that you cannot point to.'; violet=true; }
+    if(t<0.16){ cap='Depth is Peter\'s now — length, width, height.'; }
+    else if(t<0.5){ cap='A direction remains that even Peter cannot point to.'; violet=true; }
     else if(t<0.82){ cap='Turn through the fourth.'; bold=true; }
     else { cap='A cube of cubes — its shadow folds through itself.'; bold=true; }
     ctx.globalAlpha=0.95;
@@ -1513,11 +1568,11 @@
     ctx.fillStyle='rgba(232,240,255,0.5)'; ctx.font="700 11px 'Space Mono', monospace";
     ctx.fillText('THE SEED', W/2, 26);
     let cap, hold=false;
-    if(fn.phase==='grow') cap='The crystal halts. The World-Tree stands, crooked and whole.';
-    else if(fn.phase==='dim') cap='But a finished tree would die. This one refuses to finish.';
-    else if(fn.phase==='descend') cap='You carry the living seed up, past where perfection reaches.';
-    else if(fn.phase==='hold'){ cap = fn.charge>0.03 ? 'Let go.' : 'Hold to plant the seed in the fifth dimension.'; hold=true; }
-    else cap='The perfect thing is left behind. The seed climbs on, forever.';
+    if(fn.phase==='grow') cap='The crystal halts. The World-Tree stands — crooked, whole, and alive.';
+    else if(fn.phase==='dim') cap='But a finished tree would die. Peter, stubborn to the last, refuses to finish.';
+    else if(fn.phase==='descend') cap='Peter carries the living seed up, past where perfection can reach.';
+    else if(fn.phase==='hold'){ cap = fn.charge>0.03 ? 'Let go, Peter.' : 'Hold to plant the seed in the fifth dimension.'; hold=true; }
+    else cap='The perfect thing is left behind. The seed climbs on — and so does Peter. Forever.';
     ctx.globalAlpha=0.95;
     ctx.fillStyle = hold ? 'hsl(150,90%,80%)' : 'rgba(232,240,255,0.94)';
     ctx.font=(hold?'700 ':'400 ')+Math.round(Math.min(W,H)*0.037)+"px 'Inter', sans-serif";
@@ -1680,8 +1735,20 @@
     renderRingsTrail(dt);
 
     // vertices (hue-tinted, beat-pulsed; cursor + selection highlighted)
+    const occLevel = !!(L.d3||L.d4||L.d5);
     PTS.forEach((p,i)=>{
       const d = L.d3 ? p.depth : 1;
+      const backFace = occLevel && !completed && p.depth < OCC;   // on the far side: not clickable until rotated
+      if(backFace){
+        // "behind glass": a dim hollow ring + faint core, present but not reachable until rotated round
+        ctx.beginPath();
+        ctx.strokeStyle = 'hsla('+curHue+',55%,70%,0.28)'; ctx.lineWidth = 1.1;
+        ctx.arc(p.sx,p.sy, 3.4, 0, Math.PI*2); ctx.stroke();
+        ctx.beginPath();
+        ctx.fillStyle = 'hsla('+curHue+',55%,70%,0.14)';
+        ctx.arc(p.sx,p.sy, 1.6, 0, Math.PI*2); ctx.fill();
+        return;
+      }
       const base = 3.6 + (L.d3 ? 2.4*d : 1.4) + thump*0.8;
       let r = base, col='hsla('+curHue+',85%,'+(72+12*d)+'%,'+(0.5+0.4*d)+')', ring=false;
       if(i===cursorV){ r=base+2.2; col='hsl('+curHue+',100%,72%)'; }
@@ -1698,6 +1765,25 @@
       ctx.shadowBlur=0;
     });
 
+    // "rotate to reach" cue — shown only when no unplaced edge can be drawn from the front-facing set
+    if(occLevel && !completed && placed.size < L.edges.length){
+      let placeable=false;
+      for(const [i,j] of L.edges){
+        if(placed.has(key(i,j))) continue;
+        const fi=PTS[i].depth>=OCC, fj=PTS[j].depth>=OCC;
+        if((fi&&fj) || (selected===i&&fj) || (selected===j&&fi)){ placeable=true; break; }
+      }
+      if(!placeable){
+        const puls = 0.55 + 0.45*Math.sin(now/300);
+        ctx.save(); ctx.textAlign='center'; ctx.textBaseline='middle';
+        ctx.font='700 12px "Space Mono", monospace';
+        ctx.fillStyle='hsla('+curHue+',100%,80%,'+(0.5+0.4*puls)+')';
+        ctx.shadowColor='hsla('+curHue+',100%,55%,0.8)'; ctx.shadowBlur=8;
+        ctx.fillText('\u21bb  drag to rotate \u2014 the rest is on the far side', W/2, H-30);
+        ctx.restore(); ctx.shadowBlur=0;
+      }
+    }
+
     // a soft breathing ring on the keyboard cursor, so it reads as a living pointer
     if(inputMode==='key' && cursorV>=0 && !completed){
       const p=PTS[cursorV], cb=3.6+(L.d3?2.4*p.depth:1.4), pr=8+2.5*Math.sin(now/260);
@@ -1706,6 +1792,7 @@
     }
 
     renderParticles(dt);
+    renderFloats(dt);     // floating loop / combo / one-stroke score text
 
     // red flash when the Rot strikes
     if(rotFlash > 0){
@@ -1750,6 +1837,7 @@
     placed.delete(kk); corrupted.add(kk);
     edgeSeq = edgeSeq.filter(e => key(e[0],e[1]) !== kk);
     rotCount++; rotFlash = 1;
+    combo = 0;                 // the Lattice freezing an edge breaks your streak — the real (no-fail) cost of the Rot
     const [i,j] = kk.split('-').map(Number);
     if(PTS[i] && PTS[j]) spawnBurst((PTS[i].sx+PTS[j].sx)/2, (PTS[i].sy+PTS[j].sy)/2, 357, 20, 1.8);
     tone(90,0.28,'sawtooth',0.06); tone(60,0.34,'square',0.05);
@@ -1863,7 +1951,9 @@
     const en = rotEnemies[hit];
     spawnBurst(en.sx, en.sy, 198, 20, 1.9);
     spawnRing(en.sx, en.sy, 198, 3, 34, 0.5);
+    spawnFloat(en.sx, en.sy-16, '+15', 198, 12);
     tone(520,0.12,'triangle',0.05); tone(780,0.10,'sine',0.03);
+    styleScore += 15;                                 // a clean strike pays style and defends your streak
     rotTimer = Math.max(0, rotTimer - 1600);          // striking a plane buys time before the next strike
     // the plane re-forms elsewhere, a little later — the Lattice does not give up
     rotEnemies[hit] = { ang:Math.random()*Math.PI*2, rad:0.42+Math.random()*0.06,
@@ -1924,10 +2014,10 @@
 
   /* ---------- the opening: a point becomes a world, and meets the perfect thing ---------- */
   const INTRO_LINES = [
-    'a point. the whole of everything, folded shut, with nowhere left to grow.',
-    'then it reached. one direction &mdash; a line &mdash; and that was enough to begin.',
-    'width came next, and shapes, and a whole flat world to be alive in.',
-    'but something flawless is climbing too, and it wants every shape finished.',
+    'This is Peter. Peter is a point. There is nothing else to him, and never was.',
+    'A point has no length, no width, no anything. Peter has never been anywhere.',
+    'Meanwhile the world above is turning perfect &mdash; flawless, finished, and dead.',
+    'Someone must grow it back. Peter volunteered. Peter was not, strictly, asked.',
     ''
   ];
   const INTRO_BEATS = [1600, 1900, 2100, 2300];   // durations of beats 0..3; beat 4 (title) holds for the tap
@@ -1946,7 +2036,37 @@
     if(first){ try{ localStorage.setItem('geometree_seen','1'); }catch(e){}
       setTimeout(()=>showStoryBeat(PROLOGUE.act, PROLOGUE.text, null), 350); }
   }
+  // a calm, motionless title frame for players who ask the OS to reduce motion
+  function drawIntroStatic(now){
+    const cx = W/2, cy = H*0.42, R = Math.min(W,H)*0.16;
+    ctx.save(); ctx.textAlign='center';
+    // a single steady form — the tesseract silhouette, no spin
+    ctx.strokeStyle='hsla(210,100%,66%,0.85)'; ctx.lineWidth=2.5; ctx.lineJoin='round';
+    const V=[[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]];
+    const proj=(sc)=>V.map(([x,y,z])=>{ const d=3/(3+z*0.6); return {x:cx+x*sc*d, y:cy+y*sc*d}; });
+    const E=[[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]];
+    const Po=proj(R*1.05), Pi=proj(R*0.6);
+    ctx.beginPath(); for(const [a,b] of E){ ctx.moveTo(Po[a].x,Po[a].y); ctx.lineTo(Po[b].x,Po[b].y); } ctx.stroke();
+    ctx.globalAlpha=0.6;
+    ctx.beginPath(); for(const [a,b] of E){ ctx.moveTo(Pi[a].x,Pi[a].y); ctx.lineTo(Pi[b].x,Pi[b].y); } ctx.stroke();
+    ctx.globalAlpha=0.35;
+    ctx.beginPath(); for(let k=0;k<8;k++){ ctx.moveTo(Po[k].x,Po[k].y); ctx.lineTo(Pi[k].x,Pi[k].y); } ctx.stroke();
+    ctx.globalAlpha=1;
+    // title + subtitle + a steady prompt (no blink)
+    const g = ctx.createLinearGradient(W*0.3,0,W*0.7,0);
+    g.addColorStop(0,'#00e5ff'); g.addColorStop(1,'#e8e9ff');
+    ctx.fillStyle=g; ctx.font = "800 "+Math.round(Math.min(W,H)*0.11)+"px 'Orbitron', sans-serif";
+    ctx.fillText('GeomeTree', W/2, H*0.52);
+    ctx.font = "italic 400 "+Math.round(Math.min(W,H)*0.03)+"px 'Inter', sans-serif";
+    ctx.fillStyle='rgba(215,208,240,0.8)';
+    ctx.fillText('the story of peter the point — and the unseen hand that grows him', W/2, H*0.62);
+    ctx.font = "700 "+Math.round(Math.min(W,H)*0.028)+"px 'Space Mono', monospace";
+    ctx.fillStyle='rgba(0,229,255,0.85)';
+    ctx.fillText(coarse? 'tap to begin' : 'click to begin', W/2, H*0.76);
+    ctx.restore();
+  }
   function drawIntro(now, dt){
+    if(reducedMotion){ return drawIntroStatic(now); }
     const el = introElapsed(now), B = introBeat(el);
     const cx = W/2, cy = H*0.42, R = Math.min(W,H)*0.16;
     const eo = t => 1 - Math.pow(1-Math.max(0,Math.min(1,t)), 3);   // easeOutCubic
@@ -2038,7 +2158,7 @@
       ctx.shadowBlur=0;
       ctx.font = "italic 400 "+Math.round(Math.min(W,H)*0.03)+"px 'Inter', sans-serif";
       ctx.fillStyle='rgba(215,208,240,'+(0.8*tp)+')';
-      ctx.fillText('a world of shapes, dying of perfection — trace it back to life', W/2, H*0.62);
+      ctx.fillText('the story of peter the point — and the unseen hand that grows him', W/2, H*0.62);
       const blink = 0.5+0.5*Math.sin(now/420);
       ctx.font = "700 "+Math.round(Math.min(W,H)*0.028)+"px 'Space Mono', monospace";
       ctx.fillStyle='rgba(0,229,255,'+(tp*(0.4+0.5*blink))+')';
@@ -2124,13 +2244,20 @@
   function finalizeReveal(){
     if(reveal.finalized) return;
     reveal.finalized = true; reveal.finalizeT = performance.now();
-    totalScore += reveal.stage; saveScore(totalScore);
+    totalScore += reveal.stage; lastStageAdded = reveal.stage; saveScore(totalScore);
     const el = document.getElementById('scoreTotal'); if(el) el.textContent = totalScore;
     const L = LEVELS[cur];
-    document.getElementById('bannerTick').innerHTML = '&#10003; '+L.name+' complete';
+    const g = reveal.grade || gradeFor(reveal.stage, reveal.oneStroke);
+    const stars = g.stars>0 ? '&#9733;'.repeat(g.stars)+'&#9734;'.repeat(3-g.stars) : '&#9734;&#9734;&#9734;';
+    document.getElementById('bannerTick').innerHTML = '&#10003; '+L.name+' complete'
+      + '<span style="color:hsl('+curHue+',100%,72%);margin-left:10px;letter-spacing:2px;">'+stars+'</span>'
+      + (reveal.oneStroke ? ' <span style="color:hsl(150,100%,70%);font-weight:700;font-size:0.8em;">ONE STROKE</span>' : '');
+    const bits = ['path +'+reveal.base, 'time +'+reveal.timeBonus];
+    if(reveal.styleBonus) bits.push('style +'+reveal.styleBonus
+      + (reveal.loops||reveal.comboMax ? ' ('+(reveal.loops?reveal.loops+(reveal.loops===1?' loop':' loops'):'')+(reveal.loops&&reveal.comboMax?', ':'')+(reveal.comboMax?reveal.comboMax+'\u00d7 combo':'')+')' : ''));
+    if(reveal.penalty) bits.push('repeats &minus;'+reveal.penalty);
     document.getElementById('bannerScore').innerHTML =
-      '&#9733; '+reveal.stage+' / 1000 &nbsp;<span style="color:rgba(232,240,255,0.5);font-weight:400;">path +'
-      +reveal.base+' · time +'+reveal.timeBonus+(reveal.penalty? ' · repeats &minus;'+reveal.penalty : '')+'</span>';
+      '&#9733; '+reveal.stage+' / 1000 &nbsp;<span style="color:rgba(232,240,255,0.5);font-weight:400;">'+bits.join(' · ')+'</span>';
     document.getElementById('bannerFact').innerHTML = L.fact;
     document.getElementById('growBtn').textContent = (cur===LEVELS.length-1) ? 'Finish →' : 'Grow →';
     document.getElementById('banner').classList.add('show');
@@ -2138,8 +2265,10 @@
 
   /* ---------- hit testing ---------- */
   function nearestVertex(x,y){
+    const L = LEVELS[cur], occ = !!(L.d3||L.d4||L.d5);
     let best=-1, bd=1e9;
     for(let i=0;i<PTS.length;i++){
+      if(occ && PTS[i].depth < OCC) continue;   // can't click a vertex on the far side — rotate to bring it round
       const dx=PTS[i].sx-x, dy=PTS[i].sy-y, d=dx*dx+dy*dy;
       if(d<bd){ bd=d; best=i; }
     }
@@ -2235,7 +2364,7 @@
       if(placed.size===0 && !formStartT) formStartT = performance.now();   // start the clock on first pick
       selected=v; tone(rootFor(cur),0.08,'sine',0.03); return;
     }
-    if(selected===v){ selected=-1; return; }
+    if(selected===v){ if(placed.size>0 && !completed) liftCount++; combo=0; selected=-1; return; }   // pen lifted: streak ends
     const k = key(selected,v);
     if(isTarget(selected,v) && !placed.has(k)){
       const a=PTS[selected], b=PTS[v];
@@ -2243,23 +2372,32 @@
       const loop = closesLoop(selected, v);            // this step may close a cycle
       placed.add(k); corrupted.delete(k);              // redrawing repairs a Rot-corrupted edge
       edgeSeq.push([selected, v]);                     // record trace order for the reveal
-      playEdgeNote(placed.size-1);                     // rising pentatonic as you trace
       placedT.set(k, performance.now());               // brief flare along the fresh edge
+      combo++; if(combo>comboMax) comboMax=combo;       // a clean, continuous stroke builds a streak
+      playEdgeNote(Math.min(11, placed.size-1 + Math.floor(combo/3)));  // pitch climbs with the streak
       if(a && b){
         const mx=(a.sx+b.sx)/2, my=(a.sy+b.sy)/2;
-        spawnBurst(mx,my, wasCorrupt?198:curHue, 14, 1.2);
+        spawnBurst(mx,my, wasCorrupt?198:curHue, 14+Math.min(18,combo*2), 1.2+Math.min(1.1,combo*0.1));
         spawnRing(mx,my, wasCorrupt?198:curHue, 4, 40, 0.5);  // a pulse of light at the join
         spawnRing(b.sx,b.sy, curHue, 2, 22, 0.4);      // and a smaller one where the pen lands
+        if(combo>=3) spawnFloat(mx, my-14, combo+'\u00d7', curHue, 12);  // streak feedback
       }
       if(wasCorrupt){ updateRotWarn(); tone(620,0.16,'sine',0.045);
         if(fightHas('purify') && !fightTaught.has('purified')){ fightTaught.add('purified'); narrate('re-trace what it froze, and the edge is yours again.', 'fight'); } }
       selected = v;                 // keep the pen down: the path continues from here until you click off
       hintEdge = null;
       updateEdgeCount();
-      if(loop) emitLoopPulse();                        // a closed loop pushes the Lattice back
+      if(loop){                                         // every closed cycle pays off — on every form
+        loopCount++; styleScore += 40;
+        if(a && b) spawnFloat((a.sx+b.sx)/2, (a.sy+b.sy)/2-30, '+40 LOOP', 150, 14);
+        spawnRing(W/2, H/2, 150, 8, Math.min(W,H)*0.4, 0.7);
+        tone(523,0.18,'triangle',0.045); tone(784,0.16,'sine',0.03);
+        emitLoopPulse();                                // on pulse levels, also shoves the Lattice back
+      }
       if(placed.size === LEVELS[cur].edges.length) onComplete();
     } else {
       if(isTarget(selected,v) && placed.has(k)) repeats++;   // repeated edge → point penalty
+      combo = 0;                                        // a misclick breaks the streak
       tone(150,0.10,'sawtooth',0.04);
       selected = v;
     }
@@ -2278,7 +2416,15 @@
     markTree();
     const L = LEVELS[cur];
     const elapsed = formStartT ? (completeT0 - formStartT)/1000 : 0;
-    const sc = computeScore(elapsed, L.edges.length, repeats);
+    // style = loops already banked + a streak bonus + a one-stroke bonus
+    const oneStroke = (liftCount===0 && repeats===0 && !hintUsed && L.edges.length>=3);
+    const comboPts = Math.min(150, comboMax*15);
+    const oneStrokePts = oneStroke ? 160 : 0;
+    const style = styleScore + comboPts + oneStrokePts;
+    const sc = computeScore(elapsed, L.edges.length, repeats, style);
+    const grade = gradeFor(sc.stage, oneStroke);
+    saveBest(cur, sc.stage);
+    if(oneStroke) spawnFloat(W/2, H*0.42, 'ONE STROKE', 150, 20);
     const startPts = PTS.map(p=>({sx:p.sx, sy:p.sy}));
     reveal = {
       startT0: performance.now(),
@@ -2286,7 +2432,8 @@
       start: startPts,
       flat: flatRing(startPts),
       seq: edgeSeq.slice(),
-      base: sc.base, timeBonus: sc.timeBonus, penalty: sc.penalty, stage: sc.stage,
+      base: sc.base, timeBonus: sc.timeBonus, styleBonus: sc.styleBonus, penalty: sc.penalty, stage: sc.stage,
+      loops: loopCount, comboMax: comboMax, oneStroke: oneStroke, grade: grade,
       lit: new Set(),
       finalized: false,
       pathDur: Math.min(2400, Math.max(650, edgeSeq.length*130))
@@ -2298,6 +2445,14 @@
     if(cur === 6){ enterLiftout(); return; }    // the 2D → 3D threshold: the lift-out
     if(cur === 11){ enterTesser(); return; }    // the 3D → 4D threshold: the turn through the fourth
     enterOverworld(cur, cur+1);   // climb the World-Tree between levels
+  });
+  // Retrace: replay this form for a better grade — refund the stage just banked, then reload
+  document.getElementById('retraceBtn').addEventListener('click', ()=>{
+    document.getElementById('banner').classList.remove('show');
+    totalScore = Math.max(0, totalScore - lastStageAdded); lastStageAdded = 0; saveScore(totalScore);
+    const el = document.getElementById('scoreTotal'); if(el) el.textContent = totalScore;
+    reveal = null; completed = false;
+    loadLevel(cur);
   });
 
   function showVictory(){
@@ -2315,6 +2470,7 @@
     userDragged=false;
     particles.length = 0; rings.length = 0; trail.length = 0; placedT.clear();
     formStartT = 0; edgeSeq = []; repeats = 0; reveal = null;
+    combo = 0; comboMax = 0; loopCount = 0; liftCount = 0; hintUsed = false; styleScore = 0; floats.length = 0;
     rot = {x:-0.42, y:0.7}; drawRot={x:-0.42,y:0.7};
     rot4 = 0.6; drawRot4 = 0.6; rot5 = 0.5; drawRot5 = 0.5;
     introT0 = performance.now();
@@ -2352,6 +2508,7 @@
   /* ---------- controls ---------- */
   document.getElementById('hintBtn').addEventListener('click', ()=>{
     if(completed) return;
+    hintUsed = true; combo = 0;              // a hint forfeits the one-stroke bonus and breaks the streak
     hintEdge = nextTargetEdge(); hintT0 = performance.now();
     setTimeout(()=>{ hintEdge=null; }, 2600);
   });
@@ -2359,6 +2516,7 @@
     placed = new Set(); selected=-1; completed=false; hintEdge=null;
     particles.length = 0;
     formStartT = 0; edgeSeq = []; repeats = 0; reveal = null;
+    combo = 0; comboMax = 0; loopCount = 0; liftCount = 0; hintUsed = false; styleScore = 0; floats.length = 0;
     const L = LEVELS[cur];
     rotActive = !!L.rot; rotTimer = 0; rotCount = 0; rotFlash = 0;
     rotEnemies.length = 0; if(L.rot) initRotEnemies();
@@ -2369,6 +2527,7 @@
     updateEdgeCount();
   });
   const spinBtn = document.getElementById('spinBtn');
+  spinBtn.classList.toggle('on', autoSpin);   // reflects the reduced-motion default
   spinBtn.addEventListener('click', ()=>{
     autoSpin = !autoSpin;
     spinBtn.classList.toggle('on', autoSpin);
