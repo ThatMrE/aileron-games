@@ -193,7 +193,10 @@ button { font: inherit; color: inherit; }
 .prow .pst { grid-column: 1 / -1; font-size: 16px; }
 .prow .pst:empty { display: none; }
 /* Talk boxes: a Pokemon text box over the scene, a Skyrim list of things to say above it */
-.stage { position: relative; }
+.stage { position: relative; max-width: max(320px, calc((100vh - 380px) * 16 / 9)); margin: 0 auto; }
+.battle { max-width: max(320px, calc((100vh - 400px) * 16 / 9)); margin: 0 auto; }
+#roompanel { counter-reset: rk; }
+#roompanel .btn:not([disabled]) .t::before { counter-increment: rk; content: counter(rk) " "; color: var(--sodium); }
 .dlg { position: absolute; left: 2%; right: 2%; bottom: 3%; max-height: 94%; display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; z-index: 3; pointer-events: none; animation: dlgin .16s steps(3); }
 .dlg > * { pointer-events: auto; }
 @keyframes dlgin { from { transform: translateY(12px); opacity: 0; } to { transform: none; opacity: 1; } }
@@ -864,7 +867,7 @@ function px2(g, x, y, c) { g.fillStyle = c; g.fillRect(x, y, 1, 1); }
 /* =====================================================================
    SCREENS
    ===================================================================== */
-let LASTSCREEN = null, LASTHUD = null, ENTER_T = null;
+let LASTSCREEN = null, LASTHUD = null, ENTER_T = null, ROOMSCROLL = false;
 function hud() {
   if (["title","prologue","intro","field"].includes(S.screen)) { $("hud").innerHTML = `<div class="brand">GODSPLICE<small>PLAYABLE WIREFRAME · DESIGN TEST BUILD</small></div><p class="note">A test build of the design docs. Every rule here comes from the design, simplified. Progress saves in this browser.</p>`; return; }
   const iss = ISSUES[S.issue] || ["", ""];
@@ -891,7 +894,7 @@ function hud() {
 }
 function tabs() {
   const busy = ["scene","showdown","prologue","title","intro","field","layout","morning","lock","final","ending","battle","santa"].includes(S.screen) || S.issue < 1, fight = S.screen === "battle";
-  const t = [["house","Villa Delirium", S.at === "house" && !busy], ["map","City map", !busy], ["party","Party", !fight && !["title","intro"].includes(S.screen)], ["notebook","Notebook", S.screen !== "title" && !fight], ["cast","Cast", !fight], ["codex","Codex", !fight && !["title","intro"].includes(S.screen)], ["key","Key", !fight]];
+  const t = [["house","Villa Delirium", S.at === "house" && !busy], ["map","City map", !busy || cityField()], ["party","Party", !fight && !["title","intro"].includes(S.screen)], ["notebook","Notebook", S.screen !== "title" && !fight], ["cast","Cast", !fight], ["codex","Codex", !fight && !["title","intro"].includes(S.screen)], ["key","Key", !fight]];
   $("tabs").innerHTML = t.map(([id, n, ok]) => `<button class="tab" data-act="go" data-arg="${id}" ${S.screen === id ? 'aria-current="page"' : ""} ${ok ? "" : "disabled"}>${n.toUpperCase()}</button>`).join("") + `<button class="tab" data-act="restart" ${S.screen === "battle" ? "disabled" : ""}>NEW GAME</button>`;
 }
 function side() {
@@ -928,11 +931,12 @@ function typeOut() {   // new story lines type themselves out; click the text to
   const step = () => { if (done) return; let k = 3; while (k-- > 0 && i < nodes.length) { const [n, v] = nodes[i]; n.nodeValue = v.slice(0, n.nodeValue.length + 1); if (n.nodeValue.length >= v.length) i++; } if (i < nodes.length) setTimeout(step, 12); else TYPING = false; };
   step();
 }
+const hasSave = () => !!S && (S.issue > 0 || !["intro", "title"].includes(S.screen));
 function scrStart() {
-  const has = S && S.issue > 0;
+  const has = hasSave();
   return `<canvas class="scene-art startart" data-start="1" width="256" height="144" aria-label="Godsplice. San Francisco, Christmas week 2049."></canvas>
     <div class="startbar">
-      ${has ? `<button class="btn primary nextglow" data-act="start" data-arg="continue"><span class="t">▶ CONTINUE<em>Issue ${S.issue}</em></span></button><button class="btn" data-act="start" data-arg="new"><span class="t">NEW GAME</span></button>`
+      ${has ? `<button class="btn primary nextglow" data-act="start" data-arg="continue"><span class="t">▶ CONTINUE<em>${S.issue > 0 ? "Issue " + S.issue : "Prologue"}</em></span></button><button class="btn" data-act="start" data-arg="new"><span class="t">NEW GAME</span></button>`
             : `<button class="btn primary nextglow" data-act="start" data-arg="new"><span class="t">▶ PRESS START</span></button>`}
       <p class="note">Press Enter or Space to start. An 8-bit narrative RPG. Six nights, six columns, two gods.</p>
     </div>`;
@@ -1029,11 +1033,11 @@ const ROOMS = [
 function scrHouse() {
   const r = S.room;
   return `<div class="stage"><canvas class="scene-art interior walk" data-house="1" width="256" height="144" tabindex="0" aria-label="Villa Delirium. Walk with WASD or the arrow keys and press Space or E at a housemate, or click a room below."></canvas>${S.shop ? shopDlg() : houseDlg()}</div>
-    <div class="intbar"><span>VILLA DELIRIUM · ${clockStr(S.T)}</span><span class="note">Walk to a housemate and press Space (A on a phone). Your bed is top right. The ▼ at the bottom leads out to the City.</span></div>${dpad()}
+    <div class="intbar"><span>VILLA DELIRIUM · ${clockStr(S.T)}</span><span class="note">Walk to a housemate and press Space (A on a phone). Your bed is top right. Keys 1 to 9 pick from the room's list. The ▼ at the bottom leads out to the City.</span></div>${dpad()}
     <div class="pad">
+      <div class="frame" id="roompanel" style="background:var(--panel-2);margin-bottom:12px">${r ? roomPanel(r) : `<div class="pad"><p>Walk up to a housemate and press Space. The one with the arrow is your next step.</p></div>`}</div>
       <div class="row" style="justify-content:space-between"><h2>VILLA DELIRIUM</h2><button class="btn primary${S.next && S.next.go.type === "node" && S.next.go.arg !== "house" ? " nextglow" : ""}" data-act="go" data-arg="map" ${S.delirium ? "disabled" : ""}><span class="t">GO OUT INTO THE CITY <em>map</em></span></button></div>
       <div class="rooms">${ROOMS.map(([id, n, p, d]) => `<button class="room${isNext("room", id) ? " nextglow" : ""}" data-act="room" data-arg="${id}" aria-pressed="${r === id}">${portrait(p, "", n)}<span class="t">${n.toUpperCase()}</span><span class="d">${d}</span></button>`).join("")}</div>
-      <div class="frame" style="background:var(--panel-2)">${r ? roomPanel(r) : `<div class="pad"><p>Choose a room. The glowing one is your next step.</p></div>`}</div>
     </div>`;
 }
 function bark(id) { const lines = { duchess:["Darling. Tonight's assignment, and do try not to die before press.","The patron pays the rent. I pay attention."], junie:["Keys. Knees. Crucifix. Let's go.","If you black out again I'm charging you for gas. The van kind."], yara:["Bring me fragments. I'll bring you the truth, eventually.","Two fragments make a Lead. One fragment makes a rumour."], otto:["Gifts are just chemistry with manners.","I'm 101. I've earned the right to judge your reagents."], mary:["I remember when this house had a fax machine. And a fax.","Spend Ink wisely. Spend Sight carefully."], moreau:["( . )","(Moreau regrows a fourth leg. You take the hint.)"], fax:["Layout's ready. Give me a cover line that bites.","Paper is the only thing the Twin can't edit."], hellrot:["The tower room. The only bed in the City with no god in it."], bishop:["The future is late. Thank God.","I'll pray for you. Out of habit."], pru:["I've priced tonight. Bring receipts.","Net-neutral. I've seen worse."], saintnobody:["Hail Eris. Pass the glitter.","I brought three costumes. One of them is for you."] }; return pick(lines[id] || ["..."]); }
@@ -1093,7 +1097,7 @@ function mapPanel() {
   }
   const boardNote = S.board && S.sel !== S.at ? `<p class="note warn">You're at the ${esc(STATION_NAME[S.board])}. Only this ride leaves from here. For other rides, step back inside and use the street door.</p>` : "";
   el.innerHTML = boardNote + `<div class="textbox" style="padding:0">${portrait(n.npc)}<div class="say"><div class="eyebrow">${here ? "YOU ARE HERE" : (n.off ? "OFF THE CITY MAP" : "THE CITY")} · ${FACNAME[n.f].toUpperCase()}</div><h2>${esc(n.n)}</h2><p>${esc(n.d)}</p>${tonight ? `<p class="warn">Tonight${S.done.includes(n.id) ? " (done)" : ""}: ${esc(tonight)}</p>` : ""}</div></div>
-    ${here ? (n.id === "house" ? `<button class="btn primary" data-act="go" data-arg="house"><span class="t">ENTER VILLA DELIRIUM</span></button>` : `<button class="btn primary" data-act="enter"><span class="t">ENTER THE SCENE</span></button>`) : `<div class="eyebrow">GET THERE FROM ${esc(BY[S.at].n).toUpperCase()}</div><div class="choices" style="padding:0">${rides}</div>`}`;
+    ${here ? (n.id === "house" ? `<button class="btn primary" data-act="go" data-arg="house"><span class="t">ENTER VILLA DELIRIUM</span></button>` : `<button class="btn primary" data-act="enter"><span class="t">ENTER THE SCENE</span></button>`) + (CITY.at[S.at] && !S.delirium ? `<button class="btn" data-act="street"><span class="t">WALK THE STREETS<em>on foot</em></span><span class="d">Step out of the door and walk the City block by block.</span></button>` : "") : `<div class="eyebrow">GET THERE FROM ${esc(BY[S.at].n).toUpperCase()}</div><div class="choices" style="padding:0">${rides}</div>`}`;
   paintPortraits();
 }
 function rideOk(m, a, b) { if (S.delirium && b.id !== "house") return "Delirium: you can only go home to sleep."; return m.ok(a, b, S); }
@@ -1213,7 +1217,7 @@ function scrScene() {
   const btns = sps.map(sp => { const [n, c, why] = SPOT[sp.t]; const nx = sp.t === "story" && !sp.used && isNext("node", node.id);
     return `<button class="btn door spot${nx ? " nextglow" : ""}" style="--c:${sp.used ? "#4a4250" : c}" data-act="spot" data-arg="${sp.i}" data-t="${sp.t}" ${S.delirium || sp.used ? "disabled" : ""}><span class="t">${nx ? "▶ NEXT · " : ""}${sp.used ? "✓ " : ""}${esc(sp.label)}<em>${n}</em></span><span class="d">${sp.used ? "Done this Issue." : sp.t === "look" ? esc(why) : why}</span></button>`; }).join("");
   return `<div class="stage"><canvas class="scene-art interior walk" data-int="${node.id}" width="256" height="144" tabindex="0" aria-label="${esc(node.n)}. Walk with WASD or the arrow keys, press Space or E to use what you face, or click where to go. The buttons below do the same."></canvas>${sceneDlg()}</div>
-    <div class="intbar"><span>${esc(node.n).toUpperCase()} · ${clockStr(S.T)}</span><span class="note">WASD or arrows to walk · Space or E (A on a phone) to talk and use · or click where to go. Shift runs. The clock stops in here. Portals: ▼ is the street door (every ride). Lettered doors in the walls are stations (T Tube, C cable car, F ferry…).</span></div>${dpad()}
+    <div class="intbar"><span>${esc(node.n).toUpperCase()} · ${clockStr(S.T)}</span><span class="note">WASD or arrows to walk · Space or E (A on a phone) to talk and use · or click where to go. Shift runs. The clock stops in here. Portals: ▼ is the street door: walk the City from there, or press M for the map and every ride. Lettered doors in the walls are stations (T Tube, C cable car, F ferry…).</span></div>${dpad()}
     <div class="textbox">${portrait(npc.id)}<div class="say"><div class="speaker">${esc(npc.n).toUpperCase()}</div>${lines}</div></div>
     <div class="choices">${btns}
       ${SAFE_PLACES.includes(node.id) ? "" : `<button class="btn" style="--c:#d32f3f" data-act="patrol" ${S.delirium ? "disabled" : ""}><span class="t">Look for trouble<em>a random fight</em></span><span class="d">XP, Ink and loot. Walking around starts fights too.</span></button>`}
@@ -1429,7 +1433,7 @@ const STATION_ICON = { tube: "T", cable: "C", rickshaw: "R", ferryboat: "F", gon
 const PORTAL_SLOTS = [[0, 3], [15, 3], [0, 5], [15, 5], [2, 8], [13, 8]];
 function portalsFor(place) {
   if (place && place.startsWith("field:")) return (FIELDS[place.slice(6)].portals || []);
-  const out = [{ c: EXIT[0], r: EXIT[1], mode: null, label: place === "house" ? "Front door: out into the City" : "Street door: the City map, every ride" }];
+  const out = [{ c: EXIT[0], r: EXIT[1], mode: null, label: place === "house" ? "Front door: out into the City" : "Street door: out into the City" }];
   let k = 0;
   for (const m of Object.keys(STATIONS)) if (STATIONS[m](place) && k < PORTAL_SLOTS.length) { const [c, r] = PORTAL_SLOTS[k++]; out.push({ c, r, mode: m, label: STATION_NAME[m] }); }
   return out;
@@ -1512,13 +1516,14 @@ function startRaccoon() { S.flags.tutFight = true; if ((S.inv.coffee || 0) < 2) 
 function usePortal(p) {   // stepped onto a door, a station or the end of a path
   const back = () => { const [c, r, dir] = inward(p); PL.c = PL.tc = c; PL.r = PL.tr = r; PL.x = c * 16; PL.y = r * 16; PL.dir = dir; };
   if (inField()) {
+    if (p.node) return cityEnter(p);
     if (p.need && !S.flags[p.need]) { FLASH = [p.needMsg, 110]; return back(); }
     if (p.to === "springs" && !S.flags.tutFight) { back(); return startRaccoon(); }   // nobody skips the raccoon
     return fadeTo(() => { S.field = p.to; S.fieldSpawn = [p.tc, p.tr, p.dir]; plReset("field:" + p.to); dispatch("fieldenter", p.to); });
   }
   if (inHouse() && S.delirium) { FLASH = ["Delirium: sleep first (the bed, top right).", 90]; return back(); }
   if (!inHouse() && S.scene && (S.scene.offer || S.scene.choice)) { FLASH = ["Answer the choice below first.", 80]; return back(); }
-  fadeTo(() => { plReset(null); dispatch("board", p.mode || ""); });
+  fadeTo(() => { if (!p.mode && toStreet()) return; plReset(null); dispatch("board", p.mode || ""); });
 }
 function plUpdate() {
   if (FLASH && --FLASH[1] <= 0) FLASH = null;
@@ -1620,7 +1625,7 @@ function drawHouse(cv) {
 }
 
 /* ---------- the Prologue walk: the shack, the trail, the cliff stairs, the springs ---------- */
-const FIELD_WALK = ".,:s=D";
+const FIELD_WALK = ".,:s=DpR";
 const FIELDS = {
   cabin: { name: "The shack, Mount Tamalpais", spawn: [3, 3, "down"], style: "cabin",
     map: ["################", "#..............#", "#..............#", "#..............#", "#..............#", "#..............#", "#..............#", "#..............#", "#######D########"],
@@ -1661,16 +1666,88 @@ const FIELDS = {
     ],
     portals: [{ c: 5, r: 0, to: "cliff", tc: 5, tr: 7, dir: "up", label: "Back up the cliff stairs" }] }
 };
+
+/* ---------- the walkable City: one screen per block, as in the first Zelda ----------
+   Each place on the City map gets a street screen with its door on it. Screens join
+   at the edges. Walking through a door is the "On foot" ride: same time, same rules. */
+const CITY = (() => {
+  const CW = 11, CH = 7, cn = N.filter(inCity), xs = cn.map(n => n.xy[0]), ys = cn.map(n => n.xy[1]);
+  const x0 = Math.min(...xs) - 20, x1 = Math.max(...xs) + 20, y0 = Math.min(...ys) - 20, y1 = Math.max(...ys) + 20, cw = (x1 - x0) / CW, ch = (y1 - y0) / CH;
+  const key = (c, r) => "c" + c + "_" + r, poly = SF.map(([a, b]) => P(a, b));
+  const pip = (x, y) => { let ins = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const [xi, yi] = poly[i], [xj, yj] = poly[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) ins = !ins; } return ins; };
+  const cells = {}, at = {};
+  [BY.house, ...cn.filter(n => n.id !== "house")].forEach(n => { const fc = (n.xy[0] - x0) / cw, fr = (n.xy[1] - y0) / ch; let best = null;
+    for (let r = 0; r < CH; r++) for (let c = 0; c < CW; c++) { if (cells[key(c, r)]) continue; const d = Math.hypot(c + .5 - fc, r + .5 - fr); if (!best || d < best.d) best = { c, r, d }; }
+    cells[key(best.c, best.r)] = { c: best.c, r: best.r, node: n.id }; at[n.id] = [best.c, best.r]; });
+  for (let r = 0; r < CH; r++) for (let c = 0; c < CW; c++) if (!cells[key(c, r)] && pip(x0 + (c + .5) * cw, y0 + (r + .5) * ch)) cells[key(c, r)] = { c, r };
+  const reach = () => { const seen = new Set([key(...at.house)]), q = [at.house]; while (q.length) { const [c, r] = q.shift(); for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const k = key(c + dx, r + dy); if (cells[k] && !seen.has(k)) { seen.add(k); q.push([c + dx, r + dy]); } } } return seen; };
+  for (const n of cn) { let [c, r] = at[n.id], guard = 0; while (!reach().has(key(...at[n.id])) && guard++ < 30) { const [hc, hr] = at.house; if (c !== hc) c += Math.sign(hc - c); else r += Math.sign(hr - r); if (!cells[key(c, r)]) cells[key(c, r)] = { c, r }; } }
+  const ok = reach(); for (const k in cells) if (!ok.has(k)) delete cells[k];
+  return { CW, CH, cells, at, key };
+})();
+const CITY_DOOR = [11, 2];
+Object.values(CITY.cells).forEach(cell => {
+  const { c, r, node } = cell, id = CITY.key(c, r), n = node && BY[node], cn = N.filter(inCity);
+  const near = n || cn.map(m => [Math.hypot(CITY.at[m.id][0] - c, CITY.at[m.id][1] - r), m]).sort((a, b) => a[0] - b[0])[0][1];
+  const green = ["forest", "park", "hill", "beach"].includes(near.k), ground = near.k === "beach" ? "s" : green ? "," : "p", wall = green ? "T" : "B";
+  const nb = { up: CITY.cells[CITY.key(c, r - 1)], down: CITY.cells[CITY.key(c, r + 1)], left: CITY.cells[CITY.key(c - 1, r)], right: CITY.cells[CITY.key(c + 1, r)] };
+  const g = Array.from({ length: 9 }, () => Array(16).fill(ground)), road = green ? ":" : "R", portals = [], name = x => x.s || x.n.replace(/^The /, "");
+  for (let x = 0; x < 16; x++) { g[0][x] = nb.up ? wall : "~"; g[8][x] = nb.down ? wall : "~"; }
+  for (let y = 0; y < 9; y++) { if (!nb.left || g[y][0] !== "~") g[y][0] = nb.left ? wall : "~"; if (!nb.right || g[y][15] !== "~") g[y][15] = nb.right ? wall : "~"; }
+  for (let x = 1; x < 15; x++) for (let y = 1; y < 8; y++) {
+    if (green) { if ((x * 7 + y * 13 + c * 5 + r * 3) % 6 === 0) g[y][x] = "T"; }
+    else if ((x >= 2 && x <= 5 || x >= 10 && x <= 13) && (y <= 2 || y >= 6)) g[y][x] = "B"; }
+  for (let y = 1; y < 8; y++) { g[y][7] = road; g[y][8] = road; } for (let x = 1; x < 15; x++) g[4][x] = road;
+  for (let x = 5; x <= 12; x++) { g[3][x] = ground; g[5][x] = ground; }
+  if (nb.up) [7, 8].forEach(x => { g[0][x] = road; portals.push({ c: x, r: 0, to: CITY.key(c, r - 1), tc: x, tr: 7, dir: "up", label: "North" }); });
+  if (nb.down) [7, 8].forEach(x => { g[8][x] = road; portals.push({ c: x, r: 8, to: CITY.key(c, r + 1), tc: x, tr: 1, dir: "down", label: "South" }); });
+  if (nb.left) { g[4][0] = road; portals.push({ c: 0, r: 4, to: CITY.key(c - 1, r), tc: 14, tr: 4, dir: "left", label: "West" }); }
+  if (nb.right) { g[4][15] = road; portals.push({ c: 15, r: 4, to: CITY.key(c + 1, r), tc: 1, tr: 4, dir: "right", label: "East" }); }
+  if (n) { for (let x = 10; x <= 13; x++) { g[1][x] = "B"; g[2][x] = "B"; } g[CITY_DOOR[1]][CITY_DOOR[0]] = "W"; portals.push({ c: CITY_DOOR[0], r: CITY_DOOR[1], node: n.id, label: "The door to " + n.n }); }
+  FIELDS[id] = { name: n ? name(n) : "Streets near " + name(near), spawn: [7, 4, "down"], style: "city", city: true, cell: [c, r], node: node || null,
+    map: g.map(row => row.join("")), things: [{ c: 6, r: 3, kind: "sign", label: "Street sign", act: "sign", text: "" }], portals };
+});
+const cityField = () => S && S.screen === "field" && FIELDS[S.field] && FIELDS[S.field].city;
+function cityTarget() {   // the place the plan points at, as a City node you can walk to
+  const g = S.next && S.next.go; if (!g) return null; let id = g.type === "node" ? g.arg : "house";
+  if (!CITY.at[id]) id = HUB[id] || null; return id && CITY.at[id] ? id : null;
+}
+function cityHint(sign) {
+  const F = FIELDS[S.field], t = cityTarget(), here = F.name;
+  if (!t) return `${here}. Press M for the City map and the rides.`;
+  const [tc, tr] = CITY.at[t], dx = tc - F.cell[0], dy = tr - F.cell[1], nm = BY[t].n;
+  if (!dx && !dy) return `${sign ? here + ". " : ""}Next: ${nm} is right here. Walk in at the lit door.`;
+  const bl = v => `${Math.abs(v)} ${Math.abs(v) === 1 ? "block" : "blocks"}`, parts = []; if (dy) parts.push(`${bl(dy)} ${dy < 0 ? "north" : "south"}`); if (dx) parts.push(`${bl(dx)} ${dx < 0 ? "west" : "east"}`);
+  return `${sign ? here + ". " : ""}Next: ${nm}, ${parts.join(" and ")} of here. Walking in costs time. Press M for the map and the rides.`;
+}
+function toStreet() {   // step out of a door onto the street outside it
+  const cell = CITY.at[S.at]; if (!cell) return false; const id = CITY.key(cell[0], cell[1]);
+  S.field = id; S.fieldSpawn = [CITY_DOOR[0], CITY_DOOR[1] + 1, "down"]; S.screen = "field"; S.fieldSay = ""; S.fieldSayOpen = false; S.scene = null; S.shop = null; plReset("field:" + id); fadeIn(); render(); return true;
+}
+function cityEnter(p) {   // walked into a place's door: this is the On foot ride
+  const back = () => { PL.c = PL.tc = p.c; PL.r = PL.tr = p.r + 1; PL.x = PL.c * 16; PL.y = PL.r * 16; PL.dir = "down"; }, id = p.node;
+  if (id !== S.at) { const m = MODES.find(x => x.id === "foot"), ok = rideOk(m, BY[S.at], BY[id]); let h = m.time(BY[S.at], BY[id]); if (S.issue === 6 && nightT() >= 6 && nightT() < 7) h *= 2;
+    if (ok !== true) { FLASH = [ok, 110]; return back(); }
+    if (h > left()) { FLASH = ["No time left tonight to walk in there.", 110]; return back(); } }
+  fadeTo(() => { plReset(null); if (id !== S.at) return travel(id, "foot"); if (id === "house") S.screen = "house"; else enterScene(id); render(); });
+}
+function drawCity(g, F, frame) {
+  if (F.node) { const n = BY[F.node], [dc, dr] = CITY_DOOR, tn = cityTarget() === F.node; const lab = (n.s || n.n.replace(/^The /, "")).toUpperCase().slice(0, 16), lw = lab.length * 6 + 4, lx = Math.max(2, Math.min(254 - lw, dc * 16 + 8 - lw / 2)); rect(g, lx, dr * 16 - 15, lw, 10, "#0d0a14cc"); ptext(g, lab, lx + 2, dr * 16 - 13, FAC[n.f] || "#efe7f0", 1, null); if (tn) marker(g, dc * 16, dr * 16, "#f29b3a", false, frame, true); }
+  const t = cityTarget(), mx = 256 - CITY.CW * 3 - 3, my = 144 - CITY.CH * 3 - 3; rect(g, mx - 2, my - 2, CITY.CW * 3 + 3, CITY.CH * 3 + 3, "#0d0a14cc");
+  Object.values(CITY.cells).forEach(q => { const me = q.c === F.cell[0] && q.r === F.cell[1], tg = t && q.node === t; rect(g, mx + q.c * 3, my + q.r * 3, 2, 2, me ? (frame % 2 ? "#ffffff" : "#d32f3f") : tg ? "#f29b3a" : q.node ? "#9a90a8" : "#4a4458"); });
+}
 const fieldThings = id => FIELDS[id || (inField() ? PL.node.slice(6) : S.field)].things.filter(t => !(t.act === "moreau" && S.flags.moreau));
 function fieldUse(t) {
   S.flags.tutLooked = true;
   if (!REDUCE) SPARK = { c: t.c, r: t.r, col: "#fff3aa", t: performance.now() };
   if (t.act === "moreau") { S.flags.moreau = true; return dispatch("fieldsay", t.text); }
   if (t.act === "birth") return fadeTo(() => dispatch("tobirth"));
+  if (t.act === "sign") return dispatch("fieldsay", cityHint(true));
   dispatch("fieldsay", t.text);
 }
 function tutHint() {
   const id = PL.node && PL.node.startsWith("field:") ? PL.node.slice(6) : S.field;
+  if (FIELDS[id] && FIELDS[id].city) return cityHint();
   if (id === "cabin") return !S.flags.tutMoved ? "Walk with WASD or the arrow keys. Tap a direction to turn without moving."
     : !S.flags.tutLooked ? "Face something and press Space (or E) to look at it. Try the desk."
     : !S.flags.moreau ? "Pick up Moreau's jar from the windowsill (right)."
@@ -1693,6 +1770,10 @@ function fieldTile(g, ch, c, r, frame, map) {
     case "=": R(0, 0, 16, 16, "#5a5260"); R(0, 7, 16, 1, "#3a3442"); R(0, 15, 16, 1, "#3a3442"); break;
     case "s": R(0, 0, 16, 16, "#bfa871"); if ((c * 3 + r * 5) % 4 === 0) P2(g, x + 6, y + 6, "#a08a58"); break;
     case "h": R(0, 0, 16, 16, "#1fa89d"); if (map && map[r - 1] && map[r - 1][c] !== "h") R(0, 0, 16, 2, "#5a5260"); if (map && map[r + 1] && map[r + 1][c] !== "h") R(0, 14, 16, 2, "#5a5260"); if (map && map[r][c - 1] !== "h") R(0, 0, 2, 16, "#5a5260"); if (map && map[r][c + 1] !== "h") R(14, 0, 2, 16, "#5a5260"); R(4, 5 + frame % 2, 5, 1, "#b8fff8"); for (let i = 0; i < 3; i++) P2(g, x + 3 + i * 4, y + ((frame * 2 + i * 5) % 12), "#e8f4ff88"); break;
+    case "p": R(0, 0, 16, 16, "#4a4654"); R(0, 15, 16, 1, "#3a3644"); R(15, 0, 1, 16, "#3a3644"); if ((c * 7 + r * 3) % 5 === 0) P2(g, x + 5, y + 9, "#5c5868"); break;
+    case "R": R(0, 0, 16, 16, "#26222e"); if ((c + r) % 2 === 0) R(6, 7, 4, 2, "#6a6474"); break;
+    case "B": { const lit = (c * 5 + r * 11) % 4; R(0, 0, 16, 16, "#2c2030"); R(0, 0, 16, 1, "#4a3550"); R(0, 0, 1, 16, "#3a2a40"); R(3, 4, 4, 5, lit === 0 ? "#f0bd3e" : lit === 1 ? "#3fe3d4" : "#15101a"); R(9, 4, 4, 5, lit === 2 ? "#f0bd3e" : "#15101a"); R(3, 12, 10, 1, "#1c1422"); break; }
+    case "W": R(0, 0, 16, 16, "#2c2030"); R(3, 2, 10, 14, "#0d0a14"); R(4, 3, 8, 13, "#3a2414"); R(10, 9, 1, 2, "#f0bd3e"); R(3, 1, 10, 1, "#f29b3a"); break;
     case "D": R(0, 0, 16, 16, S.field === "cabin" ? "#3a2414" : "#5a4632"); R(2, 2, 12, 12, "#1a1208"); ptext(g, r === 0 ? "▲" : "▼", x + 5, y + 6, "#efe7f0"); break;
   }
 }
@@ -1704,6 +1785,7 @@ function drawField(cv, id) {
   drawPlayerAndPeople(g, people, frame); drawSpark(g); drawEmotes(g);
   if (id === "cabin" && !S.flags.moreau) { const j = F.things.find(t => t.act === "moreau"); marker(g, j.c * 16, j.r * 16, "#f7a6c2", false, frame, false); }
   if (id === "springs") marker(g, 3 * 16, 3 * 16, "#3fe3d4", false, frame, true);
+  if (F.city) drawCity(g, F, frame);
   if (id !== "cabin") { g.fillStyle = "#0a1230"; g.globalAlpha = .28; g.fillRect(0, 0, 256, 144); g.globalAlpha = 1; }   // night
   for (let y = 0; y < 144; y += 3) for (let x = (y / 3) % 2 ? 1 : 0; x < 256; x += 3) { const v = Math.sin(x * .03 + frame * .15 + y * .02) + Math.cos(y * .05 - frame * .1); if (v * (id === "cabin" ? .2 : .8) > 1) P2(g, x, y, "#b9b4c444"); }
   if (HOVER) { g.strokeStyle = "#ffffff99"; g.lineWidth = 1; g.strokeRect(HOVER[0] * 16 + .5, HOVER[1] * 16 + .5, 15, 15); }
@@ -1712,6 +1794,10 @@ function drawField(cv, id) {
   const hint = document.getElementById("tuthint"), h = tutHint(); if (hint && hint.textContent !== h) hint.textContent = h;
 }
 function scrField() {
+  if (FIELDS[S.field].city) { const F = FIELDS[S.field], fresh = S.fieldSayFresh; S.fieldSayFresh = false; if (fresh) { S.fieldSayOpen = true; S.fieldSayTyped = false; } else S.fieldSayTyped = true;
+    return `<div class="stage"><canvas class="scene-art interior walk" data-field="${S.field}" width="256" height="144" tabindex="0" aria-label="The City streets: ${esc(F.name)}. Walk with WASD or the arrow keys, Shift to run. Walk off an edge to reach the next block, and into a door to enter a place."></canvas>${fieldDlg()}</div>
+    <div class="intbar"><span>THE CITY · ${esc(F.name).toUpperCase()} · ${clockStr(S.T)}</span><span class="note" id="tuthint">${esc(cityHint())}</span></div>${dpad()}
+    <div class="choices"><button class="btn" data-act="go" data-arg="map"><span class="t">Open the City map<em>M</em></span><span class="d">Every ride, and where everything is. The dot map in the corner shows the blocks: you blink, the next step is orange.</span></button></div>`; }
   const F = FIELDS[S.field], fresh = S.fieldSayFresh; S.fieldSayFresh = false; if (fresh) { S.fieldSayOpen = true; S.fieldSayTyped = false; } else S.fieldSayTyped = true;
   const looks = fieldThings(S.field).filter((t, i, a) => a.findIndex(u => u.label === t.label) === i);
   return `<div class="stage"><canvas class="scene-art interior walk" data-field="${S.field}" width="256" height="144" tabindex="0" aria-label="${esc(F.name)}. Walk with WASD or the arrow keys, Shift to run, Space to look. The buttons below do the same."></canvas>${fieldDlg()}</div>
@@ -1778,6 +1864,7 @@ function scrIntro() {
 const INTRO = ["Berkeley, 2044. Three in the morning in the gas suite. A bench of xenon tanks. A monitor that measures how conscious you are. You're a student with brown hair and brown eyes. Nobody looks at you twice. You built the measure. Now you're testing it on yourself. The number drops to zero. It stays there four minutes. So does your heart.", "Fax finds you on the floor and brings you back. When you can hold a pen, you write one line in the lab notebook: WENT TO HELL. IT ROTS. By breakfast the whole lab calls you Hell Rot. The face in the mirror isn't yours. Your hair has gone white to the roots, wild and spiked on one side, sleek on the other. The eye under the wild side is dark red, almost black. The eye under the sleek side is almost white.", "A month later you walk out of the lab with an axolotl in a jar. You walk until the road ends. It ends at a shack nobody wants, on the side of Mount Tamalpais. You quit the gas the hard way. Your hands go numb. Words go missing. You call it the Rot.", "Five years clean. You wrote three papers high at four in the morning. You barely remember them. Now they're somebody's scripture. Tonight is Christmas, and the lowest tide of the year. Down at Steep Ravine, the hot springs will be uncovered. And warm."];
 const FIELD_ENTER = {"cabin": "The shack is cold. The window rattles. Outside, fog climbs the mountain faster than fog should.", "trail": "Cold air. Eucalyptus. The sea somewhere below. The trail drops away under your boots.", "cliff": "The stairs are wet. The tide is so far out that rocks you've never seen stand in the starlight. The moon set an hour ago.", "springs": "Steam rises from the pools. Forty people stand on the rocks, glowing faintly blue. In the far pool, a woman grips the stone. She breathes through her teeth."};
 window.__spots = () => S && S.scene ? spotsFor(BY[S.scene.node]) : [];   // test hook
+window.__city = { at: CITY.at, cells: CITY.cells, cur: () => S && FIELDS[S.field] && FIELDS[S.field].cell, target: () => cityTarget(), map: () => FIELDS[S.field].map };   // test hook
 window.__pl = () => Object.assign({ fade: FADE && FADE.phase, keys: JSON.stringify(KEYS) }, PL);                                                   // test hook
 window.__rpg = { bt: () => BT, S: () => S, startBattle: o => startBattle(o), bx: () => BX, sprite: (a, s) => foeSprite(a, s), hero: id => nesSprite(id, "left", 0) };   // test hook
 const dpad = () => `<div class="dpad" aria-label="Walk controls"><button data-pad="left" aria-label="Walk left">◀</button><button data-pad="up" aria-label="Walk up">▲</button><button data-pad="down" aria-label="Walk down">▼</button><button data-pad="right" aria-label="Walk right">▶</button><button data-pad="run" class="bbtn" aria-label="Hold to run">B</button><button data-pad="a" class="abtn" aria-label="Use what you face">A</button></div>`;
@@ -2308,6 +2395,7 @@ function setParty(list) { const before = (S.party || []).slice(); S.party = list
 const SAFE_PLACES = ["house", "northbeach", "fogbelt"];
 function encounterTable() {
   if (!PL.node) return null;
+  if (PL.node.startsWith("field:") && fieldDef().city) return S.issue >= 1 && !fieldDef().node ? "street" : null;
   if (PL.node.startsWith("field:")) return ["trail", "cliff"].includes(PL.node.slice(6)) && S.flags.tutFight ? "mountain" : PL.node === "field:trail" ? "mountain" : null;
   const node = BY[PL.node]; if (!node || SAFE_PLACES.includes(node.id) || !INT[node.id]) return null;
   const st = INT[node.id].st;
@@ -2323,7 +2411,7 @@ function stepEncounter() {
   if (["field:trail", "field:cliff"].includes(PL.node) && !S.flags.tutFight && S.encGap >= (PL.node === "field:trail" ? 4 : 1)) { startRaccoon(); return true; }
   if (["field:trail", "field:cliff"].includes(PL.node) && !S.flags.tutFight) return false;
   if (S.encGap < 8) return false;
-  const rate = (PL.node.startsWith("field:") ? 1 / 22 : 1 / 26) * BX.DIFF[S.diff].rate;
+  const rate = (PL.node.startsWith("field:") ? (fieldDef().city ? 1 / 48 : 1 / 22) : 1 / 26) * BX.DIFF[S.diff].rate;
   if (Math.random() >= rate) return false;
   encounterStart({ kind: "random", foes: BX.encounterGroup(tb, foeLv(false), Math.random) });
   return true;
@@ -3427,11 +3515,11 @@ function goNext() {
   if (LOCKED_SCREENS.includes(S.screen)) return;
   const n = S.next; if (!n || !n.go) return; const g = n.go;
   const home = () => { if (S.at === "house") { S.screen = "house"; return true; } S.screen = "map"; S.sel = "house"; return false; };
-  if (g.type === "room") { if (home()) { S.room = g.arg; if (g.arg === "salon") S.flags["salon" + S.issue] = true; } }
+  if (g.type === "room") { if (home()) { ROOMSCROLL = true; S.room = g.arg; if (g.arg === "salon") S.flags["salon" + S.issue] = true; } }
   else if (g.type === "node" && S.at !== g.arg && !MODES.some(m => rideOk(m, BY[S.at], BY[g.arg]) === true) && HUB[S.at]) { S.screen = "map"; S.sel = HUB[S.at]; }
   else if (g.type === "node") { if (S.at === g.arg) { if (g.arg === "house") S.screen = "house"; else if (S.screen !== "scene" || S.scene?.node !== g.arg) enterScene(g.arg); else { const st = spotsFor(BY[g.arg]).find(sp => sp.t === "story" && !sp.used); if (st) return resolveSpot(st.i); } } else { S.screen = "map"; S.sel = g.arg; } }
   else if (g.type === "write") { if (S.screen === "scene") return writeAll(); S.screen = "map"; S.sel = "house"; }
-  else if (g.type === "sleep" || g.type === "dusk") { if (home()) S.room = "rest"; }
+  else if (g.type === "sleep" || g.type === "dusk") { if (home()) { ROOMSCROLL = true; S.room = "rest"; } }
   render();
 }
 function planPanel() {
@@ -3544,7 +3632,10 @@ function render() {
     if (sc.offer || sc.choice) html = html.replace(/data-act="spot"/g, 'data-act="spot" disabled'); }
   else if (s === "santa" && S.santa) html = scrSanta(); else if (s === "battle") html = scrBattle(); else if (s === "party") html = scrParty(); else if (s === "showdown") html = scrShowdown(); else if (s === "layout") html = scrLayout(); else if (s === "morning") html = scrMorning(); else if (s === "lock") html = scrLock();
   else if (s === "final") html = scrFinal(); else if (s === "ending") html = scrEnding(); else if (s === "notebook") html = scrNotebook(); else if (s === "cast") html = scrCast(); else if (s === "codex") html = scrCodex(); else if (s === "key") html = scrKey();
-  $("screen").innerHTML = html; typeOut(); const scr = $("screen"); if (LASTSCREEN !== s) { scr.classList.remove("enter"); void scr.offsetWidth; scr.classList.add("enter"); LASTSCREEN = s; clearTimeout(ENTER_T); ENTER_T = setTimeout(() => scr.classList.remove("enter"), 950); }
+  $("screen").innerHTML = html; typeOut(); const scr = $("screen");
+  if (LASTSCREEN !== s && !BOOT && ["field", "house", "scene", "battle", "santa"].includes(s)) setTimeout(() => { const el = s === "battle" ? document.getElementById("btwin") : null, r = scr.getBoundingClientRect(); if (el && el.getBoundingClientRect().bottom > innerHeight) el.scrollIntoView({ block: "end" }); else if (!el && (r.top < -4 || r.top > 80)) window.scrollTo({ top: scrollY + r.top - 4 }); }, 60);
+  if (ROOMSCROLL) { ROOMSCROLL = false; if (s === "house") setTimeout(() => { const el = document.getElementById("roompanel"); if (!el) return; const t = el.getBoundingClientRect().top; if (t > innerHeight - 260 || t < 0) window.scrollBy({ top: t - (innerHeight - 360) }); }, 80); }
+  if (LASTSCREEN !== s) { scr.classList.remove("enter"); void scr.offsetWidth; scr.classList.add("enter"); LASTSCREEN = s; clearTimeout(ENTER_T); ENTER_T = setTimeout(() => scr.classList.remove("enter"), 950); }
   if (s === "map" && !BOOT) drawMap();
   paintScenes(); paintPortraits(); save();
 }
@@ -3553,7 +3644,7 @@ function paintScenes() { document.querySelectorAll("canvas[data-scene]").forEach
 const ACT = {
   go(a) { if (a === "house" && S.at !== "house") return; if (a === "party" && S.screen !== "party") S.partyRet = S.screen; if (a === "map") S.board = null; if (S.screen === "cast" || S.screen === "notebook" || S.screen === "codex") S.prev = S.prev || "house"; S.screen = a; if (a === "map") S.sel = S.sel || S.at; render(); },
   restart() { S = newState(); render(); },
-  start(a) { if (a === "new") { if (S.issue > 0 && !confirm("Start a new game? Your current week is lost.")) return; S = newState(); } BOOT = false; START_T0 = null; render(); },
+  start(a) { if (a === "new") { if (hasSave() && !confirm("Start a new game? Your current week is lost.")) return; S = newState(); } BOOT = false; START_T0 = null; render(); },
   lobe(a) { const [L, d] = a.split(":"); const spent = Object.values(S.lobes).reduce((x, y) => x + y, 0); const v = S.lobes[L] + (+d); if (v < 1 || v > 5 || (+d > 0 && spent >= 12)) return; S.lobes[L] = v; render(); },
   begin() { S.screen = "field"; S.field = "cabin"; S.fieldSay = FIELD_ENTER.cabin; S.fieldSayFresh = true; render(); },
   intronext() { if ((S.introI || 0) >= INTRO.length - 1) { S.screen = "title"; } else S.introI = (S.introI || 0) + 1; render(); },
@@ -3572,7 +3663,7 @@ const ACT = {
     S.flags.birthText = t; S.flags.prologue = "fire"; render(); },
   temp(a) { S.temp = a; if (a === "manuscript") S.patience = 2; if (a === "gelastic") S.heat = 2; if (a === "canister") S.crave = 1; S.flags.prologue = "ride"; render(); },
   ride(a) { if (a === "shuttle") S.saint++; if (a === "ambulance") S.helix++; rpgInit(); S.santa = { step: 0, page: 0 }; S.screen = "santa"; render(); },
-  room(a) { S.room = a; if (a === "salon") S.flags["salon" + S.issue] = true; render(); },
+  room(a) { ROOMSCROLL = true; S.room = a; if (a === "salon") S.flags["salon" + S.issue] = true; render(); },
   comp(a) { if (a === "none") setParty([]); else if (S.party.includes(a)) setParty([a, ...S.party.filter(x => x !== a)]); else if (S.party.length < 2) setParty([...S.party, a]); else setParty([S.party[0], a]); render(); if (S.screen === "house" && S.houseDlg && S.houseDlg.length) { const c = document.querySelector("#screen .stage"); if (c) c.scrollIntoView({ block: "start", behavior: REDUCE ? "auto" : "smooth" }); } },
   unparty(a) { setParty(S.party.filter(x => x !== a)); render(); },
   halos() { if (S.halosOn || S.wear >= 4) return; S.halosOn = true; S.wear++; S.saint = clamp(S.saint + 1, 0, 10); S.clar = clamp(S.clar + 1, 0, maxClar()); say(`You put on the gold Halos. Wear ${S.wear}. The City's doors open. The Twin sees what you see.`, "#f0bd3e"); render(); },
@@ -3599,6 +3690,7 @@ const ACT = {
   travel(a) { const [d, m] = a.split(":"); if (RIDING) return; setTimeout(() => rideAnim(d, m, () => dispatch("rideto", a)), 0); },
   rideto(a) { const [d, m] = a.split(":"); travel(d, m); },
   enter() { enterScene(S.at); render(); },
+  street() { toStreet(); },
   spot(a) { resolveSpot(+a); },
   boon(a) { takeBoon(+a); },
   noboon() { refuseBoon(); },
@@ -3646,10 +3738,10 @@ document.addEventListener("keydown", e => {
   const tab = { h: "house", m: "map", p: "party", b: "notebook", c: "cast", x: "codex", k: "key" }[k];
   if (tab) { click(`#tabs [data-arg="${tab}"]`); return; }
   if (k === "n") { click('[data-act="next"]'); return; }
-  if (/^[1-9]$/.test(k) && !document.querySelector("canvas.walk")) { const vis = sel => [...document.querySelectorAll(sel)].filter(x => !x.disabled && x.offsetParent), list = ['#screen .choices button', '#screen [data-act="travel"]', '#screen .rooms button'].map(vis).find(l => l.length) || [], b = list[+k - 1]; if (b) { e.preventDefault(); b.click(); } }
+  if (/^[1-9]$/.test(k)) { const walk = document.querySelector("canvas.walk"); if (walk && S.screen !== "house") return; const vis = sel => [...document.querySelectorAll(sel)].filter(x => !x.disabled && x.offsetParent), list = (walk ? ['#roompanel .btn'] : ['#screen .choices button', '#screen [data-act="travel"]', '#screen .rooms button']).map(vis).find(l => l.length) || [], b = list[+k - 1]; if (b) { e.preventDefault(); b.click(); } }
 });
 document.addEventListener("mousemove", e => { const cv = e.target.closest && e.target.closest("canvas.walk"); HOVER = cv ? canvasTile(cv, e) : null; });
-document.addEventListener("keydown", e => { if (BOOT && (e.key === "Enter" || e.key === " ") && !e.target.closest("button")) { e.preventDefault(); e.stopImmediatePropagation(); dispatch("start", S.issue > 0 ? "continue" : "new"); } });
+document.addEventListener("keydown", e => { if (BOOT && (e.key === "Enter" || e.key === " ") && !e.target.closest("button:not(#agbfStart)")) { e.preventDefault(); e.stopImmediatePropagation(); dispatch("start", hasSave() ? "continue" : "new"); } });
 document.addEventListener("keydown", e => { if (!document.querySelector("canvas.walk") || e.target.matches("input, textarea, select")) return; const k = e.key.toLowerCase();
   if (k === "shift") { KEYS.run = true; return; }
   if (KMAP[k]) { KEYS[KMAP[k]] = true; e.preventDefault(); return; }
