@@ -3699,8 +3699,10 @@ document.addEventListener("keydown", e => {
   for (const sel of ADVANCE) { const b = [...document.querySelectorAll(sel)].find(x => !x.disabled && x.offsetParent); if (b) { e.preventDefault(); b.click(); return; } } });
 document.addEventListener("keyup", e => { const k = e.key.toLowerCase(); if (k === "shift") KEYS.run = false; if (KMAP[k]) KEYS[KMAP[k]] = false; });
 window.addEventListener("blur", () => { for (const k in KEYS) KEYS[k] = false; });
-document.addEventListener("pointerdown", e => { const b = e.target.closest("[data-pad]"); if (!b) return; e.preventDefault(); if (b.dataset.pad === "a") interact(); else KEYS[b.dataset.pad] = true; });
-for (const ev of ["pointerup", "pointercancel"]) document.addEventListener(ev, () => { for (const k in KEYS) KEYS[k] = false; });
+let PADHOLD = 0;   // a d-pad press that outlives a screen change must not land as a tap on the new screen
+document.addEventListener("pointerdown", e => { const b = e.target.closest("[data-pad]"); if (!b) return; e.preventDefault(); PADHOLD = Infinity; if (b.dataset.pad === "a") interact(); else KEYS[b.dataset.pad] = true; });
+for (const ev of ["pointerup", "pointercancel"]) document.addEventListener(ev, () => { for (const k in KEYS) KEYS[k] = false; if (PADHOLD === Infinity) PADHOLD = performance.now() + 80; });
+document.addEventListener("click", e => { if (performance.now() < PADHOLD && !e.target.closest("[data-pad]")) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
 document.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.matches("g[data-act]")) { e.preventDefault(); dispatch("sel", e.target.dataset.arg); } });
 
 /* fog + palette cycling */
