@@ -579,16 +579,6 @@ const ENDINGS = {
 };
 const BLESSINGS = [["Beatitude","Appeal restores 1 Clarity"],["Beloved","Your first failed roll each scene is rerolled"],["Omniscience (lite)","Sources always give a fragment"],["The Long Queue","Ink costs −30%"],["Twin Sight","BLOOD EYE +2 this Run"]];
 const SPLICES = [["Adrenal Bloom","Invective hits twice"],["Axolotl Mend","Regain 1 Clarity after a won exchange"],["Extra Cortex","PEER REVIEW +2 (THE ROT +1)"],["Pain Gate","MOUNTAIN MAN +2"],["Dark Retina","Every location shows one extra hotspot"]];
-const MODEDEF = {
- Invective:{ c:"#d32f3f", sk:"THE BASTARD", strong:["Smug","Charming"], weak:["Furious"], fx:"Venom +1" },
- Satire:{ c:"#e33f9c", sk:"THE COLUMNIST", strong:["Pious","Serene"], weak:["Defensive"], need:"evidence", fx:"Needs a Lead" },
- Parrhesia:{ c:"#3f8cf2", sk:"BLOOD EYE", strong:["Serene","Pious"], weak:["Smug"], fx:"Vow +1, costs worship" },
- Interrogation:{ c:"#3f8cf2", sk:"PEER REVIEW", strong:["Defensive"], weak:["Charming"], fx:"Doubles on 3rd turn in a row" },
- "Peer Review":{ c:"#e8f4ff", sk:"PEER REVIEW", strong:["cites"], weak:["Pious"], need:"verified", fx:"Needs a verified Lead" },
- Jeremiad:{ c:"#f0bd3e", sk:"THE COLUMNIST", strong:["audience"], weak:[], fx:"Raises the watching cult's worship" },
- Appeal:{ c:"#f29b3a", sk:"THE CELEBRITY", strong:["Furious"], weak:["Smug"], need:"companion", fx:"Uses your companion" },
- Silence:{ c:"#8d8496", sk:null, strong:["guilty"], weak:[], fx:"Works only on the guilty" }
-};
 const FOES = {
  usher:{ n:"Church usher", p:"halcyon", comp:6, st:["Pious","Charming"], f:"church", audience:true },
  runner:{ n:"Splice-runner", p:"cask", comp:6, st:["Smug","Furious"], f:"theogen", cites:true },
@@ -1000,25 +990,26 @@ function scrTitle() {
     <div class="row"><button class="btn primary" data-act="begin" ${spent === 12 ? "" : "disabled"}><span class="t">BEGIN: CHRISTMAS NIGHT <em>${spent === 12 ? "" : "spend 12"}</em></span></button></div>
   </div>`;
 }
-function scrPrologue() {
-  const p = S.flags.prologue || "birth";
-  const node = { id:"lowwater", f:"theogen", k:"beach" };
-  let body = "", ch = "";
-  if (p === "birth") {
-    body = PROLOGUE.birth.map(t => `<p class="tw">${esc(t)}</p>`).join("");
-    ch = [["help","Help deliver the child","Vow +1, Helix +1, Delphine owes you. A red check to stabilize her.","#3fe3d4"],["refuse","Refuse and climb out","Venom +1. You leave the child's health to the cult.","#d32f3f"],["record","Record it for a column","Readers +, Delphine's Trust −.","#f29b3a"],["emergency","Call emergency services","Sainthood +1. The Twin logs the child. The Emperor notices.","#f0bd3e"]].map(([a,t,d,c]) => `<button class="btn" style="--c:${c}" data-act="birth" data-arg="${a}"><span class="t">${t}</span><span class="d">${d}</span></button>`).join("");
-  } else if (p === "fire") {
-    body = `<p class="tw">${esc(S.flags.birthText || "")}</p>` + PROLOGUE.fire.map(t => `<p class="tw">${esc(t)}</p>`).join("");
-    ch = Object.entries(TEMPS).map(([k, v]) => `<button class="btn" data-act="temp" data-arg="${k}"><span class="t">Save ${v.save}</span><span class="d">${v.n}: ${Object.entries(v.b).map(([s, n]) => `${s} +${n}`).join(", ")}. ${v.flaw}</span></button>`).join("");
-  } else {
-    body = PROLOGUE.ride.map(t => `<p class="tw">${esc(t)}</p>`).join("");
-    ch = [["shuttle","A gold Ascension shuttle nobody ordered","Free, warm, hymns. Sainthood +1.",true],["ambulance","Wren's glowing Theogen ambulance","Helix +1. Only if you helped at the birth.", S.birth === "help"],["walk","Walk toward the bridge","Slow. No god hears you.",true]].map(([a,t,d,ok]) => `<button class="btn" data-act="ride" data-arg="${a}" ${ok ? "" : "disabled"}><span class="t">${t}</span><span class="d">${d}</span></button>`).join("");
-  }
-  return `<canvas class="scene-art" data-scene="lowwater" width="256" height="136" aria-label="Steep Ravine at night"></canvas>
-    <div class="textbox">${portrait(p === "birth" ? "delphine" : p === "fire" ? "moreau" : "fax")}<div class="say"><div class="speaker">PROLOGUE · LOW WATER</div>${body}</div></div>
-    <div class="choices">${ch}</div>`;
+/* ---------- cutscenes: story beats play as talk boxes over the picture, one page at a time ---------- */
+const CUT_SCREENS = ["intro", "prologue", "lock", "final"];
+function cutscene(key, canvas, bar, pages, menu, end) {
+  if (!S.cut || S.cut.key !== key) S.cut = { key, page: 0, typed: false };
+  S.cut.n = pages.length; S.cut.end = end || null; S.cut.menu = !!menu;
+  const i = Math.min(S.cut.page, menu ? pages.length : pages.length - 1), pg = pages[i], more = pages.length - i - 1;
+  const dlg = pg ? dlgPage(pg.name, pg.id, pg.txt, !S.cut.typed, pg.c, more ? `<span class="dlgmore">${more} more</span>` : "")
+    : dlgChoices(menu.q, menu.opts.map(([act, arg, t, d, c, off], k) => `<button class="dlgopt${off ? " locked" : ""}" data-act="${act}" data-arg="${arg}" ${off ? "disabled" : ""}><span class="k">${k + 1}</span><span${c ? ` class="dtag" style="--c:${c}"` : ""}>${esc(t)}</span> <em>${esc(d)}</em></button>`).join(""), menu.id || null, menu.name || "");
+  return `<div class="stage">${canvas}${dlg}</div><div class="intbar"><span>${esc(bar)}</span><span class="note">${pg ? "Space or Enter turns the page." : "Keys 1 to 9 choose. W and S move, Enter picks."}</span></div>`;
 }
-
+function scrPrologue() {
+  const p = S.flags.prologue || "birth", pg = t => ({ name: "Low Water", txt: t }); let pages, menu;
+  if (p === "birth") { pages = PROLOGUE.birth.map(pg);
+    menu = { q: "The baby is seizing. What do you do?", opts: [["birth","help","Help deliver the child","Vow +1, Helix +1, Delphine owes you. A red check to stabilize her.","#3fe3d4"],["birth","refuse","Refuse and climb out","Venom +1. You leave the child's health to the cult.","#d32f3f"],["birth","record","Record it for a column","Readers +, Delphine's Trust −.","#f29b3a"],["birth","emergency","Call emergency services","Sainthood +1. The Twin logs the child. The Emperor notices.","#f0bd3e"]] };
+  } else if (p === "fire") { pages = [S.flags.birthText || "", ...PROLOGUE.fire].filter(Boolean).map(pg);
+    menu = { q: "Moreau's jar, and one other thing. Which?", opts: Object.entries(TEMPS).map(([k, v]) => ["temp", k, "Save " + v.save, `${v.n}: ${Object.entries(v.b).map(([st, n]) => `${st} +${n}`).join(", ")}. ${v.flaw}`]) };
+  } else { pages = PROLOGUE.ride.map(pg);
+    menu = { q: "Three sets of lights. Which ride do you take?", opts: [["ride","shuttle","A gold Ascension shuttle nobody ordered","Free, warm, hymns. Sainthood +1.","#f0bd3e"],["ride","ambulance","Wren's glowing Theogen ambulance","Helix +1. Only if you helped at the birth.","#3fe3d4", S.birth !== "help"],["ride","walk","Walk toward the bridge","Slow. No god hears you."]] }; }
+  return cutscene("prologue:" + p, `<canvas class="scene-art" data-scene="lowwater" width="256" height="136" aria-label="Steep Ravine at night"></canvas>`, "PROLOGUE · LOW WATER", pages, menu);
+}
 /* ---------- the House ---------- */
 const ROOMS = [
  ["salon","The Salon","duchess","Assignment, the Halos, the Contract"],
@@ -1062,7 +1053,7 @@ function roomPanel(r) {
     const eyeBtns = ["blood","pale"].map(e => { const [path, step] = S.eyes[e]; return ["pure","corrupt"].map(pth => { const can = (path === "" || path === pth) && step < 4; const c = can ? cost[pth][step] : 0; const names = { blood:{ pure:["Tell","Unmask","Under","Witness"], corrupt:["Fib","Glamour","Forgery","The Great Lie"] }, pale:{ pure:["The Good Path","Flash","Sure Feet","The Long Look"], corrupt:["Held Breath","Stopped Beat","Stillness","The Stopped Clock"] } }; return B("eye", `${e}:${pth}`, `${e === "blood" ? "Blood" : "Pale"} eye, ${pth}: ${can ? names[e][pth][step] : "—"}`, can ? `${c} Sight. Step ${step + 1} of 4.` : (path && path !== pth ? `This eye is ${path}.` : "Complete."), !can || S.sight < c, pth === "pure" ? "#e8f4ff" : "#d32f3f"); }).join(""); }).join("");
     return head("mary", "THE ARCHIVE") + shopPanel("mary") + `<div class="pad" style="padding-top:0"><p class="note">Sight: <b>${S.sight}</b> (earned from Shulgin entries, blackouts you survive and the Spin Question). Eyes: blood ${S.eyes.blood[0] || "—"} ${S.eyes.blood[1]}, pale ${S.eyes.pale[0] || "—"} ${S.eyes.pale[1]}. Mortal needs both pure, with 5+ steps between them.</p></div><div class="choices">${ups.map(([k, n, d, c]) => B("up", k, `${n}${S.upgrades[k] ? " ✓" : ""}`, `${d}. ${c} Ink.`, S.upgrades[k] || S.ink < c, "#c48f52")).join("")}${eyeBtns}</div>`;
   }
-  if (r === "conservatory") return head("moreau", "THE CONSERVATORY") + `<div class="pad" style="padding-top:0"><p>Moreau is size ${S.issue} of 4 (and counting). Once per Issue he grants a free success in a showdown. ${S.moreauUsed ? "Used this Issue." : "Ready."}</p><p class="note">A houseplant whispers: "${esc(pick(["The Twin can't see in here. The fog can't either.","Delphine's courier walked into the glass.","Yara reads your old papers at night.","Someone pays for this house. Not Rivet's bank."]))}"</p></div>`;
+  if (r === "conservatory") return head("moreau", "THE CONSERVATORY") + `<div class="pad" style="padding-top:0"><p>Moreau is size ${S.issue} of 4 (and counting). Once per Issue, in a fight, he revives and heals the whole party. ${S.moreauUsed ? "Used this Issue." : "Ready."}</p><p class="note">A houseplant whispers: "${esc(pick(["The Twin can't see in here. The fog can't either.","Delphine's courier walked into the glass.","Yara reads your old papers at night.","Someone pays for this house. Not Rivet's bank."]))}"</p></div>`;
   if (r === "press") { const L = S.notebook.filter(i => i.kind === "lead").length; return head("fax", "THE PRESS") + `<div class="choices">${B("layout", "", S.filed ? "Column filed" : isNext("room", "press") ? "▶ NEXT · Lay out tonight's column" : "Lay out tonight's column", S.filed ? "Wait for the press." : `${L} Lead${L === 1 ? "" : "s"} written down. Three make a strong column.`, S.filed || L < 1, "#f29b3a")}</div>`; }
   if (r === "rest") { const day = toDeadline() <= 0 && S.issue < 6, toDusk = S.issue * 24 - S.T;
     const G = (act, t, d, glow, dis, c) => `<button class="btn${glow ? " nextglow" : ""}" style="--c:${c}" data-act="${act}" ${dis ? "disabled" : ""}><span class="t">${t}</span><span class="d">${d}</span></button>`;
@@ -1683,12 +1674,16 @@ const CITY = (() => {
   const reach = () => { const seen = new Set([key(...at.house)]), q = [at.house]; while (q.length) { const [c, r] = q.shift(); for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const k = key(c + dx, r + dy); if (cells[k] && !seen.has(k)) { seen.add(k); q.push([c + dx, r + dy]); } } } return seen; };
   for (const n of cn) { let [c, r] = at[n.id], guard = 0; while (!reach().has(key(...at[n.id])) && guard++ < 30) { const [hc, hr] = at.house; if (c !== hc) c += Math.sign(hc - c); else r += Math.sign(hr - r); if (!cells[key(c, r)]) cells[key(c, r)] = { c, r }; } }
   const ok = reach(); for (const k in cells) if (!ok.has(k)) delete cells[k];
-  return { CW, CH, cells, at, key };
+  // the places past the water: one screen each, joined to the pier or the bridge they are reached from
+  const far = (id, from, dx, dy) => { let [c, r] = at[from]; do { c += dx; r += dy; } while (cells[key(c, r)]); cells[key(c, r)] = { c, r, node: id, far: true }; at[id] = [c, r]; };
+  far("rock", "wharf", 0, -1); far("mountain", "span", 0, -1); far("tomales", "mountain", 0, -1); far("treasure", "ferry", 1, 0); far("berkeley", "treasure", 1, 0);
+  const all = Object.values(cells), c0 = Math.min(...all.map(q => q.c)), r0 = Math.min(...all.map(q => q.r));
+  return { CW: Math.max(...all.map(q => q.c)) - c0 + 1, CH: Math.max(...all.map(q => q.r)) - r0 + 1, c0, r0, cells, at, key };
 })();
 const CITY_DOOR = [11, 2];
 Object.values(CITY.cells).forEach(cell => {
-  const { c, r, node } = cell, id = CITY.key(c, r), n = node && BY[node], cn = N.filter(inCity);
-  const near = n || cn.map(m => [Math.hypot(CITY.at[m.id][0] - c, CITY.at[m.id][1] - r), m]).sort((a, b) => a[0] - b[0])[0][1];
+  const { c, r, node } = cell, id = CITY.key(c, r), n = node && BY[node], cn = N.filter(m => CITY.at[m.id]);
+  const near = n || cn.filter(m => !CITY.cells[CITY.key(...CITY.at[m.id])].far).map(m => [Math.hypot(CITY.at[m.id][0] - c, CITY.at[m.id][1] - r), m]).sort((a, b) => a[0] - b[0])[0][1];
   const green = ["forest", "park", "hill", "beach"].includes(near.k), ground = near.k === "beach" ? "s" : green ? "," : "p", wall = green ? "T" : "B";
   const nb = { up: CITY.cells[CITY.key(c, r - 1)], down: CITY.cells[CITY.key(c, r + 1)], left: CITY.cells[CITY.key(c - 1, r)], right: CITY.cells[CITY.key(c + 1, r)] };
   const g = Array.from({ length: 9 }, () => Array(16).fill(ground)), road = green ? ":" : "R", portals = [], name = x => x.s || x.n.replace(/^The /, "");
@@ -1718,23 +1713,34 @@ function cityHint(sign) {
   const [tc, tr] = CITY.at[t], dx = tc - F.cell[0], dy = tr - F.cell[1], nm = BY[t].n;
   if (!dx && !dy) return `${sign ? here + ". " : ""}Next: ${nm} is right here. Walk in at the lit door.`;
   const bl = v => `${Math.abs(v)} ${Math.abs(v) === 1 ? "block" : "blocks"}`, parts = []; if (dy) parts.push(`${bl(dy)} ${dy < 0 ? "north" : "south"}`); if (dx) parts.push(`${bl(dx)} ${dx < 0 ? "west" : "east"}`);
-  return `${sign ? here + ". " : ""}Next: ${nm}, ${parts.join(" and ")} of here. Walking in costs time. Press M for the map and the rides.`;
+  return `${sign ? here + ". " : ""}Next: ${nm}, ${parts.join(" and ")} of here. Walking in costs time, and a crossing costs what the ferry or the bus does. Press M for the map and the rides.`;
 }
 function toStreet() {   // step out of a door onto the street outside it
   const cell = CITY.at[S.at]; if (!cell) return false; const id = CITY.key(cell[0], cell[1]);
   S.field = id; S.fieldSpawn = [CITY_DOOR[0], CITY_DOOR[1] + 1, "down"]; S.screen = "field"; S.fieldSay = ""; S.fieldSayOpen = false; S.scene = null; S.shop = null; plReset("field:" + id); fadeIn(); render(); return true;
 }
-function cityEnter(p) {   // walked into a place's door: this is the On foot ride
-  const back = () => { PL.c = PL.tc = p.c; PL.r = PL.tr = p.r + 1; PL.x = PL.c * 16; PL.y = PL.r * 16; PL.dir = "down"; }, id = p.node;
-  if (id !== S.at) { const m = MODES.find(x => x.id === "foot"), ok = rideOk(m, BY[S.at], BY[id]); let h = m.time(BY[S.at], BY[id]); if (S.issue === 6 && nightT() >= 6 && nightT() < 7) h *= 2;
-    if (ok !== true) { FLASH = [ok, 110]; return back(); }
-    if (h > left()) { FLASH = ["No time left tonight to walk in there.", 110]; return back(); } }
-  fadeTo(() => { plReset(null); if (id !== S.at) return travel(id, "foot"); if (id === "house") S.screen = "house"; else enterScene(id); render(); });
+function cityRoute(a, b) {   // the legs from one place to another: on foot inside the City, the ferry, bus or van past the water
+  const legs = []; let cur = a;
+  const leg = to => { const A = BY[cur], B = BY[to]; let m = MODES[0];
+    if (!(inCity(A) && inCity(B))) m = ["ferryboat", "bus", "van"].map(id => MODES.find(x => x.id === id)).find(x => x.ok(A, B, S) === true) || MODES.find(x => x.id === (A.id === "rock" || B.id === "rock" ? "ferryboat" : "bus"));
+    legs.push({ from: cur, to, m }); cur = to; };
+  if (!inCity(BY[cur])) leg(HUB[cur]); const hb = inCity(BY[b]) ? b : HUB[b]; if (cur !== hb) leg(hb); if (cur !== b) leg(b); return legs;
+}
+function cityEnter(p) {   // walked into a place's door: the walk, and any crossing, cost the same time as the rides
+  const back = () => { PL.c = PL.tc = p.c; PL.r = PL.tr = p.r + 1; PL.x = PL.c * 16; PL.y = PL.r * 16; PL.dir = "down"; }, id = p.node, fail = t => { FLASH = [t, 110]; back(); };
+  let legs = [];
+  if (id !== S.at) { if (S.delirium && id !== "house") return fail("Delirium: you can only go home to sleep.");
+    legs = cityRoute(S.at, id); const dbl = S.issue === 6 && nightT() >= 6 && nightT() < 7 ? 2 : 1; let h = 0;
+    for (const L of legs) { const ok = L.m.ok(BY[L.from], BY[L.to], S); if (ok !== true) return fail(ok); L.h = L.m.time(BY[L.from], BY[L.to]) * dbl; h += L.h; }
+    if (h > left()) return fail("No time left tonight to get in there."); }
+  fadeTo(() => { plReset(null);
+    if (id !== S.at) { const last = legs.pop(); legs.forEach(L => { spend(L.h); say(`${L.m.name} to ${BY[L.to].n}: ${hrs(L.h)} Hr.`, L.m.c); S.at = L.to; }); return travel(id, last.m.id); }
+    if (id === "house") S.screen = "house"; else enterScene(id); render(); });
 }
 function drawCity(g, F, frame) {
   if (F.node) { const n = BY[F.node], [dc, dr] = CITY_DOOR, tn = cityTarget() === F.node; const lab = (n.s || n.n.replace(/^The /, "")).toUpperCase().slice(0, 16), lw = lab.length * 6 + 4, lx = Math.max(2, Math.min(254 - lw, dc * 16 + 8 - lw / 2)); rect(g, lx, dr * 16 - 15, lw, 10, "#0d0a14cc"); ptext(g, lab, lx + 2, dr * 16 - 13, FAC[n.f] || "#efe7f0", 1, null); if (tn) marker(g, dc * 16, dr * 16, "#f29b3a", false, frame, true); }
   const t = cityTarget(), mx = 256 - CITY.CW * 3 - 3, my = 144 - CITY.CH * 3 - 3; rect(g, mx - 2, my - 2, CITY.CW * 3 + 3, CITY.CH * 3 + 3, "#0d0a14cc");
-  Object.values(CITY.cells).forEach(q => { const me = q.c === F.cell[0] && q.r === F.cell[1], tg = t && q.node === t; rect(g, mx + q.c * 3, my + q.r * 3, 2, 2, me ? (frame % 2 ? "#ffffff" : "#d32f3f") : tg ? "#f29b3a" : q.node ? "#9a90a8" : "#4a4458"); });
+  Object.values(CITY.cells).forEach(q => { const me = q.c === F.cell[0] && q.r === F.cell[1], tg = t && q.node === t; rect(g, mx + (q.c - CITY.c0) * 3, my + (q.r - CITY.r0) * 3, 2, 2, me ? (frame % 2 ? "#ffffff" : "#d32f3f") : tg ? "#f29b3a" : q.node ? "#9a90a8" : "#4a4458"); });
 }
 const fieldThings = id => FIELDS[id || (inField() ? PL.node.slice(6) : S.field)].things.filter(t => !(t.act === "moreau" && S.flags.moreau));
 function fieldUse(t) {
@@ -1855,10 +1861,9 @@ function drawIntro(cv, i) {
   pbar(g, ["BERKELEY, 2044", "THE LAB NOTEBOOK", "MOUNT TAMALPAIS, 2044–2049", "CHRISTMAS NIGHT, 2049"][i], "#b9b4c4");
 }
 function scrIntro() {
-  const i = S.introI || 0, last = i >= INTRO.length - 1;
-  return `<canvas class="scene-art" data-intro="${i}" width="256" height="144" aria-label="${esc(INTRO[i])}"></canvas>
-    <div class="textbox">${portrait(i === 0 ? "eli2044" : "hellrot")}<div class="say"><div class="speaker">${i === 0 ? "ELI ROTHSCHILD" : "HELL ROT"} · ${i + 1} OF ${INTRO.length}</div><p class="tw">${esc(INTRO[i])}</p></div></div>
-    <div class="choices"><button class="btn primary nextglow" data-act="intronext"><span class="t">${last ? "▶ WHO ARE YOU NOW?" : "▶ NEXT"}</span></button><button class="btn" data-act="introskip"><span class="t">Skip the intro</span></button></div>`;
+  const i = S.introI || 0;
+  return cutscene("intro:" + i, `<canvas class="scene-art" data-intro="${i}" width="256" height="144" aria-label="${esc(INTRO[i])}"></canvas>`, `THE STORY SO FAR · ${i + 1} OF ${INTRO.length}`, [{ name: i === 0 ? "Eli Rothschild" : "Hell Rot", id: i === 0 ? "eli2044" : "hellrot", txt: INTRO[i] }], null, "intronext")
+    + `<div class="choices"><button class="btn" data-act="introskip"><span class="t">Skip the intro</span></button></div>`;
 }
 
 const INTRO = ["Berkeley, 2044. Three in the morning in the gas suite. A bench of xenon tanks. A monitor that measures how conscious you are. You're a student with brown hair and brown eyes. Nobody looks at you twice. You built the measure. Now you're testing it on yourself. The number drops to zero. It stays there four minutes. So does your heart.", "Fax finds you on the floor and brings you back. When you can hold a pen, you write one line in the lab notebook: WENT TO HELL. IT ROTS. By breakfast the whole lab calls you Hell Rot. The face in the mirror isn't yours. Your hair has gone white to the roots, wild and spiked on one side, sleek on the other. The eye under the wild side is dark red, almost black. The eye under the sleek side is almost white.", "A month later you walk out of the lab with an axolotl in a jar. You walk until the road ends. It ends at a shack nobody wants, on the side of Mount Tamalpais. You quit the gas the hard way. Your hands go numb. Words go missing. You call it the Rot.", "Five years clean. You wrote three papers high at four in the morning. You barely remember them. Now they're somebody's scripture. Tonight is Christmas, and the lowest tide of the year. Down at Steep Ravine, the hot springs will be uncovered. And warm."];
@@ -1866,7 +1871,7 @@ const FIELD_ENTER = {"cabin": "The shack is cold. The window rattles. Outside, f
 window.__spots = () => S && S.scene ? spotsFor(BY[S.scene.node]) : [];   // test hook
 window.__city = { at: CITY.at, cells: CITY.cells, cur: () => S && FIELDS[S.field] && FIELDS[S.field].cell, target: () => cityTarget(), map: () => FIELDS[S.field].map };   // test hook
 window.__pl = () => Object.assign({ fade: FADE && FADE.phase, keys: JSON.stringify(KEYS) }, PL);                                                   // test hook
-window.__rpg = { bt: () => BT, S: () => S, startBattle: o => startBattle(o), bx: () => BX, sprite: (a, s) => foeSprite(a, s), hero: id => nesSprite(id, "left", 0) };   // test hook
+window.__rpg = { bt: () => BT, S: () => S, render: () => render(), toStreet: () => toStreet(), startBattle: o => startBattle(o), bx: () => BX, sprite: (a, s) => foeSprite(a, s), hero: id => nesSprite(id, "left", 0) };   // test hook
 const dpad = () => `<div class="dpad" aria-label="Walk controls"><button data-pad="left" aria-label="Walk left">◀</button><button data-pad="up" aria-label="Walk up">▲</button><button data-pad="down" aria-label="Walk down">▼</button><button data-pad="right" aria-label="Walk right">▶</button><button data-pad="run" class="bbtn" aria-label="Hold to run">B</button><button data-pad="a" class="abtn" aria-label="Use what you face">A</button></div>`;
 
 const SCENES = {"loin:1": [["", "The Ghost Diner smells of burnt coffee and wet wool. Every booth faces the door."], ["benny", "Benny slides into your booth. \"Cops clear the hotels tonight. For the developers. Two a.m.\" He taps the table twice and leaves you his bill."], ["", "At two the door bangs open. A cop grabs a kid by the collar. Her sleeve rides up. Her wrist glows cyan."], ["mamarue", "Mama Rue stands up slowly. She looks the cop in the eye. She throws her coffee in his face."], ["", "The cup is still in the air when the whole diner stands."]], "haight:2": [["", "Tie-dye in the windows. Nitrous in the air. Every shop on Haight sells 1967 by the gram."], ["", "Behind a poster shop, twenty people sit in folding chairs. Each wears a mask. Each has a number on the back of one hand."], ["", "Number 31 stands, sways, and walks out. You follow him six blocks to an empty room."], ["", "He sits on the floor and recites the Lifeboat's terms of service. Word for word. Smiling. On his wall someone wrote his name eleven times, each one smaller."]], "geary:2": [["", "Twelve thousand people fill the glass cathedral, staring up at their own faces. The Twin has made every face prettier."], ["halcyon", "Sister Halcyon lifts her hands. \"You were always divine.\" Twelve thousand Halos chime."], ["", "In the front row a girl with a glowing arm tugs her sleeve down to her knuckles."], ["", "Then the screen stutters. For one frame every face is the same old man in a dented crown. Gold letters: WE APOLOGIZE FOR THE INCONVENIENCE. NORTON II."], ["", "The congregation applauds. They think it is part of the show."]], "spire:6": [["", "Market Street at dusk. A thousand bikes, wall to wall. Bells, horns, a sound system on a cargo bike."], ["", "On every screen in the Spire, the Twin's feed freezes on a blur of wheels. It can't track this many faces."], ["pru", "Pru checks her watch. \"One hour. Anything you need to do where it can't see you, do it now.\""]], "rivet:2": [["", "Every window on Rivet Hill is lit. Only robots live here. They still set the table for one."], ["", "Under gold-rimmed takeout boxes in the kitchen dumpster, you find a denim apron. Old Rivet denim, 1873 stitching. The family's first product."], ["", "A name tag is sewn in the pocket: JULIAN. The thread is new. The receipt says November, a month after the funeral."]], "blackhouse:3": [["", "The Black House has no curtains. Every room is lit. Anyone on the street can look in."], ["magister", "\"Read anything you like,\" the Magister says, waving at a lectern. \"We're not ashamed of our money.\""], ["", "The ledger is open. On page three you get it. Every donor to the Theogen clinics also paid for a seat at the Ascension. They're buying both gods."]], "blackhouse:6": [["", "Black candles, black champagne, a cake shaped like a tombstone. Your name is on it in icing."], ["magister", "\"We write everyone's obituary before midnight,\" the Magister says. \"It's a kindness. Want to read yours?\""], ["", "The card has two endings written on it. Neither one is crossed out."]], "trident:5": [["", "Fog below, stars above. The City's lights blur like a wet photograph. The transmitter hums through your shoes."], ["benny", "Benny holds out two canisters. \"This one helps you remember. This one helps you forget. Same price.\" His hands shake. He won't say which is which."]], "forest:5": [["", "Eucalyptus trees drip like slow rain. Among them sits an abandoned lab, one window lit."], ["", "Through the glass: a baby in a padded cradle, wires on her scalp. Two people in Auric gold read her numbers like stock prices."], ["", "She isn't crying. She's watching the window. She's watching you."], ["wren", "When the door gives, Wren goes past you to the cradle. She unclips the wires from Ione's scalp one by one. She says each name as it comes off."]], "baths:3": [["", "Warm air rises from the old pools. A hundred people glow in the dark like a reef."], ["delphine", "Delphine walks beside you, barefoot on wet stone. \"They read your papers,\" she says. \"Footnotes and all.\""], ["", "A woman in the congregation quotes your third paper back to you. She gets one word wrong. You don't correct her."], ["", "Further down, past a door with no sign, the glow turns patchy. Someone is singing to stop shaking."], ["wren", "Wren is at a steel sink by the door, washing her hands. Ten minutes later, when you walk back past, she's still washing."]], "baths:4": [["", "The cradle in the tunnels is empty. The blanket is still warm. The mobile above it still turns."], ["delphine", "Delphine doesn't scream. She stands very straight. The light under her skin flickers like a bad bulb."], ["wren", "Wren's scrubs are on inside out. She hasn't slept. She folds the same blanket, unfolds it, folds it again."], ["", "By dawn the Mission is papered with LOST. The flyers have no photo. Delphine says the Twin would just use it."]], "cradle:3": [["", "Half the lab is underwater. Small fish move between the benches."], ["otto", "Otto touches a dry bench with two fingers, like touching a headstone. \"This is where she was brilliant,\" she says. \"Before she was holy.\""], ["", "On the wall, a peeling startup logo shows a double helix in a crown. Under it, in marker: SHIP IT."]], "cradle:4": [["", "The Brandvold annex smells of rust and something sweet. The gas cabinet door hangs open."], ["", "The 2044 logs are still on the screen. The last entry is yours. You don't remember writing it."], ["", "In a drawer is a notebook in neat handwriting. One line is underlined twice."]], "mission:4": [["", "The murals update live. On one wall your face is gold leaf with a halo. Across the street it glows cyan, a double helix where your heart should be."], ["", "Painters on both sides work all night. Nobody asked you to sit for it."], ["cask", "Brother Cask studies the gold wall, arms folded. \"They got your nose wrong,\" he says. \"We got it right.\""]], "dome:2": [["", "Forty brides in white climb the Dome steps, a Halo pinned to each veil. They're marrying the Twin before the year ends."], ["sunday", "Mayor Sunday blesses them from a cue card. He reads \"until death do you part,\" laughs, then stops."], ["halcyon", "Sister Halcyon means every word. That's worse."]], "dome:5": [["", "The recount room smells of toner. A clerk hands you a clipboard: the Index test the BFF are suing over."], ["", "Twenty questions. You answer honestly. The machine prints your score. The clerk folds the paper before you can read it."], ["desh", "Down the hall Desh testifies through his typing aid. Every keystroke is loud in the quiet."]], "dome:6": [["", "The rotunda is full and nobody sits. The result comes in on paper. Nobody trusts a screen tonight."], ["", "The clerk reads it twice. The second time is slower, as if the number might change."]], "fogbelt:1": [["", "The Lantern is a church hall with blue curtains and forty cots. All taken."], ["marisol", "Marisol ladles soup without looking up. \"No Halo, no problem. We just ask your name. Lie if you want.\""], ["", "At the end table a man talks to the fog through the window. It seems to answer."]], "fogbelt:3": [["", "Three hundred people stand on Ocean Beach around a fire of Christmas trees. Somebody made Karl a birthday cake out of sand."], ["", "At midnight they all breathe in at once. The fog pours into three hundred mouths. Everyone on the beach laughs at the same joke."], ["", "You don't know what the joke was. You laughed too."]], "fogbelt:4": [["", "A gold-edged Church envelope sits unopened on the soup table. Inside is enough money for every bed for ten years."], ["", "One condition, in small print: a Halo reader at the door."], ["marisol", "The sisters turn to you. \"You write things down,\" one says. \"What would you do?\""]], "baker:6": [["", "Baker Beach, New Year's Eve. The bonfire is three stories tall. It's built from everything the City wants to forget this year."], ["saintnobody", "Saint Nobody hands you a marker and a dead Halo. \"Write what you're burning.\""], ["", "Behind the flames, the bridge vanishes into the fog, one light at a time."]], "fill:1": [["", "The king tide comes over the seawall at sundown, quiet as a cat. By eight the Fill is knee-deep."], ["", "The Auric Order's Old Lodge has its doors open and its basement full. Men in gold-trimmed waders haul boxes up the stairs. Not furniture. Paper."], ["pell", "Augustus Pell watches from a dry step, smoking. \"Funny what people save first.\""]], "palace:6": [["", "Twelve thousand people in white stand in rows around the old rotunda, each holding a Halo like a candle."], ["halcyon", "Sister Halcyon walks the rows, touching foreheads. Her hands shake. She smiles anyway."], ["", "On the dome, a countdown. On the lagoon, its reflection, a little behind."]], "presidio:4": [["", "One lamp lights the lodge room. On the altar sits an 1849 gold pan. It's been polished so long the bottom is thin as foil."], ["", "The minute book lies beside it. One page was cut out with a razor, very neatly."], ["hale", "Dr. Hale steps out of the dark, coat on. \"I cut it,\" she says. \"I've been waiting for someone to notice.\""]], "span:6": [["", "The glass skywalk sways under the bridge. Wind hums through the cables like a held note."], ["", "On the south tower, cyan canisters glow in a row, hooked to the fog intakes. Theogens in white open the valves."], ["wren", "Wren holds Ione inside her coat. She sees you and doesn't hide it. \"She's cried since the first valve,\" she says. \"Delphine says it's joy.\""]], "wharf:1": [["", "Sea lions sleep on the sidewalk. Tide laps at the doors of the Musée Mécanique."], ["", "Laffing Sal's glass case is dark. You put in a coin anyway. She doesn't laugh. Her head turns, slowly, toward you."], ["laffingsal", "\"WE KNOW YOUR NAME, HELL ROT,\" says a voice that isn't hers. \"WE HAVE ALWAYS LIKED YOUR WORK.\" Then she laughs and laughs and doesn't stop."]], "northbeach:1": [["", "Water on the floor. Folding chairs on pallets. A coffee urn on a very long cord."], ["", "Twelve people. Nobody looks at a phone. A woman says she has nineteen days. Everybody claps like it's a hundred years."], ["junie", "Junie sits next to you and says nothing. She doesn't have to."]], "chinatown:1": [["", "Steam, red lanterns, and Cantonese opera from a radio under a tarp."], ["", "The fishmonger's tank holds fish that glow faintly at the gills."], ["", "\"For the Theogens,\" the fishmonger says, netting one. \"Cash. They take them down Geary in a cooler every Tuesday.\" He wraps it in yesterday's Mondo 3000, your column face up."]], "union:1": [["", "In every shop window on Union Square a dead relative waves. Grandmothers in sweaters. Fathers in Santa hats. All a little too smooth."], ["", "A girl presses her hand to the glass. Her mother presses back, half a second late."], ["", "Around the corner the returns line runs down Stockton. Nobody in it holds a sweater."]], "coit:4": [["", "The 1934 murals show workers, farmers, a man with a newspaper, and a steel chair with straps and a crown of electrodes."], ["huck", "Huck Baptiste stands guard, saying nothing. His eyes go to the chair and away, again and again."], ["", "A wristband lies on the floor: TEST SUBJECT 31. You've seen that number before."]], "coit:6": [["", "The feed is live. Sunday shakes hands with the test subject in the chair. The lights dim. The rig is drawing power."], ["", "The woman in the chair opens her mouth. Sunday's campaign slogan comes out, over and over, in her own voice."], ["", "The feed cuts to a test pattern. Someone in the crowd starts crying."]], "park:3": [["", "Black tie under the Academy's living roof. Penguins in the tank behind the bar. Old Dee accepts a crystal award shaped like an open hand."], ["olddee", "\"We tell each other the truth here,\" he says. The whole room laughs like it's a joke."], ["rosa", "Across the room Rosa Quint checks her phone too often. A waiter has refilled her glass three times. She hasn't touched it."]], "ferry:2": [["", "The clock face on the Ferry Building writes in fog. Letters form, hold, and blow apart: WE DECREE A HAT FOR THE MAYOR."], ["emperor", "Under it, two hundred Nortonians in paper crowns sing the decree to a carol tune. They take it very seriously. They're having the time of their lives."]], "ferry:6": [["", "Feathers everywhere. A thousand people beat each other with pillows on the Embarcadero. The fireworks barge waits for midnight."], ["", "A pillow bursts over your head. Somebody shouts HAPPY NEW YEAR an hour early. Nobody corrects them."]], "rock:2": [["", "The ferry docks in fog. Alcatraz Longevity's sign glows gold. The cells are clinics now, with waiting lists."], ["duchess", "In the vault the Duchess stands at two steel doors. Her parents' names are on them. She touches the frost with one glove. \"They hated each other,\" she says. \"Now they share a wall forever.\""], ["", "Fog comes in through a vent and writes on the frost: WE COULD GIVE THEM BACK TO YOU. She wipes it off with her sleeve."]], "treasure:4": [["", "The plant runs all night. One line makes gold Halos. The next makes cyan splice canisters. Same robots. Same lunch room."], ["vail", "Cornelius Vail shows you both with the same smile. \"We're not a church,\" he says. \"We're a supplier.\""]], "tomales:4": [["", "Six shaved heads wave you in at the gate. Nobody speaks. The farm smells of cut grass and woodsmoke."], ["ana", "In the barn, a circle of chairs. A woman sits in the middle while the others shout at her. It's Ana Reyes. She nods along."], ["olddee", "Old Dee pats your shoulder. \"You'll sit in the middle someday,\" he says. \"Everybody does.\""]]};
@@ -2077,7 +2082,9 @@ const BX = (() => {
     halcyon: E("Sister Halcyon", "halcyon", "church", { hp: 220, sp: 80, atk: 8, def: 9, mag: 11, res: 13, spd: 9, luk: 8 }, { hp: 30, sp: 4, atk: 1.5, def: 1.4, mag: 2.2, res: 1.8, spd: .9, luk: .5 }, ["truth"], ["spirit"], ["sermonx", "bless", "compliment", "halobeam"], 90, 40, [["habit", 1], ["tonic", 1]], .75),
     cask: E("Brother Cask", "cask", "theogen", { hp: 260, sp: 60, atk: 15, def: 11, mag: 6, res: 8, spd: 7, luk: 6 }, { hp: 34, sp: 3, atk: 2.4, def: 1.8, mag: .8, res: 1.2, spd: .8, luk: .5 }, ["truth"], ["phys"], ["slam", "rally", "glow"], 110, 50, [["kevlar", 1], ["burrito", 1]], 1.15),
     olddee: E("Old Dee and the Circle", "olddee", "church", { hp: 300, sp: 90, atk: 9, def: 10, mag: 12, res: 14, spd: 8, luk: 9 }, { hp: 36, sp: 4, atk: 1.6, def: 1.6, mag: 2.4, res: 2, spd: .8, luk: .6 }, ["truth"], ["noise"], ["gameon", "compliment", "sermonx", "bless"], 140, 60, [["mood", 1], ["tonic", 2]], .7),
-    sunday: E("Mayor Sunday", "sunday", "machine", { hp: 320, sp: 90, atk: 12, def: 11, mag: 14, res: 11, spd: 9, luk: 9 }, { hp: 38, sp: 4, atk: 2, def: 1.7, mag: 2.3, res: 1.8, spd: .9, luk: .6 }, ["truth"], ["spirit"], ["slogan", "recount", "upload", "taser"], 170, 80, [["presspass", 1], ["tonic", 2]], .85)
+    sunday: E("Mayor Sunday", "sunday", "machine", { hp: 320, sp: 90, atk: 12, def: 11, mag: 14, res: 11, spd: 9, luk: 9 }, { hp: 38, sp: 4, atk: 2, def: 1.7, mag: 2.3, res: 1.8, spd: .9, luk: .6 }, ["truth"], ["spirit"], ["slogan", "recount", "upload", "taser"], 170, 80, [["presspass", 1], ["tonic", 2]], .85),
+    emperor: E("The Emperor", "emperor", "church", { hp: 300, sp: 99, atk: 9, def: 11, mag: 14, res: 13, spd: 9, luk: 9 }, { hp: 34, sp: 4, atk: 1.6, def: 1.7, mag: 2.4, res: 2, spd: .9, luk: .6 }, ["truth"], ["spirit"], ["sermonx", "halobeam", "compliment", "bless"], 200, 0, [], .8),
+    delphine: E("Delphine Ash", "delphine", "theogen", { hp: 280, sp: 99, atk: 10, def: 9, mag: 14, res: 12, spd: 10, luk: 9 }, { hp: 32, sp: 4, atk: 1.7, def: 1.5, mag: 2.4, res: 1.9, spd: 1, luk: .6 }, ["truth"], ["chem"], ["glow", "rally", "bless", "whisper"], 200, 0, [], .8)
   };
 
   /* ---- items ---- */
@@ -2133,7 +2140,7 @@ const BX = (() => {
     machine: [["cop"], ["cop", "canvasser"], ["riotdrone"], ["rig"], ["canvasser", "canvasser", "riotdrone"]],
     fog: [["wisp", "wisp"], ["gull", "gull"], ["sealion"], ["foghound"], ["foghound", "gull"]]
   };
-  const BOSSES = { halcyon: ["halcyon", "usher"], cask: ["cask", "enforcer"], olddee: ["olddee", "merged", "merged"], sunday: ["sunday", "cop", "riotdrone"] };
+  const BOSSES = { halcyon: ["halcyon", "usher"], cask: ["cask", "enforcer"], olddee: ["olddee", "merged", "merged"], sunday: ["sunday", "cop", "riotdrone"], gods: ["emperor", "delphine"] };
   const ISSUE_LV = [1, 3, 6, 9, 12, 15, 17];   // index = issue (0 = Prologue)
 
   function xpToNext(lv) { return Math.round(12 * Math.pow(lv, 1.3)) + 6; }
@@ -2591,6 +2598,7 @@ function btFinish() { sceneIntoView();
   const o = BT.o, res = BT.res; BT = null;
   S.screen = S.btRet === "scene" && !S.scene ? "house" : (S.btRet || "house"); S.encGap = 0;
   if (res === "lose") {
+    if (o.onLose) { restoreParty(.5); return o.onLose(); }
     if (o.kind === "boss" && o.node) S.done = S.done.filter(x => x !== o.node + "-boss");
     restoreParty(.5);
     if (S.issue < 1) { HEROES_ORDER.forEach(id => { const m = charStats(id).s; S.chars[id].hp = m.hp; S.chars[id].sp = m.sp; }); if (o.kind === "tutorial") { S.flags.tutFight = false; S.encGap = 2; if ((S.inv.coffee || 0) < 2) S.inv.coffee = 2; } return; }
@@ -2987,7 +2995,8 @@ const dlgOpen = () => !!document.querySelector("#screen .dlg");
 let TYPING = false;
 const DLG_ACT = {
   dlgnext() {
-    if (TYPING) { if (S.santa) S.santa.typed = true; if (S.scene) S.scene.twSeen = (S.scene.shown ?? 0) + 1; S.fieldSayTyped = true; S.houseDlgTyped = true; return; }
+    if (TYPING) { if (S.cut) S.cut.typed = true; if (S.santa) S.santa.typed = true; if (S.scene) S.scene.twSeen = (S.scene.shown ?? 0) + 1; S.fieldSayTyped = true; S.houseDlgTyped = true; return; }
+    if (S.cut && CUT_SCREENS.includes(S.screen)) { const c = S.cut; if (c.page >= c.n - 1 && !c.menu) { if (c.end) { S.cut = null; ACT[c.end](); } return; } c.page++; c.typed = false; return; }
     if (S.screen === "field") { S.fieldSayOpen = false; return; }
     if (S.screen === "santa" && S.santa) { S.santa.page = (S.santa.page || 0) + 1; S.santa.typed = false; return; }
     if (S.screen === "house" && S.houseDlg && S.houseDlg.length) { S.houseDlg.shift(); S.houseDlgTyped = false; return; }
@@ -3288,66 +3297,6 @@ function travel(dest, modeId) {
   if (S.clar <= 0) return blackout(); render();
 }
 
-/* ---------- showdowns ---------- */
-function startShowdown(foe) {
-  const F = FOES[foe]; S.sd = { foe, comp: F.comp, max: F.comp, stance: pick(F.st), streak: { m: null, n: 0 }, lines: [`${F.n} squares up. Stance: ${"…"}`] };
-  S.sd.lines = [`${F.n} squares up.`]; S.screen = "showdown"; render();
-}
-function scrShowdown() {
-  const sd = S.sd, F = FOES[sd.foe];
-  const hasLead = S.notebook.some(i => i.kind === "lead") || S.memory.some(i => i.kind === "lead");
-  const verified = S.notebook.some(i => i.kind === "lead");
-  const modes = Object.entries(MODEDEF).map(([name, m]) => {
-    let dis = false, why = m.fx;
-    if (m.need === "evidence" && !hasLead) { dis = true; why = "Needs a Lead."; }
-    if (m.need === "verified" && !verified) { dis = true; why = "Needs a written-down Lead."; }
-    if (m.need === "companion" && S.comp === "none") { dis = true; why = "You're alone."; }
-    const strong = m.strong.includes(sd.stance) || (m.strong.includes("cites") && F.cites) || (m.strong.includes("guilty") && F.guilty) || (m.strong.includes("audience") && F.audience);
-    const weak = m.weak.includes(sd.stance);
-    const sk = m.sk ? skill(m.sk) : 3, dc = F.boss ? 10 : 8;
-    return `<button class="btn" style="--c:${m.c}" data-act="mode" data-arg="${name}" ${dis ? "disabled" : ""}><span class="t">${name}<em>${odds(sk, dc)}%</em></span><span class="d">${strong ? "▲ strong vs " + sd.stance + ". " : weak ? "▼ weak vs " + sd.stance + ". " : ""}${why}</span></button>`;
-  }).join("");
-  const moreau = !S.moreauUsed ? `<button class="btn" style="--c:#f7a6c2" data-act="moreau"><span class="t">Moreau<em>once per Issue</em></span><span class="d">A free success. He regrows whatever it costs him.</span></button>` : "";
-  return `<div class="sd">
-      <div class="fighter${sd.fx && sd.fx.hurt ? " hurt" : ""}">${portrait("hellrot", "big")}<div style="flex:1"><div class="speaker">HELL ROT</div><div class="eyebrow">CLARITY ${S.clar}/${maxClar()}</div><div class="hp" style="--c:#e8f4ff"><i ${sd.fx && sd.fx.hurt ? 'class="chg"' : ""} style="width:${S.clar / maxClar() * 100}%;--from:${sd.fx ? sd.fx.clar / maxClar() * 100 : 0}%"></i></div></div></div>
-      <div class="fighter${sd.fx && sd.fx.hit ? " hit" : ""}">${portrait(F.p, "big", F.n)}<div style="flex:1"><div class="speaker">${esc(F.n).toUpperCase()}</div><div class="eyebrow">${F.debate ? "CERTAINTY" : "COMPOSURE"} ${sd.comp}/${sd.max} · STANCE: ${sd.stance.toUpperCase()}</div><div class="hp"><i ${sd.fx && sd.fx.hit ? 'class="chg"' : ""} style="width:${sd.comp / sd.max * 100}%;--from:${sd.fx ? sd.fx.comp / sd.max * 100 : 0}%"></i></div><p class="note">${F.guilty ? "Blood Eye: guilty." : ""}${F.cites ? " Cites evidence." : ""}${F.audience ? " Has an audience." : ""}</p></div></div>
-    </div>
-    <div class="pad" style="padding-top:0">${sd.lines.slice(-4).map(l => `<p>${esc(l)}</p>`).join("")}</div>
-    <div class="modes">${modes}${moreau}</div>`;
-}
-function useMode(name) {
-  const sd = S.sd, F = FOES[sd.foe], m = MODEDEF[name]; sd.fx = { comp: sd.comp, clar: S.clar }; const dc = F.boss ? 10 : 8;
-  const strong = m.strong.includes(sd.stance) || (m.strong.includes("cites") && F.cites) || (m.strong.includes("guilty") && F.guilty) || (m.strong.includes("audience") && F.audience);
-  const weak = m.weak.includes(sd.stance);
-  let r = name === "moreau" ? { ok: true, txt: "Moreau: free success" } : check(m.sk || "REFLEX", m.sk ? dc : 7);
-  if (name === "Silence") r = F.guilty ? { ok: true, txt: "Silence: they fill it" } : { ok: false, txt: "Silence: nothing to fill" };
-  let dmg = 0;
-  if (r.ok) { dmg = 3; if (strong) dmg *= 2; if (weak) dmg = 1; if (name === "Peer Review") dmg = strong ? 6 : 2;
-    if (sd.streak.m === name) sd.streak.n++; else sd.streak = { m: name, n: 1 }; if (name === "Interrogation" && sd.streak.n >= 3) dmg *= 2;
-    if (name === "Invective" && S.boons.includes("Adrenal Bloom")) dmg *= 2; }
-  sd.comp = Math.max(0, sd.comp - dmg); if (dmg) sd.fx.hit = true;
-  if (name === "Invective") S.venom = clamp(S.venom + 1, 0, 10);
-  if (name === "Parrhesia") { S.vow = clamp(S.vow + 1, 0, 10); if (S.saint >= S.helix) S.saint = clamp(S.saint - 1, 0, 10); else S.helix = clamp(S.helix - 1, 0, 10); }
-  if (name === "Jeremiad") addWorship(F.f === "theogen" ? "helix" : "saint", 1);
-  if (name === "Appeal" && !r.ok && S.trust[S.comp] != null) S.trust[S.comp] = clamp(S.trust[S.comp] - 1, 0, 5);
-  if (name === "Appeal" && r.ok && S.boons.includes("Beatitude")) S.clar = clamp(S.clar + 1, 0, maxClar());
-  sd.lines.push(`${name}: ${r.txt}. ${r.ok ? `${dmg} damage${strong ? " (strong)" : weak ? " (weak)" : ""}.` : "It doesn't land."}`);
-  if (r.ok && S.boons.includes("Axolotl Mend")) S.clar = clamp(S.clar + 1, 0, maxClar());
-  if (sd.comp <= 0) return winShowdown();
-  const hit = sd.stance === "Furious" ? 2 : 1; S.clar -= hit; sd.fx.hurt = true; sd.lines.push(`${F.n} hits back. Clarity −${hit}.`);
-  sd.stance = pick(F.st);
-  if (S.clar <= 0) { say(`You lose to ${F.n}. Their version of the story runs first.`, "#d32f3f"); return blackout(); }
-  render();
-}
-function winShowdown() {
-  const F = FOES[S.sd.foe];
-  if (F.debate) { S.final.debate = true; S.sd = null; return finish(); }
-  remember({ kind: F.boss ? "lead" : "frag", text: `Won against ${F.n}` }); S.ink += F.boss ? 15 : 5;
-  if (S.sd.foe === "olddee") S.flags.olddee = true;
-  say(`You win against ${F.n}. ${F.boss ? "A Lead" : "A fragment"} and ${F.boss ? 15 : 5} Ink.`, "#a6e23f");
-  S.sd = null; S.screen = "scene"; S.scene.lines.push({ txt: `You beat ${F.n}.` }); afterAction();
-}
-
 /* ---------- the Layout and the morning ---------- */
 function scrLayout() {
   const L = S.layout, leads = S.notebook.filter(i => i.kind === "lead"), frags = S.notebook.filter(i => i.kind === "frag");
@@ -3422,29 +3371,27 @@ function startIssue(n) {
 function lockRoute() { S.route = predictRoute(); S.screen = "lock"; }
 function scrLock() {
   const txt = { A:["HERESY","No gods. You build the Open Dataset. It counts the Merge's real outcomes and every failed splice."], B:["MERGE","The machine's saint. The Emperor gives you everything. The Halos write more of you each night."], C:["SPLICE","The flesh's father. Delphine treats you like a returning king. Your mind gets sharper."], D:["COMMUNION","Put the gods in a room. You make them debate, live, on New Year's Eve."] }[S.route];
-  return `<div class="ending"><div class="num">ROUTE LOCK · END OF ISSUE 3</div><h2>ROUTE ${S.route}: ${txt[0]}</h2><p>${txt[1]}</p><p class="note">Sainthood ${S.saint} · Helix ${S.helix} · Vow ${S.vow} · Venom ${S.venom} · Yara Trust ${S.trust.yara} · private talks: Emperor ${S.talksE}, Delphine ${S.talksD}</p><button class="btn primary nextglow" data-act="afterlock"><span class="t">▶ CONTINUE</span></button></div>`;
+  return cutscene("lock:" + S.route, `<canvas class="scene-art" data-scene="${FINAL_SITE[S.route]}" width="256" height="136" aria-label="The route locks"></canvas>`, "ROUTE LOCK · END OF ISSUE 3", [
+    { name: "Route " + S.route + ": " + txt[0], id: "hellrot", txt: txt[1] },
+    { name: "Where you stand", id: "hellrot", txt: `Sainthood ${S.saint}. Helix ${S.helix}. Vow ${S.vow}. Venom ${S.venom}. Yara Trust ${S.trust.yara}. Private talks: Emperor ${S.talksE}, Delphine ${S.talksD}.` }], null, "afterlock");
 }
-
-/* ---------- New Year's Eve: the final choice and the ending ---------- */
+const FINAL_SITE = { A: "house", B: "palace", C: "span", D: "baker" };
 function scrFinal() {
-  const r = S.route, B = (a, t, d, c) => `<button class="btn" style="--c:${c || "#efe7f0"}" data-act="finalpick" data-arg="${a}"><span class="t">${t}</span><span class="d">${d}</span></button>`;
-  let opts = "", where = "", npc = "emperor";
-  if (r === "A") { where = "The Fact Desk, 11:58 p.m. The Open Dataset is ready."; npc = "yara"; opts = B("publish", "Publish the Open Dataset", S.pell ? "With Pell's help: faster, tainted." : "Alone: clean.", "#e8f4ff") + B("spike", "Don't publish", "Let it die in the drawer.", "#8d8496"); }
-  if (r === "B") { where = "The Palace of Fine Arts. 12,000 in white. The jack is offered."; npc = "halcyon"; opts = B("merge", "Take the jack. Merge.", "Wear 5. The Twin writes you now.", "#f0bd3e") + B("refuse", "Break the Halos on live feed", `Needs Junie Trust ≥ 3 (now ${S.trust.junie}) and Wear ≤ 4 (now ${S.wear}).`, "#d32f3f"); }
-  if (r === "C") { where = "The south tower of the Span. The canisters hum. Delphine holds Ione."; npc = "delphine"; opts = B("splice", "Take the full splice", "The Rot is cured. You glow.", "#3fe3d4") + B("refuse", "Refuse the splice", `Venom ${S.venom} (Mob at 8+). Yara Trust ${S.trust.yara} (Deep Wards at 3+).`, "#e8f4ff"); }
-  if (r === "D") { where = "Baker Beach. The Burn. The Emperor in the fog, Delphine on the sand. You make them debate."; npc = "emperor"; opts = B("debate", "Begin the debate", "A three-way showdown. Certainty and Conviction have to break.", "#f29b3a"); }
-  const site = { A: "house", B: "palace", C: "span", D: "baker" }[r];
-  if (S.at !== site) opts = `<button class="btn" style="--c:#d32f3f" data-act="finalpick" data-arg="absent"><span class="t">Midnight passes</span><span class="d">You're at ${esc(BY[S.at].n)}, not ${esc(BY[site].n)}. The night decides without you.</span></button>`;
-  const extra = [];
-  if (S.eyes.pale[0] === "corrupt" && S.eyes.pale[1] >= 4) extra.push(B("clock", "Use the Stopped Clock and never let go", "11:59:59, forever.", "#e8f4ff"));
-  if (S.clar <= 2 && S.trust.junie >= 3 && S.trust.yara >= 3) extra.push(B("mountain", "Refuse every cure. Go up the mountain.", "With Junie, Yara and a very large axolotl.", "#8fb08a"));
-  return `<canvas class="scene-art" data-scene="${r === "A" ? "house" : r === "B" ? "palace" : r === "C" ? "span" : "baker"}" width="256" height="136" aria-label="Midnight"></canvas>
-    <div class="textbox">${portrait(npc)}<div class="say"><div class="speaker">11:59 P.M. · 31 DECEMBER 2049</div><p>${esc(where)}</p></div></div>
-    <div class="choices">${opts}${extra.join("")}</div>`;
+  const r = S.route, B = (a, t, d, c) => ["finalpick", a, t, d, c || "#efe7f0"];
+  let opts = [], where = "", npc = "emperor";
+  if (r === "A") { where = "The Fact Desk, 11:58 p.m. The Open Dataset is ready."; npc = "yara"; opts = [B("publish", "Publish the Open Dataset", S.pell ? "With Pell's help: faster, tainted." : "Alone: clean.", "#e8f4ff"), B("spike", "Don't publish", "Let it die in the drawer.", "#8d8496")]; }
+  if (r === "B") { where = "The Palace of Fine Arts. 12,000 in white. The jack is offered."; npc = "halcyon"; opts = [B("merge", "Take the jack. Merge.", "Wear 5. The Twin writes you now.", "#f0bd3e"), B("refuse", "Break the Halos on live feed", `Needs Junie Trust ≥ 3 (now ${S.trust.junie}) and Wear ≤ 4 (now ${S.wear}).`, "#d32f3f")]; }
+  if (r === "C") { where = "The south tower of the Span. The canisters hum. Delphine holds Ione."; npc = "delphine"; opts = [B("splice", "Take the full splice", "The Rot is cured. You glow.", "#3fe3d4"), B("refuse", "Refuse the splice", `Venom ${S.venom} (Mob at 8+). Yara Trust ${S.trust.yara} (Deep Wards at 3+).`, "#e8f4ff")]; }
+  if (r === "D") { where = "Baker Beach. The Burn. The Emperor in the fog, Delphine on the sand. You make them debate."; npc = "emperor"; opts = [B("debate", "Begin the debate", "A boss fight with your party. Wear down the Emperor and Delphine.", "#f29b3a")]; }
+  const site = FINAL_SITE[r];
+  if (S.at !== site) opts = [B("absent", "Midnight passes", `You're at ${BY[S.at].n}, not ${BY[site].n}. The night decides without you.`, "#d32f3f")];
+  if (S.eyes.pale[0] === "corrupt" && S.eyes.pale[1] >= 4) opts.push(B("clock", "Use the Stopped Clock and never let go", "11:59:59, forever.", "#e8f4ff"));
+  if (S.clar <= 2 && S.trust.junie >= 3 && S.trust.yara >= 3) opts.push(B("mountain", "Refuse every cure. Go up the mountain.", "With Junie, Yara and a very large axolotl.", "#8fb08a"));
+  return cutscene("final:" + r + ":" + S.at, `<canvas class="scene-art" data-scene="${site}" width="256" height="136" aria-label="Midnight"></canvas>`, "11:59 P.M. · 31 DECEMBER 2049", [{ name: "11:59 p.m.", id: npc, txt: where }], { q: "Midnight. What do you do?", id: npc, name: (C[npc] || {}).n || "", opts });
 }
 function finalPick(a) {
   const F = S.final; F.pick = a;
-  if (a === "debate") { startShowdown("gods"); return; }
+  if (a === "debate") { const lv = foeLv(true); return startBattle({ kind: "boss", foe: "gods", fac: "church", place: "baker", foes: BX.BOSSES.gods.map(id => ({ id, lv })), open: "The Emperor speaks from the fog. Delphine answers from the sand. Wear both of them down and the debate is yours.", after: () => { S.final.debate = true; finish(); }, onLose: () => { S.final.debate = false; finish(); } }); }
   finish();
 }
 function finish() {
@@ -3630,7 +3577,7 @@ function render() {
   if (BOOT) html = scrStart(); else if (s === "intro") html = scrIntro(); else if (s === "field") html = scrField(); else if (s === "title") html = scrTitle(); else if (s === "prologue") html = scrPrologue(); else if (s === "house") html = scrHouse(); else if (s === "map") html = scrMap();
   else if (s === "scene") { html = scrScene(); const sc = S.scene;
     if (sc.offer || sc.choice) html = html.replace(/data-act="spot"/g, 'data-act="spot" disabled'); }
-  else if (s === "santa" && S.santa) html = scrSanta(); else if (s === "battle") html = scrBattle(); else if (s === "party") html = scrParty(); else if (s === "showdown") html = scrShowdown(); else if (s === "layout") html = scrLayout(); else if (s === "morning") html = scrMorning(); else if (s === "lock") html = scrLock();
+  else if (s === "santa" && S.santa) html = scrSanta(); else if (s === "battle") html = scrBattle(); else if (s === "party") html = scrParty(); else if (s === "showdown") { S.sd = null; S.screen = S.final ? "final" : "house"; return render(); } else if (s === "layout") html = scrLayout(); else if (s === "morning") html = scrMorning(); else if (s === "lock") html = scrLock();
   else if (s === "final") html = scrFinal(); else if (s === "ending") html = scrEnding(); else if (s === "notebook") html = scrNotebook(); else if (s === "cast") html = scrCast(); else if (s === "codex") html = scrCodex(); else if (s === "key") html = scrKey();
   $("screen").innerHTML = html; typeOut(); const scr = $("screen");
   if (LASTSCREEN !== s && !BOOT && ["field", "house", "scene", "battle", "santa"].includes(s)) setTimeout(() => { const el = s === "battle" ? document.getElementById("btwin") : null, r = scr.getBoundingClientRect(); if (el && el.getBoundingClientRect().bottom > innerHeight) el.scrollIntoView({ block: "end" }); else if (!el && (r.top < -4 || r.top > 80)) window.scrollTo({ top: scrollY + r.top - 4 }); }, 60);
@@ -3696,15 +3643,12 @@ const ACT = {
   noboon() { refuseBoon(); },
   beat(a) { chooseBeat(a); },
   writeall() { writeAll(); },
-  mode(a) { useMode(a); },
-  moreau() { S.moreauUsed = true; useMode("moreau"); },
   finalpick(a) { finalPick(a); },
   castf(a) { S.castF = a; render(); },
   castsel(a) { S.castSel = a; render(); },
   codexsel(a) { S.codexSel = a; render(); }
 };
 Object.assign(ACT, RPG_ACT, DLG_ACT, SHOP_ACT, SANTA_ACT);
-MODEDEF.moreau = { c: "#f7a6c2", sk: null, strong: [], weak: [], fx: "" };
 function dispatch(name, arg) {
   const f = ACT[name]; if (!f) return; const before = S.issue ? snap() : null, T0 = S.T; LASTHUD = S.issue ? { saint: S.saint, helix: S.helix, clar: S.clar, ink: S.ink, cash: S.cash } : null;
   f(arg); processQueue();
