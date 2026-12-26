@@ -3047,17 +3047,17 @@ const AFFINITY = {
   emperor: { saintnobody: ["Let Saint Nobody issue a decree back.", "Saint Nobody decrees that the Emperor must wear a hat. The clock hands stop. Something in the fog is laughing.", {}] },
   mags: { yara: ["Let Yara swap citations with Mags.", "Yara and Mags trade case numbers like baseball cards. You get the one Mags was saving.", {}] },
   desh: { yara: ["Let Yara score Desh's test.", "Yara scores Desh's test. He scores hers. Both of them get a thirty-one.", { readers: 300 }] },
-  olddee: { bishop: ["Let Bishop Null remind Old Dee of the feed sermon.", "Bishop Null preached on Old Dee's feed once. Old Dee touches the earpiece, then takes it out.", {}] },
-  cask: { junie: ["Let Junie and Cask size each other up.", "Two people who stand in doorways for a living. Cask nods to Junie, pro to pro. Then he says more than he meant to.", {}] },
-  duchess: { pru: ["Let Pru ask who signs the rent cheques.", "\"Darling.\" A pause. \"Darling.\" Pru waits. The Duchess has never been out-waited.", {}] },
-  mamarue: { junie: ["Let Junie say she ate here as a kid.", "Mama Rue looks at Junie for a long moment. \"Vasquez girl. You still owe me for a pie.\" Then she tells you everything.", { clar: 1 }] },
-  wren: { otto: ["Let Otto ask Wren about her dosing charts.", "Otto reads Wren's charts and nods once. Wren lets out a breath she's held since Christmas.", {}] },
-  marisol: { bishop: ["Let Bishop Null tell Marisol how he left his own church.", "Bishop Null talks about the morning he walked out of the stadium. Marisol listens like it's a map.", {}] },
+  olddee: { bishop: ["Let Bishop Null remind Old Dee of the feed sermon.", "Bishop Null once preached on Old Dee's feed. She touches the earpiece. Then she pulls it out.", {}] },
+  cask: { junie: ["Let Junie and Cask size each other up.", "Two people who stand in doorways for a living. Cask nods, pro to pro. Then he says more than he meant to.", {}] },
+  duchess: { pru: ["Let Pru ask who signs the rent cheques.", "\"Darling.\" A pause. \"Darling.\" Pru waits. Nobody has ever out-waited the Duchess.", {}] },
+  mamarue: { junie: ["Let Junie say she ate here as a kid.", "Mama Rue studies Junie. \"Vasquez girl. You still owe me for a pie.\" Then she tells you everything.", { clar: 1 }] },
+  wren: { otto: ["Let Otto ask Wren about her dosing charts.", "Otto reads the charts and nods once. Wren breathes out. She's held that since Christmas.", {}] },
+  marisol: { bishop: ["Let Bishop Null tell Marisol how he left his own church.", "Bishop Null tells her how he walked out of the stadium. Marisol listens like it's a map.", {}] },
   rosa: { pru: ["Let Pru offer Rosa a job, if she ever needs one.", "Pru slides a business card across. Rosa turns it over twice, then pockets it.", {}] },
-  sunday: { fax: ["Let Fax set up the unflattering angle.", "Fax kneels and shoots up Sunday's nose. Sunday sees the screen and starts talking fast to make it stop.", { readers: 300 }] },
+  sunday: { fax: ["Let Fax set up the unflattering angle.", "Fax kneels and shoots up Sunday's nose. Sunday sees the screen. He talks fast to make it stop.", { readers: 300 }] },
   conductor: { mary: ["Let Mary recall the night car's 1999 route.", "Mary recites every stop on the 1999 route. The Conductor rings the bell twice. That means you're one of us.", {}] },
   huck: { saintnobody: ["Let Saint Nobody answer Huck in cards.", "Saint Nobody writes a card: NOT TODAY EITHER. Huck reads it. Something like a smile happens.", {}] },
-  karl: { otto: ["Let Otto talk to the fog like an old dog.", "Otto talks to the fog in the voice he used for a dog in 1962. The fog leans in to listen.", {}] }
+  karl: { otto: ["Let Otto talk to the fog like an old dog.", "Otto talks to the fog in the voice he used on a dog in 1962. The fog leans in.", {}] }
 };
 // some people only open up when it's just Hell Rot
 const SOLO = ["tem", "marisol", "rosa", "wren", "ana", "desh", "hale", "julian", "pip", "karl"];
@@ -3068,7 +3068,7 @@ const tonightParty = () => S.issue >= 1 ? S.party.filter(p => HOUSEMATES.include
 function partyBanter(before, after) {
   const pages = [];
   after.filter(p => !before.includes(p)).forEach(p => { if (!S.flags["joined" + p]) { S.flags["joined" + p] = true; pages.push({ id: p, txt: bark(p) }); } });
-  if (after.length === 2) { const k = pairKey(after), P = PAIRS[k]; if (P && !S.flags["banter" + k]) { S.flags["banter" + k] = true; P[2].forEach(([w, t]) => pages.push({ id: w, txt: t })); pages.push({ txt: `New tonight: ${BX.HEROES[after[0]].n} and ${BX.HEROES[after[1]].n} have a joint approach when you talk to people.` }); } }
+  if (after.length === 2) { const k = pairKey(after), P = PAIRS[k]; if (P && !S.flags["banter" + k]) { S.flags["banter" + k] = true; P[2].forEach(([w, t]) => pages.push({ id: w, txt: t })); pages.push({ txt: `New tonight: ${BX.HEROES[after[0]].n} and ${BX.HEROES[after[1]].n} can team up when you talk to people.` }); } }
   if (pages.length) S.houseDlg = (S.houseDlg || []).concat(pages);
 }
 function houseDlg() {
@@ -3088,58 +3088,58 @@ const foeBuffed = B => B.units.some(u => u.side === "foe" && !u.ko && u.buffs.so
 // the first fight, alone on the trail: the basics, one guided fight
 const RACCOON = { title: "THE BASICS", head: "FIRST FIGHT", party: ["hellrot"], allow: ["attack", "skill", "defend", "item"],
   guide: (B, u, m) => { const r = B.units.find(x => x.side === "foe" && !x.ko), hurt = u.hp < u.max.hp * .6 && (S.inv.coffee || 0) > 0, usedSkill = B.used.skills.invective;
-    if (m === "target") return hurt && BT.pending && BT.pending.kind === "item" ? ["Pick Hell Rot.", "tgt"] : ["Pick the raccoon. The white number is the damage you do.", "tgt"];
+    if (m === "target") return hurt && BT.pending && BT.pending.kind === "item" ? ["Pick Hell Rot.", "tgt"] : ["Pick the raccoon. The white number is your damage.", "tgt"];
     if (m === "item") return ["Ghost Diner coffee: 45 HP. Pick it, then pick Hell Rot.", "item:coffee"];
-    if (m === "skill") return ["INVECTIVE is a NOISE skill. Raccoons hate noise: ×1.5 damage, and it shows WEAK POINT. It costs 4 SP (the blue number).", "skill:invective"];
-    if (r && r.buffs.some(b => b.stats.atk > 1.5)) return ["It's rearing up (ATK▲). The next swipe hits double. DEFEND halves it.", "cmd:defend"];
+    if (m === "skill") return ["INVECTIVE is a NOISE skill. Raccoons hate noise. You do ×1.5 damage and see WEAK POINT. It costs 4 SP (the blue number).", "skill:invective"];
+    if (r && r.buffs.some(b => b.stats.atk > 1.5)) return ["It's rearing up (ATK▲). Next swipe hits double. DEFEND halves it.", "cmd:defend"];
     if (hurt) return ["You're hurt. Open ITEM and drink a coffee.", "menu:item"];
-    if (B.round === 1) return ["A FIGHT goes in turns, fastest first. On your turn the blue window lists what you can do. Pick ATTACK (or press 1).", "cmd:attack"];
+    if (B.round === 1) return ["Fights go in turns, fastest first. The blue window lists your moves. Pick ATTACK (or press 1).", "cmd:attack"];
     if (!usedSkill && u.sp >= 4) return ["SKILLS cost SP. Open SKILL.", "menu:skill"];
-    return ["You know the basics now: Attack, Skill, Defend, Item. Finish it.", "cmd:attack"]; },
-  idle: "Watch the raccoon. When ATK▲ shows over it, it's rearing up for a big swipe.",
+    return ["That's the basics: Attack, Skill, Defend, Item. Finish it.", "cmd:attack"]; },
+  idle: "Watch the raccoon. When ATK▲ shows over it, a big swipe is coming.",
   script: (B, u) => u.buffs.some(b => b.stats.atk > 1.5) ? { kind: "attack", skill: "attack", target: heroOf(B, "hellrot").uid } : B.round >= 2 && B.round % 2 === 0 ? { kind: "skill", skill: "windup", target: u.uid } : { kind: "attack", skill: "attack", target: heroOf(B, "hellrot").uid } };
 // Santarchy: fighting as a team
 const LESSONS = [
   { title: "THE PARTY", party: ["hellrot", "junie", "fax"], foes: ["santa", "elf", "santa"], allow: ["attack", "skill", "defend", "item"],
-    pre: ["A hand grabs your collar. Junie Vasquez, in derby pads, with a crucifix around her neck. Fax is behind her with a camera, already shooting.", "\"Van's on Polk,\" Junie says. \"Two blocks. Through them. Together.\"", "Now you are a PARTY: three people, three turns a round, fastest first. The ▶ in the blue window shows whose turn it is. Each housemate has their own skills."],
+    pre: ["A hand grabs your collar. Junie Vasquez, in derby pads, crucifix around her neck. Fax is behind her, camera up, already shooting.", "\"Van's on Polk,\" Junie says. \"Two blocks. Straight through them. Together.\"", "Now you're a PARTY. Three people, three turns a round, fastest first. The ▶ in the blue window shows whose turn it is. Each housemate has their own skills."],
     open: "Two Santas and an elf link arms across the street.",
     guide: (B, u, m) => { const elf = B.units.find(x => x.id === "elf" && !x.ko);
-      if (u.id === "fax") return m === "skill" ? ["COVER LINE hits EVERY enemy at once. Pick it.", "skill:coverline"] : ["Fax's turn. Her COVER LINE hits all of them. Open SKILL.", "menu:skill"];
+      if (u.id === "fax") return m === "skill" ? ["COVER LINE hits EVERY enemy at once. Pick it.", "skill:coverline"] : ["Fax's turn. Her COVER LINE hits them all. Open SKILL.", "menu:skill"];
       if (u.id === "junie") return m === "skill" ? ["BODY CHECK: a big hit on one enemy.", "skill:bodycheck"] : m === "target" ? [elf ? "Pick the elf. He picks pockets." : "Pick a Santa.", "tgt"] : ["Junie's turn. She hits hardest. Open SKILL for BODY CHECK.", "menu:skill"];
-      return m === "target" ? [elf ? "Gang up on the Drunk Elf: he steals cash." : "Finish off whoever is weakest. Three people on one is how fights end fast.", "tgt"] : [elf ? "The elf lifts cash (your $ is above the party). Everyone hit him first." : "Hell Rot's turn. Finish the weakest one.", "cmd:attack"]; },
-    idle: "Fights pay CASH ($). Spend it at merchants: the $ stalls in the City, and Otto and Mary at home.",
+      return m === "target" ? [elf ? "Gang up on the Drunk Elf. He steals cash." : "Finish off the weakest one. Three on one ends fights fast.", "tgt"] : [elf ? "The elf lifts cash (your $ is above the party). Hit him first." : "Hell Rot's turn. Finish the weakest one.", "cmd:attack"]; },
+    idle: "Fights pay CASH ($). Spend it at the $ stalls in the City, or with Otto and Mary at home.",
     script: null },
   { title: "PROTECT EACH OTHER", party: ["hellrot", "junie", "fax"], foes: ["canesanta", "caroler"], allow: ["attack", "skill", "defend", "item"],
-    pre: ["A Santa with a candy cane the size of a fence post picks out the smallest of you. He points it at Fax.", "Fax has the least HP in the party. Junie has the most. In a team, the tough one takes the hits and anyone can heal anyone."],
+    pre: ["A Santa with a candy cane like a fence post picks the smallest of you. He points it at Fax.", "Fax has the least HP. Junie has the most. On a team, the tough one takes the hits. Anyone can heal anyone."],
     open: "The Candy-Cane Santa points his cane at Fax.",
     guide: (B, u, m) => { const wound = B.units.filter(x => x.side === "hero" && !x.ko && x.hp < x.max.hp * .6).sort((a, b) => a.hp / a.max.hp - b.hp / b.max.hp)[0], up = foeBuffed(B), junie = heroOf(B, "junie"), covering = junie && junie.buffs.some(b => b.stats.taunt);
       if (m === "item") return [wound ? `Coffee for ${wound.n}. Items work on any teammate.` : "Pick an item.", "item:coffee"];
       if (m === "target") return wound && BT.pending && BT.pending.kind === "item" ? [`Pick ${wound.n}.`, "tgt"] : ["The Candy-Cane Santa is the threat. Pick him.", "tgt"];
-      if (u.id === "junie" && !covering) return m === "skill" ? ["COVER: for two turns every single-target hit comes to Junie, and her DEF goes up.", "skill:cover"] : [up ? "He's winding up at Fax (ATK▲). Junie can take it for her: open SKILL for COVER." : "Junie's turn. Open SKILL for COVER, so the big swings hit her, not Fax.", "menu:skill"];
-      if (wound && (S.inv.coffee || 0) > 0) return [`${wound.n} is hurt. Open ITEM: you can heal a teammate on your turn.`, "menu:item"];
-      if (u.id === "fax" && up) return ["Fax could DEFEND in case the hit gets through.", "cmd:defend"];
-      return ["Junie is covering. Everyone else: hit the Candy-Cane Santa.", "cmd:attack"]; },
+      if (u.id === "junie" && !covering) return m === "skill" ? ["COVER: for two turns, every single-target hit goes to Junie. Her DEF goes up.", "skill:cover"] : [up ? "He's winding up at Fax (ATK▲). Junie can take it for her. Open SKILL for COVER." : "Junie's turn. Open SKILL for COVER. The big swings hit her, not Fax.", "menu:skill"];
+      if (wound && (S.inv.coffee || 0) > 0) return [`${wound.n} is hurt. Open ITEM. You can heal a teammate on your turn.`, "menu:item"];
+      if (u.id === "fax" && up) return ["Fax could DEFEND, in case the hit gets through.", "cmd:defend"];
+      return ["Junie's covering. Everyone else, hit the Candy-Cane Santa.", "cmd:attack"]; },
     idle: "COVER shows on Junie as COVER▲. While it lasts, the Santa can't reach Fax.",
     script: (B, u) => { if (u.id !== "canesanta") return null; const fax = heroOf(B, "fax"), t = fax && !fax.ko ? fax : heroOf(B, "hellrot");
       return u.buffs.some(b => b.stats.atk > 1.5) ? { kind: "attack", skill: "attack", target: t.uid } : { kind: "skill", skill: "windup", target: u.uid }; } },
   { title: "BOSSES, STATUS AND MOREAU", party: ["hellrot", "junie", "fax"], foes: ["santarchist", "caroler"], boss: true, allow: ["attack", "skill", "defend", "item", "moreau", "auto"],
-    pre: ["The Santarchist stands on the Cathedral steps. He's a Santa with a gold-leaf beard, conducting three thousand drunks with a candy cane.", "He sings. The people nearest him fall asleep on their feet.", "This is a BOSS. It's tougher, and it shrugs off status half the time. You can't run from a boss or any story fight. The team covers for whoever goes down."],
+    pre: ["The Santarchist stands on the Cathedral steps. Santa, gold-leaf beard, candy cane. He conducts three thousand drunks.", "He sings. The people nearest him fall asleep on their feet.", "This is a BOSS. It's tougher and shrugs off status half the time. You can't run from a boss or any story fight. The team covers whoever goes down."],
     open: "The Santarchist raises his candy cane. The crowd hushes.",
     guide: (B, u, m) => { const sleeper = B.units.find(x => x.side === "hero" && !x.ko && x.st.sleep), down = B.units.filter(x => x.side === "hero" && (x.ko || x.hp < x.max.hp * .3)).length;
       if (m === "item") return sleeper ? ["Antacid cures status. Pick it, then pick " + sleeper.n + ".", "item:antacid"] : ["Pick what you need.", null];
       if (m === "target") return sleeper && (S.inv.antacid || 0) > 0 && BT.pending && BT.pending.kind === "item" ? ["Pick " + sleeper.n + ".", "tgt"] : ["Everyone on the Santarchist. Focus fire wins boss fights.", "tgt"];
-      if (B.moreau && down >= 2) return ["Two of you are in trouble. MOREAU, once per Issue, brings the whole party back to full.", "cmd:moreau"];
-      if (sleeper && (S.inv.antacid || 0) > 0) return [`${sleeper.n} is asleep (SLP) and loses turns. Wake your teammate: ITEM, then Antacid on them.`, "menu:item"];
+      if (B.moreau && down >= 2) return ["Two of you are in trouble. MOREAU brings the whole party back to full. Once per Issue.", "cmd:moreau"];
+      if (sleeper && (S.inv.antacid || 0) > 0) return [`${sleeper.n} is asleep (SLP) and loses turns. Open ITEM, then use Antacid on them.`, "menu:item"];
       if (u.id === "hellrot") return m === "skill" ? ["PARRHESIA is TRUTH. He's weak to it.", "skill:parrhesia"] : ["The Santarchist is weak to TRUTH. Hell Rot's PARRHESIA is truth. Open SKILL.", "menu:skill"];
-      return ["Your call now. AUTO lets the party fight on its own; press it again to take back control.", "auto"]; },
+      return ["Your call now. AUTO lets the party fight on its own. Press it again to take over.", "auto"]; },
     idle: "Status: PSN poison, SLP sleep, STN stun, BLD blind, SIL silence, CNF confused. Teammates can cure each other.",
     script: (B, u) => { if (u.id !== "santarchist") return null; const junie = heroOf(B, "junie");
       if (B.round === 1 && junie && !junie.ko && u.sp >= 6) return { kind: "skill", skill: "silentnight", target: junie.uid };
       if (u.hp < u.max.hp * .35 && !u.flags) { u.flags = 1; return { kind: "skill", skill: "wassail", target: u.uid }; }
       return B.round % 2 && u.sp >= 4 ? { kind: "skill", skill: "hoho" } : null; } }
 ];
-const SANTA_INTRO = ["The ride drops you at Van Ness. Geary Street is wall-to-wall red velvet. Three thousand drunk Santas are marching on the Geary Cathedral's midnight Mass.", "Somebody hands you a Santa hat. Somebody else hands you a punch, the hitting kind.", "Fax's last text: VAN ON POLK. GET TO THE STEPS. Moreau's under one arm. Smoke's in your coat. Three blocks of Santas stand between you and the van.", "On the trail you fought alone. In this crowd, you won't have to."];
-const SANTA_DONE = ["The Santarchist sits down on the Cathedral steps and starts to cry. Inside, the choir hits the high note. Outside, the fog joins in. It sings beautifully. Three thousand Santas weep. The Church will call it a miracle by morning.", "The crowd parts. Junie throws the van door open. Fax shoves you in, and Moreau's jar after you.", "\"Rule one of the job,\" Junie says, pulling out. \"Nobody dies. Rule two: nobody else dies either.\"", "Every Santa you fought tonight stood down, sat on the kerb and cried. In this City, that's how fights end. Nobody dies. Nobody stays down."];
+const SANTA_INTRO = ["The ride drops you at Van Ness. Geary Street is wall-to-wall red velvet. Three thousand drunk Santas are marching on the Cathedral's midnight Mass.", "Somebody hands you a Santa hat. Somebody else hands you a punch. The hitting kind.", "Fax's last text: VAN ON POLK. GET TO THE STEPS. Moreau's under one arm. Smoke's in your coat. Three blocks of Santas between you and the van.", "On the trail you fought alone. In this crowd, you don't have to."];
+const SANTA_DONE = ["The Santarchist sits on the Cathedral steps and cries. Inside, the choir hits the high note. Outside, the fog joins in. It sounds beautiful. Three thousand Santas weep. By morning the Church calls it a miracle.", "The crowd parts. Junie throws the van door open. Fax shoves you in. Moreau's jar comes after.", "\"Rule one of the job,\" Junie says, pulling out. \"Nobody dies. Rule two: nobody else dies either.\"", "Every Santa you fought tonight stood down, sat on the kerb and cried. In this City, that's how fights end. Nobody dies. Nobody stays down."];
 const santaPages = st => st === 0 ? [...SANTA_INTRO, ...LESSONS[0].pre] : st >= LESSONS.length ? SANTA_DONE : [`Lesson ${st} done: ${LESSONS[st - 1].title.toLowerCase()}.`, ...LESSONS[st].pre];
 function startLesson(n) {
   const L = LESSONS[n]; if (!L) return;
@@ -3150,7 +3150,7 @@ function startLesson(n) {
 }
 // leave the Prologue for Villa Delirium (what the old ride did)
 function santaFinish() {
-  S.santa = null; S.log = []; say("The Santas storm the cathedral. Fax and Junie pull you into the van. The door of Villa Delirium closes. You sleep until the afternoon.", "#ff8ba2");
+  S.santa = null; S.log = []; say("The Santas storm the cathedral. Fax and Junie pull you into the van. The door of Villa Delirium shuts. You sleep till the afternoon.", "#ff8ba2");
   S.T = 0; S.awake = 5; S.queue = []; startIssue(1); S.at = "house"; S.sel = "house"; S.screen = "house"; S.clar = maxClar(); restoreParty(1);
 }
 function scrSanta() {
