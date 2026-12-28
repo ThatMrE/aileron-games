@@ -9,9 +9,10 @@
 
    The game itself keeps its state in localStorage (the gravesite and the run
    ledger), which the service worker does not touch and does not need to. */
-const VERSION = "fda-v1";
+const VERSION = "fda-v2";
 const PRECACHE = [
   "/fda.html",
+  "/styles/view-transitions.css",
   "/fda.webmanifest",
   "/icons/fda-192.png",
   "/icons/fda-512.png",
