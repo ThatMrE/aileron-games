@@ -361,6 +361,7 @@ body.booting .grid { grid-template-columns: minmax(0, 1fr); }
 .homelink { display: inline-block; margin: 10px 0 0 max(12px, env(safe-area-inset-left, 0px)); font-family: var(--display); font-size: 8px; line-height: 1.6; color: var(--grey); text-decoration: none; }
 .homelink:hover { color: var(--sodium); }
 </style>
+  <link rel="stylesheet" href="/styles/view-transitions.css">
 </head>
 <body>
 
@@ -419,7 +420,7 @@ body.booting .grid { grid-template-columns: minmax(0, 1fr); }
 </script>
 
 <div id="toasts" aria-live="polite"></div>
-<a class="homelink" href="/">◂ AILERON GAMES</a>
+<a class="homelink" href="/" data-vt="game-godsplice">◂ AILERON GAMES</a>
 <p class="homelink">Kickstarter opens August 29, 2028</p>
 <div class="wrap">
   <header class="hud" id="hud"></header>

@@ -1,10 +1,11 @@
 /* God Does Not Play Dice — service worker.
    Precaches the game so it runs offline as an installed app;
    fonts are runtime-cached; everything else passes through. */
-const VERSION = "gdnpd-v7";
+const VERSION = "gdnpd-v8";
 const PRECACHE = [
   "/dice.html",
   "/dice-rules.html",
+  "/styles/view-transitions.css",
   "/manifest.webmanifest",
   "/icons/icon-192.png",
   "/icons/icon-512.png",

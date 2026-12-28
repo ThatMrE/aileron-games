@@ -3,6 +3,8 @@
    Depends on tokens.css. Reused across every page of the site.
    ============================================================ */
 
+@import url("view-transitions.css");
+
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 
