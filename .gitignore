@@ -48,3 +48,6 @@ dist/
 *.tgz
 *.tar
 *.tar.gz
+
+.claude/skills/harness/
+.claude/skills/other-models/

@@ -1,0 +1,101 @@
+/* ============================================================
+   Aileron Games — cross-document view transitions
+   Loaded on every public page so same-origin navigations can
+   crossfade. Named groups keep persistent chrome and game
+   identity in place. Game canvases stay unnamed.
+   ============================================================ */
+
+@view-transition {
+  navigation: auto;
+}
+
+:root {
+  --vt-duration: 280ms;
+  --vt-exit: 180ms;
+  --vt-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+::view-transition-group(*) {
+  animation-duration: var(--vt-duration);
+  animation-timing-function: var(--vt-ease);
+}
+
+::view-transition-old(root) {
+  animation: vt-fade-out var(--vt-exit) var(--vt-ease) both;
+}
+
+::view-transition-new(root) {
+  animation: vt-fade-in var(--vt-duration) var(--vt-ease) both;
+}
+
+@keyframes vt-fade-out {
+  to { opacity: 0; }
+}
+
+@keyframes vt-fade-in {
+  from { opacity: 0; }
+}
+
+/* Persistent studio chrome on the homepage and privacy page. */
+.nav { view-transition-name: site-nav; }
+.footer { view-transition-name: site-footer; }
+
+/* Weji family shares one site nav. */
+.site-nav { view-transition-name: weji-nav; }
+
+/* Dice game and rulebook share the same top bar. */
+[data-vt-chrome="dice-nav"] { view-transition-name: dice-nav; }
+
+/* Homepage orbs stay unnamed until the click that leaves for that game,
+   so a trip to Privacy does not peel every icon out of the grid. */
+[data-vt="game-godsplice"] { view-transition-name: game-godsplice; }
+[data-vt="game-tarot"] { view-transition-name: game-tarot; }
+[data-vt="game-dice"] { view-transition-name: game-dice; }
+[data-vt="game-dna-chess"] { view-transition-name: game-dna-chess; }
+[data-vt="game-geometree"] { view-transition-name: game-geometree; }
+[data-vt="game-fda"] { view-transition-name: game-fda; }
+[data-vt="game-weji"] { view-transition-name: game-weji; }
+[data-vt="game-punbearable"] { view-transition-name: game-punbearable; }
+
+::view-transition-group(site-nav),
+::view-transition-group(site-footer),
+::view-transition-group(weji-nav),
+::view-transition-group(dice-nav),
+::view-transition-group(game-godsplice),
+::view-transition-group(game-tarot),
+::view-transition-group(game-dice),
+::view-transition-group(game-dna-chess),
+::view-transition-group(game-geometree),
+::view-transition-group(game-fda),
+::view-transition-group(game-weji),
+::view-transition-group(game-punbearable) {
+  animation-duration: 320ms;
+  animation-timing-function: var(--vt-ease);
+}
+
+/* Keep live game surfaces inside the root snapshot. Naming a canvas
+   would freeze its last frame as a shared element and fight the loop. */
+canvas,
+.scene-art,
+#stage,
+#scene,
+#fog,
+#board,
+.board,
+.plate,
+#game {
+  view-transition-name: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+    animation-duration: 0.01ms !important;
+  }
+}

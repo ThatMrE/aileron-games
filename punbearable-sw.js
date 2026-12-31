@@ -5,7 +5,7 @@
    Cache cleanup below only touches this app's own "pb-" caches, so it never
    evicts a sibling app's cache. */
 
-const VERSION = 'pb-v3';
+const VERSION = 'pb-v4';
 const SHELL_CACHE = 'pb-shell-' + VERSION;
 const RUNTIME_CACHE = 'pb-runtime-' + VERSION;
 
@@ -30,6 +30,7 @@ const CARD_FILES = [
 
 const SHELL_ASSETS = [
   '/punbearable.html',
+  '/styles/view-transitions.css',
   '/pun-bearable.webmanifest',
   '/assets/app-icons/icon-192.png',
   '/assets/app-icons/icon-512.png',
@@ -41,6 +42,7 @@ const SHELL_ASSETS = [
 // Only these requests are handled by the SW; everything else is left alone.
 function isShellPath(url) {
   return url.pathname === '/punbearable.html' ||
+         url.pathname === '/styles/view-transitions.css' ||
          url.pathname === '/pun-bearable.webmanifest' ||
          url.pathname.indexOf('/assets/cards/') === 0 ||
          url.pathname.indexOf('/assets/app-icons/') === 0;

@@ -4,7 +4,7 @@
    specific scope controls the Weji pages, and cache cleanup below only
    touches "weji-" caches so a neighbor's cache is never evicted.
    Bump CACHE_VERSION whenever the precached assets change. */
-const CACHE_VERSION = 'weji-v2';
+const CACHE_VERSION = 'weji-v3';
 const PRECACHE = [
   '/weji.html',
   '/weji-play.html',
@@ -12,6 +12,7 @@ const PRECACHE = [
   '/weji-rites.html',
   '/weji-making.html',
   '/styles/weji.css',
+  '/styles/view-transitions.css',
   '/scripts/weji-board.js',
   '/scripts/weji-launch.js',
   '/scripts/weji-gallery.js',

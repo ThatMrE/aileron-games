@@ -384,10 +384,11 @@
       .fo { opacity:0; animation:none; }
     }
   </style>
+  <link rel="stylesheet" href="/styles/view-transitions.css">
 </head>
 <body>
 
-  <nav>
+  <nav data-vt-chrome="dice-nav">
     <a href="index.html" class="nav-logo">&#9652; AILERON</a>
     <ul class="nav-links">
       <li><a href="index.html#games">Games</a></li>
@@ -400,7 +401,7 @@
 
   <header class="g-hero">
     <p class="g-eyebrow">&#9652; Aileron Games &middot; formerly HIGGS</p>
-    <h1>GOD DOES NOT <span>PLAY DICE</span></h1>
+    <h1 data-vt="game-dice">GOD DOES NOT <span>PLAY DICE</span></h1>
     <p class="g-tagline">A Standard-Model card duel. Classical determinism versus quantum mechanics. Spend hidden variables and settle it.</p>
     <p class="g-tagline">Kickstarter opens May 30, 2028.</p>
   </header>
