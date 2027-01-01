@@ -124,7 +124,7 @@ F13: `A figure sits frontal and square on a throne that floats on a flat sea, fi
 
 /* ---------------- Pipettes · Swords · Air ---------------- */
 
-T0:  `No figure. The Hand of God enters from the top edge of the picture, grasping one pipette upright, point to the sky, filling the vertical centre. A crown rings the point, hung with a palm and an olive branch. A flat range of jagged peaks below. Plain sky.`,
+T0:  `No figure. The Hand of God enters from the top edge of the picture, grasping one pipette and holding it up in triumph, filling the vertical centre. The instrument is held THE RIGHT WAY UP like every pipette in the deck — plunger button uppermost, tip hanging DOWN — and the hand grips it around the barrel; its tip is NOT raised to the sky, because tip-up it reads as a dagger rather than an instrument. A crown rings the barrel below the plunger, hung with a palm and an olive branch. A flat range of jagged peaks below. Plain sky.`,
 T1:  `Two pipettes whose shafts cross into a mandorla shape above the head. A blindfolded figure seated on a low block BLOCKS, arms crossed hard across the chest, one pipette in each hand. A flat medium sea with scattered colony islands behind and a crescent moon. Low horizon.`,
 T2:  `No figure. Three pipettes: two crossing into a mandorla and the third fully rendered upright through the centre, all three piercing a single large stylised heart that fills the frame. Flat bands of rain behind. The one numbered Pipette with nobody in it.`,
 T3:  `Four pipettes whose shafts cross into a mandorla above. A single recumbent figure MOURNS, lying full length on a flat tomb along the bottom edge, hands folded. A panel of stained membrane and a wall of stacked vertebrae behind. Shallow playing area.`,
