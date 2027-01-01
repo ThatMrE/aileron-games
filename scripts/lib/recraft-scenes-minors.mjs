@@ -41,7 +41,7 @@ export const SUIT_PROP = {
              'scatter of round colony dots growing on the surface of the medium, and a cotton or foil plug at ' +
              'the neck. It is never a plain cup, chalice or goblet.',
   pipettes:  'A PIPETTE is an air-displacement PIPETTOR, the handheld laboratory instrument, and NEVER a ' +
-             'hypodermic syringe. From the top down it has exactly four parts: (1) a small flat plunger ' +
+             'hypodermic syringe, and NEVER a blade. IT IS ALWAYS DRAWN THE RIGHT WAY UP: plunger button at the TOP, tip pointing DOWN, whether it is planted, carried, or held aloft in triumph. Never point the tip upward - tip-up the barrel becomes a grip, the shoulder becomes a hilt guard and the long tip becomes a blade, and the card reads as a dagger instead of an instrument. From the top down it has exactly four parts: (1) a small flat plunger ' +
              'button standing clear ABOVE the body on a thin exposed stem; (2) a straight slim barrel with ' +
              'graduation marks ruled down ONE side only; (3) a hard shoulder where the barrel ends and the ' +
              'disposable tip seats, and this shoulder steps INWARD, so the tip begins NARROWER than the ' +
