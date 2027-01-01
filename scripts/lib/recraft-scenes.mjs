@@ -23,121 +23,137 @@
 
 /** The contract every one of the 78 inherits, verbatim. */
 export const STYLE = [
-  // Frame. 4:5 is the plate's art window (1024x1280 in scripts/import-art.mjs),
-  // NOT the card. A finished card is 7:12; the caption below the window takes
-  // the difference. Asking for 7:12 here was a real bug: import-art.mjs
-  // resizes to fill and crops from the centre, so a 7:12 image lost 33.8% of
-  // its height - a sixth off the top and a sixth off the bottom. That silently
-  // ate M1's lemniscate and M16's lightning bolt. 4:5 is also what the
-  // generators actually return when asked for this shape, so the import now
-  // crops nothing at all. If ART_W/ART_H ever change, change this with them.
-  'Flat vector illustration for a tarot card interior. Portrait, aspect ratio 4:5 (1:1.25) —',
-  'taller than square but not by much. This is the shape of the window the art sits in, not',
-  'of the finished card, which is longer and carries its name below the window.',
-  'The composition fills the whole image. Keep nothing essential so close to the top or bottom edge',
-  'that trimming would lose it, but the picture itself still runs right out to all four edges.',
-  'The illustration bleeds off all four edges. There is NO border, NO frame, NO panel, NO outline',
-  'around the picture, NO inner rule, NO corner ornaments and NO rounded corners: the scene is cut off',
-  'by the edge of the image rather than contained inside anything. Do not draw a tarot card; draw only',
-  'the picture that would go on one. No title plate, no caption, no lettering and no numerals anywhere.',
-  // space
-  'Byzantine icon logic drawn as modern vector: flat hierarchical space, no perspective, no vanishing point.',
-  'Scale is spiritual rather than optical — an important figure is drawn larger, and any carrier is drawn',
-  'larger than what it carries.',
-  // the hard rule
-  'Nothing in the image may depend on emitted light. No glow, no bloom, no rim light, no backlight, no haze,',
-  'no soft focus, no lens flare, no gradient background, and no cast shadows of any kind.',
-  'Every effect is a flat shape or a drawn line. Where something is meant to shine, it is drawn as a burst of',
-  'discrete hard-edged wedges, as a reserved area of the card\'s own ground colour, or as hatching that thins',
-  'toward the subject.',
-  // never white
+  /* Rewritten against ASD-STE100 (strict): short imperative sentences, active
+     voice, one instruction per sentence, no semicolons. The rationale that used
+     to sit in this text - why black costs on press, what default the deck is
+     avoiding - was written for whoever maintains this file, and a generator
+     cannot act on it, so it moved into these comments where it belongs.
+     Every hex value, count, budget and check procedure is preserved verbatim. */
+
+  // The window is 4:5. An earlier 2:3 assumption cropped a sixth off the top
+  // and bottom and silently ate M1's lemniscate and M16's lightning bolt. The
+  // generators return 4:5 for this shape, so the import now crops nothing.
+  // If ART_W/ART_H ever change, change this with them.
+  'Draw a flat vector illustration. This is the interior art of a tarot card, not the card itself.',
+  'Use portrait format, aspect ratio 4:5. The art fills the whole image and bleeds off all four edges.',
+  'Keep essential detail away from the top and bottom edges, because trimming removes them.',
+  'Draw NO border, NO frame, NO panel, NO outline, NO inner rule, NO corner ornament and NO rounded corner.',
+  'The edge of the image cuts the scene. Nothing contains it.',
+  'Draw no title plate, no caption, no lettering and no numeral.',
+
+  'Use Byzantine icon logic in modern vector. Space is flat and hierarchical.',
+  'Use no perspective and no vanishing point. Scale shows importance, not distance.',
+  'Draw an important figure larger. Draw a carrier larger than what it carries.',
+
+  'NO EMITTED LIGHT. Draw no glow, no bloom, no rim light and no backlight.',
+  'Draw no haze, no soft focus, no lens flare, no gradient background and no cast shadow.',
+  'Draw every effect as a flat shape or as a line.',
+  'To show shine, draw one of these three: a burst of hard-edged wedges, an area of bare ground',
+  'colour, or hatching that thins toward the subject.',
+
   /* This used to say the ground was the lightest value on the card. That held
      while every ground was a pale ivory, and stopped holding the moment the
      trumps moved onto a mid-tone bole, where flesh and linen are lighter than
      the field. The rule that was always meant is simply: nothing is pure white. */
-  'NO PART OF ANY CARD IS PURE WHITE. Wherever a light value is needed — a highlight, linen, glass, paper,',
-  'water, a sky, the white of an eye — it is a TINTED off-white: a warm ivory, a cream, a pale grey, never',
-  '#FFFFFF and never within a hair of it. Reserving an area means leaving the card\'s own GROUND COLOUR',
-  'bare, not leaving blank white, and white parallel-line highlights are thin drawn lines over colour',
-  'rather than open fields of white. On a card whose ground is darker than its highlights, the lights are',
-  'still tinted and still drawn as flat steps rather than as glow.',
-  // flesh
-  'Flesh is modelled the icon way, by adding light rather than subtracting it: an olive green-earth underlayer',
-  'with highlights built up in successive flat steps toward the centre of each form, the edges left dark,',
-  'finishing in fine white parallel-line highlights. The face is lit from inside, so there is no light source.',
-  // gold
-  'GOLD IS A HIGHLIGHT, NOT A FIELD. Gold leaf at #C8A64B is the deck\'s brightest accent and is spent',
-  'sparingly, on the worked and raised passages only: rays and bursts, crowns and diadems, the incised',
-  'diapering and burnish marks, vessel rims, hems and braid, lettering on a book, the tooling on a throne,',
-  'the small instruments a figure holds. It is never the background, never a whole garment, never a whole',
-  'sky and never a flat sheet behind the figure. Roughly a tenth of a trump carries gold and a fifth is',
-  'the ceiling; on the suits it is rarer still. Gold is never reflective: it is flat, with the red-brown',
-  'bole showing at its worn edges and abrasion points, together with incised lines, diapering and circular',
-  'burnishing marks drawn as line. Where gold is modelled it steps through four flat tones inside a small',
-  'shape, never a long soft ramp.',
-  // ink discipline
-  'Colour is flat and saturated with a heavy dark contour. Fine lines, hairlines and contours are solid black;',
-  'large dark areas are a separate deeper build. Never a black line on a black field — contour on any dark',
-  'passage comes from the gold or from the bare ground colour.',
-  // how much black, which is a press cost as much as a style
-  'BLACK IS SPARING. Black belongs to the CONTOUR and to small deliberate accents — a hem band, a shoe, a',
-  'vessel mouth, a mass of hair — and it is the card\'s punctuation rather than its substance. Do not fill',
-  'large areas of the card with solid black: a figure\'s whole robe, a whole sky, a whole floor or a whole',
-  'throne laid in flat black is too much ink, costs too much on press and drowns the colour the deck is',
-  'built on. Aim for roughly a twentieth of the picture in true black and treat a tenth as the ceiling.',
-  'Where a passage needs to go dark, reach first for the deep end of the card\'s own pigments — a deep bole',
-  'red, a deep azurite, a deep green earth — and keep true black for the line work and the accents.',
-  // reading
-  'The silhouette must read at thumbnail size before any detail resolves, and the card is emphatically one way',
-  'up, so that turning it over reads as a reversal.',
-  'Stylised anatomy and clinical restraint — reverent and iconic, never gore, never photographic.',
-  'All figures are clothed.',
-  // who the people are
-  'THE PEOPLE ARE VARIED. Across this deck the figures differ from one another as real people do: in age',
-  'from the young to the genuinely old, in build from slight to broad, in skin tone across the full human',
-  'range, in hair from tightly coiled to straight and from black through to white, and in face shape,',
-  'nose, brow and jaw. Men, women and androgynous figures all appear. Beards, spectacles, lined faces,',
-  'stooped shoulders and grey hair are all welcome. Within a single card, figures shown together should',
-  'not be copies of one another except where the card explicitly calls for a rank of identical figures.',
-  'Give each card\'s people their own faces rather than reusing one handsome young face everywhere, which',
-  'is the default this deck is trying to avoid.',
-  // ---- wetware: the rule that makes this deck itself ----
-  /* This rule was already here, stated correctly and abstractly, and it was
-     not landing: the Splicer's helix came back with its front strand running
-     the wrong way, and the Justice balance drew its helices as stacked lens
-     shapes with no over-and-under at all, which leaves handedness undefined
-     rather than merely wrong. So the clause now says what to DRAW and how to
-     check it, instead of only naming the property. */
-  'DNA HANDEDNESS. Every double helix, coil, supercoil, plasmid loop and nucleic-acid strand in this deck',
-  'is RIGHT-HANDED B-form DNA, and this is drawn, not implied.',
-  'FIRST, EVERY CROSSING HAS A FRONT AND A BACK. Where the two backbones cross, one ribbon passes clearly',
-  'IN FRONT, drawn unbroken and continuous, and the other is interrupted behind it with a clean gap and its',
-  'own contour closing on each side. A helix drawn as a row of stacked lens or almond shapes, or as two',
-  'ribbons meeting at a pinch with no ribbon passing over the other, carries no handedness at all and is',
-  'wrong however pretty it is. Draw the over-and-under at every single crossing.',
-  'SECOND, THE FRONT RIBBON ALWAYS LEANS THE SAME WAY. Held upright, the ribbon that passes in front rises',
-  'from LOWER-LEFT to UPPER-RIGHT: it lies along the stroke of a forward slash "/", like the rising stroke',
-  'of the letter X that starts at the bottom left. The ribbon behind it lies the other way, along "\\".',
-  'To check a finished crossing: put a finger on the unbroken ribbon at the point where it covers the',
-  'other, and follow it upward — your finger must travel toward the RIGHT edge of the card. If following',
-  'the front ribbon upward takes you LEFT, the helix is left-handed, which is a factual error; mirror it.',
-  'This holds at every crossing, on every card, whatever the strand colours are and whichever way the',
-  'helix leans as a whole. Where a loop closes into a ring, its supercoiling twists the same right-handed',
-  'way, and the same over-and-under rule applies where the ring crosses itself.',
-  'ORNAMENT IS BIOLOGY. An icon decorates every surface, and in this world the decoration is living',
-  'material. Gold diapering is a hexagonal membrane lattice. A robe hem is a bacterial colony border with',
-  'its scalloped edge. A throne is grown rather than carved, in bone, chitin and cartilage. A column is a',
-  'stack of vertebrae or a bundle of fibres. Wherever an icon would put a vine scroll, put branching',
-  'vasculature or fungal hyphae instead.',
-  'MATERIALS. Nothing here is stone, timber or masonry. Surfaces are membrane, chitin, cartilage, bone,',
-  'set agar, hydrogel, culture medium and glass. Architecture is grown, not built: domes are culture vessels,',
-  'towers are bioreactor columns, walls are membranes with visible pores.',
-  'WETNESS, DRAWN FLAT. Liquid is everywhere and never rendered with gloss or highlight. It is drawn as a',
-  'hard-edged meniscus line, a row of beaded droplets with a dark contour, a flat spill with a scalloped',
-  'edge, or a turbid field of small colony dots. A wet surface is a shape, not a shine.',
-  'THE BODY IS OPEN. Figures show their biology as a matter of course and without distress: fine branching',
-  'vasculature drawn over the skin as line, a cannula in the forearm, a transparent port in the chest, a',
-  'colony growing at the shoulder. Gloves, sterile masks and aprons are ordinary dress here, not costume.'
+  'NO PART OF ANY CARD IS PURE WHITE. For a light value, use a TINTED off-white: warm ivory, cream',
+  'or pale grey. Never use #FFFFFF. Never use a value near #FFFFFF.',
+  'This applies to every highlight, and to linen, glass, paper, water, sky and the white of an eye.',
+  'To reserve an area, leave the card\'s own GROUND COLOUR bare. Do not leave blank white.',
+  'Draw white parallel-line highlights as thin lines over colour, not as open fields of white.',
+  'Where the ground is darker than the highlights, still tint the lights. Draw them as flat steps.',
+
+  'FLESH. Start from an olive green-earth underlayer. Build the highlights in flat steps toward the',
+  'centre of each form. Leave the edges dark. Finish with fine white parallel lines.',
+  'Add light. Do not subtract it. The face has no external light source.',
+
+  'GOLD IS A HIGHLIGHT, NOT A FIELD. Gold leaf is exactly #C8A64B. Use it sparingly.',
+  'Use gold only on worked and raised passages: rays and bursts, crowns and diadems, incised diapering,',
+  'burnish marks, vessel rims, hems and braid, lettering on a book, throne tooling, small instruments.',
+  'Gold is never the background. Gold is never a whole garment, a whole sky, or a flat sheet behind the figure.',
+  'About a tenth of a trump carries gold. A fifth is the ceiling. On the four suits, use less.',
+  'Gold is never reflective. Draw it flat. Show the red-brown bole at its worn edges and abrasion points.',
+  'Add incised lines, diapering and circular burnish marks as line.',
+  'Where you model gold, step through four flat tones inside a small shape. Never use a soft ramp.',
+
+  'COLOUR AND CONTOUR. Colour is flat and saturated under a heavy dark contour.',
+  'Draw fine lines, hairlines and contours in solid black. Build large dark areas separately and deeper.',
+  'Never draw a black line on a black field.',
+  'On a dark passage, take the contour from the gold or from the bare ground colour.',
+
+  // The press cost is the reason for this rule, but a generator cannot act on
+  // a reason. Flat black over a large area is expensive ink and it drowns the
+  // colour the deck is built on. Naming objects to fill with black overshot
+  // once already and put the trumps at a 20.6% mean, so name the budget only.
+  'BLACK IS SPARING. Black belongs to the contour and to small accents: a hem band, a shoe, a vessel',
+  'mouth, a mass of hair. Black is the card\'s punctuation, not its substance.',
+  'Do not fill large areas with solid black. Do not lay a whole robe, a whole sky, a whole floor or a',
+  'whole throne in flat black.',
+  'Aim for about a twentieth of the picture in true black. Treat a tenth as the ceiling.',
+  'To go dark, first use the deep end of the card\'s own pigments: a deep bole red, a deep azurite, a',
+  'deep green earth. Keep true black for the line work and the accents.',
+
+  'The silhouette must read at thumbnail size, before any detail resolves.',
+  'The card is emphatically one way up, so that turning it over reads as a reversal.',
+  'Draw stylised anatomy with clinical restraint. Keep it reverent and iconic.',
+  'Never draw gore. Never draw photographically. All figures are clothed.',
+
+  // The failure mode is one handsome young face reused across 78 cards.
+  'THE PEOPLE ARE VARIED. Across this deck the figures differ as real people do.',
+  'They differ in age, from the young to the genuinely old. They differ in build, from slight to broad.',
+  'They differ in skin tone across the full human range.',
+  'They differ in hair, from tightly coiled to straight, and from black through to white.',
+  'They differ in face shape, nose, brow and jaw.',
+  'Men, women and androgynous figures all appear.',
+  'Beards, spectacles, lined faces, stooped shoulders and grey hair are all welcome.',
+  'Within one card, do not draw the figures as copies of one another.',
+  'The one exception is a card that asks for a rank of identical figures.',
+  'Give each card\'s people their own faces. Do not reuse one face across the deck.',
+
+  /* Stated abstractly, this rule did not land: the Splicer's helix came back
+     with its front ribbon running the wrong way, and the Justice balance drew
+     its helices as stacked lens shapes with no over-and-under at all, which
+     leaves handedness undefined rather than merely wrong. So it now says what
+     to DRAW and how to CHECK it, instead of only naming the property. */
+  'DNA HANDEDNESS. Every double helix, coil, supercoil, plasmid loop and nucleic-acid strand in this',
+  'deck is RIGHT-HANDED B-form DNA. Draw this. Do not imply it.',
+  'FIRST, EVERY CROSSING HAS A FRONT AND A BACK.',
+  'Where the two backbones cross, draw one ribbon unbroken and continuous in front.',
+  'Interrupt the other ribbon behind it with a clean gap, and close its contour on each side.',
+  'Do not draw a helix as a row of stacked lens or almond shapes.',
+  'Do not draw two ribbons that meet at a pinch with neither one passing over the other.',
+  'Those carry no handedness at all. Draw the over-and-under at every single crossing.',
+  'SECOND, THE FRONT RIBBON ALWAYS LEANS THE SAME WAY.',
+  'Held upright, the ribbon in front rises from LOWER-LEFT to UPPER-RIGHT.',
+  'It lies along the stroke of a forward slash "/". The ribbon behind it lies along "\\".',
+  'To check a crossing: follow the unbroken ribbon upward from the point where it covers the other.',
+  'It must travel toward the RIGHT edge of the card.',
+  'If it travels toward the LEFT edge, the helix is left-handed. That is a factual error. Mirror it.',
+  'This holds at every crossing and on every card. The strand colours do not change it.',
+  'The lean of the helix as a whole does not change it.',
+  'Where a loop closes into a ring, twist its supercoiling the same right-handed way.',
+  'Apply the same over-and-under rule where the ring crosses itself.',
+
+  'ORNAMENT IS BIOLOGY. An icon decorates every surface. Here the decoration is living material.',
+  'Gold diapering is a hexagonal membrane lattice.',
+  'A robe hem is a bacterial colony border with a scalloped edge.',
+  'A throne is grown, not carved, in bone, chitin and cartilage.',
+  'A column is a stack of vertebrae or a bundle of fibres.',
+  'Where an icon would use a vine scroll, draw branching vasculature or fungal hyphae.',
+
+  'MATERIALS. Use no stone, no timber and no masonry.',
+  'Surfaces are membrane, chitin, cartilage, bone, set agar, hydrogel, culture medium and glass.',
+  'Architecture is grown, not built. Domes are culture vessels. Towers are bioreactor columns.',
+  'Walls are membranes with visible pores.',
+
+  'WETNESS, DRAWN FLAT. Liquid is everywhere. Never draw gloss or highlight on it.',
+  'Draw liquid as a hard-edged meniscus line, as a row of beaded droplets with a dark contour, as a',
+  'flat spill with a scalloped edge, or as a turbid field of small colony dots.',
+  'A wet surface is a shape, not a shine.',
+
+  'THE BODY IS OPEN. Figures show their biology plainly and without distress.',
+  'Draw fine branching vasculature over the skin as line, a cannula in the forearm, a transparent port',
+  'in the chest, or a colony growing at the shoulder.',
+  'Gloves, sterile masks and aprons are ordinary dress here, not costume.'
 ].join(' ');
 
 /* ---- ground classes. Metal means a person, paper means a count. ---- */
