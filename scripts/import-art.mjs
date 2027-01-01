@@ -124,6 +124,15 @@ for (const p of todo) {
   try {
     execFileSync('convert', [
       join(src, p.file),
+      /* Drop any alpha before anything composites it away. Figma returns
+         plates as a translucent layer - alpha runs 186-252 across the whole
+         image and never reaches opaque - so -extent flattens them onto white
+         and lifts every value by a few percent. That is invisible in the
+         midtones and ruinous at the bottom: a plate measuring 13.9% true
+         black arrived as 0.9%, because near-black pixels were lifted just
+         over the threshold. The colour data is in the RGB channels; the
+         alpha is spurious, so discard it rather than blend it. */
+      '-alpha', 'off',
       '-resize', `${ART_W}x${ART_H}^`,
       '-gravity', 'center',
       '-extent', `${ART_W}x${ART_H}`,
