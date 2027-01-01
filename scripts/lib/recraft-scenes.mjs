@@ -367,7 +367,7 @@ export const PIGMENT = {
   'azurite blue, slightly green-leaning and granular':{ band: [175, 235] },
   'green earth, sickly and desaturated':             { band: [ 50, 115] },
   'steel grey-white over green earth':               { band: [ 50, 115] },
-  'orpiment yellow against solid black — the warning livery of a wasp, a saturated deep yellow and a flat true black, and nothing between them': { band: [ 30,  70] }
+  'orpiment yellow, the dull mineral yellow of the ground arsenic sulphide at about #C9A227: an earthy, ochre-leaning, slightly dirty yellow of the same weight as the deck\'s other pigments, never a bright signal yellow, never lemon, never acid, and never a fluorescent or poster colour': { band: [ 30,  70] }
 };
 
 /* The ground is a pigment too, and it is on every card. Gold runs from the red
