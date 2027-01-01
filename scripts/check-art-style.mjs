@@ -144,6 +144,81 @@ function flatness(file) {
 }
 const STYLE_KEY_FLATNESS = 0.237;   // M1
 
+/* ---- the smooth background the contract forbids ----
+ *
+ * The Seven of Pipettes came back with a smoky brown haze grading from dark at
+ * the top to pale at the bottom, and every check here passed it: a haze in the
+ * suit's own ochre is not off-palette, it draws no frame, and it is not blank.
+ * It was caught by eye, which is not a test.
+ *
+ * Three measures were tried and thrown away first, and they are worth naming
+ * so they are not tried again. Background standard deviation tracks how busy a
+ * card is, not how smooth it is, and ranked the densest plates top. The range
+ * of a heavily blurred copy does the same. Mean brightness per suit just finds
+ * the court cards, whose robes are legitimately dark.
+ *
+ * What separates a haze from flat paint is scale. A gradient is SMOOTH close
+ * up and CHANGING across a distance; a flat shape is smooth close up and
+ * unchanging; a contour is not smooth at all. So the image is cut into blocks,
+ * each carrying a mean and a roughness, and only smooth blocks may testify. A
+ * run of smooth blocks whose means drift steadily one way is a ramp.
+ *
+ * The evenness test earns its place. A step edge landing on a block boundary
+ * leaves every block smooth and the run drifting, and without it a synthetic
+ * control of flat hard-edged shapes scored 14.6% - as high as the real hazy
+ * plate, on an image with no gradient in it at all. A ramp spreads its change
+ * along the run; a step dumps all of it into one interval, so no single step
+ * may carry more than 60% of the total.
+ *
+ * Measured on the deck: 76 of 78 plates score exactly 0.00%. The hazy Seven of
+ * Pipettes scores 11.8%, and the Ferment of Plasmids 8.3% - a second bad plate
+ * found by the measure rather than by eye, its silver ground replaced by a
+ * brown ramp with no motif on it. The synthetic controls in test/fixtures sit
+ * at 51% (a ramp) and 0% (flat shapes), and --self-test measures both.
+ */
+const RAMP_W = 160, RAMP_H = 200;
+function rampScore(file) {
+  const B = 10, ROUGH_MAX = 0.040, SPAN = 3, DELTA = 0.035, EVEN_MAX = 0.60;
+  const raw = execFileSync('convert', [file, '-alpha', 'off', '-resize', `${RAMP_W}x${RAMP_H}!`,
+    '-colorspace', 'Gray', '-depth', '8', 'GRAY:-'], { maxBuffer: 1 << 28 });
+  const src = Float32Array.from(raw, v => v / 255);
+  const BX = Math.floor(RAMP_W / B), BY = Math.floor(RAMP_H / B);
+  const mean = new Float32Array(BX * BY), rough = new Float32Array(BX * BY);
+  for (let by = 0; by < BY; by++) for (let bx = 0; bx < BX; bx++) {
+    let s = 0, mn = 1, mx = 0;
+    for (let y = by * B; y < by * B + B; y++) for (let x = bx * B; x < bx * B + B; x++) {
+      const v = src[y * RAMP_W + x]; s += v; if (v < mn) mn = v; if (v > mx) mx = v;
+    }
+    mean[by * BX + bx] = s / (B * B);
+    rough[by * BX + bx] = mx - mn;        // any contour crossing the block shows up here
+  }
+  let ramp = 0, tested = 0;
+  const run = idx => {
+    if (!idx.every(i => rough[i] < ROUGH_MAX)) return;   // a contour disqualifies the run
+    tested++;
+    const v = idx.map(i => mean[i]);
+    let up = true, dn = true;
+    for (let k = 1; k < v.length; k++) {
+      if (v[k] < v[k - 1] - 1e-4) up = false;
+      if (v[k] > v[k - 1] + 1e-4) dn = false;
+    }
+    const total = Math.abs(v[v.length - 1] - v[0]);
+    if (!(up || dn) || total <= DELTA) return;           // flat paint, or it wanders
+    let worst = 0;
+    for (let k = 1; k < v.length; k++) worst = Math.max(worst, Math.abs(v[k] - v[k - 1]));
+    if (worst > total * EVEN_MAX) return;                // a step, not a ramp
+    ramp++;
+  };
+  for (let by = 0; by < BY; by++) for (let bx = 0; bx + SPAN < BX; bx++)
+    run(Array.from({ length: SPAN + 1 }, (_, k) => by * BX + bx + k));
+  for (let bx = 0; bx < BX; bx++) for (let by = 0; by + SPAN < BY; by++)
+    run(Array.from({ length: SPAN + 1 }, (_, k) => (by + k) * BX + bx));
+  return tested ? ramp / tested : 0;
+}
+/* 76 of 78 plates measure 0.00%, so this has room: it sits an order of
+   magnitude under both real failures and far above the clean deck. */
+const RAMP_MAX = 0.03;
+
 const NAME = ['red','red-orange','orange','amber','gold','yellow-green','chartreuse','green',
   'green','spring','emerald','teal','cyan','cyan-blue','azure','blue','blue','indigo',
   'violet','violet','magenta','magenta','pink','crimson'];
@@ -274,8 +349,25 @@ if (args.includes('--self-test')) {
     console.log(`${ok ? 'ok  ' : 'BAD '} ${label}  ${(share * 100).toFixed(1).padStart(5)}% ` +
       `coherent  expected to ${expect}, did ${got}`);
   }
+  /* The gradient controls are synthetic on purpose. A real plate carries paint
+     and line work that can hide a weak ramp, so the controls isolate the one
+     thing measured: a ramp with nothing else in it, and flat hard-edged shapes
+     with no ramp in them. The second is the one that matters - it is the case
+     that defeated three earlier attempts at this measure. */
+  for (const [file, label, expect] of [
+    ['test/fixtures/ramp-subtle.png', 'known-bad  (a soft ramp)   ', 'fail'],
+    ['test/fixtures/flat-shapes.png', 'known-good (flat hard edges)', 'pass']
+  ]) {
+    const v = rampScore(join(ROOT, file));
+    const got = v > RAMP_MAX ? 'fail' : 'pass';
+    const ok = got === expect;
+    if (!ok) bad++;
+    console.log(`${ok ? 'ok  ' : 'BAD '} ${label}  ${(v * 100).toFixed(1).padStart(5)}% ` +
+      `gradient  expected to ${expect}, did ${got}`);
+  }
   console.log(bad ? '\nthe measure no longer separates the controls' :
-    `\nboth controls behave, with tolerance at ${TOLERANCE * 100}%`);
+    `\nall four controls behave, with tolerance at ${TOLERANCE * 100}% and ` +
+    `the gradient ceiling at ${RAMP_MAX * 100}%`);
   process.exit(bad ? 1 : 0);
 }
 
@@ -306,18 +398,21 @@ for (const r of todo) {
   const border = borderScore(file);
   const blank = emptiness(file);
   const flat = flatness(file);
+  const ramp = rampScore(file);
   const framed = border.score > BORDER_MAX;
   const isBlank = blank < BLANK_MAX;
+  const ramped = ramp > RAMP_MAX;
   const trump = (r.arcana === 'major' && !noTrumps) ? trumpPalette(file, h) : null;
   const trumpBad = !!trump && (trump.missing.length > 0 || trump.black < TRUMP_BLACK_MIN);
   if (trump) { trumpsSeen++; if (!trumpBad) trumpsOk++; }
-  const bad = offShare > TOLERANCE || framed || isBlank || trumpBad;
+  const bad = offShare > TOLERANCE || framed || isBlank || trumpBad || ramped;
   if (bad) failed++;
   const band = bands.map(([a, b]) => `${a}-${b}`).join(' u ');
   console.log(`${bad ? 'FAIL' : 'ok  '} ${r.id.padEnd(4)} ${r.name.padEnd(22)} ` +
     `off-palette ${(offShare * 100).toFixed(1).padStart(5)}% ` +
     `(${(looseShare * 100).toFixed(1)}% incl. seams)  ` +
-    `frame ${border.score.toFixed(2)}  ornament ${(flat / STYLE_KEY_FLATNESS).toFixed(2)}x  ` +
+    `frame ${border.score.toFixed(2)}  ramp ${(ramp * 100).toFixed(1).padStart(4)}%  ` +
+    `ornament ${(flat / STYLE_KEY_FLATNESS).toFixed(2)}x  ` +
     `accent ${accentFor(r).slice(0, 22).padEnd(24)} ${groundKey(r)} ${band}`);
   if (isBlank)
     console.log(`        BLANK PLATE: the whole image is one flat tone (stddev ` +
@@ -335,6 +430,10 @@ for (const r of todo) {
       console.log(`        TRUMP BLACK: ${(trump.black * 100).toFixed(1)}% of the plate is true black, ` +
         `under the ${TRUMP_BLACK_MIN * 100}% floor. Black must be a painted mass here, not only contour.`);
   }
+  if (ramped)
+    console.log(`        SMOOTH BACKGROUND: ${(ramp * 100).toFixed(1)}% of the card drifts as a gradient ` +
+                `rather than sitting as flat paint. The contract forbids a gradient, a vignette and a ` +
+                `haze: the ground is one even tone carrying a drawn motif. A clean plate measures 0.0%.`);
   if (framed)
     console.log(`        drew a frame: a contour runs all four edges at inset ${border.inset}. ` +
                 `The contract forbids a border; the page draws the card furniture.`);
@@ -350,7 +449,8 @@ for (const r of todo) {
       console.log(`        this card forbids: ${forbids.join(', ')}`);
   }
 }
-console.log(`\n${todo.length - failed}/${todo.length} pass (palette within ${TOLERANCE * 100}%, no drawn frame)`);
+console.log(`\n${todo.length - failed}/${todo.length} pass (palette within ${TOLERANCE * 100}%, ` +
+  `no drawn frame, no gradient background)`);
 if (trumpsSeen)
   console.log(`${trumpsOk}/${trumpsSeen} trumps use the whole palette and carry true black` +
     (trumpsOk < trumpsSeen ? ' — the rest have not been re-cut against the open palette yet' : ''));
