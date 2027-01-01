@@ -133,8 +133,15 @@ const GOLD_SQUARE =
   'rayed, never an unfilled outline, never a mandorla and never dark. Every haloed figure in this deck ' +
   'carries this same gold leaf square, at the same grade, with no variation between cards.';
 
+const GOLD_ROUND =
+  'Nimbus: a ROUND disc of filled GOLD behind the head. A plain circular panel of tooled gold leaf, FILLED ' +
+  'solid gold rather than left as an outline, incised with fine lines, diapered, and burnished in circles so ' +
+  'the tooling radiates from the centre. Warm red-brown bole shows at its worn edge. It is a CIRCLE and never ' +
+  'a square, never a rectangle, never a panel with corners, never an unfilled ring or open arc, and never dark.';
+
 export const HALO = {
   none:     'No nimbus at all. This figure makes no claim and carries nothing behind the head.',
+  round:    GOLD_ROUND,
   unclosed: GOLD_SQUARE, square:   GOLD_SQUARE, outlined: GOLD_SQUARE, plain: GOLD_SQUARE,
   rayed:    GOLD_SQUARE, mandorla: GOLD_SQUARE, black:    GOLD_SQUARE
 };
@@ -359,7 +366,8 @@ export const PIGMENT = {
   'azurite blue':                                    { band: [185, 240] },
   'azurite blue, slightly green-leaning and granular':{ band: [175, 235] },
   'green earth, sickly and desaturated':             { band: [ 50, 115] },
-  'steel grey-white over green earth':               { band: [ 50, 115] }
+  'steel grey-white over green earth':               { band: [ 50, 115] },
+  'orpiment yellow against solid black — the warning livery of a wasp, a saturated deep yellow and a flat true black, and nothing between them': { band: [ 30,  70] }
 };
 
 /* The ground is a pigment too, and it is on every card. Gold runs from the red

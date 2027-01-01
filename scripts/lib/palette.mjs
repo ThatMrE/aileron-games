@@ -17,7 +17,7 @@ export const isCourt = r => r.arcana === 'minor' && idxOf(r) >= 10;
 export const SUIT_ACCENT = {
   plasmids: 'cinnabar vermilion',
   flasks:   'azurite blue, slightly green-leaning and granular',
-  pipettes: 'steel grey-white over green earth',
+  pipettes: 'orpiment yellow against solid black — the warning livery of a wasp, a saturated deep yellow and a flat true black, and nothing between them',
   colonies:
     'malachite green, the colour of patinated copper at about #3E7A5E: a green with a definite blue cast that is still unmistakably GREEN, never cyan, turquoise or teal on one side and never yellow-green, lime, chartreuse or olive on the other'
 };

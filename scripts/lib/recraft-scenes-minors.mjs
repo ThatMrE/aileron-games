@@ -32,9 +32,11 @@
  * the prop is drawn. */
 export const SUIT_PROP = {
   plasmids:  'A PLASMID ROD is a straight shaft of pale bone ending in a closed circular loop of double-stranded ' +
-             'DNA, the loop drawn large enough that its rungs of base pairs are countable, with two or three ' +
-             'smaller daughter loops budding along the shaft. The closed ring is the suit sign and must always ' +
-             'read as a ring. It is never a plain baton, club or staff.',
+             'DNA, the loop drawn large enough that its rungs of base pairs are countable. ONE rod carries ONE ' +
+             'ring, and that ring sits at the TOP of the shaft: do not bud smaller daughter loops along the ' +
+             'shaft, because a viewer counting the card cannot tell a daughter loop from another rod and will ' +
+             'miscount. One shaft, one ring at its head, nothing else ringed. The closed ring is the suit sign ' +
+             'and must always read as a ring. It is never a plain baton, club or staff.',
   flasks:    'A FLASK is a conical glass vessel of culture medium with a hard-edged meniscus line across it, a ' +
              'scatter of round colony dots growing on the surface of the medium, and a cotton or foil plug at ' +
              'the neck. It is never a plain cup, chalice or goblet.',

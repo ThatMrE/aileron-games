@@ -33,8 +33,11 @@ function groundFor(r) {
 
 /** Nimbus grade. Numbered minors carry none: labour makes no claim. */
 function haloFor(r) {
-  if (r.arcana === 'major') return HALO[MAJOR_SPEC[r.id].halo];
-  if (isCourt(r)) return HALO[COURT_TIER[r.rank].halo];
+  /* The trumps carry no nimbus at all: the gold leaf square that briefly stood
+     on every one of them is gone, and nothing replaces it. The four court
+     ranks keep a nimbus, but it is a filled gold DISC, never a square. */
+  if (r.arcana === 'major') return HALO.none;
+  if (isCourt(r)) return HALO.round;
   return HALO.none;
 }
 
