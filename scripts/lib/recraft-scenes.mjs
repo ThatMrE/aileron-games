@@ -92,12 +92,28 @@ export const STYLE = [
   'Give each card\'s people their own faces rather than reusing one handsome young face everywhere, which',
   'is the default this deck is trying to avoid.',
   // ---- wetware: the rule that makes this deck itself ----
+  /* This rule was already here, stated correctly and abstractly, and it was
+     not landing: the Splicer's helix came back with its front strand running
+     the wrong way, and the Justice balance drew its helices as stacked lens
+     shapes with no over-and-under at all, which leaves handedness undefined
+     rather than merely wrong. So the clause now says what to DRAW and how to
+     check it, instead of only naming the property. */
   'DNA HANDEDNESS. Every double helix, coil, supercoil, plasmid loop and nucleic-acid strand in this deck',
-  'is RIGHT-HANDED B-form DNA. Drawn upright, the strand nearest the viewer always runs from LOWER-LEFT up',
-  'to UPPER-RIGHT across the face of the helix, and the two backbones cross in that direction every time,',
-  'at every crossing, on every card. A left-handed helix — front strand running from lower-right to',
-  'upper-left — is a factual error and is always wrong. Where a loop closes into a ring, its supercoiling',
-  'twists the same right-handed way.',
+  'is RIGHT-HANDED B-form DNA, and this is drawn, not implied.',
+  'FIRST, EVERY CROSSING HAS A FRONT AND A BACK. Where the two backbones cross, one ribbon passes clearly',
+  'IN FRONT, drawn unbroken and continuous, and the other is interrupted behind it with a clean gap and its',
+  'own contour closing on each side. A helix drawn as a row of stacked lens or almond shapes, or as two',
+  'ribbons meeting at a pinch with no ribbon passing over the other, carries no handedness at all and is',
+  'wrong however pretty it is. Draw the over-and-under at every single crossing.',
+  'SECOND, THE FRONT RIBBON ALWAYS LEANS THE SAME WAY. Held upright, the ribbon that passes in front rises',
+  'from LOWER-LEFT to UPPER-RIGHT: it lies along the stroke of a forward slash "/", like the rising stroke',
+  'of the letter X that starts at the bottom left. The ribbon behind it lies the other way, along "\\".',
+  'To check a finished crossing: put a finger on the unbroken ribbon at the point where it covers the',
+  'other, and follow it upward — your finger must travel toward the RIGHT edge of the card. If following',
+  'the front ribbon upward takes you LEFT, the helix is left-handed, which is a factual error; mirror it.',
+  'This holds at every crossing, on every card, whatever the strand colours are and whichever way the',
+  'helix leans as a whole. Where a loop closes into a ring, its supercoiling twists the same right-handed',
+  'way, and the same over-and-under rule applies where the ring crosses itself.',
   'ORNAMENT IS BIOLOGY. An icon decorates every surface, and in this world the decoration is living',
   'material. Gold diapering is a hexagonal membrane lattice. A robe hem is a bacterial colony border with',
   'its scalloped edge. A throne is grown rather than carved, in bone, chitin and cartilage. A column is a',
@@ -185,7 +201,7 @@ export const ASCENT = {
 export const MAJOR_ACCENT = {
   M0:'azurite blue, slightly green-leaning and granular',  M1:'cinnabar vermilion',
   M2:'azurite blue, slightly green-leaning and granular',  M3:'malachite green, the colour of patinated copper at about #3E7A5E: a green with a definite blue cast that is still unmistakably GREEN, never cyan, turquoise or teal on one side and never yellow-green, lime, chartreuse or olive on the other',
-  M4:'bole red',                                           M5:'cinnabar vermilion',
+  M4:'azurite blue',                                       M5:'cinnabar vermilion',
   M6:'malachite green, the colour of patinated copper at about #3E7A5E: a green with a definite blue cast that is still unmistakably GREEN, never cyan, turquoise or teal on one side and never yellow-green, lime, chartreuse or olive on the other',                                    M7:'azurite blue',
   M8:'cinnabar vermilion',                                 M9:'azurite blue',
   M10:'orpiment yellow',                                   M11:'bole red',
@@ -238,26 +254,14 @@ plasmid rod, a flask, a pipette, a colony on set agar. Above the head a lemnisca
 double helix is incised into the gold. The bench is a raised plinth, lifting the figure clear of the base of the
 card. Two letter-spaced strain characters flank the head at head height, struck into the gold.`,
 
-M2: `A seated figure, frontal and exactly symmetrical, low in the frame, robed with the fabric falling in flat
-vertical folds. Across the lap, held in both hands, an unrolled strip of messenger RNA drawn as a ribbon of
-regular ticks. Behind, two columns, one filled and one in outline, with a veil strung between them patterned
-with a repeating codon triplet. The eyes are lowered and the mouth closed. The seat is a stepped plinth that
-raises her above the bottom edge.`,
-
+M2: `A seated figure, frontal and exactly symmetrical, low in the frame, robed with the fabric falling in flat vertical folds. Across the lap, held in both hands, an unrolled strip of messenger RNA drawn as a ribbon of regular ticks, and the strip is CUT: a clean gap opens in the middle of the ribbon where a length has been taken out, and the two remaining ends are drawn back together so the join shows. In the right hand, raised and clearly legible, a pair of SCISSORS — flat, heraldic, two blades crossed at a pivot with two finger loops below — the instrument that made the cut. THERE IS NO CRESCENT MOON ANYWHERE ON THIS CARD: no crescent at her feet, none on her breast, none in her crown, none in the field. The High Priestess convention puts one there and this card refuses it; the excised length of sequence is what sits at her feet instead, coiled and set aside. Behind, two columns, one filled and one in outline, with a veil strung between them patterned with a repeating codon triplet. The eyes are lowered and the mouth closed. The seat is a stepped plinth that raises her above the bottom edge.`,
 M3: `A crowned figure reclines in a broad vessel filling the lower half, one arm along the rim, the other on the
 swell of the abdomen. The vessel is a bioreactor drawn as a flat shape, its surface crowded with small rising
 circles. Behind, a dense field of wheat drawn as repeated strokes. The field behind is stacked into horizontal
 registers, darkest at the foot and lightest at the head, so the card reads as rising through them. A single
 heavy cable runs from the vessel's base out of the bottom of the frame. ANATOMY: this figure has exactly TWO arms and exactly TWO hands, one hand at the end of each arm, and no third hand, spare hand, extra arm or disembodied hand appears anywhere on the card.`,
 
-M4: `A figure seated square and rigid on a heavy block throne, frontal, knees apart, filling the centre. Both
-hands grip the arms of the throne. The throne's face is incised with a patent diagram, a grid of claim boxes.
-Flat armour plate drawn as overlapping rectangles, and a square crown. Behind, a barren range of angular peaks.
-Pinned across the chest is a single document in the accent colour, the only such passage on the card. The throne
-stands on a stepped dais clear of the ground. Flanking him at smaller scale stand two symmetrical personified
-virtues, deliberately and uncomfortably arranged — this is the one card in the deck where cult of personality is
-the actual subject.`,
-
+M4: `A figure seated square and rigid on a heavy block throne, frontal, knees apart, filling the centre. Both hands grip the arms of the throne. THE CARD IS BUILT ON BLUEPRINTS: the whole field behind and beneath the throne is covered in technical drawing — plan elevations, sectioned views, dimension lines with arrowheads at both ends, leader lines, hatched cut surfaces, a title block ruled into the lower corner, and a grid of numbered claim boxes — all drawn as fine pale lines standing on DEEP AZURITE BLUE SHEETS, the way a cyanotype prints white line on blue. The blueprints are large blue panels and hanging sheets laid OVER the card's tooled gold ground, which still shows at the margins and between them: the blue belongs to the drawings, not to the ground, and the gold leaf is never replaced. The throne's own face carries the same drawing. Flat armour plate drawn as overlapping rectangles, and a square crown. Pinned across the chest is a single stamped document. The throne stands on a stepped dais clear of the ground. Flanking him at smaller scale stand two symmetrical personified virtues, deliberately and uncomfortably arranged — this is the one card in the deck where cult of personality is the actual subject. Behind, a barren range of angular peaks drawn as blueprint line.`,
 M5: `Three figures in strict hierarchy: one large central figure seated and frontal above, two much smaller
 figures kneeling in profile below, one in each lower corner. The central figure raises two fingers of the right
 hand in benediction and holds a stamped approval form in the left. Two crossed keys hang behind the throne. The
@@ -270,47 +274,18 @@ tree of flat leaves; behind it on the right, a tree whose fruit are cells in mid
 carries one gold leaf square nimbus behind EACH of its two heads; the accent colour appears only in the
 dividing cells. THE TWO LOVERS ARE ONE BODY. They are not standing side by side: they are grafted and spliced together into a single merged figure, two heads and two faces on one shared torso, their ribcages opened and interleaved, their vasculature and nerve trees running continuously out of one and into the other so no seam can be found. Limbs pass through each other and resolve as shared limbs. Both faces are lifted in open-mouthed ECSTASY, eyes closed, heads tipped back — rapture rather than distress. The splice is the subject of the card, and the merge is total: nowhere can the viewer say where one lover ends and the other begins.`,
 
-M7: `A figure stands rigid and frontal in a low chariot filling the bottom third, holding no reins. The chariot
-is a flat faceted capsid. Drawing it are two couchant beasts, one filled and one in outline, facing outward in
-opposite directions and drawn larger than the rider they carry. Above the shoulders, a canopy of small stars. On
-the chariot's front, a square plate bearing a single injection needle.`,
-
-M8: `A standing figure, frontal and calm, filling the centre, both hands resting on the jaws of a large amoeboid
-cell that rises to the waist. The hands close the cell's membrane gently rather than forcing it. A simple belted
-robe and a chain of small flat flowers. The cell is one flat shape with a heavy contour and a ring of engulfed
-particles inside, in the accent colour. Along the bottom edge, a thin register of spent husks left behind.`,
-
-M9: `A solitary hooded figure stands in profile at the right edge, head bowed, the body almost entirely one flat
-shape. In the raised right hand a lantern containing a single six-pointed star, drawn as hard wedges rather than
-as light. In the left, a long staff reaching the bottom edge. Behind, the faint outline of a positive-pressure
-doorway and a line of floor tiles. Along the bottom edge, the abandoned register: a scatter of discarded gloves
-and spent plates the figure has walked away from.`,
-
-M10: `No human figure. A great wheel fills the frame, centred, a flat rotor seen face on with eight sample tubes
-set radially into it. At the four corners sit four small winged creatures, each reading from a book, each with a
-small plain nimbus. Around the rim runs a band of plain ticks. The contents of the eight tubes stand at eight
-different heights, so the wheel reads as mid-spin. The field behind is stacked into horizontal colour registers,
-each band a stage of the turn.`,
-
-M11: `A seated figure, frontal and upright, centred, an upright pipette in the right hand and a balance in
-the left. The balance's two pans hang exactly level and each holds a single strand of sequence, identical, so the
-eye checks one against the other. Crowned and robed, one foot just visible beneath the hem. Behind, two plain
-columns and a drawn veil. The throne sits on a flat stepped platform. ANATOMY: this figure has exactly TWO legs and exactly TWO feet, both feet fully drawn and both visible, planted on the platform. Neither foot is hidden, cropped, merged into the robe or omitted.`,
-
+M7: `A figure stands rigid and frontal in a chariot that fills the LOWER HALF of the card and is the largest single object on it. THE CHARIOT IS A VIRUS CAPSID AND MUST READ AS ONE AT A GLANCE: a great icosahedron seen face on, its twenty triangular faces drawn as flat facets with a hard contour on every edge, each facet tiled with the repeating protein subunits of the coat — small identical hexagonal and pentagonal units packed across the surface like a geodesic shell, with a pentagon marking each of the twelve vertices. From the underside of the capsid descend jointed TAIL FIBRES that reach the ground like legs, and a straight tail sheath runs down its centre. Smaller capsids of the same construction repeat across the field behind as a motif, some whole, some in cutaway showing the coiled genome packed inside. Drawing the chariot are two couchant beasts, one filled and one in outline, facing outward in opposite directions. Above the shoulders, a canopy of small stars.`,
+M8: `A standing figure, frontal and calm, filling the centre, both hands on a large amoeboid cell that rises to the waist. THE CELL IS CAUGHT IN THE ACT OF EATING: it has thrown out two arms of cytoplasm on either side of a PATHOGEN and closed them most of the way around it, so the prey sits in a deep cup of membrane with only its far end still outside, about to be sealed in. The pathogen is plainly a pathogen — a rod-shaped bacterium with a heavy contour, a few stiff flagella trailing from one end, drawn in the accent colour so it reads against the pale cell. Inside the cell, three earlier meals are already enclosed in round vesicles at different stages of being broken down, the nearest still recognisably rod-shaped, the furthest reduced to flat fragments. The figure's hands guide the closing membrane rather than forcing it. A simple belted robe and a chain of small flat flowers. Along the bottom edge, a thin register of spent husks left behind.`,
+M9: `A solitary hooded figure stands in profile at the right edge, head bowed, the body almost entirely one flat shape. In the raised right hand a lantern containing a single six-pointed star, drawn as hard wedges rather than as light. In the left, a long staff reaching the bottom edge. Behind stands a positive-pressure suit, and IT IS FULLY PAINTED rather than left as an empty outline: a complete figure of a suit in flat colour, its helmet dome, visor, shoulder yoke, ribbed arms, gauntlets, boots and air hose all filled in solid, hanging slack and empty on its hook with the arms dangling. THE ROOM HAS GONE TO RUIN, and the decay is the subject: the floor tiles are lifted, cracked and missing in patches with dark gaps between them, the wall membranes are split and sagging open, mould blooms across them in flat lobed patches, the suit is stained and torn at one knee with its hose perished and hanging in two pieces, a bank of culture vessels has fallen and lies in flat shards, and fungal growth climbs the wall and runs along the hanging hose. Along the bottom edge, the abandoned register: discarded gloves and spent plates the figure has walked away from, furred over with growth.`,
+M10: `NO HUMAN FIGURE ANYWHERE ON THIS CARD. A great wheel fills the picture, centred — a centrifuge rotor seen face on, with EXACTLY EIGHT sample tubes set radially into it, evenly spaced around the disc like the spokes of a wheel. Count them: eight, no more and no fewer. Around the rim runs a band of plain ticks. The contents of the eight tubes stand at eight different levels, so the tubes are unequally filled. At the FOUR CORNERS sit four winged creatures, one per corner, each reading from a blank book: an eagle, a bull, a lion, and — in the place where the fourth would be a winged man — AN INSECT ANGEL. The insect angel is not a human: it has the head of an insect with large compound eyes and a pair of clear jointed antennae, a segmented thorax and abdomen, and two pairs of flat chitinous wings veined like a lacewing's, and it holds its book in jointed forelimbs. It is drawn as a flat heraldic figure at the same scale and with the same solemnity as the other three, and it matches the insect angel on the Biosphere so the two cards agree. None of the four has a halo.`,
+M11: `A seated figure, frontal and upright, centred on the throne, crowned and robed. THE CARD IS ABOUT CUTTING DNA AT AN EXACT PLACE, and it names two instruments. In the RIGHT hand, held upright, a RESTRICTION ENZYME drawn as a flat clamp of two hinged jaws closed around a DNA duplex, with the recognition site marked on the strand as a short palindromic run of base-pair rungs picked out darker than the rest, and the cut drawn as a clean STAGGERED break leaving a short single-stranded overhang on each side — the sticky ends, offset rather than square. In the LEFT hand a balance, its two pans EXACTLY LEVEL, each holding one identical strand of sequence. Behind the throne and filling the field stands the CRISPR apparatus: a large flat lobed protein body clasping a DNA duplex, with a guide RNA drawn as a distinct ribbon running out of the protein and pairing along one strand of the target for a stretch of matched rungs, the unpaired strand displaced and looping away as a clear bubble, and a short motif marked just beyond the match. Arrays of repeated spacer blocks run as a band across the back wall, each repeat identical and each spacer between them different. Both feet visible below the hem.`,
 M12: `A single figure suspended upside down by one ankle, centred, filling the full height, arms folded behind
 the back and the free leg crossed behind the straight one, hanging from a horizontal bar spanning the frame. The
 whole body is encased in a vessel of vitrified ice, a flat faceted shape with a heavy contour. The soles of both
 feet are turned toward the viewer and fully visible. Fine frost needles radiate from the vessel as hard lines.
 The square nimbus reads correctly even though the figure does not.`,
 
-M13: `A skeletal figure in a long coat rides across the frame on a pale cell caught mid-division, moving left to
-right — the only major with lateral movement. The rider is flat plates over a dark armature, carrying a standard
-bearing a single apoptotic body. In the cell's wake it dismantles itself into a neat line of membrane-bound
-vesicles, evenly spaced and deliberately tidy. Three small figures lie along the bottom edge as the abandoned
-register: a bishop, a child, a fallen executive, each with a faint ring nimbus. On the horizon a sun rises
-between two incubator towers, drawn as hard wedges. The mandorla's core is the deepest value anywhere in the
-deck, and it sits over the dividing cell rather than over the rider.`,
-
+M13: `A skeletal figure in a long coat rides across the picture LEFT TO RIGHT on a pale cell caught mid-division, carrying a standard bearing a single apoptotic body as a flat emblem. BEFORE THE RIDER, PEOPLE ARE DYING, and they are the point of the card: four figures meet it in the four ways the old decks show. A crowned figure has already fallen and lies full length beneath the cell, crown tipped from the head. A robed official stands directly in the rider's path with hands raised palm out in blessing, meeting it standing. A young figure kneels with the face turned up and the hands open. A child stands at the very front, nearest the viewer, holding up a single flat flower and entirely unafraid. All four are clothed, whole and unmarked: there is NO blood, NO wound, NO decay and nothing gruesome anywhere — this is a procession, drawn with the same reverence as the rest of the deck, and what is being shown is that the thing arrives for everyone in turn and that programmed death is orderly rather than cruel. In the cell's wake it dismantles itself into a trail of neat flat fragments. Low ground, flat horizon.`,
 M14: `A winged figure stands frontal and centred, one foot on dry ground and one in a shallow pool, pouring a
 continuous unbroken stream between two vessels held at different heights. The wings are rows of flat feathers. On
 the chest, a small square bearing a feedback loop drawn as two opposed arrows. Behind, a path leads to low hills.
@@ -323,45 +298,17 @@ to each side, their chains clearly slack enough to lift off. The large figure ca
 chained figure carries an intact square nimbus of their own, which is the whole argument of the card. Feed lines
 run from block to figures in the accent colour. The block is a raised dais.`,
 
-M16: `A tall containment tower fills the centre from bottom to top, struck near its crown by a single bolt
-entering from the upper right as a hard-edged wedge. The lid is blown clear and tumbles away. The membrane
-ruptures outward in flat angular shards. Two figures fall head-first on either side, arms spread, robes streaming
-upward, the soles of their feet turned to the viewer and fully visible. Escaping cytoplasm pours from the breach
-in heavy curling ribbons. Organelles and glass fragments hang in the field. Neither falling figure has a nimbus —
-this is the card where the halo has been knocked off.`,
-
-M17: `A kneeling figure at the lower centre, in profile, one knee on land and one foot in a pool, pouring from
-two vessels: one into the pool, one onto the ground. Drawn as flat shapes with no modelling, entirely
-non-explicit. Above, one large eight-pointed star of hard wedges dominates the upper third with seven smaller
-stars around it. Behind, a single extremophile organism rests on a rock, a small rounded shape with stubby limbs.
-The field is stacked into horizontal registers, lightest at the top where the stars sit.`,
-
-M18: `No upright human figure. A moon face, subtly misfolded and asymmetric, hangs high and centred, its nimbus
-filled solid dark and set slightly out of true with the face inside it. Below, a path runs from the bottom edge
-toward the horizon between two tall towers. On either side a dog and a wolf howl upward, their outlines beginning
-to distort and repeat. In the pool at the path's foot a crayfish-like misfolded protein climbs out, spiral
-fibrils trailing. Along the bottom edge, the abandoned register: the fibrils and the distorted repeated outlines
-left behind in the water.`,
-
-M19: `A great sun fills the upper two-thirds, drawn as concentric rings with long and short hard wedges
-alternating all the way round — the largest nimbus in the deck, belonging to the card rather than to any person,
-and the one full-frame sunburst permitted, placed here because no identifiable individual sits at its hub.
-Beneath it a single small child figure sits frontal astride a pale horse, arms open, with a plain round nimbus of
-their own. Behind, a low wall with four tall flowers, each a flat chloroplast disc on a stem. The ground is
-rendered as horizontal bands from dark at the foot to light below the sun. ANATOMY: the horse has exactly FOUR legs in total — one front left, one front right, one back left and one back right. There is exactly ONE back left leg. No fifth leg, no doubled or ghosted hind leg, and no spare hoof appears anywhere.`,
-
+M16: `A tall containment tower fills the centre, struck near its crown by a single hard-edged wedge of lightning entering from the upper right. THE VESSEL HAS BURST AND THE CARD IS A MESS: the lid is blown clear and tumbles away, the membrane is torn wide open down one whole side in a ragged flat gash, and the entire contents are coming out. Culture medium floods down the tower's flank and pools across the ground in broad flat spills with scalloped edges, running off the bottom edge of the card. Flat angular shards of the ruptured wall fly outward in every direction. Loose fittings, broken tubing, torn membrane sheets, spilled plates and a scatter of small debris are flung through the air and strewn over the ground below, some pieces tumbling, some already landed and lying at angles. Ropes of spilled culture hang and drip from the broken rim in beaded strands. TWO figures fall head-first, one on either side of the tower, arms spread, clothed and unharmed. The wreckage reaches the side edges and the card should read as chaotic and strewn rather than tidy. There is no flame.`,
+M17: `A kneeling figure at the lower centre, seen in profile, one knee on land and one foot in a pool, pouring from two vessels, both streams drawn as flat unbroken ribbons. Above, ONE LARGE eight-pointed star of hard wedges with SEVEN smaller stars of the same construction set around it. THE ENVIRONMENT IS EXTREME AND MUST READ AS HOSTILE: this is a geothermal field at the edge of what anything can survive. The pool is a boiling hot spring ringed in concentric flat bands of mineral crust — sulphur yellow at the rim stepping inward through rust and ochre to a deep centre — with flat rounded bubbles standing on its surface in drawn rows. Terraced sinter shelves step down around it, salt crusts white at their lips. Fumaroles vent from cracks in the ground, drawn as hard-edged flat plumes with crisp contours and never as soft steam. Jagged black basalt runs along the horizon under a sky scored with hard rays. Frost rimes the rocks at one side while the spring boils at the other. AND IN THE FOREGROUND, DRAWN LARGE AND UNMISTAKABLE, A TARDIGRADE: a water bear seen from the side, its plump segmented barrel of a body in four or five clear overlapping segments, EIGHT stubby legs — four pairs, the hindmost pair pointing backwards — each ending in a cluster of small curved claws, a blunt rounded head at the front with a circular mouth opening ringed by stylets. It is as large as the kneeling figure's torso, it sits on the sinter beside the pool entirely at ease, and it is the second subject of the card.`,
+M18: `NO upright human figure. A moon face, MISFOLDED AND VISIBLY WRONG, hangs high and centred on its own disc set slightly out of true with the face inside it. The misfolding is the subject: the face is pulled out of symmetry, one side slumped against the other, the features shifted off their axes, and the disc behind it is eaten through with flat rounded holes so the whole reads as SPONGIFORM — tissue turned to sponge. The same holes pit the towers and the ground. Ribbons of protein run across the field, and along each one the fold CHANGES as it travels: a stretch of neat coiled helix meets a stretch of flat pleated sheet, and past the join every following stretch is pleated too, the wrong fold propagating along the chain and into every ribbon it touches, each converted ribbon then touching the next. Below, a flat path runs from the bottom edge toward the horizon between two membrane towers. On either side of the path a dog and a wolf sit and howl upward, calm and heraldic. AND AT THE CENTRE, BESIDE THE PATH, STANDS A COW: a flat heraldic bovine, side on, unmistakably a cow with horns and a heavy body, standing with its legs splayed and braced wide apart and its head hanging low below the line of its shoulders, unable to hold itself steady — the staggering animal that gave the disease its common name. Its flank is drawn with the same spongiform holes. In the foreground a crayfish emerges from a pool. Vivid green vegetation along the bottom and beside the path.`,
+M19: `A great sun fills the upper third, drawn as concentric rings with long and short hard-edged wedges alternating all the way round — the card's own subject and not a halo behind anyone. Below it a small child rides a pale horse frontally toward the viewer, arms open, fully clothed. THE REST OF THE CARD IS PLANTS, GROWN TALL AND DENSE: a standing bank of vegetation fills both sides and the whole lower half and rises well above the child's head — broad flat leaves with their venation drawn as line, tall stems, unfurling fronds, heavy seed heads and open flower discs, layered front to back in flat overlapping shapes and running off the left, right and bottom edges so the growth clearly continues past the card. Every leaf is held face on to the sun. AND THE CARD OPENS ONE LEAF TO SHOW THE MACHINERY: in the foreground, drawn large, a single leaf is cut away in flat section to reveal a chloroplast inside it — a lens-shaped body with a double envelope, and packed within it the THYLAKOIDS, drawn unmistakably as stacks of flat discs piled one on another like coins in a column, several such stacks standing in the stroma and joined between them by long flat sheets running from stack to stack. The discs are clearly countable and their stacking is the detail the card is built on. A low wall of membrane runs behind the growth.`,
 M20: `A figure rises frontal and central from an open vessel in the lower half, arms raised, head tilted back. To
 either side two further figures rise from their own vessels, smaller, also with arms raised. Above them all a
 great winged figure fills the top third, sounding a long horn, drawn markedly larger than the three it summons
 and visibly lifting them; from the horn's mouth issues a read-out trace of hard peaks. The three vessels are open
 culture vessels, not graves. The mandorla's core sits over the central rising figure, darkest at its centre. SCROLLS: open scrolls are central to this card and must be plainly visible. Long unrolled sheets of written sequence, their ends curling into tight rolls, are held, unfurled and draped across the composition — at least three of them, one held open in the hands and read from, the others hanging or spilling down the card — their surfaces ruled with rows of sequence characters drawn as flat marks.`,
 
-M21: `A single figure at the exact centre, frontal, a short veil crossing the body, a short rod in each hand.
-Around the figure runs a closed wreath of small linked cells forming a complete circuit with no gap. At the four
-corners sit four creatures — a winged human, an eagle, a bull, a lion — each a flat shape with a small plain
-nimbus. The mandorla and the wreath are one: the concentric bands darken inward to the deepest value at the
-figure's centre. The gold ground is open behind the wreath and the figure stands within the opening. THE FOUR LIVING CREATURES: the four corners carry the four winged creatures, each with its own gold leaf square behind the head — and the fourth, in place of the man, is an INSECT: a winged insect with clear antennae and compound eyes, haloed exactly like the other three, matching the haloed insect that appears on the Centrifuge card so the two cards agree. BACKGROUND: behind the central figure the field is built as an EARTH motif — the curve of a whole planet seen from outside, its limb drawn as a hard-edged arc across the card, continents laid in as flat shapes of colony growth with a membrane ocean between them, and a thin drawn atmosphere band following the curve. The earth reads as the ground the figure is set against.`
-
+M21: `A single figure at the exact centre, frontal, a short veil crossing the body, a short rod held in each hand. Around the figure runs a CLOSED WREATH of small linked cells forming a complete circuit with NO GAP. AND BEHIND IT ALL, FILLING THE CARD, IS THE PLANET EARTH, SEEN WHOLE FROM SPACE: a single great sphere, its circular limb drawn as one hard-edged arc, large enough that it runs off the top and both sides and is plainly a WORLD rather than a decorative disc. Its oceans are laid in as flat deep blue, and on them sit the CONTINENTS as flat landmasses with ragged coastlines, green and ochre, clearly reading as the continents of Earth - a big landmass to one side, another opposite it, islands scattered between - with polar ice as flat white caps at top and bottom. Meridians and parallels are ruled across it as fine line, curving with the sphere. A thin drawn band of atmosphere follows the limb. Flat cloud bands lie across the oceans in hard-edged swirls. AT THE FOUR CORNERS sit four creatures, one per corner, each a flat heraldic figure: an eagle, a bull, a lion, and - in place of the winged man - AN INSECT ANGEL with an insect head, large compound eyes, clear jointed antennae, a segmented thorax and abdomen and two pairs of flat veined chitinous wings, matching the insect angel on the Centrifuge so the two cards agree. NONE of the four has a halo, nimbus or gold leaf square behind the head.`
 };
 
 

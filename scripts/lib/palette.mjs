@@ -69,17 +69,23 @@ export function paletteClause(r) {
   if (r.arcana === 'major') {
     return `Palette: this card is a trump, and the WHOLE deck palette is open on it ${em} the tooled gold ` +
       `ground, cinnabar vermilion, azurite blue, malachite green, orpiment yellow, green earth and steel ` +
-      `grey-white ${em} together with TRUE BLACK as a painted value in its own right, and reserved unprinted ` +
-      `paper. Use all of them somewhere on the card. ${accentFor(r)} leads this card and holds the largest ` +
+      `grey-white ${em} together with TRUE BLACK, and areas of the card's own bare ground colour. Use all of ` +
+      `them somewhere on the card. ${accentFor(r)} leads this card and holds the largest ` +
       `chromatic area, and the other pigments appear as smaller secondary notes so the composition stays ` +
-      `organised around its own accent rather than becoming a patchwork. BLACK IS A REAL MASS here and not ` +
-      `merely the contour line: at least one substantial passage of flat, hard-edged solid black carries its ` +
-      `own weight in the design. Every colour is flat and saturated under a heavy dark contour, and no colour ` +
+      `organised around its own accent rather than becoming a patchwork. BLACK IS PRESENT BUT BOUNDED here: ` +
+      `it is a real printed value and not only a hairline contour, so somewhere on the card black occupies a ` +
+      `definite shape rather than nothing at all ${em} but it stays within the deck's black budget of about a ` +
+      `twentieth of the picture and never more than a tenth. A whole robe, sky, floor or throne laid in flat ` +
+      `black is too much. Every colour is flat and saturated under a heavy dark contour, and no colour ` +
       `is blended, graded or shaded into another.`;
   }
   return `Accent pigment: ${accentFor(r)} ${em} flat and saturated, and the only chromatic ` +
     `colour on the card besides the ${groundKey(r)} ground itself. The palette is closed: ` +
-    `ground, accent, the black of the contour, and reserved unprinted paper, and nothing else. ` +
+    /* "Reserved unprinted paper" used to end this sentence, and it fought the
+       never-white rule: on a press that phrase means bare stock, which is the
+       one value the deck forbids. What was always meant is the card's own
+       tinted ground left bare, so say that instead. */
+    `ground, accent, the black of the contour, and areas of that ground left bare, and nothing else. ` +
     `Every coloured thing on this card ${em} robes, liquid, glassware, growth, sky ${em} is either ` +
     `the ground or the accent, so a garment that would be blue here is the accent instead. ` +
     `Do not use ${forbiddenFor(r).join(', ')} anywhere in the image, not even for a small ` +

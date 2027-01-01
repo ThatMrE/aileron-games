@@ -1721,7 +1721,11 @@ function renderCard(card, strain, opts){
   const yKey0  = two ? 504 : 492;
 
   const topLeft = card.arcana === 'major' ? card.rn : roman(card.idx + 1);
-  const topRight = card.arcana === 'major' ? 'ARCANUM' : plain(card.suit.name).toUpperCase();
+  /* The trumps carry no series word. "ARCANUM" printed on all 22 of them said
+     nothing the roman numeral opposite it was not already saying, and the
+     minors' label earns its place only because it names which of four suits
+     the card belongs to. Majors keep the numeral alone. */
+  const topRight = card.arcana === 'major' ? '' : plain(card.suit.name).toUpperCase();
 
   /* The key. The card's own keywords are its meaning, printed under the
      plate where a reader can take them in at a glance.
