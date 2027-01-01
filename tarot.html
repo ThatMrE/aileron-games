@@ -880,7 +880,7 @@ const SUITS = [
  {id:'colonies', code:'C', name:'Colonies', trad:'Coins',     element:'Earth', glyph:'colony',
   blurb:'Body, labour, property. What accumulates, is counted, and is harvested.'}
 ];
-const RANKS = ['Ace','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Aliquot','Kinesis','Quorum','Ferment'];
+const RANKS = ['Zygote','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Aliquot','Kinesis','Quorum','Ferment'];
 const TRAD_RANKS = ['Ace','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Page','Knight','Queen','King'];
 
 /* ---------- MINOR ARCANA meanings: [upright, reversed] per rank ---------- */
@@ -953,7 +953,7 @@ colonies:[
 
 /* ---------- deck assembly ---------- */
 /* Keywords for the 56 minors. These used to be the card's own element, suit
-   and rank - "Fire, Plasmids, Ace" - which the plate already prints at its
+   and rank - "Fire, Plasmids, Zygote" - which the plate already prints at its
    head and in its title, so the line said nothing. Each set below is read off
    that card's own upright meaning, in the same order the meanings are stored,
    so the three words and the sentence underneath agree. */
@@ -1557,7 +1557,7 @@ function suitArt(card,r,P){
   const g = GLYPHS[card.suit.glyph];
   const i = card.idx;
   let s = '';
-  if(i === 0){                                   // Ace
+  if(i === 0){                                   // Zygote
     s += circ(ACX,ACY,84,'fill="none" stroke="'+P.a1+'" stroke-width="1" opacity=".35"');
     s += circ(ACX,ACY,64,'fill="none" stroke="'+P.a1+'" stroke-width="1" stroke-dasharray="3 6" opacity=".5"');
     for(let k=0;k<24;k++){ const a=k/24*Math.PI*2;
@@ -2491,7 +2491,7 @@ function renderCodex(){
       '<p class="sec-note" style="font-size:.85rem">' + s.blurb + '</p></div>').join('') +
     '</div>' +
     '<h3 style="font-family:Bodoni Moda,Georgia,serif;font-size:1rem;margin:2rem 0 .6rem">The ranks</h3>' +
-    '<p class="sec-note">Ace through Ten as usual. The court is <b>Aliquot</b> (page, a measured portion drawn off the whole, not yet committed to anything), <b>Kinesis</b> (knight, movement set off by a stimulus, the only rank that travels), <b>Quorum</b> (queen, the population that has reached the threshold where it acts as one body) and <b>Ferment</b> (king, the long sustained reaction that turns one substance into another, and will not be hurried).</p>' +
+    '<p class="sec-note">The low card is the <b>Zygote</b> (ace, the single fertilised cell that carries the whole of what follows and has not yet become any part of it), then Two through Ten as usual. The court is <b>Aliquot</b> (page, a measured portion drawn off the whole, not yet committed to anything), <b>Kinesis</b> (knight, movement set off by a stimulus, the only rank that travels), <b>Quorum</b> (queen, the population that has reached the threshold where it acts as one body) and <b>Ferment</b> (king, the long sustained reaction that turns one substance into another, and will not be hurried).</p>' +
     '<h3 style="font-family:Bodoni Moda,Georgia,serif;font-size:1rem;margin:2rem 0 .6rem">What the seed controls</h3>' +
     '<ul class="sec-note" style="list-style:disc;padding-left:1.2rem;display:flex;flex-direction:column;gap:.4rem">' +
       '<li><b>Print run</b>, the lot and the passage number stamped on every card.</li>' +

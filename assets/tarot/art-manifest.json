@@ -202,7 +202,7 @@
     },
     "C0": {
       "file": "C0.webp",
-      "name": "Ace of Colonies",
+      "name": "Zygote of Colonies",
       "promptHash": "sha256:e3b0c44298fc1c14",
       "w": 1024,
       "h": 1280,
@@ -211,7 +211,7 @@
     },
     "F0": {
       "file": "F0.webp",
-      "name": "Ace of Flasks",
+      "name": "Zygote of Flasks",
       "promptHash": "sha256:e3b0c44298fc1c14",
       "w": 1024,
       "h": 1280,
@@ -229,7 +229,7 @@
     },
     "P0": {
       "file": "P0.webp",
-      "name": "Ace of Plasmids",
+      "name": "Zygote of Plasmids",
       "promptHash": "sha256:e3b0c44298fc1c14",
       "w": 1024,
       "h": 1280,
@@ -355,7 +355,7 @@
     },
     "T0": {
       "file": "T0.webp",
-      "name": "Ace of Pipettes",
+      "name": "Zygote of Pipettes",
       "promptHash": "sha256:e3b0c44298fc1c14",
       "w": 1024,
       "h": 1280,

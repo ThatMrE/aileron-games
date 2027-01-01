@@ -48,7 +48,14 @@ export const STYLE = [
   'Nothing in the image may depend on emitted light. No glow, no bloom, no rim light, no backlight, no haze,',
   'no soft focus, no lens flare, no gradient background, and no cast shadows of any kind.',
   'Every effect is a flat shape or a drawn line. Where something is meant to shine, it is drawn as a burst of',
-  'discrete hard-edged wedges, as reserved unprinted paper, or as hatching that thins toward the subject.',
+  'discrete hard-edged wedges, as a reserved area of the card\'s own ground colour, or as hatching that thins',
+  'toward the subject.',
+  // never white
+  'NO PART OF ANY CARD IS PURE WHITE. The lightest value on the card is its own ground colour, which is',
+  'always a tinted ivory, cream, pale grey or gold and never #FFFFFF or anything within a hair of it.',
+  'Reserving an area means leaving the GROUND COLOUR bare, not leaving blank white. Highlights, skies,',
+  'water, glass, linen and the whites of the eyes all sit on that tinted ground, and white parallel-line',
+  'highlights are thin drawn lines over colour rather than open fields of white.',
   // flesh
   'Flesh is modelled the icon way, by adding light rather than subtracting it: an olive green-earth underlayer',
   'with highlights built up in successive flat steps toward the centre of each form, the edges left dark,',
@@ -61,12 +68,29 @@ export const STYLE = [
   // ink discipline
   'Colour is flat and saturated with a heavy dark contour. Fine lines, hairlines and contours are solid black;',
   'large dark areas are a separate deeper build. Never a black line on a black field — contour on any dark',
-  'passage comes from the gold or from reserved paper.',
+  'passage comes from the gold or from the bare ground colour.',
+  // how much black, which is a press cost as much as a style
+  'BLACK IS SPARING. Black belongs to the CONTOUR and to small deliberate accents — a hem band, a shoe, a',
+  'vessel mouth, a mass of hair — and it is the card\'s punctuation rather than its substance. Do not fill',
+  'large areas of the card with solid black: a figure\'s whole robe, a whole sky, a whole floor or a whole',
+  'throne laid in flat black is too much ink, costs too much on press and drowns the colour the deck is',
+  'built on. Aim for roughly a twentieth of the picture in true black and treat a tenth as the ceiling.',
+  'Where a passage needs to go dark, reach first for the deep end of the card\'s own pigments — a deep bole',
+  'red, a deep azurite, a deep green earth — and keep true black for the line work and the accents.',
   // reading
   'The silhouette must read at thumbnail size before any detail resolves, and the card is emphatically one way',
   'up, so that turning it over reads as a reversal.',
   'Stylised anatomy and clinical restraint — reverent and iconic, never gore, never photographic.',
   'All figures are clothed.',
+  // who the people are
+  'THE PEOPLE ARE VARIED. Across this deck the figures differ from one another as real people do: in age',
+  'from the young to the genuinely old, in build from slight to broad, in skin tone across the full human',
+  'range, in hair from tightly coiled to straight and from black through to white, and in face shape,',
+  'nose, brow and jaw. Men, women and androgynous figures all appear. Beards, spectacles, lined faces,',
+  'stooped shoulders and grey hair are all welcome. Within a single card, figures shown together should',
+  'not be copies of one another except where the card explicitly calls for a rank of identical figures.',
+  'Give each card\'s people their own faces rather than reusing one handsome young face everywhere, which',
+  'is the default this deck is trying to avoid.',
   // ---- wetware: the rule that makes this deck itself ----
   'DNA HANDEDNESS. Every double helix, coil, supercoil, plasmid loop and nucleic-acid strand in this deck',
   'is RIGHT-HANDED B-form DNA. Drawn upright, the strand nearest the viewer always runs from LOWER-LEFT up',
@@ -111,7 +135,8 @@ export const GROUND = {
   silver: 'Silver ground: flat pale grey leaf at exactly #C9CBC6 filling the field edge to edge, with a cool ' +
           'brown bole at #6E6A62 showing at the worn edges and fine incised lines across it. Lower in rank ' +
           'than the gold of the trumps. This exact pair is the silver on every court card, with no gradient ' +
-          'and no second ground colour.',
+          'and no second ground colour. It is NEVER white and never near-white: #C9CBC6 is a definite pale ' +
+          'grey and must stay visibly darker than the paper it is printed on.',
   paper: 'Paper ground: a flat even field of __TINT__ at exactly __HEX__, filling the picture edge to edge, ' +
          'carrying a small repeating motif — a colony lattice of linked cells — drawn in one flat tone a ' +
          'little darker than the ground itself. This exact ground colour is identical on every numbered ' +

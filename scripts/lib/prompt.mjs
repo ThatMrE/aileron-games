@@ -72,7 +72,10 @@ const STAGING = 'Staging: a shallow playing area like a stage set, a low hard ho
   'plain sky above it, the middle distance suppressed, and the counted props held clear of the costume ' +
   'silhouette at chest-to-head height so they read against the sky. Costume, not clothes.';
 
-export const nimbusName = r => r.arcana === 'major' ? MAJOR_SPEC[r.id].halo
+/* What the card actually carries. The trumps lost the nimbus altogether, so
+   MAJOR_SPEC's per-trump halo grade is now dead data and is deliberately not
+   consulted here: reporting it would claim a nimbus the plate does not have. */
+export const nimbusName = r => r.arcana === 'major' ? 'none'
   : isCourt(r) ? COURT_TIER[r.rank].halo : 'none';
 
 export function partsFor(r) {
