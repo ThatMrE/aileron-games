@@ -19,6 +19,7 @@
 import { buildRecords } from './lib/deck.mjs';
 import { promptFor } from './lib/prompt.mjs';
 import { isCourt, idxOf } from './lib/palette.mjs';
+import { SCENES } from './lib/prompt.mjs';
 
 /* Clauses every card carries, whatever it is. Each was added to the contract
    after a specific plate came back wrong, so each one losing its place is a
@@ -79,6 +80,57 @@ function expectedFor(r) {
   return out;
 }
 
+/* ---- text the contract no longer permits ----
+ *
+ * The checks above ask whether a clause is PRESENT. This asks the opposite,
+ * and it catches a different failure: scene text that still asks for something
+ * the contract has since withdrawn. When the trumps lost their nimbus, six
+ * scenes went on describing one - the Fool's ground "stays whole gold so the
+ * gold leaf square nimbus reads clearly", the Devil's chained figures each
+ * carrying "an intact square nimbus of their own, which is the whole argument
+ * of the card". Every clause the contract required was present, so nothing
+ * complained, and the prompt asked for the ground and its opposite at once.
+ *
+ * A withdrawn thing may still be NAMED, because refusing it explicitly is
+ * often the only way to stop a generator supplying it from convention - the
+ * High Priestess and her crescent. So a sentence is only a fault when it
+ * mentions the withdrawn thing WITHOUT negating it in the same sentence.
+ */
+const FORBIDDEN = [
+  ['asks for a nimbus on a trump', /\b(nimbus|halo)\b/i,            r => r.arcana === 'major'],
+  ['asks for a gold ground',       /gold ground|gold leaf square|whole gold|field of gold/i, () => true],
+  ['asks for bare white paper',    /unprinted paper|bare paper|blank white paper/i,          () => true],
+  ['asks for black as a mass',     /BLACK IS A REAL MASS|black as a painted mass/i,          () => true],
+];
+const NEGATED = /\b(no|not|none|never|without|refuse|nothing|neither|nor)\b/i;
+
+/* The negation has to GOVERN the term, not merely share a sentence with it.
+   Looking anywhere in the sentence was the first attempt and it failed on
+   "The square nimbus reads correctly even though the figure does not": the
+   trailing "not" negates the figure, not the nimbus, and the stale clause went
+   through unflagged. So look only at the words immediately before the term -
+   "have no nimbus", "None of the four has a halo", "not a halo behind anyone"
+   all put their negation there, and a later "not" cannot reach back. */
+const LOOKBACK = 46;
+
+function forbiddenIn(r, own) {
+  const out = [];
+  const text = own.replace(/\s+/g, ' ');
+  for (const [name, re, applies] of FORBIDDEN) {
+    if (!applies(r)) continue;
+    const rx = new RegExp(re.source, re.flags.includes('g') ? re.flags : re.flags + 'g');
+    let m;
+    while ((m = rx.exec(text)) !== null) {
+      const before = text.slice(Math.max(0, m.index - LOOKBACK), m.index);
+      if (NEGATED.test(before)) continue;           // explicitly refused: fine
+      const from = text.lastIndexOf('.', m.index) + 1;
+      out.push(`${name} — "${text.slice(from, m.index + 40).trim().slice(0, 74)}…"`);
+      break;
+    }
+  }
+  return out;
+}
+
 const { records } = buildRecords();
 let failed = 0, checked = 0;
 const lens = [];
@@ -94,6 +146,7 @@ for (const r of records) {
   /* A vanished lookup shows up as the literal word or as a prompt that is
      suddenly much shorter than its neighbours. Catch both. */
   if (/\bundefined\b/.test(p)) missing.push('contains the word "undefined"');
+  missing.push(...forbiddenIn(r, SCENES[r.id] ? String(SCENES[r.id]) : ''));
   if (p.length < 6000) missing.push(`prompt only ${p.length} chars — a segment is probably missing`);
   if (missing.length) {
     failed++;
