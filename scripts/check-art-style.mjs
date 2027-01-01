@@ -219,6 +219,37 @@ function rampScore(file) {
    magnitude under both real failures and far above the clean deck. */
 const RAMP_MAX = 0.03;
 
+/* ---- gold that has stopped being a highlight ----
+ *
+ * The trumps were drawn on a full-bleed gold field, and it measured 59% of the
+ * plate on average across the 22, reaching 81% on the Hermit. Gold covering
+ * three fifths of a card is not a highlight, it is the paper, so the ground
+ * moved to the bole underneath and gold went back to the ornament. Nothing
+ * here could see that: a gold field is not off-palette, draws no frame, is not
+ * blank and holds no gradient.
+ *
+ * Matching is a FUZZ around the one value the contract names, #C8A64B, and the
+ * tolerance is the whole difficulty. The deck's bole ground (#A8603E) sits
+ * 17.7% away in RGB and orpiment yellow is nearer still, so at the 18% fuzz
+ * this was first measured with, gold, bole and orpiment all collapse into one
+ * bucket and the number is meaningless - that first reading of 67% was mostly
+ * counting orpiment. Measured on swatches: at 14% and below, #C8A64B matches
+ * itself at 100% and bole, deep bole, orpiment and vermilion all at 0%. 12%
+ * leaves room either side of that edge.
+ */
+function goldShare(file) {
+  return parseFloat(execFileSync('convert',
+    [file, '-fuzz', '12%', '-fill', 'black', '-opaque', '#C8A64B',
+     '-fill', 'white', '+opaque', 'black',
+     '-colorspace', 'Gray', '-format', '%[fx:1-mean]', 'info:'],
+    { maxBuffer: 1 << 28 }).toString()) || 0;
+}
+/* The contract asks for about a tenth of a trump in gold and calls a fifth the
+   ceiling, so that is the ceiling. Enforced on trumps only: the courts carry a
+   filled gold disc behind the head, which is a deliberate gold shape of known
+   size, and the numbered cards are judged by their own closed palette. */
+const GOLD_MAX = 0.20;
+
 const NAME = ['red','red-orange','orange','amber','gold','yellow-green','chartreuse','green',
   'green','spring','emerald','teal','cyan','cyan-blue','azure','blue','blue','indigo',
   'violet','violet','magenta','magenta','pink','crimson'];
@@ -365,9 +396,25 @@ if (args.includes('--self-test')) {
     console.log(`${ok ? 'ok  ' : 'BAD '} ${label}  ${(v * 100).toFixed(1).padStart(5)}% ` +
       `gradient  expected to ${expect}, did ${got}`);
   }
+  /* The gold controls are a gold field with one bole shape on it, and a bole
+     ground carrying a gold disc, a gold band and a blue robe - the second is
+     roughly what a re-cut trump should measure. They matter because the fuzz
+     tolerance is the whole measurement: widen it and bole and orpiment start
+     counting as gold, which is how the first reading of this came out at 67%. */
+  for (const [file, label, expect] of [
+    ['test/fixtures/gold-field.png',  'known-bad  (gold as the field)', 'fail'],
+    ['test/fixtures/bole-ground.png', 'known-good (bole + gold trim) ', 'pass']
+  ]) {
+    const v = goldShare(join(ROOT, file));
+    const got = v > GOLD_MAX ? 'fail' : 'pass';
+    const ok = got === expect;
+    if (!ok) bad++;
+    console.log(`${ok ? 'ok  ' : 'BAD '} ${label}  ${(v * 100).toFixed(1).padStart(5)}% ` +
+      `gold      expected to ${expect}, did ${got}`);
+  }
   console.log(bad ? '\nthe measure no longer separates the controls' :
-    `\nall four controls behave, with tolerance at ${TOLERANCE * 100}% and ` +
-    `the gradient ceiling at ${RAMP_MAX * 100}%`);
+    `\nall six controls behave, with tolerance at ${TOLERANCE * 100}%, ` +
+    `the gradient ceiling at ${RAMP_MAX * 100}% and the gold ceiling at ${GOLD_MAX * 100}%`);
   process.exit(bad ? 1 : 0);
 }
 
@@ -399,19 +446,22 @@ for (const r of todo) {
   const blank = emptiness(file);
   const flat = flatness(file);
   const ramp = rampScore(file);
+  const gold = goldShare(file);
   const framed = border.score > BORDER_MAX;
   const isBlank = blank < BLANK_MAX;
   const ramped = ramp > RAMP_MAX;
+  const goldField = r.arcana === 'major' && !noTrumps && gold > GOLD_MAX;
   const trump = (r.arcana === 'major' && !noTrumps) ? trumpPalette(file, h) : null;
   const trumpBad = !!trump && (trump.missing.length > 0 || trump.black < TRUMP_BLACK_MIN);
   if (trump) { trumpsSeen++; if (!trumpBad) trumpsOk++; }
-  const bad = offShare > TOLERANCE || framed || isBlank || trumpBad || ramped;
+  const bad = offShare > TOLERANCE || framed || isBlank || trumpBad || ramped || goldField;
   if (bad) failed++;
   const band = bands.map(([a, b]) => `${a}-${b}`).join(' u ');
   console.log(`${bad ? 'FAIL' : 'ok  '} ${r.id.padEnd(4)} ${r.name.padEnd(22)} ` +
     `off-palette ${(offShare * 100).toFixed(1).padStart(5)}% ` +
     `(${(looseShare * 100).toFixed(1)}% incl. seams)  ` +
     `frame ${border.score.toFixed(2)}  ramp ${(ramp * 100).toFixed(1).padStart(4)}%  ` +
+    `gold ${(gold * 100).toFixed(1).padStart(4)}%  ` +
     `ornament ${(flat / STYLE_KEY_FLATNESS).toFixed(2)}x  ` +
     `accent ${accentFor(r).slice(0, 22).padEnd(24)} ${groundKey(r)} ${band}`);
   if (isBlank)
@@ -430,6 +480,10 @@ for (const r of todo) {
       console.log(`        TRUMP BLACK: ${(trump.black * 100).toFixed(1)}% of the plate is true black, ` +
         `under the ${TRUMP_BLACK_MIN * 100}% floor. Black must be a painted mass here, not only contour.`);
   }
+  if (goldField)
+    console.log(`        GOLD IS THE FIELD: ${(gold * 100).toFixed(1)}% of the plate is gold leaf, over the ` +
+                `${GOLD_MAX * 100}% ceiling. Gold is this deck's highlight, not its paper: it belongs to rays, ` +
+                `crowns, diapering, burnish, rims and hems. The trump ground is the red-brown bole #A8603E.`);
   if (ramped)
     console.log(`        SMOOTH BACKGROUND: ${(ramp * 100).toFixed(1)}% of the card drifts as a gradient ` +
                 `rather than sitting as flat paint. The contract forbids a gradient, a vignette and a ` +

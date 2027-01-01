@@ -27,7 +27,7 @@ export const accentFor = r =>
 
 /** Ground class: metal means a person, paper means a count of objects. */
 export const groundKey = r =>
-  r.arcana === 'major' ? 'gold' : isCourt(r) ? 'silver' : 'paper';
+  r.arcana === 'major' ? 'bole' : isCourt(r) ? 'silver' : 'paper';
 
 /** The hue bands this card may occupy: its ground, and its one accent. */
 export function bandsFor(r) {
@@ -67,12 +67,17 @@ export const forbiddenFor = r => {
 export function paletteClause(r) {
   const em = '—';
   if (r.arcana === 'major') {
-    return `Palette: this card is a trump, and the WHOLE deck palette is open on it ${em} the tooled gold ` +
-      `ground, cinnabar vermilion, azurite blue, malachite green, orpiment yellow, green earth and steel ` +
-      `grey-white ${em} together with TRUE BLACK, and areas of the card's own bare ground colour. Use all of ` +
-      `them somewhere on the card. ${accentFor(r)} leads this card and holds the largest ` +
-      `chromatic area, and the other pigments appear as smaller secondary notes so the composition stays ` +
-      `organised around its own accent rather than becoming a patchwork. BLACK IS PRESENT BUT BOUNDED here: ` +
+    return `Palette: this card is a trump, and the WHOLE deck palette is open on it ${em} the red-brown bole ` +
+      `ground, gold leaf as a highlight, cinnabar vermilion, azurite blue, malachite green, orpiment ` +
+      `yellow, green earth and steel grey-white ${em} together with TRUE BLACK, and areas of the card's own ` +
+      `bare ground colour. Use all of them somewhere on the card. ${accentFor(r)} leads this card: ` +
+      /* The ground used to be excluded from this by accident, because gold was
+         not one of the accents. A bole field covers most of the plate, so
+         without this the instruction reads as "bole leads" on all 22. */
+      `SETTING THE GROUND ASIDE, it holds the largest chromatic area among the figures, their dress and ` +
+      `the things they carry, and the other pigments appear as smaller secondary notes so the composition ` +
+      `stays organised around its own accent rather than becoming a patchwork. The bole of the ground does ` +
+      `not count as this card's accent even where the accent is itself a red. BLACK IS PRESENT BUT BOUNDED here: ` +
       `it is a real printed value and not only a hairline contour, so somewhere on the card black occupies a ` +
       `definite shape rather than nothing at all ${em} but it stays within the deck's black budget of about a ` +
       `twentieth of the picture and never more than a tenth. A whole robe, sky, floor or throne laid in flat ` +

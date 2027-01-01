@@ -51,18 +51,28 @@ export const STYLE = [
   'discrete hard-edged wedges, as a reserved area of the card\'s own ground colour, or as hatching that thins',
   'toward the subject.',
   // never white
-  'NO PART OF ANY CARD IS PURE WHITE. The lightest value on the card is its own ground colour, which is',
-  'always a tinted ivory, cream, pale grey or gold and never #FFFFFF or anything within a hair of it.',
-  'Reserving an area means leaving the GROUND COLOUR bare, not leaving blank white. Highlights, skies,',
-  'water, glass, linen and the whites of the eyes all sit on that tinted ground, and white parallel-line',
-  'highlights are thin drawn lines over colour rather than open fields of white.',
+  /* This used to say the ground was the lightest value on the card. That held
+     while every ground was a pale ivory, and stopped holding the moment the
+     trumps moved onto a mid-tone bole, where flesh and linen are lighter than
+     the field. The rule that was always meant is simply: nothing is pure white. */
+  'NO PART OF ANY CARD IS PURE WHITE. Wherever a light value is needed — a highlight, linen, glass, paper,',
+  'water, a sky, the white of an eye — it is a TINTED off-white: a warm ivory, a cream, a pale grey, never',
+  '#FFFFFF and never within a hair of it. Reserving an area means leaving the card\'s own GROUND COLOUR',
+  'bare, not leaving blank white, and white parallel-line highlights are thin drawn lines over colour',
+  'rather than open fields of white. On a card whose ground is darker than its highlights, the lights are',
+  'still tinted and still drawn as flat steps rather than as glow.',
   // flesh
   'Flesh is modelled the icon way, by adding light rather than subtracting it: an olive green-earth underlayer',
   'with highlights built up in successive flat steps toward the centre of each form, the edges left dark,',
   'finishing in fine white parallel-line highlights. The face is lit from inside, so there is no light source.',
   // gold
-  'Gold is never reflective. It is a flat ochre field with a warm red-brown showing at its worn edges and',
-  'abrasion points — the red bole beneath the leaf — together with incised lines, diapering and circular',
+  'GOLD IS A HIGHLIGHT, NOT A FIELD. Gold leaf at #C8A64B is the deck\'s brightest accent and is spent',
+  'sparingly, on the worked and raised passages only: rays and bursts, crowns and diadems, the incised',
+  'diapering and burnish marks, vessel rims, hems and braid, lettering on a book, the tooling on a throne,',
+  'the small instruments a figure holds. It is never the background, never a whole garment, never a whole',
+  'sky and never a flat sheet behind the figure. Roughly a tenth of a trump carries gold and a fifth is',
+  'the ceiling; on the suits it is rarer still. Gold is never reflective: it is flat, with the red-brown',
+  'bole showing at its worn edges and abrasion points, together with incised lines, diapering and circular',
   'burnishing marks drawn as line. Where gold is modelled it steps through four flat tones inside a small',
   'shape, never a long soft ramp.',
   // ink discipline
@@ -144,10 +154,20 @@ export const SUIT_GROUND = {
 };
 
 export const GROUND = {
-  gold: 'Tooled gold ground: flat ochre leaf at exactly #C8A64B filling the field edge to edge, with warm ' +
-        'red-brown bole at #8B4A2B showing through at the worn edges and abrasion points, and incised ' +
-        'lines and diapering drawn across it. This exact pair of values is the gold on every trump: no ' +
-        'gradient, no vignette, no second ground colour, and no lightening toward the centre.',
+  /* The trumps used to sit on a full-bleed gold field, and it measured 67% of
+     the plate on average across the 22 - M9 reached 86%. Gold that covers two
+     thirds of a card is no longer a highlight, it is the paper. So the ground
+     is now the BOLE, the red-brown that was always underneath the leaf, and
+     the gold survives where real worn gilding survives: in the ornament and
+     the raised work. The material story is unchanged, only which layer shows. */
+  bole: 'Bole ground: a flat warm red-brown field at exactly #A8603E filling the picture edge to edge, ' +
+        'with a deeper bole at #8B4A2B showing at the worn edges, the abrasion points and the rubbed ' +
+        'hollows, and incised lines and diapering drawn across it. This exact pair of values is the ' +
+        'ground on every trump: no gradient, no vignette, no second ground colour, and no lightening ' +
+        'toward the centre. THE GROUND IS NOT GOLD. This card is NOT a gold-ground icon and the field ' +
+        'behind the figure is NOT gold, ochre, yellow or brass: it is the red-brown bole, and gold ' +
+        'appears only as the leaf described below, in ornament and small raised passages. A trump whose ' +
+        'background reads as a sheet of gold is wrong however well it is drawn.',
   silver: 'Silver ground: flat pale grey leaf at exactly #C9CBC6 filling the field edge to edge, with a cool ' +
           'brown bole at #6E6A62 showing at the worn edges and fine incised lines across it. Lower in rank ' +
           'than the gold of the trumps. This exact pair is the silver on every court card, with no gradient ' +
@@ -346,7 +366,11 @@ export const PIGMENT = {
  * bole showing at the worn edges through the ochre leaf itself; silver and
  * paper carry almost no chroma of their own beyond a warm or cool bole. */
 export const GROUND_BAND = {
-  gold:   [340,  65],
+  /* Named for the trump ground, which is the bole now that gold has gone back
+     to being a highlight. The numbers are unchanged: the bole at #A8603E sits
+     near 19 degrees, well inside the band that held the gold leaf. Majors
+     never consult this anyway - bandsFor opens the whole circle for them. */
+  bole:   [340,  65],
   silver: [  0,  50],
   paper:  [ 20,  65]
 };
