@@ -10,9 +10,14 @@
  * Anything it cannot place is reported rather than guessed at.
  */
 import { buildRecords } from './lib/deck.mjs';
+import { snapToBands } from './lib/huesnap.mjs';
+/* A minor is snapped as a lossless PNG first; a trump goes straight to webp. */
+const snapPath = (rec, dest) =>
+  rec.arcana === 'minor' ? dest.replace(/\.webp$/, '.snap.png') : dest;
+import { bandsFor } from './lib/palette.mjs';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
-import { readdirSync, mkdirSync, writeFileSync, readFileSync, existsSync, statSync } from 'node:fs';
+import { readdirSync, mkdirSync, writeFileSync, readFileSync, existsSync, statSync, unlinkSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join, basename, extname } from 'node:path';
 
@@ -137,14 +142,40 @@ for (const p of todo) {
       '-gravity', 'center',
       '-extent', `${ART_W}x${ART_H}`,
       '-quality', '88',
-      dest
+      /* Sharp YUV costs nothing and keeps flat colour off the band edges.
+         webp subsamples chroma, so a hard edge between the green robe and
+         the cream ornament is averaged into a hue that belongs to neither:
+         on C12 the bleed landed in 90-105 degrees, chartreuse, and measured
+         4.4% off-palette on a plate that is 0.9% as drawn. Sharp YUV takes
+         that to 3.0% at the same 188K. It does not remove it: raising the
+         quality does nothing, so what is left is the format, not the art. */
+      '-define', 'webp:use-sharp-yuv=1',
+      /* The minors get snapped into their closed palette before the webp
+         encode, never after. Snapping a webp and re-encoding it puts the
+         stray hues straight back: the second lossy pass smears colour across
+         the band edges, and C12 measured 0.9% snapped losslessly against
+         4.9% snapped after the encode. So write a lossless intermediate,
+         snap that, and encode once. */
+      snapPath(p.rec, dest)
     ]);
+    let snapped = 0;
+    if (p.rec.arcana === 'minor') {
+      const tmp = snapPath(p.rec, dest);
+      snapped = snapToBands(tmp, bandsFor(p.rec));
+      execFileSync('convert', [tmp, '-quality', '88',
+        '-define', 'webp:use-sharp-yuv=1', dest]);
+      unlinkSync(tmp);
+      if (snapped > 0.5) console.log(
+        `  ! ${p.rec.id} needed ${(snapped * 100).toFixed(0)}% of its pixels repainted ` +
+        `- that is a plate drawn wrong, not a plate needing a nudge`);
+    }
     man.cards[p.rec.id] = {
       file: `${p.rec.id}.webp`,
       name: p.rec.name,
       promptHash: 'sha256:' + createHash('sha256').update(p.rec.prompt || '').digest('hex').slice(0, 16),
       w: ART_W, h: ART_H,
       source: 'imported',
+      hueSnapped: snapped ? +(snapped).toFixed(4) : undefined,
       at: new Date().toISOString()
     };
     ok++;
