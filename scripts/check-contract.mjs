@@ -101,8 +101,17 @@ const FORBIDDEN = [
   ['asks for a gold ground',       /gold ground|gold leaf square|whole gold|field of gold/i, () => true],
   ['asks for bare white paper',    /unprinted paper|bare paper|blank white paper/i,          () => true],
   ['asks for black as a mass',     /BLACK IS A REAL MASS|black as a painted mass/i,          () => true],
+  /* Two more the bole change and its repairs turned up. "incised into the
+     gold" assumes a gold FIELD to incise, which trumps no longer have, and it
+     hid from the gold-ground pattern above because it never says "ground".
+     And the house block forbids lettering outright, so scene text asking for
+     characters, letter-spacing or an inscription fights it - M1 wanted two
+     strain characters struck beside the head, and a repair made earlier in
+     this same session asked for incised lettering on the Hanged Man's vessel. */
+  ['assumes a gold field',         /(?:into|onto|against|across|over) the gold\b|the gold (?:behind|above|around|field)/i, () => true],
+  ['asks for lettering',           /\bletter-spaced\b|\blettering\b|\bnumerals?\b|\binscription\b|\bsequence characters\b|\bcodon triplet\b|\btitle block\b/i, () => true],
 ];
-const NEGATED = /\b(no|not|none|never|without|refuse|nothing|neither|nor)\b/i;
+const NEGATED = /\b(no|not|none|never|without|refuse|nothing|neither|nor|empty|blank|unlettered)\b/i;
 
 /* The negation has to GOVERN the term, not merely share a sentence with it.
    Looking anywhere in the sentence was the first attempt and it failed on
