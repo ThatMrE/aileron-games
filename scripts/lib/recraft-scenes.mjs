@@ -133,7 +133,7 @@ export const STYLE = [
   'This holds at every crossing and on every card. The strand colours do not change it.',
   'The lean of the helix as a whole does not change it.',
   'WHERE A HELIX LIES ACROSS THE CARD rather than standing upright, turn the card in your mind until its axis runs up and down, and then apply this same test.',
-  'A helix on its side that is drawn correctly shows its front ribbon along the backslash instead, because turning it upright swings that stroke round to the forward slash.',
+  'A helix on its side that is drawn correctly shows its front ribbon along the backslash instead, because turning it upright swings that stroke round to the forward slash. PUT PLAINLY, WITH NO TURNING NEEDED: on a helix whose axis runs left to right across the card, the unbroken front ribbon at every crossing runs DOWNHILL from left to right. Follow it from the crossing toward the RIGHT edge of the card and it must DESCEND. If it climbs toward the right edge, the helix is left-handed and is wrong, and you mirror it.',
   'Where a loop closes into a ring, twist its supercoiling the same right-handed way.',
   'Apply the same over-and-under rule where the ring crosses itself.',
 
