@@ -178,7 +178,7 @@ await browser.close();
 const RGB_PDF  = join(OUT, 'wetware-arcana.pdf');
 const CMYK_PDF = join(OUT, 'wetware-arcana-cmyk.pdf');
 let cmykNote = 'not built: ghostscript was not on the path at build time.';
-let maxTac = null;
+let maxTac = null, overArea = null;
 try {
   execFileSync('gs', ['-dNOPAUSE', '-dBATCH', '-dSAFER', '-sDEVICE=pdfwrite',
     '-dProcessColorModel=/DeviceCMYK', '-sColorConversionStrategy=CMYK',
@@ -207,15 +207,25 @@ if (cmykNote === 'built.') {
     mkdirSync(tmp, { recursive: true });
     execFileSync('gs', ['-dNOPAUSE', '-dBATCH', '-dSAFER', '-sDEVICE=tiff32nc',
       '-r100', `-sOutputFile=${join(tmp, 'p%03d.tif')}`, CMYK_PDF], { stdio: 'pipe' });
-    let worst = 0;
+    let worst = 0, areaSum = 0, areaN = 0;
     for (const f of readdirSync(tmp).filter(f => f.endsWith('.tif'))) {
       const out = execFileSync('convert', [join(tmp, f), '-colorspace', 'CMYK',
         '-separate', '-evaluate', 'divide', '4', '-evaluate-sequence', 'add',
         '-format', '%[fx:maxima*400]', 'info:'], { encoding: 'utf8' });
       const v = parseFloat(out);
       if (Number.isFinite(v) && v > worst) worst = v;
+      /* The peak is one pixel where contours cross, so it moves with the
+         raster grid and overstates the load on its own. What a press cares
+         about is how much AREA sits above the limit, so measure that too. */
+      const area = execFileSync('convert', [join(tmp, f), '-colorspace', 'CMYK',
+        '-separate', '-evaluate', 'divide', '4', '-evaluate-sequence', 'add',
+        '-threshold', '75%', '-format', '%[fx:100*mean]', 'info:'],
+        { encoding: 'utf8' });
+      const a2 = parseFloat(area);
+      if (Number.isFinite(a2)) { areaSum += a2; areaN++; }
     }
     if (worst > 0) maxTac = Math.round(worst);
+    if (areaN) overArea = areaSum / areaN;
   } catch { /* leave maxTac null */ }
   rmSync(tmp, { recursive: true, force: true });
 }
@@ -344,8 +354,12 @@ Colour
       brown #33241A comes out C56 M67 Y76 K71, 270% total area coverage,
       where a GCR separation would build it K-dominant nearer 160%.
     - Measured maximum TAC across all pages: ${maxTac === null ? 'not measured' : maxTac + '%'}.
-      Roughly 0.02% of the deck's area — the deepest shadows in the plates —
-      lands above 300%. Nothing on the card is a flat heavy black: pure black
+      That peak is a single pixel where dark contours cross, and it shifts by
+      several points with the raster grid, so it overstates the load on its own.
+      Measured by AREA instead: ${overArea === null ? 'not measured' :
+        overArea.toFixed(2) + '% of the deck\'s area'} lands above 300%, and no
+      single page puts more than a fifth of one percent of itself over the
+      limit. Nothing on the card is a flat heavy black: pure black
       never paints anything in this deck, and the type is brown, gold and
       oxblood, so there is no small text sitting on a four-colour black.
 

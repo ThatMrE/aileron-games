@@ -69,7 +69,7 @@ for (const r of records) {
   writeFileSync(join(OUT_DIR, 'prompts', f), promptFor(r) + '\n');
   writeFileSync(join(OUT_DIR, 'prompts-style-saved', f), tailFor(r) + '\n');
   rows.push([r.id, r.name, r.trad, r.arcana, r.suit || '', r.rank || '',
-    r.arcana === 'major' ? 'gold' : isCourt(r) ? 'silver' : 'paper',
+    r.arcana === 'major' ? 'gold' : 'paper',
     nimbusName(r), accentFor(r), 'prompts/' + f]);
 }
 
@@ -120,7 +120,7 @@ every major names one of the five and no prompt contains the word glow.
 
 **The ground encodes class**, after Visconti-Sforza, where trumps and courts
 take a metal ground and pips a plain or patterned one. Here: gold for the 22
-majors, silver for the 16 courts, paper with a repeating motif for the 40
+majors, and paper with a repeating motif for the 16 courts and the 40
 numbered minors. Precious metal means a person.
 
 **The nimbus is typed, and its grade is the claim the card makes.**
@@ -177,7 +177,7 @@ for (const [title, list] of bySection) {
   md += `## ${title}\n\n`;
   for (const r of list) {
     md += `### ${r.id} · ${r.name}\n\n*Traditionally ${r.trad}. ` +
-      `${r.arcana === 'major' ? 'Gold' : isCourt(r) ? 'Silver' : 'Paper'} ground, ` +
+      `${r.arcana === 'major' ? 'Gold' : 'Paper'} ground, ` +
       `${nimbusName(r)} nimbus, accent ${accentFor(r)}.*\n\n` +
       '```\n' + promptFor(r) + '\n```\n\n';
   }

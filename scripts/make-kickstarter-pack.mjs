@@ -250,6 +250,58 @@ Shipping, prices, goal and stretch goals are all unset. See OPEN-QUESTIONS.md.
 `);
 
 /* ---------- what is not decided ---------- */
+/* Two facts here went stale once by being typed rather than derived: the
+   booklet was described as "never laid out" long after it had been, and the
+   art was described as finished while several plates were not. Both are now
+   read back from the build. */
+const bookPdf = join(PRINT, 'wetware-arcana-guidebook-cmyk.pdf');
+let bookletLine;
+if (existsSync(bookPdf)) {
+  let pages = '?';
+  try {
+    pages = (execFileSync('pdfinfo', [bookPdf], { encoding: 'utf8' })
+      .match(/Pages:\s+(\d+)/) || [, '?'])[1];
+  } catch { /* leave unknown */ }
+  bookletLine = `7. **The booklet is laid out.** The guidebook is set as a ${pages}-page saddle-\n` +
+    `   stitched booklet and is built with the rest of the pack. It is still a\n` +
+    `   separate print item with its own cost, and the campaign copy promises it in\n` +
+    `   one tier.`;
+} else {
+  bookletLine = `7. **No printed booklet.** The guidebook exists as text but no booklet was\n` +
+    `   built into this pack. It is a separate print item with its own cost.`;
+}
+
+/* The art's own checker is the only honest source for whether the plates are
+   finished. Soft-fails: no checker output costs this section, not the pack. */
+let artState = '';
+try {
+  /* The checker exits non-zero when a plate fails, which is exactly the case
+     this section exists to report, so read its output off the thrown error
+     rather than losing it. */
+  let out;
+  try {
+    out = execFileSync('node', [join(ROOT, 'scripts/check-art-style.mjs')],
+      { encoding: 'utf8', maxBuffer: 1 << 26 });
+  } catch (e) {
+    out = e.stdout || '';
+    if (!out) throw e;
+  }
+  const pass = (out.match(/^\d+\/\d+ pass.*$/m) || [''])[0];
+  const trumps = (out.match(/^\d+\/\d+ trumps.*$/m) || [''])[0];
+  const fails = [...out.matchAll(/^FAIL (\S+)\s+(.+?)\s{2,}/gm)].map(m => `${m[1]} ${m[2]}`);
+  artState = `\n## State of the artwork\n\n` +
+    `Measured by the deck's own checker at build time, not asserted:\n\n` +
+    `- ${pass || 'not measured'}\n` + (trumps ? `- ${trumps}\n` : '') +
+    (fails.length
+      ? `\nPlates that do not yet pass, so the art is **not final**:\n\n` +
+        fails.map(f => `- ${f}`).join('\n') + '\n'
+      : `\nEvery plate passes.\n`) +
+    `\nWhat that check does NOT cover: it measures palette, drawn frames and ink,\n` +
+    `and it cannot COUNT the objects on a card. A card showing the wrong number\n` +
+    `of flasks or colonies passes it silently, so a clean result above is not\n` +
+    `proof that every pip count is right.\n`;
+} catch { artState = '\n## State of the artwork\n\nNot measured in this build.\n'; }
+
 writeFileSync(join(PACK, 'OPEN-QUESTIONS.md'),
 `# Open questions
 
@@ -279,15 +331,13 @@ purpose.
 5. **No barcode.** Needs a real GTIN, which has to be bought.
 6. **No country-of-origin marking.** Depends on where it is printed and where
    it is sold. US import generally requires it.
-7. **No printed booklet.** The guidebook exists as text and has never been laid
-   out as a physical booklet. It is a separate print item with its own cost,
-   and the campaign copy currently promises it in one tier.
+${bookletLine}
 
 ## For the campaign
 
 8. Funding goal, pledge prices, shipping by region, stretch goals, timeline.
    None are set. They depend on a printer quote that has not been given.
-`);
+${artState}`);
 
 /* ---------- README for whoever loads this ---------- */
 writeFileSync(join(PACK, 'README.md'),

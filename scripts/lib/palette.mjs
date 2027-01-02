@@ -17,16 +17,17 @@ export const isCourt = r => r.arcana === 'minor' && idxOf(r) >= 10;
 export const SUIT_ACCENT = {
   plasmids: 'cinnabar vermilion',
   flasks:   'azurite blue, slightly green-leaning and granular',
-  pipettes: 'steel grey-white over green earth',
+  pipettes:
+    'orpiment yellow, the dull mineral yellow of the ground arsenic sulphide at about #C9A227: an earthy, ochre-leaning, slightly dirty yellow of the same weight as the deck\'s other pigments, never a bright signal yellow, never lemon, never acid, and never a fluorescent or poster colour',
   colonies:
-    'malachite green, the colour of patinated copper at about #3E7A5E: a green with a definite blue cast that is still unmistakably GREEN, never cyan, turquoise or teal on one side and never yellow-green, lime, chartreuse or olive on the other'
+    'malachite green, the colour of patinated copper at about #3E7A5E: a green with a definite blue cast that is still unmistakably GREEN, never cyan, turquoise or teal on one side and never yellow-green, lime, chartreuse or olive on the other. TO GET IT RIGHT, CHECK THE THREE CHANNELS: green is the highest, and BLUE IS HIGHER THAN RED. A green whose red sits above its blue has gone to yellow-green and is the wrong green, however green it looks on its own. THIS APPLIES TO EVERY LIGHTER STEP OF IT TOO: where the green is lightened for a highlight or a flat step, the lighter tone is still this same green with blue above red. Lighten it toward a pale grey-green, never toward yellow, because a highlight mixed the easy way lands on chartreuse and that is where this card goes wrong'
 };
 export const accentFor = r =>
   r.arcana === 'major' ? MAJOR_ACCENT[r.id] : SUIT_ACCENT[suitKey(r)];
 
 /** Ground class: metal means a person, paper means a count of objects. */
 export const groundKey = r =>
-  r.arcana === 'major' ? 'gold' : isCourt(r) ? 'silver' : 'paper';
+  r.arcana === 'major' ? 'bole' : 'paper';
 
 /** The hue bands this card may occupy: its ground, and its one accent. */
 export function bandsFor(r) {
@@ -66,19 +67,30 @@ export const forbiddenFor = r => {
 export function paletteClause(r) {
   const em = '—';
   if (r.arcana === 'major') {
-    return `Palette: this card is a trump, and the WHOLE deck palette is open on it ${em} the tooled gold ` +
-      `ground, cinnabar vermilion, azurite blue, malachite green, orpiment yellow, green earth and steel ` +
-      `grey-white ${em} together with TRUE BLACK as a painted value in its own right, and reserved unprinted ` +
-      `paper. Use all of them somewhere on the card. ${accentFor(r)} leads this card and holds the largest ` +
-      `chromatic area, and the other pigments appear as smaller secondary notes so the composition stays ` +
-      `organised around its own accent rather than becoming a patchwork. BLACK IS A REAL MASS here and not ` +
-      `merely the contour line: at least one substantial passage of flat, hard-edged solid black carries its ` +
-      `own weight in the design. Every colour is flat and saturated under a heavy dark contour, and no colour ` +
+    return `Palette: this card is a trump, and the WHOLE deck palette is open on it ${em} the red-brown bole ` +
+      `ground, gold leaf as a highlight, cinnabar vermilion, azurite blue, malachite green, orpiment ` +
+      `yellow, green earth and steel grey-white ${em} together with TRUE BLACK, and areas of the card's own ` +
+      `bare ground colour. Use all of them somewhere on the card. ${accentFor(r)} leads this card: ` +
+      /* The ground used to be excluded from this by accident, because gold was
+         not one of the accents. A bole field covers most of the plate, so
+         without this the instruction reads as "bole leads" on all 22. */
+      `SETTING THE GROUND ASIDE, it holds the largest chromatic area among the figures, their dress and ` +
+      `the things they carry, and the other pigments appear as smaller secondary notes so the composition ` +
+      `stays organised around its own accent rather than becoming a patchwork. The bole of the ground does ` +
+      `not count as this card's accent even where the accent is itself a red. BLACK IS PRESENT BUT BOUNDED here: ` +
+      `it is a real printed value and not only a hairline contour, so somewhere on the card black occupies a ` +
+      `definite shape rather than nothing at all ${em} but it stays within the deck's black budget of about a ` +
+      `twentieth of the picture and never more than a tenth. A whole robe, sky, floor or throne laid in flat ` +
+      `black is too much. Every colour is flat and saturated under a heavy dark contour, and no colour ` +
       `is blended, graded or shaded into another.`;
   }
   return `Accent pigment: ${accentFor(r)} ${em} flat and saturated, and the only chromatic ` +
     `colour on the card besides the ${groundKey(r)} ground itself. The palette is closed: ` +
-    `ground, accent, the black of the contour, and reserved unprinted paper, and nothing else. ` +
+    /* "Reserved unprinted paper" used to end this sentence, and it fought the
+       never-white rule: on a press that phrase means bare stock, which is the
+       one value the deck forbids. What was always meant is the card's own
+       tinted ground left bare, so say that instead. */
+    `ground, accent, the black of the contour, and areas of that ground left bare, and nothing else. ` +
     `Every coloured thing on this card ${em} robes, liquid, glassware, growth, sky ${em} is either ` +
     `the ground or the accent, so a garment that would be blue here is the accent instead. ` +
     `Do not use ${forbiddenFor(r).join(', ')} anywhere in the image, not even for a small ` +

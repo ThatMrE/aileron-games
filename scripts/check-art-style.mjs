@@ -111,6 +111,24 @@ const BLANK_MAX = 0.02;
  * deck's own colours. A real frame is a line running the full length of all
  * four edges at the same inset, so walk the insets and take the weakest side.
  * Measured: M1 0.350, M16 0.274, a plate that did draw a frame 0.968.
+ *
+ * DARKNESS ALONE IS NOT ENOUGH, and the move to the bole ground proved it.
+ * The old bole #A8603E was grey 113.7 and its deeper tone #8B4A2B 89.9, so the
+ * threshold below sits INSIDE the trump ground's own range: a plate that
+ * correctly wears its edges darker reads as dark all round, and the first
+ * re-cut trump was failed for a frame it did not draw. The threshold had been
+ * calibrated when trumps had a bright gold ground, where no such band existed.
+ *
+ * So darkness says only that the ring COULD be a line. What makes it a frame
+ * is that it is a LINE rather than a REGION: dark at one inset and lighter on
+ * both sides of it. Worn ground is a plateau, falling away slowly from the
+ * edge. test/fixtures holds the pair that fixes this - one real plate, and the
+ * same plate with a border drawn on it. They differ in nothing else, and they
+ * score 0.07 and 0.36 on that contrast.
+ *
+ * The limitation this leaves: a frame drawn hard against the image edge, with
+ * no margin outside it, has no lighter side to show and will not be caught.
+ * That is a dark edge, not the card furniture the rule is aimed at.
  */
 const GRID_W = 400, GRID_H = 500;
 function borderScore(file) {
@@ -118,20 +136,28 @@ function borderScore(file) {
     '-colorspace', 'Gray', '-depth', '8', 'GRAY:-'], { maxBuffer: 1 << 28 });
   const dark = (x, y) => g[y * GRID_W + x] < 110;
   const share = (n, f) => { let c = 0; for (let i = 0; i < n; i++) if (f(i)) c++; return c / n; };
-  let best = 0, at = null;
-  for (let d = 2; d <= Math.round(GRID_W * 0.09); d++) {
-    const sides = [
-      share(GRID_W, x => dark(x, d)),
-      share(GRID_W, x => dark(x, GRID_H - 1 - d)),
-      share(GRID_H, y => dark(d, y)),
-      share(GRID_H, y => dark(GRID_W - 1 - d, y))
-    ];
-    const all = Math.min(...sides);          // a frame shows on all four at once
-    if (all > best) { best = all; at = d; }
+  // a frame shows on all four sides at once, so take the weakest side
+  const ring = d => Math.min(
+    share(GRID_W, x => dark(x, d)),
+    share(GRID_W, x => dark(x, GRID_H - 1 - d)),
+    share(GRID_H, y => dark(d, y)),
+    share(GRID_H, y => dark(GRID_W - 1 - d, y)));
+
+  const LAST = Math.round(GRID_W * 0.09), K = 5;
+  const r = []; for (let d = 0; d <= LAST + K; d++) r.push(ring(d));
+
+  let best = 0, at = null, contrast = 0;
+  for (let d = 2; d <= LAST; d++) {
+    if (r[d] > best) { best = r[d]; at = d; }
+    if (r[d] <= BORDER_MAX) continue;        // not dark enough to be a drawn line
+    // a line stands above BOTH its neighbourhoods; a worn edge is a plateau
+    const con = r[d] - Math.max(r[d + K], r[Math.max(0, d - K)]);
+    if (con > contrast) { contrast = con; at = d; }
   }
-  return { score: best, inset: at };
+  return { score: best, inset: at, contrast };
 }
 const BORDER_MAX = 0.75;
+const FRAME_CONTRAST = 0.20;
 
 /* Ornament density, reported not enforced. The contract asks for an icon's
  * worked surface, and a model that answers with clean line art scores about
@@ -143,6 +169,123 @@ function flatness(file) {
     '-format', '%[fx:mean]', 'info:'], { maxBuffer: 1 << 28 }).toString());
 }
 const STYLE_KEY_FLATNESS = 0.237;   // M1
+
+/* ---- the smooth background the contract forbids ----
+ *
+ * The Seven of Pipettes came back with a smoky brown haze grading from dark at
+ * the top to pale at the bottom, and every check here passed it: a haze in the
+ * suit's own ochre is not off-palette, it draws no frame, and it is not blank.
+ * It was caught by eye, which is not a test.
+ *
+ * Three measures were tried and thrown away first, and they are worth naming
+ * so they are not tried again. Background standard deviation tracks how busy a
+ * card is, not how smooth it is, and ranked the densest plates top. The range
+ * of a heavily blurred copy does the same. Mean brightness per suit just finds
+ * the court cards, whose robes are legitimately dark.
+ *
+ * What separates a haze from flat paint is scale. A gradient is SMOOTH close
+ * up and CHANGING across a distance; a flat shape is smooth close up and
+ * unchanging; a contour is not smooth at all. So the image is cut into blocks,
+ * each carrying a mean and a roughness, and only smooth blocks may testify. A
+ * run of smooth blocks whose means drift steadily one way is a ramp.
+ *
+ * The evenness test earns its place. A step edge landing on a block boundary
+ * leaves every block smooth and the run drifting, and without it a synthetic
+ * control of flat hard-edged shapes scored 14.6% - as high as the real hazy
+ * plate, on an image with no gradient in it at all. A ramp spreads its change
+ * along the run; a step dumps all of it into one interval, so no single step
+ * may carry more than 60% of the total.
+ *
+ * Measured on the deck: 76 of 78 plates score exactly 0.00%. The hazy Seven of
+ * Pipettes scores 11.8%, and the Ferment of Plasmids 8.3% - a second bad plate
+ * found by the measure rather than by eye, its silver ground replaced by a
+ * brown ramp with no motif on it. The synthetic controls in test/fixtures sit
+ * at 51% (a ramp) and 0% (flat shapes), and --self-test measures both.
+ */
+const RAMP_W = 160, RAMP_H = 200;
+function rampScore(file) {
+  const B = 10, ROUGH_MAX = 0.040, SPAN = 3, DELTA = 0.035, EVEN_MAX = 0.60;
+  const raw = execFileSync('convert', [file, '-alpha', 'off', '-resize', `${RAMP_W}x${RAMP_H}!`,
+    '-colorspace', 'Gray', '-depth', '8', 'GRAY:-'], { maxBuffer: 1 << 28 });
+  const src = Float32Array.from(raw, v => v / 255);
+  const BX = Math.floor(RAMP_W / B), BY = Math.floor(RAMP_H / B);
+  const mean = new Float32Array(BX * BY), rough = new Float32Array(BX * BY);
+  for (let by = 0; by < BY; by++) for (let bx = 0; bx < BX; bx++) {
+    let s = 0, mn = 1, mx = 0;
+    for (let y = by * B; y < by * B + B; y++) for (let x = bx * B; x < bx * B + B; x++) {
+      const v = src[y * RAMP_W + x]; s += v; if (v < mn) mn = v; if (v > mx) mx = v;
+    }
+    mean[by * BX + bx] = s / (B * B);
+    rough[by * BX + bx] = mx - mn;        // any contour crossing the block shows up here
+  }
+  let ramp = 0, tested = 0;
+  const run = idx => {
+    if (!idx.every(i => rough[i] < ROUGH_MAX)) return;   // a contour disqualifies the run
+    tested++;
+    const v = idx.map(i => mean[i]);
+    let up = true, dn = true;
+    for (let k = 1; k < v.length; k++) {
+      if (v[k] < v[k - 1] - 1e-4) up = false;
+      if (v[k] > v[k - 1] + 1e-4) dn = false;
+    }
+    const total = Math.abs(v[v.length - 1] - v[0]);
+    if (!(up || dn) || total <= DELTA) return;           // flat paint, or it wanders
+    let worst = 0;
+    for (let k = 1; k < v.length; k++) worst = Math.max(worst, Math.abs(v[k] - v[k - 1]));
+    if (worst > total * EVEN_MAX) return;                // a step, not a ramp
+    ramp++;
+  };
+  for (let by = 0; by < BY; by++) for (let bx = 0; bx + SPAN < BX; bx++)
+    run(Array.from({ length: SPAN + 1 }, (_, k) => by * BX + bx + k));
+  for (let bx = 0; bx < BX; bx++) for (let by = 0; by + SPAN < BY; by++)
+    run(Array.from({ length: SPAN + 1 }, (_, k) => (by + k) * BX + bx));
+  return tested ? ramp / tested : 0;
+}
+/* 76 of 78 plates measure 0.00%, so this has room: it sits an order of
+   magnitude under both real failures and far above the clean deck. */
+const RAMP_MAX = 0.03;
+
+/* ---- gold that has stopped being a highlight ----
+ *
+ * The trumps were drawn on a full-bleed gold field, and it measured 59% of the
+ * plate on average across the 22, reaching 81% on the Hermit. Gold covering
+ * three fifths of a card is not a highlight, it is the paper, so the ground
+ * moved to the bole underneath and gold went back to the ornament. Nothing
+ * here could see that: a gold field is not off-palette, draws no frame, is not
+ * blank and holds no gradient.
+ *
+ * Matching is a FUZZ around the one value the contract names, #C8A64B, and the
+ * tolerance is the whole difficulty. The deck's bole ground (#A8603E) sits
+ * 17.7% away in RGB and orpiment yellow is nearer still, so at the 18% fuzz
+ * this was first measured with, gold, bole and orpiment all collapse into one
+ * bucket and the number is meaningless - that first reading of 67% was mostly
+ * counting orpiment. Measured on swatches: at 14% and below, #C8A64B matches
+ * itself at 100% and bole, deep bole, orpiment and vermilion all at 0%. 12%
+ * leaves room either side of that edge.
+ */
+/* This measured GOLD PLUS BLACK, not gold, and every reading it ever gave on a
+   real plate was too high. "-fill white +opaque black" whitens every pixel
+   that is not within the fuzz of black - but the plate already HAS black, in
+   its contours, its hairlines and any painted black mass, so all of it stayed
+   black and was counted as gold. M1 read 24.2% and failed the ceiling twice
+   while its true gold was 15.0%; the 9 points between were its line work and
+   one black glove. Both gold fixtures were drawn without a single black pixel,
+   which is precisely why the self-test never saw it.
+   Selecting the gold directly, and reading the selection, cannot pick up a
+   colour it did not match. At 12% fuzz gold reads 100% and bole, deeper bole,
+   orpiment, malachite, azurite and pure black all read 0%. */
+function goldShare(file) {
+  return parseFloat(execFileSync('convert',
+    [file, '-fuzz', '12%', '-transparent', '#C8A64B',
+     '-alpha', 'extract', '-negate',
+     '-colorspace', 'Gray', '-format', '%[fx:mean]', 'info:'],
+    { maxBuffer: 1 << 28 }).toString()) || 0;
+}
+/* The contract asks for about a tenth of a trump in gold and calls a fifth the
+   ceiling, so that is the ceiling. Enforced on trumps only: the courts carry a
+   filled gold disc behind the head, which is a deliberate gold shape of known
+   size, and the numbered cards are judged by their own closed palette. */
+const GOLD_MAX = 0.20;
 
 const NAME = ['red','red-orange','orange','amber','gold','yellow-green','chartreuse','green',
   'green','spring','emerald','teal','cyan','cyan-blue','azure','blue','blue','indigo',
@@ -208,11 +351,43 @@ const TRUMP_GROUPS = [
 ];
 const TRUMP_GROUP_MIN = 0.005;   // each group, as a share of the card's chroma
 const TRUMP_BLACK_MIN = 0.01;    // true black, as a share of the whole plate
+const TRUMP_BLACK_MAX = 0.10;    // the contract's own ceiling: never more than a tenth
 
-/** Share of the plate painted at luminance below 15 of 255. */
+/* Share of the plate painted at luminance below 25 of 255, counting only
+   PAINTED SHAPES and not stroke work. The morphological open discards anything
+   thinner than the disc, so contour, hatching and hairlines drop out and what
+   remains is black laid down as an area.
+
+   This distinction is the whole point of the floor, which exists to say that a
+   card with black only in its hairlines is wrong. Measured raw, it did not say
+   that at all: M3 read 3.65% raw and 0.00% as mass, M4 6.14% and 0.01%, M12
+   2.42% and 0.00%. Every one of those passed a floor meant to catch exactly
+   the thing they were doing. Only M8 carried a real mass, at 1.63%.
+
+
+   THE CUTOFF IS 25 AND NOT 15 because nothing this generator paints reaches
+   #000000. A flat fill comes back mottled in the high teens and low twenties:
+   M13's rider coat, which is unmistakably black to the eye, samples at
+   srgb(18,20,15). At a cutoff of 15 that coat scored 0.00% as mass while
+   carrying 6.21% at 25. Below 25 of 255 is black ink on paper by any practical
+   reading, and moving the cutoff does not soften the measure: cards that have
+   no painted black still read near zero (M3 0.13%, M12 0.13%, M0 0.05%), and
+   the controls separate exactly as before at 43.18%, 6.79% and 0.08%.
+
+   Raw share is still reported beside it, because the two differing by a wide
+   margin is itself the signal that a card is carried by its line work. */
 function blackShare(file) {
   const out = execFileSync('convert',
-    [file, '-colorspace', 'Gray', '-threshold', '6%', '-negate',
+    [file, '-colorspace', 'Gray', '-threshold', '10%', '-negate',
+     '-morphology', 'Open', 'Disk:3', '-format', '%[fx:mean]', 'info:'],
+    { encoding: 'utf8' });
+  return parseFloat(out) || 0;
+}
+
+/** Share below the same luminance with stroke work still counted. */
+function blackRawShare(file) {
+  const out = execFileSync('convert',
+    [file, '-colorspace', 'Gray', '-threshold', '10%', '-negate',
      '-format', '%[fx:mean]', 'info:'], { encoding: 'utf8' });
   return parseFloat(out) || 0;
 }
@@ -274,8 +449,83 @@ if (args.includes('--self-test')) {
     console.log(`${ok ? 'ok  ' : 'BAD '} ${label}  ${(share * 100).toFixed(1).padStart(5)}% ` +
       `coherent  expected to ${expect}, did ${got}`);
   }
+  /* The gradient controls are synthetic on purpose. A real plate carries paint
+     and line work that can hide a weak ramp, so the controls isolate the one
+     thing measured: a ramp with nothing else in it, and flat hard-edged shapes
+     with no ramp in them. The second is the one that matters - it is the case
+     that defeated three earlier attempts at this measure. */
+  for (const [file, label, expect] of [
+    ['test/fixtures/ramp-subtle.png', 'known-bad  (a soft ramp)   ', 'fail'],
+    ['test/fixtures/flat-shapes.png', 'known-good (flat hard edges)', 'pass']
+  ]) {
+    const v = rampScore(join(ROOT, file));
+    const got = v > RAMP_MAX ? 'fail' : 'pass';
+    const ok = got === expect;
+    if (!ok) bad++;
+    console.log(`${ok ? 'ok  ' : 'BAD '} ${label}  ${(v * 100).toFixed(1).padStart(5)}% ` +
+      `gradient  expected to ${expect}, did ${got}`);
+  }
+  /* The gold controls are a gold field with one bole shape on it, and a bole
+     ground carrying a gold disc, a gold band and a blue robe - the second is
+     roughly what a re-cut trump should measure. They matter because the fuzz
+     tolerance is the whole measurement: widen it and bole and orpiment start
+     counting as gold, which is how the first reading of this came out at 67%. */
+  for (const [file, label, expect] of [
+    ['test/fixtures/gold-field.png',      'known-bad  (gold as the field)', 'fail'],
+    ['test/fixtures/bole-ground.png',     'known-good (bole + gold trim) ', 'pass'],
+    /* gold AND black together. The other two carry no black at all, so they
+       cannot tell a gold measure from a gold-plus-black one. This one can:
+       the old measure scored it 54.3% and failed it, for 11.1% of gold. */
+    ['test/fixtures/gold-with-black.png', 'known-good (gold beside black)', 'pass']
+  ]) {
+    const v = goldShare(join(ROOT, file));
+    const got = v > GOLD_MAX ? 'fail' : 'pass';
+    const ok = got === expect;
+    if (!ok) bad++;
+    console.log(`${ok ? 'ok  ' : 'BAD '} ${label}  ${(v * 100).toFixed(1).padStart(5)}% ` +
+      `gold      expected to ${expect}, did ${got}`);
+  }
+  /* The frame controls are ONE REAL PLATE and the same plate with a border
+     drawn on it. They are a matched pair on purpose: they differ in nothing
+     but the frame, so the measure cannot pass them by reading some other
+     property. Both carry the worn darker bole edge the trump ground asks for,
+     which is what defeated the previous measure - it read that band as a
+     frame and failed the first correctly-drawn re-cut trump. Darkness alone
+     scores them 0.86 and 1.00, which does not separate them; as a line
+     against its surroundings they score 0.07 and 0.36. */
+  for (const [file, label, expect] of [
+    ['test/fixtures/framed-bole.webp',        'known-bad  (border drawn on it)', 'fail'],
+    ['test/fixtures/worn-bole-noframe.webp',  'known-good (worn bole edge)   ', 'pass']
+  ]) {
+    const b = borderScore(join(ROOT, file));
+    const got = (b.score > BORDER_MAX && b.contrast > FRAME_CONTRAST) ? 'fail' : 'pass';
+    const ok = got === expect;
+    if (!ok) bad++;
+    console.log(`${ok ? 'ok  ' : 'BAD '} ${label}  dark ${b.score.toFixed(2)} ` +
+      `line ${b.contrast.toFixed(2)}  expected to ${expect}, did ${got}`);
+  }
+  /* The black controls bracket the contract's stated band from both sides.
+     The floor control is the real M0 plate, whose black sits under 1%; the
+     ceiling control is the gold fixture's large black mass at over 40%. The
+     checker carried a floor and no ceiling for most of this deck's life, so
+     a card could run as dark as it liked and still read as passing, which is
+     how M9 reached 10.3% unflagged. */
+  for (const [file, label, expect] of [
+    ['test/fixtures/gold-with-black.png',     'known-bad  (black over ceiling)', 'fail'],
+    ['test/fixtures/worn-bole-noframe.webp',  'known-bad  (black under floor) ', 'fail'],
+    ['test/fixtures/flat-shapes.png',         'known-good (black in band)     ', 'pass']
+  ]) {
+    const k = blackShare(join(ROOT, file));
+    const got = (k < TRUMP_BLACK_MIN || k > TRUMP_BLACK_MAX) ? 'fail' : 'pass';
+    const ok = got === expect;
+    if (!ok) bad++;
+    console.log(`${ok ? 'ok  ' : 'BAD '} ${label}  black ${(k * 100).toFixed(1).padStart(5)}% ` +
+      `expected to ${expect}, did ${got}`);
+  }
   console.log(bad ? '\nthe measure no longer separates the controls' :
-    `\nboth controls behave, with tolerance at ${TOLERANCE * 100}%`);
+    `\nall twelve controls behave, with tolerance at ${TOLERANCE * 100}%, ` +
+    `the gradient ceiling at ${RAMP_MAX * 100}%, the gold ceiling at ${GOLD_MAX * 100}% ` +
+    `a frame needing to read as a line rather than a dark edge, and true black held between ${TRUMP_BLACK_MIN * 100}% and ${TRUMP_BLACK_MAX * 100}%`);
   process.exit(bad ? 1 : 0);
 }
 
@@ -306,18 +556,25 @@ for (const r of todo) {
   const border = borderScore(file);
   const blank = emptiness(file);
   const flat = flatness(file);
-  const framed = border.score > BORDER_MAX;
+  const ramp = rampScore(file);
+  const gold = goldShare(file);
+  const framed = border.score > BORDER_MAX && border.contrast > FRAME_CONTRAST;
   const isBlank = blank < BLANK_MAX;
+  const ramped = ramp > RAMP_MAX;
+  const goldField = r.arcana === 'major' && !noTrumps && gold > GOLD_MAX;
   const trump = (r.arcana === 'major' && !noTrumps) ? trumpPalette(file, h) : null;
-  const trumpBad = !!trump && (trump.missing.length > 0 || trump.black < TRUMP_BLACK_MIN);
+  const trumpBad = !!trump && (trump.missing.length > 0 ||
+    trump.black < TRUMP_BLACK_MIN || trump.black > TRUMP_BLACK_MAX);
   if (trump) { trumpsSeen++; if (!trumpBad) trumpsOk++; }
-  const bad = offShare > TOLERANCE || framed || isBlank || trumpBad;
+  const bad = offShare > TOLERANCE || framed || isBlank || trumpBad || ramped || goldField;
   if (bad) failed++;
   const band = bands.map(([a, b]) => `${a}-${b}`).join(' u ');
   console.log(`${bad ? 'FAIL' : 'ok  '} ${r.id.padEnd(4)} ${r.name.padEnd(22)} ` +
     `off-palette ${(offShare * 100).toFixed(1).padStart(5)}% ` +
     `(${(looseShare * 100).toFixed(1)}% incl. seams)  ` +
-    `frame ${border.score.toFixed(2)}  ornament ${(flat / STYLE_KEY_FLATNESS).toFixed(2)}x  ` +
+    `frame ${border.score.toFixed(2)}  ramp ${(ramp * 100).toFixed(1).padStart(4)}%  ` +
+    `gold ${(gold * 100).toFixed(1).padStart(4)}%  ` +
+    `ornament ${(flat / STYLE_KEY_FLATNESS).toFixed(2)}x  ` +
     `accent ${accentFor(r).slice(0, 22).padEnd(24)} ${groundKey(r)} ${band}`);
   if (isBlank)
     console.log(`        BLANK PLATE: the whole image is one flat tone (stddev ` +
@@ -334,7 +591,19 @@ for (const r of todo) {
     if (trump.black < TRUMP_BLACK_MIN)
       console.log(`        TRUMP BLACK: ${(trump.black * 100).toFixed(1)}% of the plate is true black, ` +
         `under the ${TRUMP_BLACK_MIN * 100}% floor. Black must be a painted mass here, not only contour.`);
+    if (trump.black > TRUMP_BLACK_MAX)
+      console.log(`        TRUMP BLACK: ${(trump.black * 100).toFixed(1)}% of the plate is true black, ` +
+        `over the ${TRUMP_BLACK_MAX * 100}% ceiling. Black is this deck's punctuation, not its ` +
+        `substance: go dark with the deep end of the card's own pigments instead.`);
   }
+  if (goldField)
+    console.log(`        GOLD IS THE FIELD: ${(gold * 100).toFixed(1)}% of the plate is gold leaf, over the ` +
+                `${GOLD_MAX * 100}% ceiling. Gold is this deck's highlight, not its paper: it belongs to rays, ` +
+                `crowns, diapering, burnish, rims and hems. The trump ground is the pale sand #D1B78F.`);
+  if (ramped)
+    console.log(`        SMOOTH BACKGROUND: ${(ramp * 100).toFixed(1)}% of the card drifts as a gradient ` +
+                `rather than sitting as flat paint. The contract forbids a gradient, a vignette and a ` +
+                `haze: the ground is one even tone carrying a drawn motif. A clean plate measures 0.0%.`);
   if (framed)
     console.log(`        drew a frame: a contour runs all four edges at inset ${border.inset}. ` +
                 `The contract forbids a border; the page draws the card furniture.`);
@@ -350,7 +619,8 @@ for (const r of todo) {
       console.log(`        this card forbids: ${forbids.join(', ')}`);
   }
 }
-console.log(`\n${todo.length - failed}/${todo.length} pass (palette within ${TOLERANCE * 100}%, no drawn frame)`);
+console.log(`\n${todo.length - failed}/${todo.length} pass (palette within ${TOLERANCE * 100}%, ` +
+  `no drawn frame, no gradient background)`);
 if (trumpsSeen)
   console.log(`${trumpsOk}/${trumpsSeen} trumps use the whole palette and carry true black` +
     (trumpsOk < trumpsSeen ? ' — the rest have not been re-cut against the open palette yet' : ''));

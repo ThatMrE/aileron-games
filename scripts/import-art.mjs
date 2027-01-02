@@ -10,14 +10,17 @@
  * Anything it cannot place is reported rather than guessed at.
  */
 import { buildRecords } from './lib/deck.mjs';
+import { snapToBands } from './lib/huesnap.mjs';
+import { bandsFor } from './lib/palette.mjs';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
-import { readdirSync, mkdirSync, writeFileSync, readFileSync, existsSync, statSync } from 'node:fs';
+import { readdirSync, mkdirSync, writeFileSync, readFileSync, existsSync, statSync, unlinkSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join, basename, extname } from 'node:path';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(ROOT, 'assets', 'tarot');
+const MASTERS = join(OUT, 'masters');
 const MANIFEST = join(OUT, 'art-manifest.json');
 /* The card's 4:5 art window, in pixels, and this is a PRINT number.
  *
@@ -122,20 +125,62 @@ let ok = 0;
 for (const p of todo) {
   const dest = join(OUT, `${p.rec.id}.webp`);
   try {
+    /* One lossless intermediate feeds both outputs. The plate in
+       assets/tarot/ is the web copy and stays lossy; the one in masters/ is
+       the print copy and is encoded lossless from the same pixels. Writing
+       both from one intermediate is what keeps them the same image: encoding
+       the master from the web plate would bake in the very loss it exists to
+       avoid. */
+    const tmp = dest.replace(/\.webp$/, '.tmp.png');
     execFileSync('convert', [
       join(src, p.file),
+      /* Drop any alpha before anything composites it away. Figma returns
+         plates as a translucent layer - alpha runs 186-252 across the whole
+         image and never reaches opaque - so -extent flattens them onto white
+         and lifts every value by a few percent. That is invisible in the
+         midtones and ruinous at the bottom: a plate measuring 13.9% true
+         black arrived as 0.9%, because near-black pixels were lifted just
+         over the threshold. The colour data is in the RGB channels; the
+         alpha is spurious, so discard it rather than blend it. */
+      '-alpha', 'off',
       '-resize', `${ART_W}x${ART_H}^`,
       '-gravity', 'center',
       '-extent', `${ART_W}x${ART_H}`,
-      '-quality', '88',
-      dest
+      tmp
     ]);
+    /* The minors get snapped into their closed palette before either encode,
+       never after. Snapping a webp and re-encoding it puts the stray hues
+       straight back: the second lossy pass smears colour across the band
+       edges, and C12 measured 0.9% snapped losslessly against 4.9% snapped
+       after the encode. */
+    let snapped = 0;
+    if (p.rec.arcana === 'minor') {
+      snapped = snapToBands(tmp, bandsFor(p.rec));
+      if (snapped > 0.5) console.log(
+        `  ! ${p.rec.id} needed ${(snapped * 100).toFixed(0)}% of its pixels repainted ` +
+        `- that is a plate drawn wrong, not a plate needing a nudge`);
+    }
+    mkdirSync(MASTERS, { recursive: true });
+    execFileSync('convert', [tmp, '-define', 'webp:lossless=true',
+      join(MASTERS, `${p.rec.id}.webp`)]);
+    /* Sharp YUV costs nothing and keeps flat colour off the band edges.
+       webp subsamples chroma, so a hard edge between the green robe and
+       the cream ornament is averaged into a hue that belongs to neither:
+       on C12 the bleed landed in 90-105 degrees, chartreuse, and measured
+       4.4% off-palette on a plate that is 0.9% as drawn. Sharp YUV takes
+       that to 3.0% at the same 188K. It does not remove it: raising the
+       quality does nothing, so what is left is the format, not the art.
+       That residue is why the master above exists. */
+    execFileSync('convert', [tmp, '-quality', '88',
+      '-define', 'webp:use-sharp-yuv=1', dest]);
+    unlinkSync(tmp);
     man.cards[p.rec.id] = {
       file: `${p.rec.id}.webp`,
       name: p.rec.name,
       promptHash: 'sha256:' + createHash('sha256').update(p.rec.prompt || '').digest('hex').slice(0, 16),
       w: ART_W, h: ART_H,
       source: 'imported',
+      hueSnapped: snapped ? +(snapped).toFixed(4) : undefined,
       at: new Date().toISOString()
     };
     ok++;
