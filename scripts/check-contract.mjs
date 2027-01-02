@@ -76,6 +76,15 @@ function expectedFor(r) {
   } else {
     out.push(['paper ground',     /Paper ground:/],
              ['suit ground hex',  /#[0-9A-F]{6}/i]);
+    /* A numbered minor states its count, and parityFor lays that count out as
+       two mirrored groups standing in the background. On its own that reads as
+       "all N are behind the figure", so a scene line that then puts one in a
+       hand asks for N+1 - and gets it. F5 came back with three flasks left,
+       three right and a seventh in the child's arms; T6 with seven pipettes
+       arranged behind and five more in the thief's bundle, twelve in all. Both
+       drawings were obeying the contract. The sentence asserted here is the
+       repair, and it lives in parityFor so it reaches all forty at once. */
+    if (idxOf(r) > 0) out.push(['held props count too', /THE GROUPING ABOVE COUNTS EVERY ONE OF THEM/]);
   }
   return out;
 }
@@ -110,6 +119,24 @@ const FORBIDDEN = [
      this same session asked for incised lettering on the Hanged Man's vessel. */
   ['assumes a gold field',         /(?:into|onto|against|across|over) the gold\b|the gold (?:behind|above|around|field)/i, () => true],
   ['asks for lettering',           /\bletter-spaced\b|\blettering\b|\bnumerals?\b|\binscription\b|\bsequence characters\b|\bcodon triplet\b|\btitle block\b/i, () => true],
+  /* Three more, found by auditing all 78 scene lines against the house block
+     rather than by cutting a plate and seeing what came back wrong. Each one
+     is the contract asking for a thing the contract also forbids, which the
+     generator resolves by picking a side - and which side it picks is not
+     something the checker can see.
+
+     MATERIALS says "use no stone, no timber and no masonry", yet C2 asked for
+     a flat stone arch and P6 for a rough stone bank. C2's plate drew the arch
+     in bone and quietly ignored its own scene line; that is luck, not a rule
+     working, and the next re-cut could as easily have gone the other way.
+
+     NO PART OF ANY CARD IS PURE WHITE, yet F5 asked for "a single white
+     flower" and its plate came back 7.7% #FFFFFF - the worst in the deck. The
+     checker below reads only the scene text, so a scene that qualifies its
+     white ("a TINTED off-white", "never pure white") passes, as does one that
+     forbids white outright, through the NEGATED lookback. */
+  ['asks for a forbidden material', /\b(stone|stonework|masonry|timber|wooden|brick|marble|granite|slate)\b/i, () => true],
+  ['asks for an unqualified white', /(?<!off[- ])(?<!tinted )(?<!never pure )(?<!not pure )\bwhite\b/i, () => true],
 ];
 const NEGATED = /\b(no|not|none|never|without|refuse|nothing|neither|nor|empty|blank|unlettered)\b/i;
 
