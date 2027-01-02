@@ -4,12 +4,13 @@
    The fetch handler only touches the DNA Chess app shell, and cache cleanup
    only evicts "dnachess-" caches, so a neighbouring app is never affected.
    Bump CACHE_VERSION whenever the precached assets change. */
-const CACHE_VERSION = 'dnachess-v4';
+const CACHE_VERSION = 'dnachess-v5';
 const PRECACHE = [
   '/dna-chess.html',
   '/styles/view-transitions.css',
   '/dna-chess.webmanifest',
   '/assets/fonts/orbitron-latin-800.woff2',
+  '/assets/dna-chess/board-preview.webp',
   '/icons/dnachess-192.png',
   '/icons/dnachess-512.png',
   '/icons/dnachess-192-maskable.png',
@@ -47,6 +48,7 @@ self.addEventListener('fetch', (event) => {
   const mine = p === '/dna-chess.html'
     || p === '/dna-chess.webmanifest'
     || p === '/assets/fonts/orbitron-latin-800.woff2'
+    || p === '/assets/dna-chess/board-preview.webp'
     || p.startsWith('/icons/dnachess-');
   if (!mine) return;
   // The page itself: network first, so a new version shows at once. Use the
