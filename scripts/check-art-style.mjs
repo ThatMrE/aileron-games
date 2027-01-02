@@ -353,8 +353,29 @@ const TRUMP_GROUP_MIN = 0.005;   // each group, as a share of the card's chroma
 const TRUMP_BLACK_MIN = 0.01;    // true black, as a share of the whole plate
 const TRUMP_BLACK_MAX = 0.10;    // the contract's own ceiling: never more than a tenth
 
-/** Share of the plate painted at luminance below 15 of 255. */
+/* Share of the plate painted at luminance below 15 of 255, counting only
+   PAINTED SHAPES and not stroke work. The morphological open discards anything
+   thinner than the disc, so contour, hatching and hairlines drop out and what
+   remains is black laid down as an area.
+
+   This distinction is the whole point of the floor, which exists to say that a
+   card with black only in its hairlines is wrong. Measured raw, it did not say
+   that at all: M3 read 3.65% raw and 0.00% as mass, M4 6.14% and 0.01%, M12
+   2.42% and 0.00%. Every one of those passed a floor meant to catch exactly
+   the thing they were doing. Only M8 carried a real mass, at 1.63%.
+
+   Raw share is still reported beside it, because the two differing by a wide
+   margin is itself the signal that a card is carried by its line work. */
 function blackShare(file) {
+  const out = execFileSync('convert',
+    [file, '-colorspace', 'Gray', '-threshold', '6%', '-negate',
+     '-morphology', 'Open', 'Disk:3', '-format', '%[fx:mean]', 'info:'],
+    { encoding: 'utf8' });
+  return parseFloat(out) || 0;
+}
+
+/** Share below the same luminance with stroke work still counted. */
+function blackRawShare(file) {
   const out = execFileSync('convert',
     [file, '-colorspace', 'Gray', '-threshold', '6%', '-negate',
      '-format', '%[fx:mean]', 'info:'], { encoding: 'utf8' });
