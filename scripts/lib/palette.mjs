@@ -20,7 +20,7 @@ export const SUIT_ACCENT = {
   pipettes:
     'orpiment yellow, the dull mineral yellow of the ground arsenic sulphide at about #C9A227: an earthy, ochre-leaning, slightly dirty yellow of the same weight as the deck\'s other pigments, never a bright signal yellow, never lemon, never acid, and never a fluorescent or poster colour',
   colonies:
-    'malachite green, the colour of patinated copper at about #3E7A5E: a green with a definite blue cast that is still unmistakably GREEN, never cyan, turquoise or teal on one side and never yellow-green, lime, chartreuse or olive on the other'
+    'malachite green, the colour of patinated copper at about #3E7A5E: a green with a definite blue cast that is still unmistakably GREEN, never cyan, turquoise or teal on one side and never yellow-green, lime, chartreuse or olive on the other. TO GET IT RIGHT, CHECK THE THREE CHANNELS: green is the highest, and BLUE IS HIGHER THAN RED. A green whose red sits above its blue has gone to yellow-green and is the wrong green, however green it looks on its own. THIS APPLIES TO EVERY LIGHTER STEP OF IT TOO: where the green is lightened for a highlight or a flat step, the lighter tone is still this same green with blue above red. Lighten it toward a pale grey-green, never toward yellow, because a highlight mixed the easy way lands on chartreuse and that is where this card goes wrong'
 };
 export const accentFor = r =>
   r.arcana === 'major' ? MAJOR_ACCENT[r.id] : SUIT_ACCENT[suitKey(r)];
