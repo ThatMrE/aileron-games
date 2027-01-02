@@ -49,7 +49,7 @@ export const STYLE = [
 
   'NO EMITTED LIGHT. Draw no glow, no bloom, no rim light and no backlight.',
   'Draw no haze, no soft focus, no lens flare, no gradient background and no cast shadow.',
-  'Draw every effect as a flat shape or as a line.',
+  'Draw every effect as a flat shape or as a line. THE SKY AND THE EMPTY GROUND BEHIND ARE ONE FLAT TONE. Where the card shows open sky, open air or an empty field behind the figure, fill it with a SINGLE flat colour that is the same value at the top of the card as at the bottom. Do not darken it toward the top. Do not lighten it toward the horizon. Do not let it fade, soften or graduate anywhere. If that emptiness needs interest, put a drawn motif on it, not a change of tone. THIS IS NOT A LICENCE TO LEAVE THE BACKGROUND EMPTY OR TO PULL THE PICTURE IN. That flat tone still carries its drawn motif, and it still runs off all four edges of the image with no margin and no band of bare paper round it. Flat means one even tone, not blank, and not smaller.',
   'To show shine, draw one of these three: a burst of hard-edged wedges, an area of bare ground',
   'colour, or hatching that thins toward the subject.',
 
