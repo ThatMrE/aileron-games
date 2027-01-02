@@ -88,7 +88,7 @@ export const STYLE = [
   'mouth, a mass of hair. Black is the card\'s punctuation, not its substance.',
   'Do not fill large areas with solid black. Do not lay a whole robe, a whole sky, a whole floor or a',
   'whole throne in flat black.',
-  'Aim for about a twentieth of the picture in true black. Treat a tenth as the ceiling. BLACK ALSO HAS A FLOOR. A card with black only in its hairlines is wrong. Put at least one definite painted shape of true black on every card. Use a mass of hair, a boot, a glove, a vessel mouth or a hem band. Keep a fiftieth of the picture as the minimum.',
+  'Aim for about a twentieth of the picture in true black. Treat a tenth as the ceiling. BLACK ALSO HAS A FLOOR. A card with black only in its hairlines is wrong. Put at least one definite painted shape of true black on every card. TRUE BLACK IS EXACTLY #000000. It is not a dark brown, a deep grey or a near-black. Every other colour here is given a hex value and this one is no different. Use a mass of hair, a boot, a glove, a vessel mouth or a hem band. Keep a fiftieth of the picture as the minimum. MAKE THAT SHAPE AT LEAST AS LARGE AS THE HEAD OF THE FIGURE ON THE CARD. A fraction is hard to judge, so use that size instead. If no black shape on the card is that large, paint one before you finish.',
   'To go dark, first use the deep end of the card\'s own pigments: a deep bole red, a deep azurite, a',
   'deep green earth. Keep true black for the line work and the accents.',
 
@@ -230,7 +230,7 @@ export const ASCENT = {
   undersides:'Ascent device: the undersides and soles of the figure are visible, which reads as rising with no light required.',
   abandoned: 'Ascent device: an abandoned base register along the bottom edge — small witnesses or spent matter left behind below.',
   punctured: 'Ascent device: the frame is punctured, and the figure sits in or beyond the opening.',
-  chromatic: 'Ascent device: chromatic altitude — the field is stacked into horizontal colour registers, each band meaning a stage, the highest the lightest.'
+  chromatic: 'Ascent device: chromatic altitude — flat horizontal bands in the deck palette are laid OVER the bole ground behind the figure, each band one stage, the highest the lightest. Each band is a single flat colour with a hard edge against the next. They are drawn elements and not the ground itself, they are never a graded wash, and the bole still shows at the margins and between them.'
 };
 
 /** Accent pigment per major, from the gold-ground painting palette. */
@@ -292,8 +292,7 @@ card. Two small gold-leaf burnish marks flank the head at head height, struck in
 M2: `A seated figure, frontal and exactly symmetrical, low in the frame, robed with the fabric falling in flat vertical folds. Across the lap, held in both hands, an unrolled strip of messenger RNA drawn as a ribbon of regular ticks, and the strip is CUT: a clean gap opens in the middle of the ribbon where a length has been taken out, and the two remaining ends are drawn back together so the join shows. In the right hand, raised and clearly legible, a pair of SCISSORS — flat, heraldic, two blades crossed at a pivot with two finger loops below — the instrument that made the cut. THERE IS NO CRESCENT MOON ANYWHERE ON THIS CARD: no crescent at her feet, none on her breast, none in her crown, none in the field. The High Priestess convention puts one there and this card refuses it; the excised length of sequence is what sits at her feet instead, coiled and set aside. Behind, two columns, one filled and one in outline, with a veil strung between them patterned with a repeating motif of three stacked base-pair bars, drawn as flat abstract marks. No letters, digits or glyphs appear anywhere on the veil. The eyes are lowered and the mouth closed. The seat is a stepped plinth that raises her above the bottom edge.`,
 M3: `A crowned figure reclines in a broad vessel filling the lower half, one arm along the rim, the other on the
 swell of the abdomen. The vessel is a bioreactor drawn as a flat shape, its surface crowded with small rising
-circles. Behind, a dense field of wheat drawn as repeated strokes. The field behind is stacked into horizontal
-registers, darkest at the foot and lightest at the head, so the card reads as rising through them. A single
+circles. Behind, a dense field of wheat drawn as repeated strokes. Behind the figure, flat hard-edged bands in the deck palette are laid over the bole ground, darkest at the foot and lightest at the head, so the card reads as rising through them. Each band is one flat colour and never a graded wash, and the bole shows at the margins. A single
 heavy cable runs from the vessel's base out of the bottom of the frame. ANATOMY: this figure has exactly TWO arms and exactly TWO hands, one hand at the end of each arm, and no third hand, spare hand, extra arm or disembodied hand appears anywhere on the card.`,
 
 M4: `A figure seated square and rigid on a heavy block throne, frontal, knees apart, filling the centre. Both hands grip the arms of the throne. THE CARD IS BUILT ON BLUEPRINTS: the whole field behind and beneath the throne is covered in technical drawing — plan elevations, sectioned views, dimension lines with arrowheads at both ends, leader lines, hatched cut surfaces, an EMPTY ruled title block in the lower corner, and a grid of EMPTY claim boxes, all ruled as lines only with no letters, digits or writing anywhere on the sheets — all drawn as fine pale lines standing on DEEP AZURITE BLUE SHEETS, the way a cyanotype prints white line on blue. The blueprints are large blue panels and hanging sheets laid OVER the card's bole ground, which still shows at the margins and between them: the blue belongs to the drawings, not to the ground, and the bole ground is never replaced by a field of gold. The throne's own face carries the same drawing. Flat armour plate drawn as overlapping rectangles, and a square crown. Pinned across the chest is a single stamped document. The throne stands on a stepped dais clear of the ground. Flanking him at smaller scale stand two symmetrical personified virtues, deliberately and uncomfortably arranged — this is the one card in the deck where cult of personality is the actual subject. Behind, a barren range of angular peaks drawn as blueprint line.`,
@@ -321,8 +320,7 @@ M13: `A skeletal figure in a long coat rides across the picture LEFT TO RIGHT on
 M14: `A winged figure stands frontal and centred, one foot on dry ground and one in a shallow pool, pouring a
 continuous unbroken stream between two vessels held at different heights. The wings are rows of flat feathers. On
 the chest, a small square bearing a feedback loop drawn as two opposed arrows. Behind, a path leads to low hills.
-The field is stacked into horizontal registers from dark at the foot to light at the head, and a hard-edged
-rainbow of flat bands lies directly beneath the feet.`,
+Flat hard-edged bands laid over the bole ground rise from dark at the foot to light at the head, each one a single flat colour and never a graded wash, and a hard-edged rainbow of flat bands lies directly beneath the feet.`,
 
 M15: `A large horned figure sits frontal and heavy on a low block filling the bottom third, wings spread to the
 frame edges, one hand raised palm out. Chained loosely to rings in the block stand two smaller human figures, one
