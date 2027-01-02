@@ -93,6 +93,19 @@ const STAGING = 'Staging: a shallow playing area like a stage set, a low hard ho
 export const nimbusName = r => r.arcana === 'major' ? 'none'
   : isCourt(r) ? COURT_TIER[r.rank].halo : 'none';
 
+/* See the court branch below: this keeps the gold rank-disc visible on the one
+   suit whose own accent is nearly the colour of gold leaf. */
+const PIPETTES_COURT_ROBE =
+  'ROBE VALUE ON THIS CARD. The gold disc behind the head is the only thing that marks this figure as a court ' +
+  'card, and on this suit alone the accent pigment is almost exactly the colour of gold leaf, so a robe laid in ' +
+  'the accent swallows the disc and the rank stops reading. SO THE MAIN ROBE OF THE SEATED OR STANDING FIGURE IS ' +
+  'DRAWN IN THE PALE GROUND COLOUR OF THE CARD, not in the accent: a cream, near-white garment. The accent ' +
+  'pigment still appears, and is still the only chromatic colour on the card, but it is held to SMALLER NOTES — ' +
+  'the border and hem, the cuffs, the gloves, the prop itself, the pattern worked into the cloth and the ' +
+  'furniture — rather than filling the figure. CHECK IT LIKE THIS: squint at the head. The gold disc must stand ' +
+  'out clearly from whatever is in front of it. If the disc and the garment read as one mass of the same metal, ' +
+  'the robe is too close to the accent and must go paler.';
+
 export function partsFor(r) {
   const parts = [STYLE, groundFor(r), haloFor(r)];
 
@@ -100,6 +113,13 @@ export function partsFor(r) {
     parts.push(ASCENT[MAJOR_SPEC[r.id].ascent]);
   } else if (isCourt(r)) {
     parts.push(`Court card, ${r.rank} rank. ${COURT_TIER[r.rank].posture}`);
+    /* Pipettes orpiment #C9A227 sits 8.2% from gold leaf #C8A64B, inside the
+       12% fuzz the gold check itself uses. On T10 the gold rank-disc and the
+       orpiment robe measured 5.1% apart, so the disc stopped reading as a
+       rank marker at all. The suit pigment is not the thing to move — T12
+       escaped the collision on its own by wearing cream — so on these four
+       cards the robe goes pale and the orpiment stays in smaller notes. */
+    if (suitKey(r) === 'pipettes') parts.push(PIPETTES_COURT_ROBE);
   } else {
     parts.push(parityFor(r));
     parts.push(FIGURELESS.has(r.id) ? STAGING_EMPTY : STAGING);

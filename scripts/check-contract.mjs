@@ -18,7 +18,7 @@
  */
 import { buildRecords } from './lib/deck.mjs';
 import { promptFor } from './lib/prompt.mjs';
-import { isCourt, idxOf } from './lib/palette.mjs';
+import { isCourt, idxOf, suitKey } from './lib/palette.mjs';
 import { SCENES } from './lib/prompt.mjs';
 
 /* Clauses every card carries, whatever it is. Each was added to the contract
@@ -98,6 +98,13 @@ function expectedFor(r) {
     out.push(['paper ground',     /Paper ground:/],
              ['suit ground hex',  /#[0-9A-F]{6}/i],
              ['round gold disc',  /disc|DISC/]);
+    /* Three things the shipped courts got wrong and the re-cut must not. */
+    if (r.rank === 'Quorum')
+      out.push(['quorum is four distinct attendants', /DRAW EXACTLY FOUR ATTENDANTS AND NO MORE/]);
+    if (r.rank === 'Kinesis')
+      out.push(['mount is named, not just forbidden',  /THE MOUNT IS DRAWN LIKE THIS/]);
+    if (suitKey(r) === 'pipettes')
+      out.push(['pipettes court robe goes pale',       /ROBE VALUE ON THIS CARD/]);
   } else {
     out.push(['paper ground',     /Paper ground:/],
              ['suit ground hex',  /#[0-9A-F]{6}/i]);
