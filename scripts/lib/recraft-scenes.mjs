@@ -374,7 +374,7 @@ export const PIGMENT = {
 };
 
 /* The ground is a pigment too, and it is on every card. Gold runs from the red
- * bole showing at the worn edges through the ochre leaf itself; silver and
+ * bole showing at the worn edges through the ochre leaf itself; the old silver and
  * paper carry almost no chroma of their own beyond a warm or cool bole. */
 export const GROUND_BAND = {
   /* Named for the trump ground, which is the bole now that gold has gone back

@@ -17,7 +17,7 @@
  * and the before-and-after are hard to tell apart by eye.
  *
  * WHAT IT DOES NOT TOUCH. Pixels below SAT_MIN are left alone. That is the
- * silver ground, the bole, the off-whites and every near-neutral grey: they
+ * old silver ground, the bole, the off-whites and every near-neutral grey: they
  * carry almost no hue, so snapping them would swing a neutral to a definite
  * colour on the strength of rounding noise. Black and the contour are in the
  * same set and stay exactly as drawn.

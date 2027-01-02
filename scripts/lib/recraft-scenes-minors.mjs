@@ -21,7 +21,7 @@
  * seven countable at a glance without reading the title.
  *
  * Courts are a separate grammar and must not be written as minors with a
- * crown. They take the four-tier posture scheme, the silver ground, and a
+ * crown. They take the four-tier posture scheme, their suit's paper ground, and a
  * halo grade that agrees with the tier.
  */
 
@@ -112,7 +112,7 @@ P8:  `Nine plasmid rods: eight cross into a lattice forming a close palisade and
 P9:  `Ten plasmid rods cross into a closed lattice, gathered into one heavy bundle. A single bowed figure CARRIES the whole bundle against the chest, the rods splaying above the head so the mass reads before the person does. A row of bioreactor columns on the far horizon. Plain sky. COUNT, AND THIS IS THE POINT OF THE CARD: there are EXACTLY 10 plasmid rods on this card, no more and no fewer. Count them once the drawing is complete and correct the number if it is wrong. Each of the 10 is drawn whole and entire, and a part-hidden or cropped one still counts as one. Do not add a decorative extra, and do not drop one to balance the composition.`,
 P10: `A young figure stands alone in a flat open field of low colony mounds, holding a single plasmid rod upright in both hands and looking up at its closed loop. The rod is twice their height. A salamander motif is worked small on the tunic. Behind, three low incubators on the horizon.`,
 P11: `A figure rides in profile across the frame, armoured in flat overlapping plates worked with salamanders, one plasmid rod planted at the side like a standard, the body leaning hard forward. The mount is drawn as one solid mass. Behind, a flat band of dried medium and a single incubator.`,
-P12: `A figure sits frontal on a throne whose back is carved with a salamander biting its own tail, holding a plasmid rod upright in the right hand and a single flat sunflower — the living attribute — in the left. A small cat sits frontal at the foot of the throne. Behind, a walled culture garden of flat shapes. GROUND: the silver ground runs continuously to all four edges of the picture. There are NO white or pale vertical strips, bands, borders or margins down the left or right side, and no part of the field is left a different colour from the rest.`,
+P12: `A figure sits frontal on a throne whose back is carved with a salamander biting its own tail, holding a plasmid rod upright in the right hand and a single flat sunflower — the living attribute — in the left. A small cat sits frontal at the foot of the throne. Behind, a walled culture garden of flat shapes. GROUND: the paper ground named above runs continuously to all four edges of the picture. There are NO white or pale vertical strips, bands, borders or margins down the left or right side, and no part of the field is left a different colour from the rest.`,
 P13: `A figure sits frontal and square on a high throne, filling the width of the frame, crowned, holding one plasmid rod upright. The throne is carved with salamanders at both arms and the robe is worked with them in repeat. Behind, a flat range of incubator towers under a plain sky.`,
 
 /* ---------------- Flasks · Cups · Water ---------------- */

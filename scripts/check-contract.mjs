@@ -160,6 +160,12 @@ const FORBIDDEN = [
      checker below reads only the scene text, so a scene that qualifies its
      white ("a TINTED off-white", "never pure white") passes, as does one that
      forbids white outright, through the NEGATED lookback. */
+  /* 62fb32b deleted the silver ground and moved the courts onto their suit's
+     paper. P12's scene line kept a patch that named "the silver ground", so
+     one prompt went on asking for a ground the contract no longer has, on a
+     card in the very batch the change was made for. Nothing caught it. This
+     does. */
+  ['asks for the deleted silver ground', /\bsilver\b/i,           () => true],
   ['asks for a forbidden material', /\b(stone|stonework|masonry|timber|wooden|brick|marble|granite|slate)\b/i, () => true],
   ['asks for an unqualified white', /(?<!off[- ])(?<!tinted )(?<!never pure )(?<!not pure )\bwhite\b/i, () => true],
 ];
