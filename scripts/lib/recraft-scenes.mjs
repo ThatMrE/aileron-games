@@ -38,6 +38,8 @@ export const STYLE = [
   'Use portrait format, aspect ratio 4:5. The art fills the whole image and bleeds off all four edges.',
   'Keep essential detail away from the top and bottom edges, because trimming removes them.',
   'Draw NO border, NO frame, NO panel, NO outline, NO inner rule, NO corner ornament and NO rounded corner.',
+  'THERE IS NO LINE RUNNING ROUND THE EDGE OF THIS PICTURE. Do not draw a contour, rule or band inset from the edges.',
+  'The scene runs off all four sides and is cut by them.',
   'The edge of the image cuts the scene. Nothing contains it.',
   'Draw no title plate, no caption, no lettering and no numeral.',
 
