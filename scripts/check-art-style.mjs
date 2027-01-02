@@ -351,6 +351,7 @@ const TRUMP_GROUPS = [
 ];
 const TRUMP_GROUP_MIN = 0.005;   // each group, as a share of the card's chroma
 const TRUMP_BLACK_MIN = 0.01;    // true black, as a share of the whole plate
+const TRUMP_BLACK_MAX = 0.10;    // the contract's own ceiling: never more than a tenth
 
 /** Share of the plate painted at luminance below 15 of 255. */
 function blackShare(file) {
@@ -472,10 +473,28 @@ if (args.includes('--self-test')) {
     console.log(`${ok ? 'ok  ' : 'BAD '} ${label}  dark ${b.score.toFixed(2)} ` +
       `line ${b.contrast.toFixed(2)}  expected to ${expect}, did ${got}`);
   }
+  /* The black controls bracket the contract's stated band from both sides.
+     The floor control is the real M0 plate, whose black sits under 1%; the
+     ceiling control is the gold fixture's large black mass at over 40%. The
+     checker carried a floor and no ceiling for most of this deck's life, so
+     a card could run as dark as it liked and still read as passing, which is
+     how M9 reached 10.3% unflagged. */
+  for (const [file, label, expect] of [
+    ['test/fixtures/gold-with-black.png',     'known-bad  (black over ceiling)', 'fail'],
+    ['test/fixtures/worn-bole-noframe.webp',  'known-bad  (black under floor) ', 'fail'],
+    ['test/fixtures/flat-shapes.png',         'known-good (black in band)     ', 'pass']
+  ]) {
+    const k = blackShare(join(ROOT, file));
+    const got = (k < TRUMP_BLACK_MIN || k > TRUMP_BLACK_MAX) ? 'fail' : 'pass';
+    const ok = got === expect;
+    if (!ok) bad++;
+    console.log(`${ok ? 'ok  ' : 'BAD '} ${label}  black ${(k * 100).toFixed(1).padStart(5)}% ` +
+      `expected to ${expect}, did ${got}`);
+  }
   console.log(bad ? '\nthe measure no longer separates the controls' :
-    `\nall nine controls behave, with tolerance at ${TOLERANCE * 100}%, ` +
+    `\nall twelve controls behave, with tolerance at ${TOLERANCE * 100}%, ` +
     `the gradient ceiling at ${RAMP_MAX * 100}%, the gold ceiling at ${GOLD_MAX * 100}% ` +
-    `and a frame needing to read as a line, not a dark edge`);
+    `a frame needing to read as a line rather than a dark edge, and true black held between ${TRUMP_BLACK_MIN * 100}% and ${TRUMP_BLACK_MAX * 100}%`);
   process.exit(bad ? 1 : 0);
 }
 
@@ -513,7 +532,8 @@ for (const r of todo) {
   const ramped = ramp > RAMP_MAX;
   const goldField = r.arcana === 'major' && !noTrumps && gold > GOLD_MAX;
   const trump = (r.arcana === 'major' && !noTrumps) ? trumpPalette(file, h) : null;
-  const trumpBad = !!trump && (trump.missing.length > 0 || trump.black < TRUMP_BLACK_MIN);
+  const trumpBad = !!trump && (trump.missing.length > 0 ||
+    trump.black < TRUMP_BLACK_MIN || trump.black > TRUMP_BLACK_MAX);
   if (trump) { trumpsSeen++; if (!trumpBad) trumpsOk++; }
   const bad = offShare > TOLERANCE || framed || isBlank || trumpBad || ramped || goldField;
   if (bad) failed++;
@@ -540,6 +560,10 @@ for (const r of todo) {
     if (trump.black < TRUMP_BLACK_MIN)
       console.log(`        TRUMP BLACK: ${(trump.black * 100).toFixed(1)}% of the plate is true black, ` +
         `under the ${TRUMP_BLACK_MIN * 100}% floor. Black must be a painted mass here, not only contour.`);
+    if (trump.black > TRUMP_BLACK_MAX)
+      console.log(`        TRUMP BLACK: ${(trump.black * 100).toFixed(1)}% of the plate is true black, ` +
+        `over the ${TRUMP_BLACK_MAX * 100}% ceiling. Black is this deck's punctuation, not its ` +
+        `substance: go dark with the deep end of the card's own pigments instead.`);
   }
   if (goldField)
     console.log(`        GOLD IS THE FIELD: ${(gold * 100).toFixed(1)}% of the plate is gold leaf, over the ` +
