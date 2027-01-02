@@ -21,6 +21,18 @@
     "usage": "Open Graph / Twitter social share banner (1200x630)"
   },
   {
+    "id": "og-dna-chess",
+    "web_path": "assets/brand/og-dna-chess.jpg",
+    "web_dimensions": "1200x630",
+    "usage": "DNA Chess Open Graph / Twitter social share banner (1200x630)"
+  },
+  {
+    "id": "dna-chess-board-preview",
+    "web_path": "assets/dna-chess/board-preview.webp",
+    "web_dimensions": "900x900",
+    "usage": "DNA Chess static 9x9 genome board preview on dna-chess.html"
+  },
+  {
     "id": "icon-dna-chess",
     "web_path": "assets/icons/icon-dna-chess.webp",
     "full_res_path": "assets/icons/icon-dna-chess-full.jpg",

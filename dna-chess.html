@@ -11,15 +11,15 @@
 <meta property="og:url" content="https://aileron.games/dna-chess.html">
 <meta property="og:title" content="DNA Chess · Aileron Games">
 <meta property="og:description" content="DNA Chess: run the Central Dogma as a war machine and give your opponent cancer. Play the AI or a friend, free on your phone.">
-<meta property="og:image" content="https://aileron.games/assets/brand/og-aileron-games.jpg">
+<meta property="og:image" content="https://aileron.games/assets/brand/og-dna-chess.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Aileron Games — Science. Play. Discovery.">
+<meta property="og:image:alt" content="DNA Chess: a 9 by 9 genome board with pink and blue genes, enzymes, and mutated genes.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="DNA Chess · Aileron Games">
 <meta name="twitter:description" content="Run the Central Dogma as a war machine. Build enzymes from RNA and mutate 5 of 9 genes. Play the AI or a friend.">
-<meta name="twitter:image" content="https://aileron.games/assets/brand/og-aileron-games.jpg">
-<meta name="twitter:image:alt" content="Aileron Games — Science. Play. Discovery.">
+<meta name="twitter:image" content="https://aileron.games/assets/brand/og-dna-chess.jpg">
+<meta name="twitter:image:alt" content="DNA Chess: a 9 by 9 genome board with pink and blue genes, enzymes, and mutated genes.">
 <!-- PWA: installable Android/iOS app (namespaced so it coexists with the site's other apps) -->
 <link rel="manifest" href="/dna-chess.webmanifest">
 <meta name="theme-color" content="#a9e4fb">
@@ -175,6 +175,9 @@
   .ref{max-width:1000px;margin:0 auto;padding:44px 18px 60px;display:grid;gap:44px}
   .ref h2{font-size:1.5rem;margin-bottom:14px}
   .ref p,.ref li{max-width:66ch;color:var(--soft);font-size:1.03rem}
+  .preview{margin:0;display:grid;gap:12px;justify-items:start}
+  .preview img{display:block;width:min(100%,520px);height:auto;border-radius:12px}
+  .preview figcaption{max-width:66ch;color:var(--soft);font-size:1.03rem}
   .ref b{color:var(--ink)}
   .ref ol{padding-left:1.3em;display:grid;gap:10px}
   .mol{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:22px 34px}
@@ -253,6 +256,10 @@
 </form></dialog>
 
 <section class="ref">
+  <figure class="preview">
+    <img src="/assets/dna-chess/board-preview.webp" width="900" height="900" alt="DNA Chess 9 by 9 board. Pink genes sit on rank 9 and blue genes sit on rank 1. Two pink genes and one blue gene are mutated: each strand is broken, gray, and holds an orange tumor. A blue Nuclease stands beside a pink gene that glows orange." decoding="async">
+    <figcaption>Pink genes hold rank 9. Blue genes hold rank 1. A mutated gene breaks, turns gray, and grows an orange tumor. Mutate 5 genes to win.</figcaption>
+  </figure>
   <div>
     <h2>How a turn works</h2>
     <ol>
