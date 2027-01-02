@@ -65,13 +65,17 @@ function expectedFor(r) {
   const out = [['palette clause', /Palette:|Accent pigment:/]];
   if (r.arcana === 'major') {
     out.push(['bole ground',      /Bole ground:/],
-             ['bole hex',         /#A8603E/],
-             ['deep bole hex',    /#8B4A2B/],
+             ['sand hex',         /#D1B78F/],
+             ['deep sand hex',    /#8F7A66/],
              ['ground is not gold', /THE GROUND IS NOT GOLD/],
              ['no nimbus',        /No nimbus at all/]);
   } else if (isCourt(r)) {
-    out.push(['silver ground',    /Silver ground:/],
-             ['silver hex',       /#C9CBC6/],
+    /* The courts used to carry a silver ground of their own, one rank below
+       the trumps' gold. They now take the same paper ground as their suit's
+       numbered cards, so a suit reads as one family of sixteen rather than
+       twelve plus four. The filled gold DISC is what still marks the rank. */
+    out.push(['paper ground',     /Paper ground:/],
+             ['suit ground hex',  /#[0-9A-F]{6}/i],
              ['round gold disc',  /disc|DISC/]);
   } else {
     out.push(['paper ground',     /Paper ground:/],

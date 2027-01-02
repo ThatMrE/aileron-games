@@ -27,7 +27,7 @@ export const accentFor = r =>
 
 /** Ground class: metal means a person, paper means a count of objects. */
 export const groundKey = r =>
-  r.arcana === 'major' ? 'bole' : isCourt(r) ? 'silver' : 'paper';
+  r.arcana === 'major' ? 'bole' : 'paper';
 
 /** The hue bands this card may occupy: its ground, and its one accent. */
 export function bandsFor(r) {

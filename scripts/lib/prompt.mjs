@@ -23,7 +23,6 @@ export const SCENES = { ...SCENE, ...SCENE_MINORS };
 /** Ground class: metal means a person, paper means a count of objects. */
 function groundFor(r) {
   if (r.arcana === 'major') return GROUND.bole;
-  if (idxOf(r) >= 10) return GROUND.silver;
   const g = SUIT_GROUND[suitKey(r)];
   return GROUND.paper
     .replace('a colony lattice of linked cells', SUIT_MOTIF[suitKey(r)])

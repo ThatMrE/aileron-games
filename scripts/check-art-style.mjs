@@ -113,7 +113,7 @@ const BLANK_MAX = 0.02;
  * Measured: M1 0.350, M16 0.274, a plate that did draw a frame 0.968.
  *
  * DARKNESS ALONE IS NOT ENOUGH, and the move to the bole ground proved it.
- * Bole #A8603E is grey 113.7 and the deeper bole #8B4A2B is 89.9, so the
+ * The old bole #A8603E was grey 113.7 and its deeper tone #8B4A2B 89.9, so the
  * threshold below sits INSIDE the trump ground's own range: a plate that
  * correctly wears its edges darker reads as dark all round, and the first
  * re-cut trump was failed for a frame it did not draw. The threshold had been
@@ -599,7 +599,7 @@ for (const r of todo) {
   if (goldField)
     console.log(`        GOLD IS THE FIELD: ${(gold * 100).toFixed(1)}% of the plate is gold leaf, over the ` +
                 `${GOLD_MAX * 100}% ceiling. Gold is this deck's highlight, not its paper: it belongs to rays, ` +
-                `crowns, diapering, burnish, rims and hems. The trump ground is the red-brown bole #A8603E.`);
+                `crowns, diapering, burnish, rims and hems. The trump ground is the pale sand #D1B78F.`);
   if (ramped)
     console.log(`        SMOOTH BACKGROUND: ${(ramp * 100).toFixed(1)}% of the card drifts as a gradient ` +
                 `rather than sitting as flat paint. The contract forbids a gradient, a vignette and a ` +

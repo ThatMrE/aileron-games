@@ -69,7 +69,7 @@ for (const r of records) {
   writeFileSync(join(OUT_DIR, 'prompts', f), promptFor(r) + '\n');
   writeFileSync(join(OUT_DIR, 'prompts-style-saved', f), tailFor(r) + '\n');
   rows.push([r.id, r.name, r.trad, r.arcana, r.suit || '', r.rank || '',
-    r.arcana === 'major' ? 'gold' : isCourt(r) ? 'silver' : 'paper',
+    r.arcana === 'major' ? 'gold' : 'paper',
     nimbusName(r), accentFor(r), 'prompts/' + f]);
 }
 

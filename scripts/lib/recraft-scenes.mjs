@@ -180,23 +180,18 @@ export const GROUND = {
      is now the BOLE, the red-brown that was always underneath the leaf, and
      the gold survives where real worn gilding survives: in the ornament and
      the raised work. The material story is unchanged, only which layer shows. */
-  bole: 'Bole ground: a flat warm red-brown field at exactly #A8603E filling the picture edge to edge, ' +
-        'with a deeper bole at #8B4A2B showing at the worn edges, the abrasion points and the rubbed ' +
+  bole: 'Bole ground: a flat pale warm sand field at exactly #D1B78F filling the picture edge to edge, ' +
+        'with a deeper sand at #8F7A66 showing at the worn edges, the abrasion points and the rubbed ' +
         'hollows, and incised lines and diapering drawn across it. This exact pair of values is the ' +
         'ground on every trump: no gradient, no vignette, no second ground colour, and no lightening ' +
         'toward the centre. THE GROUND IS NOT GOLD. This card is NOT a gold-ground icon and the field ' +
-        'behind the figure is NOT gold, ochre, yellow or brass: it is the red-brown bole, and gold ' +
+        'behind the figure is NOT gold, ochre, yellow or brass: it is the pale sand ground, and gold ' +
         'appears only as the leaf described below, in ornament and small raised passages. A trump whose ' +
         'background reads as a sheet of gold is wrong however well it is drawn.',
-  silver: 'Silver ground: flat pale grey leaf at exactly #C9CBC6 filling the field edge to edge, with a cool ' +
-          'brown bole at #6E6A62 showing at the worn edges and fine incised lines across it. Lower in rank ' +
-          'than the gold of the trumps. This exact pair is the silver on every court card, with no gradient ' +
-          'and no second ground colour. It is NEVER white and never near-white: #C9CBC6 IS A NEUTRAL GREY: its red, its green and its blue are within a few points of one another, so it carries no green, no olive, no yellow and no warm tint at all. A grey mixed toward the accent is the usual mistake and it is wrong here, because the ground and the accent must stay two separate things. #C9CBC6 is a definite pale ' +
-          'grey and must stay visibly darker than the paper it is printed on.',
   paper: 'Paper ground: a flat even field of __TINT__ at exactly __HEX__, filling the picture edge to edge, ' +
          'carrying a small repeating motif — a colony lattice of linked cells — drawn in one flat tone a ' +
-         'little darker than the ground itself. This exact ground colour is identical on every numbered ' +
-         'card of this suit: no gradient, no vignette, no lightening toward the sky or the centre, and no ' +
+         'little darker than the ground itself. This exact ground colour is identical on every ' +
+         'card of this suit, numbered and court alike: no gradient, no vignette, no lightening toward the sky or the centre, and no ' +
          'second background colour anywhere. It is NEVER white, never near-white, never pure grey, and ' +
          'never left as blank unprinted paper.'
 };
@@ -380,7 +375,6 @@ export const GROUND_BAND = {
      near 19 degrees, well inside the band that held the gold leaf. Majors
      never consult this anyway - bandsFor opens the whole circle for them. */
   bole:   [340,  65],
-  silver: [  0,  50],
   paper:  [ 20,  65]
 };
 
