@@ -263,11 +263,22 @@ const RAMP_MAX = 0.03;
  * itself at 100% and bole, deep bole, orpiment and vermilion all at 0%. 12%
  * leaves room either side of that edge.
  */
+/* This measured GOLD PLUS BLACK, not gold, and every reading it ever gave on a
+   real plate was too high. "-fill white +opaque black" whitens every pixel
+   that is not within the fuzz of black - but the plate already HAS black, in
+   its contours, its hairlines and any painted black mass, so all of it stayed
+   black and was counted as gold. M1 read 24.2% and failed the ceiling twice
+   while its true gold was 15.0%; the 9 points between were its line work and
+   one black glove. Both gold fixtures were drawn without a single black pixel,
+   which is precisely why the self-test never saw it.
+   Selecting the gold directly, and reading the selection, cannot pick up a
+   colour it did not match. At 12% fuzz gold reads 100% and bole, deeper bole,
+   orpiment, malachite, azurite and pure black all read 0%. */
 function goldShare(file) {
   return parseFloat(execFileSync('convert',
-    [file, '-fuzz', '12%', '-fill', 'black', '-opaque', '#C8A64B',
-     '-fill', 'white', '+opaque', 'black',
-     '-colorspace', 'Gray', '-format', '%[fx:1-mean]', 'info:'],
+    [file, '-fuzz', '12%', '-transparent', '#C8A64B',
+     '-alpha', 'extract', '-negate',
+     '-colorspace', 'Gray', '-format', '%[fx:mean]', 'info:'],
     { maxBuffer: 1 << 28 }).toString()) || 0;
 }
 /* The contract asks for about a tenth of a trump in gold and calls a fifth the
@@ -428,8 +439,12 @@ if (args.includes('--self-test')) {
      tolerance is the whole measurement: widen it and bole and orpiment start
      counting as gold, which is how the first reading of this came out at 67%. */
   for (const [file, label, expect] of [
-    ['test/fixtures/gold-field.png',  'known-bad  (gold as the field)', 'fail'],
-    ['test/fixtures/bole-ground.png', 'known-good (bole + gold trim) ', 'pass']
+    ['test/fixtures/gold-field.png',      'known-bad  (gold as the field)', 'fail'],
+    ['test/fixtures/bole-ground.png',     'known-good (bole + gold trim) ', 'pass'],
+    /* gold AND black together. The other two carry no black at all, so they
+       cannot tell a gold measure from a gold-plus-black one. This one can:
+       the old measure scored it 54.3% and failed it, for 11.1% of gold. */
+    ['test/fixtures/gold-with-black.png', 'known-good (gold beside black)', 'pass']
   ]) {
     const v = goldShare(join(ROOT, file));
     const got = v > GOLD_MAX ? 'fail' : 'pass';
@@ -458,7 +473,7 @@ if (args.includes('--self-test')) {
       `line ${b.contrast.toFixed(2)}  expected to ${expect}, did ${got}`);
   }
   console.log(bad ? '\nthe measure no longer separates the controls' :
-    `\nall eight controls behave, with tolerance at ${TOLERANCE * 100}%, ` +
+    `\nall nine controls behave, with tolerance at ${TOLERANCE * 100}%, ` +
     `the gradient ceiling at ${RAMP_MAX * 100}%, the gold ceiling at ${GOLD_MAX * 100}% ` +
     `and a frame needing to read as a line, not a dark edge`);
   process.exit(bad ? 1 : 0);
