@@ -108,6 +108,13 @@ export const STYLE = [
   'Men, women and androgynous figures all appear.',
   'Beards, spectacles, lined faces, stooped shoulders and grey hair are all welcome.',
   'Within one card, do not draw the figures as copies of one another.',
+  'TEST THE FACES LIKE THIS. Cover everything but the heads and compare them in pairs.',
+  'Any two figures on one card must differ in at least THREE of these five:',
+  'hair colour, hair texture or cut, face shape, nose, and apparent age.',
+  'Two heads that differ only in the direction they are turned are ONE PERSON DRAWN TWICE,',
+  'and that card is wrong however well it is drawn.',
+  'A retinue, an honour guard, a crowd or a row of attendants is where this fails most often.',
+  'Matching CLOTHES are correct there. Matching FACES are not.',
   'The one exception is a card that asks for a rank of identical figures.',
   'Give each card\'s people their own faces. Do not reuse one face across the deck.',
 

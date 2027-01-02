@@ -62,7 +62,12 @@ const UNIVERSAL = [
 /* Clauses that depend on what the card is. A ground is the likeliest thing to
    go missing, because it is chosen by a lookup that can quietly return nothing. */
 function expectedFor(r) {
-  const out = [['palette clause', /Palette:|Accent pigment:/]];
+  const out = [['palette clause', /Palette:|Accent pigment:/],
+               /* Deck-wide. 'Within one card, do not draw the figures as copies of one
+                  another' was already present and was still violated - P5 drew one face
+                  four times for its honour guard. Restated as a test, the way the helix
+                  rule was after it failed the same way. */
+               ['face difference test', /TEST THE FACES LIKE THIS/]];
   if (r.arcana === 'major') {
     out.push(['bole ground',      /Bole ground:/],
              ['sand hex',         /#D1B78F/],
