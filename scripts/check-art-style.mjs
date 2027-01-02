@@ -353,7 +353,7 @@ const TRUMP_GROUP_MIN = 0.005;   // each group, as a share of the card's chroma
 const TRUMP_BLACK_MIN = 0.01;    // true black, as a share of the whole plate
 const TRUMP_BLACK_MAX = 0.10;    // the contract's own ceiling: never more than a tenth
 
-/* Share of the plate painted at luminance below 15 of 255, counting only
+/* Share of the plate painted at luminance below 25 of 255, counting only
    PAINTED SHAPES and not stroke work. The morphological open discards anything
    thinner than the disc, so contour, hatching and hairlines drop out and what
    remains is black laid down as an area.
@@ -364,11 +364,21 @@ const TRUMP_BLACK_MAX = 0.10;    // the contract's own ceiling: never more than 
    2.42% and 0.00%. Every one of those passed a floor meant to catch exactly
    the thing they were doing. Only M8 carried a real mass, at 1.63%.
 
+
+   THE CUTOFF IS 25 AND NOT 15 because nothing this generator paints reaches
+   #000000. A flat fill comes back mottled in the high teens and low twenties:
+   M13's rider coat, which is unmistakably black to the eye, samples at
+   srgb(18,20,15). At a cutoff of 15 that coat scored 0.00% as mass while
+   carrying 6.21% at 25. Below 25 of 255 is black ink on paper by any practical
+   reading, and moving the cutoff does not soften the measure: cards that have
+   no painted black still read near zero (M3 0.13%, M12 0.13%, M0 0.05%), and
+   the controls separate exactly as before at 43.18%, 6.79% and 0.08%.
+
    Raw share is still reported beside it, because the two differing by a wide
    margin is itself the signal that a card is carried by its line work. */
 function blackShare(file) {
   const out = execFileSync('convert',
-    [file, '-colorspace', 'Gray', '-threshold', '6%', '-negate',
+    [file, '-colorspace', 'Gray', '-threshold', '10%', '-negate',
      '-morphology', 'Open', 'Disk:3', '-format', '%[fx:mean]', 'info:'],
     { encoding: 'utf8' });
   return parseFloat(out) || 0;
@@ -377,7 +387,7 @@ function blackShare(file) {
 /** Share below the same luminance with stroke work still counted. */
 function blackRawShare(file) {
   const out = execFileSync('convert',
-    [file, '-colorspace', 'Gray', '-threshold', '6%', '-negate',
+    [file, '-colorspace', 'Gray', '-threshold', '10%', '-negate',
      '-format', '%[fx:mean]', 'info:'], { encoding: 'utf8' });
   return parseFloat(out) || 0;
 }
