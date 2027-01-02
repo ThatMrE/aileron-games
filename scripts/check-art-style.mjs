@@ -111,6 +111,24 @@ const BLANK_MAX = 0.02;
  * deck's own colours. A real frame is a line running the full length of all
  * four edges at the same inset, so walk the insets and take the weakest side.
  * Measured: M1 0.350, M16 0.274, a plate that did draw a frame 0.968.
+ *
+ * DARKNESS ALONE IS NOT ENOUGH, and the move to the bole ground proved it.
+ * Bole #A8603E is grey 113.7 and the deeper bole #8B4A2B is 89.9, so the
+ * threshold below sits INSIDE the trump ground's own range: a plate that
+ * correctly wears its edges darker reads as dark all round, and the first
+ * re-cut trump was failed for a frame it did not draw. The threshold had been
+ * calibrated when trumps had a bright gold ground, where no such band existed.
+ *
+ * So darkness says only that the ring COULD be a line. What makes it a frame
+ * is that it is a LINE rather than a REGION: dark at one inset and lighter on
+ * both sides of it. Worn ground is a plateau, falling away slowly from the
+ * edge. test/fixtures holds the pair that fixes this - one real plate, and the
+ * same plate with a border drawn on it. They differ in nothing else, and they
+ * score 0.07 and 0.36 on that contrast.
+ *
+ * The limitation this leaves: a frame drawn hard against the image edge, with
+ * no margin outside it, has no lighter side to show and will not be caught.
+ * That is a dark edge, not the card furniture the rule is aimed at.
  */
 const GRID_W = 400, GRID_H = 500;
 function borderScore(file) {
@@ -118,20 +136,28 @@ function borderScore(file) {
     '-colorspace', 'Gray', '-depth', '8', 'GRAY:-'], { maxBuffer: 1 << 28 });
   const dark = (x, y) => g[y * GRID_W + x] < 110;
   const share = (n, f) => { let c = 0; for (let i = 0; i < n; i++) if (f(i)) c++; return c / n; };
-  let best = 0, at = null;
-  for (let d = 2; d <= Math.round(GRID_W * 0.09); d++) {
-    const sides = [
-      share(GRID_W, x => dark(x, d)),
-      share(GRID_W, x => dark(x, GRID_H - 1 - d)),
-      share(GRID_H, y => dark(d, y)),
-      share(GRID_H, y => dark(GRID_W - 1 - d, y))
-    ];
-    const all = Math.min(...sides);          // a frame shows on all four at once
-    if (all > best) { best = all; at = d; }
+  // a frame shows on all four sides at once, so take the weakest side
+  const ring = d => Math.min(
+    share(GRID_W, x => dark(x, d)),
+    share(GRID_W, x => dark(x, GRID_H - 1 - d)),
+    share(GRID_H, y => dark(d, y)),
+    share(GRID_H, y => dark(GRID_W - 1 - d, y)));
+
+  const LAST = Math.round(GRID_W * 0.09), K = 5;
+  const r = []; for (let d = 0; d <= LAST + K; d++) r.push(ring(d));
+
+  let best = 0, at = null, contrast = 0;
+  for (let d = 2; d <= LAST; d++) {
+    if (r[d] > best) { best = r[d]; at = d; }
+    if (r[d] <= BORDER_MAX) continue;        // not dark enough to be a drawn line
+    // a line stands above BOTH its neighbourhoods; a worn edge is a plateau
+    const con = r[d] - Math.max(r[d + K], r[Math.max(0, d - K)]);
+    if (con > contrast) { contrast = con; at = d; }
   }
-  return { score: best, inset: at };
+  return { score: best, inset: at, contrast };
 }
 const BORDER_MAX = 0.75;
+const FRAME_CONTRAST = 0.20;
 
 /* Ornament density, reported not enforced. The contract asks for an icon's
  * worked surface, and a model that answers with clean line art scores about
@@ -412,9 +438,29 @@ if (args.includes('--self-test')) {
     console.log(`${ok ? 'ok  ' : 'BAD '} ${label}  ${(v * 100).toFixed(1).padStart(5)}% ` +
       `gold      expected to ${expect}, did ${got}`);
   }
+  /* The frame controls are ONE REAL PLATE and the same plate with a border
+     drawn on it. They are a matched pair on purpose: they differ in nothing
+     but the frame, so the measure cannot pass them by reading some other
+     property. Both carry the worn darker bole edge the trump ground asks for,
+     which is what defeated the previous measure - it read that band as a
+     frame and failed the first correctly-drawn re-cut trump. Darkness alone
+     scores them 0.86 and 1.00, which does not separate them; as a line
+     against its surroundings they score 0.07 and 0.36. */
+  for (const [file, label, expect] of [
+    ['test/fixtures/framed-bole.webp',        'known-bad  (border drawn on it)', 'fail'],
+    ['test/fixtures/worn-bole-noframe.webp',  'known-good (worn bole edge)   ', 'pass']
+  ]) {
+    const b = borderScore(join(ROOT, file));
+    const got = (b.score > BORDER_MAX && b.contrast > FRAME_CONTRAST) ? 'fail' : 'pass';
+    const ok = got === expect;
+    if (!ok) bad++;
+    console.log(`${ok ? 'ok  ' : 'BAD '} ${label}  dark ${b.score.toFixed(2)} ` +
+      `line ${b.contrast.toFixed(2)}  expected to ${expect}, did ${got}`);
+  }
   console.log(bad ? '\nthe measure no longer separates the controls' :
-    `\nall six controls behave, with tolerance at ${TOLERANCE * 100}%, ` +
-    `the gradient ceiling at ${RAMP_MAX * 100}% and the gold ceiling at ${GOLD_MAX * 100}%`);
+    `\nall eight controls behave, with tolerance at ${TOLERANCE * 100}%, ` +
+    `the gradient ceiling at ${RAMP_MAX * 100}%, the gold ceiling at ${GOLD_MAX * 100}% ` +
+    `and a frame needing to read as a line, not a dark edge`);
   process.exit(bad ? 1 : 0);
 }
 
@@ -447,7 +493,7 @@ for (const r of todo) {
   const flat = flatness(file);
   const ramp = rampScore(file);
   const gold = goldShare(file);
-  const framed = border.score > BORDER_MAX;
+  const framed = border.score > BORDER_MAX && border.contrast > FRAME_CONTRAST;
   const isBlank = blank < BLANK_MAX;
   const ramped = ramp > RAMP_MAX;
   const goldField = r.arcana === 'major' && !noTrumps && gold > GOLD_MAX;
