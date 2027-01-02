@@ -10,7 +10,7 @@
    installed app fully offline, deck generator and all.
 
    Bump CACHE_VERSION whenever the precached assets change. */
-const CACHE_VERSION = 'tarot-v43';
+const CACHE_VERSION = 'tarot-v44';
 const PRECACHE = [
   '/tarot.html',
   '/tarot.webmanifest',
