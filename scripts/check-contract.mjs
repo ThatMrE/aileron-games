@@ -78,6 +78,13 @@ function expectedFor(r) {
        per card. */
     if (r.id === 'M6')  out.push(['lovers are two different people', /TWO DIFFERENT PEOPLE, NOT TWINS/]);
     if (r.id === 'M13') out.push(['standard and trail lie behind',   /LIE BEHIND THE RIDER/]);
+    /* The Centrifuge and the Biosphere both carry the tetramorph, and both lines
+       already insist the insect angel match "so the two cards agree" - but neither
+       said which creature goes in which corner, so the art put three of the four in
+       different corners on the two cards. The corners are now named, identically on
+       both, in the traditional arrangement. */
+    if (r.id === 'M10' || r.id === 'M21')
+      out.push(['tetramorph corners fixed', /THE FOUR CORNERS ARE FIXED/]);
   } else if (isCourt(r)) {
     /* The courts used to carry a silver ground of their own, one rank below
        the trumps' gold. They now take the same paper ground as their suit's
