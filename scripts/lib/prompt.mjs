@@ -66,7 +66,18 @@ function parityFor(r) {
     : `There are ${n} of them and the count is odd, so ${n - 1} divide into TWO EQUAL GROUPS OF ${half} — ` +
       `${half} on the left of the card and ${half} on the right, mirroring each other — and exactly ONE more ` +
       `stands fully rendered upright through the centre between the two groups, breaking the symmetry so the ` +
-      `count stays readable at a glance. ${half} plus ${half} plus 1 is ${n}.`;
+      `count stays readable at a glance. ${half} plus ${half} plus 1 is ${n}. ` +
+      /* P6 put a figure at the centre and this upright rod straight through its
+         face, hiding the nose and the mouth and leaving two half-faces either
+         side of the shaft. The art did what it was told: the parity layout asks
+         for an upright through the centre, the scene asks for a figure there,
+         and nothing said to keep them apart. The other three sevens avoided it
+         only by placing their figure off-centre, which is luck, not a rule. */
+      `THE UPRIGHT ONE IN THE CENTRE MUST NOT CROSS A FACE. Where a figure ` +
+      `stands near the centre, move the figure clear of the upright object, or ` +
+      `move the upright object clear of the head. A shaft drawn across a ` +
+      `figure's eyes, nose or mouth hides the face and is wrong however well ` +
+      `the count reads.`;
   return `${arrangement} ${layout}` + hard;
 }
 

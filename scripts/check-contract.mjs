@@ -213,6 +213,13 @@ for (const r of records) {
   /* A vanished lookup shows up as the literal word or as a prompt that is
      suddenly much shorter than its neighbours. Catch both. */
   if (/\bundefined\b/.test(p)) missing.push('contains the word "undefined"');
+  /* The odd-count layout puts one prop upright through the centre, which is
+     where a figure often stands - P6 drew the rod straight through its face.
+     The clearance rule is generated inside the same branch as the layout, so
+     the two can only part company if someone edits one and not the other.
+     Couple them here so that edit fails loudly. */
+  if (/the count is odd/.test(p) && !/MUST NOT CROSS A FACE/.test(p))
+    missing.push('odd layout without the face-clearance rule');
   missing.push(...forbiddenIn(r, SCENES[r.id] ? String(SCENES[r.id]) : ''));
   if (p.length < 6000) missing.push(`prompt only ${p.length} chars — a segment is probably missing`);
   if (missing.length) {
