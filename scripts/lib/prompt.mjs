@@ -49,7 +49,12 @@ function parityFor(r) {
   if (n === 1) return arrangement;
   const hard = ` EXACTLY ${n}, no more and no fewer. The number IS the card: ${n + 1} or ${n - 1} of them ` +
     `makes this a different card and is a defect, so count the finished objects and correct the number ` +
-    `before the drawing is done.`;
+    `before the drawing is done.` +
+    ` THE GROUPING ABOVE COUNTS EVERY ONE OF THEM, INCLUDING ANY THAT A FIGURE HOLDS. Where a figure `+
+    `on this card holds, carries, offers, steals or plants one or more of them, those come OUT of the `+
+    `groups behind and are NOT extra ones: what is held plus what is left standing is exactly ${n}. `+
+    `Drawing ${n} of them arranged behind and more again in a figure's hands puts more than ${n} on `+
+    `the card and is the commonest way to get this number wrong.`;
   /* The layout is spelled out as two mirrored groups because "close into a
      symmetrical arrangement" is not countable: asked for nine pipettes that
      way, the generator returned an eleven-point star. A reader counts in
