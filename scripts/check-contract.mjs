@@ -69,6 +69,15 @@ function expectedFor(r) {
              ['deep sand hex',    /#8F7A66/],
              ['ground is not gold', /THE GROUND IS NOT GOLD/],
              ['no nimbus',        /No nimbus at all/]);
+    /* Two per-card directional rules, both added after the art got them wrong.
+       M6 drew one face mirrored down the centre line instead of two different
+       people spliced, which made the Lovers read as twins. M13 flew the
+       standard and trailed the apoptotic debris AHEAD of a rider the same line
+       says travels left to right, so both read as leading rather than
+       trailing. Neither is catchable by a deck-wide rule, so they are asserted
+       per card. */
+    if (r.id === 'M6')  out.push(['lovers are two different people', /TWO DIFFERENT PEOPLE, NOT TWINS/]);
+    if (r.id === 'M13') out.push(['standard and trail lie behind',   /LIE BEHIND THE RIDER/]);
   } else if (isCourt(r)) {
     /* The courts used to carry a silver ground of their own, one rank below
        the trumps' gold. They now take the same paper ground as their suit's
